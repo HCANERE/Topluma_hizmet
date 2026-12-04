@@ -1,0 +1,43 @@
+.lesson-start { display:flex; justify-content:space-between; align-items:center; gap:24px; margin:0 0 32px; padding:25px 28px; border:1px solid #c8d7f2; border-radius:16px; background:#eaf0ff; }
+.learn-lesson-link { display:flex; justify-content:space-between; align-items:center; gap:24px; margin:0 0 54px; padding:24px 28px; border:1px solid #c8d7f2; border-radius:16px; background:#eaf0ff; }
+.learn-lesson-link h2 { margin:4px 0 7px; color:#14203a; font-size:clamp(1.4rem,2.5vw,2rem); }
+.learn-lesson-link p:not(.home-kicker) { margin:0; color:#34435f; line-height:1.5; }
+.learn-lesson-link a { flex:none; padding:12px 16px; border-radius:10px; background:#004ac6; color:#fff; font-weight:750; text-decoration:none; }
+.learn-lesson-link a:focus-visible { outline:3px solid #0b8191; outline-offset:3px; }
+.lesson-start strong { color:#12244a; font-size:1.12rem; }
+.lesson-start p { margin:6px 0 0; color:#34435f; line-height:1.55; }
+.lesson-start a { flex:none; padding:12px 16px; border-radius:10px; background:#004ac6; color:#fff; font-weight:750; text-decoration:none; }
+.lesson-start a:hover { background:#003a9c; }
+.lesson-filters { display:flex; flex-wrap:wrap; gap:9px; margin-bottom:12px; }
+.lesson-filters button { min-height:46px; padding:10px 16px; border:1px solid #aebedc; border-radius:10px; background:#fff; color:#173b75; font:inherit; font-weight:750; cursor:pointer; }
+.lesson-filters button:hover { background:#edf2ff; }
+.lesson-filters button[aria-pressed="true"] { border-color:#004ac6; background:#004ac6; color:#fff; }
+.lesson-count { margin:0 0 19px; color:#465166; font-size:.97rem; }
+.lesson-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:start; }
+.lesson-card { min-width:0; padding:25px; border:1px solid #e0e6f3; border-radius:16px; background:#fff; box-shadow:0 5px 18px #132b630a; }
+.lesson-card-heading { display:flex; gap:15px; align-items:flex-start; }
+.lesson-index { display:grid; flex:none; place-items:center; width:42px; height:42px; border-radius:11px; background:#eaf0ff; color:#004ac6; font-weight:800; }
+.lesson-audience { margin:0 0 5px; color:#00449e; font-size:.83rem; font-weight:800; letter-spacing:.03em; }
+.lesson-card h2 { margin:0; color:#14203a; font-size:clamp(1.25rem,2vw,1.55rem); line-height:1.3; }
+.lesson-intro,.lesson-example p,.lesson-details-body p,.lesson-details-body li { color:#26354e; line-height:1.64; overflow-wrap:anywhere; }
+.lesson-intro { margin:18px 0; font-size:1rem; }
+.lesson-example { padding:15px 17px; border-left:4px solid #07838d; border-radius:8px; background:#edf8f8; }
+.lesson-example strong { color:#10555d; }
+.lesson-example p { margin:6px 0 0; font-size:1rem; }
+.lesson-details { margin-top:17px; border-top:1px solid #e1e7f0; }
+.lesson-details summary { padding:17px 0 2px; color:#00449e; font-weight:800; cursor:pointer; }
+.lesson-details-body { padding-top:9px; }
+.lesson-details-body h3 { margin:16px 0 6px; color:#14203a; font-size:1.04rem; }
+.lesson-details-body p { margin:0; }
+.lesson-details-body ol { margin:8px 0 18px; padding-left:25px; }
+.lesson-details-body li { padding-left:3px; margin-bottom:7px; }
+.lesson-takeaway { padding:13px 15px; border-radius:9px; background:#eff4ff; }
+.lesson-links { display:flex; flex-direction:column; align-items:flex-start; gap:9px; margin-top:18px; }
+.lesson-links a { color:#00449e; font-weight:700; text-underline-offset:3px; overflow-wrap:anywhere; }
+.lesson-links a:last-child { font-size:.9rem; font-weight:600; }
+.lesson-note { max-width:900px; margin:32px 0 0; padding:18px 20px; border:1px solid #dce4f1; border-radius:11px; background:#fff; color:#34435f; line-height:1.6; }
+.lesson-start a:focus-visible,.lesson-filters button:focus-visible,.lesson-details summary:focus-visible,.lesson-links a:focus-visible { outline:3px solid #0b8191; outline-offset:3px; }
+.lesson-senior .lesson-intro,.lesson-senior .lesson-example p,.lesson-senior .lesson-details-body p,.lesson-senior .lesson-details-body li { font-size:1.25rem; }
+.lesson-senior .lesson-details summary { font-size:1.18rem; }
+@media(max-width:800px) { .lesson-list { grid-template-columns:1fr; } }
+@media(max-width:600px) { .lesson-start,.learn-lesson-link { flex-direction:column; align-items:flex-start; padding:21px; } .lesson-start a,.learn-lesson-link a { width:100%; text-align:center; } .lesson-card { padding:20px; } .lesson-filters button { flex:1 1 auto; } }

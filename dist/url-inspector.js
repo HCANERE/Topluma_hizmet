@@ -134,7 +134,7 @@
     if (liveButton) liveButton.disabled = !liveAvailable || !liveConsent.checked || lastAnalyzed !== input.value.trim();
   }
   if (liveButton && typeof fetch === 'function') {
-    fetch('api/reputation/status', { cache: 'no-store' })
+    fetch('api/reputation.php?action=status', { cache: 'no-store' })
       .then((response) => response.ok ? response.json() : null)
       .then((data) => {
         liveAvailable = data?.available === true;
@@ -151,7 +151,7 @@
       liveAttribution.hidden = true;
       liveStatus.textContent = 'Bilinen tehdit listesi sorgulanıyor…';
       try {
-        const response = await fetch('api/reputation/check', {
+        const response = await fetch('api/reputation.php?action=check', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ address: lastAnalyzed })
         });

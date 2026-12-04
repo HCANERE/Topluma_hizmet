@@ -1,0 +1,98 @@
+{
+  "canvas_carousel": "1080x1350",
+  "canvas_video": "1080x1920",
+  "fps": 24,
+  "voice": "Google AI Studio Gemini 3.8 Flash TTS / Ludo",
+  "topics": {
+    "gencler": {
+      "audience": "GENÇLER",
+      "source": "CISA · Güvenli çevrimiçi alışkanlıklar",
+      "voice_file": "ses/gencler-ludo.wav",
+      "carousel": [
+        "gorseller\\gencler\\carousel\\01.png",
+        "gorseller\\gencler\\carousel\\02.png",
+        "gorseller\\gencler\\carousel\\03.png",
+        "gorseller\\gencler\\carousel\\04.png",
+        "gorseller\\gencler\\carousel\\05.png"
+      ],
+      "video_frames": [
+        "gorseller\\gencler\\video\\01.png",
+        "gorseller\\gencler\\video\\02.png",
+        "gorseller\\gencler\\video\\03.png",
+        "gorseller\\gencler\\video\\04.png",
+        "gorseller\\gencler\\video\\05.png"
+      ],
+      "file": "content\\uretim\\2026-12\\videolar\\gencler-ludo-9x16.mp4",
+      "audio_seconds": 29.58,
+      "video_seconds": 31.78,
+      "scene_seconds": [
+        5.403,
+        6.992,
+        6.674,
+        7.627,
+        5.084
+      ],
+      "captions": "videolar\\gencler-ludo-tr.vtt"
+    },
+    "ebeveynler": {
+      "audience": "EBEVEYNLER",
+      "source": "CISA · Oltalama uyarıları",
+      "voice_file": "ses/ebeveynler-ludo.wav",
+      "carousel": [
+        "gorseller\\ebeveynler\\carousel\\01.png",
+        "gorseller\\ebeveynler\\carousel\\02.png",
+        "gorseller\\ebeveynler\\carousel\\03.png",
+        "gorseller\\ebeveynler\\carousel\\04.png",
+        "gorseller\\ebeveynler\\carousel\\05.png"
+      ],
+      "video_frames": [
+        "gorseller\\ebeveynler\\video\\01.png",
+        "gorseller\\ebeveynler\\video\\02.png",
+        "gorseller\\ebeveynler\\video\\03.png",
+        "gorseller\\ebeveynler\\video\\04.png",
+        "gorseller\\ebeveynler\\video\\05.png"
+      ],
+      "file": "content\\uretim\\2026-12\\videolar\\ebeveynler-ludo-9x16.mp4",
+      "audio_seconds": 26.26,
+      "video_seconds": 28.46,
+      "scene_seconds": [
+        4.838,
+        6.261,
+        5.977,
+        6.83,
+        4.554
+      ],
+      "captions": "videolar\\ebeveynler-ludo-tr.vtt"
+    },
+    "ileri-yas": {
+      "audience": "İLERİ YAŞ",
+      "source": "FTC · Aile aciliyeti dolandırıcılığı",
+      "voice_file": "ses/ileri-yas-ludo.wav",
+      "carousel": [
+        "gorseller\\ileri-yas\\carousel\\01.png",
+        "gorseller\\ileri-yas\\carousel\\02.png",
+        "gorseller\\ileri-yas\\carousel\\03.png",
+        "gorseller\\ileri-yas\\carousel\\04.png",
+        "gorseller\\ileri-yas\\carousel\\05.png"
+      ],
+      "video_frames": [
+        "gorseller\\ileri-yas\\video\\01.png",
+        "gorseller\\ileri-yas\\video\\02.png",
+        "gorseller\\ileri-yas\\video\\03.png",
+        "gorseller\\ileri-yas\\video\\04.png",
+        "gorseller\\ileri-yas\\video\\05.png"
+      ],
+      "file": "content\\uretim\\2026-12\\videolar\\ileri-yas-ludo-9x16.mp4",
+      "audio_seconds": 26.21,
+      "video_seconds": 28.41,
+      "scene_seconds": [
+        4.83,
+        6.25,
+        5.966,
+        6.818,
+        4.546
+      ],
+      "captions": "videolar\\ileri-yas-ludo-tr.vtt"
+    }
+  }
+}

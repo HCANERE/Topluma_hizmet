@@ -13,7 +13,8 @@ Selçuk Üniversitesi Topluma Hizmet Uygulamaları dersi için geliştirilen, T�
 - **Şüpheli mesaj ve ekran görüntüsü inceleme:** SMS veya e-postadaki acele, ödeme, kod ve bağlantı gibi işaretleri açıklayan cihaz içi kural motoru. Seçilen ekran görüntüsünden Türkçe yazı yerel OCR ile alana aktarılabilir; kullanıcı metni gözden geçirip incelemeyi kendisi başlatır. Metin ve görsel gönderilmez veya saklanmaz; sonuç dolandırıcılık hükmü değildir.
 - **Dijital Güvenlik Rehberi:** Türkçe soruları küratörlü konu bankasıyla eşleştiren, ilgili site içeriğini kaynak gösteren yerel chatbot. Konu bulunamazsa bunu söyler. Üretken yapay zekâ veya canlı virüs tarayıcısı değildir.
 - **Öğrenme yolu:** Ön test, mesaj inceleme, video, karar simülatörü ve son test için isteğe bağlı ilerleme listesi.
-- **Eğitim videoları:** Tanıtım filmi ve altı kısa eğitim videosu. Türkçe altyazı, konu filtresi ve dikey videolar için uygun oynatıcı vardır.
+- **Kısa dersler:** Herkes için üç temel konu ve gençler, ebeveynler, ileri yaş için üçer konu; toplam 12 kurgusal örnek, güvenli adımlar, kaynak ve ilgili alıştırmaya geçiş. Kitle filtreleri yalnızca örnekleri seçer.
+- **Eğitim videoları:** Tanıtım filmi ve dokuz kısa eğitim videosu. Türkçe altyazı, konu filtresi ve dikey videolar için uygun oynatıcı vardır. Son üç video gençler, ebeveynler ve ileri yaştaki kullanıcılar için hazırlanmıştır.
 - **Medya doğrulama laboratuvarı:** Üç kurgusal video/ses iddiasında kaynak, tarih ve bağımsız kanıtı sorgulatır. Content Credentials kavramını açıklar; dosya imzası doğrulaması veya kesin sahte içerik tespiti yapmaz.
 - **Ön test / Son test:** Aynı beş kazanımı eğitim öncesi ve sonrası kısa sorularla ölçme; cihazdaki anonim toplu sonucu ve geri bildirimi CSV olarak dışa aktarma. Oyun puanları bu ölçüme katılmaz.
 - **Saha raporu:** Farklı cihazlardan indirilen yeni biçimli toplu CSV dosyalarını tarayıcıda birleştirir; katılımcı bazında kayıt tutmaz. Eski CSV'ler ham toplamları içermediğinden güncel siteden yeniden dışa aktarılmalıdır.
@@ -24,7 +25,7 @@ Gerçek hesap desteğinin hangi koşullarda ekleneceği [oturum stratejisinde](d
 
 ## Çalıştırma
 
-Node.js 18 veya üstü yeterlidir; harici npm paketi, üyelik, veritabanı ve backend gerekmez.
+Temel site için Node.js 18 veya üstü yeterlidir; harici npm paketi, üyelik, veritabanı ve backend gerekmez. İsteğe bağlı canlı tehdit sorgusu, yayında ayrı bir PHP uç noktası kullanır.
 
 ```sh
 npm start
@@ -42,9 +43,9 @@ Yeni senaryo hazırlamak için `tools/senaryo-editoru.html` dosyasını ekip bil
 
 ### İsteğe bağlı canlı tehdit sorgusu
 
-Varsayılan `npm start` yalnızca statik siteyi çalıştırır. Canlı sorgu bölümü devre dışı kalır. Ders kapsamında kullanılacak ayrı bir Google Safe Browsing API anahtarı edinildiğinde, yerel yardımcı servis `SAFE_BROWSING_API_KEY` ortam değişkeniyle `npm run start:reputation` komutuyla başlatılabilir. Anahtarı kaynak koda veya GitHub deposuna koymayın. Bu servis yalnızca `127.0.0.1` adresinde dinler; genel internete açık yayın için hazırlanmış bir sunucu değildir.
+Varsayılan `npm start` yalnızca statik siteyi çalıştırır. Ders kapsamında kullanılacak ayrı bir Google Safe Browsing API anahtarı edinildiğinde, yerel yardımcı servis `SAFE_BROWSING_API_KEY` ortam değişkeniyle `npm run start:reputation` komutuyla başlatılabilir. Bu servis yalnızca `127.0.0.1` adresinde dinler ve genel internete açık yayın için hazırlanmış değildir. Canlı Plesk/IIS yayını için `dist/api/reputation.php` kullanılır. Anahtar, web kökünün bir üstündeki `sibertoplum-private/safe-browsing.key` dosyasında tutulur; kaynak koda, `dist/` içine veya GitHub deposuna konmaz. PHP ve cURL açık olmalı, özel anahtar dosyası PHP tarafından okunabilmelidir. Hız sınırı ve yalnızca adres özeti içeren geçici önbellek PHP'nin geçici dizininde tutulur. Uç nokta sorguları dakikada 15 ile sınırlar ve Google'ın döndürdüğü önbellek süresini uygular.
 
-Kullanıcı önce adresi cihazında inceler. Canlı sorgu için ayrıca onay verir ve ayrı düğmeye basar. Yardımcı servis kullanıcı adresini **açmaz**; yalnızca sabit Google API adresine sorgu gönderir. `?` parametreleri ve `#` bölümü çıkarılır, ancak yol bölümünde kişisel bilgi varsa kullanıcı bunu da silmelidir. Google'ın listesinde eşleşme olmaması güvenlik garantisi değildir. [Safe Browsing kullanım koşulları](https://developers.google.com/safe-browsing/terms) ve [API açıklaması](https://developers.google.com/safe-browsing/reference/rest/v5/urls/search) kurulumdan önce gözden geçirilmelidir. Mevcut projede anahtar bulunmadığı için canlı sorgu etkin değildir.
+Kullanıcı önce adresi cihazında inceler. Canlı sorgu için ayrıca onay verir ve ayrı düğmeye basar. Sunucu kullanıcı adresini **açmaz**; yalnızca sabit Google API adresine sorgu gönderir. `?` parametreleri ve `#` bölümü çıkarılır, ancak yol bölümünde kişisel bilgi varsa kullanıcı bunu da silmelidir. Google'ın listesinde eşleşme olmaması güvenlik garantisi değildir. [Safe Browsing kullanım koşulları](https://developers.google.com/safe-browsing/terms) ve [API açıklaması](https://developers.google.com/safe-browsing/reference/rest/v5/urls/search) kurulumdan önce gözden geçirilmelidir. Anahtar yapılandırılmadan canlı sorgu etkinleşmez.
 
 ## Veri ve çevrimdışı kullanım
 
@@ -64,6 +65,9 @@ Kullanıcı önce adresi cihazında inceler. Canlı sorgu için ayrıca onay ver
 | `dist/assessment.js`, `dist/report-merge.js` | Anonim ön/son test, toplu CSV ve cihaz içinde rapor birleştirme |
 | `dist/message-analyzer.js`, `dist/image-ocr.js`, `dist/vendor/ocr/` | Cihaz içi mesaj açıklaması ve yerel Türkçe OCR |
 | `dist/learning-path.js`, `dist/guest-progress.js` | Öğrenme adımları ve oturumsuz ilerleme yedeği |
+| `dist/lessons-data.js`, `dist/lessons.js`, `dist/lessons.css` | Kısa ders içeriği, erişilebilir filtre ve ders kartları |
+| `content/icerik-paketi-2026-12.md` | Üç kitle için kısa video ve kaydırmalı gönderi metin taslakları |
+| `content/uretim/2026-12/` | Üç Shorts videosu, Ludo ses dosyaları, altyazılar ve kaydırmalı gönderi görselleri |
 | `dist/media-lab.js` | Kurgusal medya doğrulama örnekleri |
 | `dist/chatbot-data.js`, `dist/chatbot.js` | Türkçe rehberin düzenlenebilir yanıt bankası ve yerel soru eşleştirmesi |
 | `dist/lab-scenarios.js`, `dist/practice.js`, `dist/practice.css` | Laboratuvar, taktik rehberi ve eylem önerileri |

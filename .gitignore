@@ -3,3 +3,5 @@ Thumbs.db
 *.tar.gz
 outputs/
 .ocr-build/
+__pycache__/
+content/uretim/*-taslaklar.zip

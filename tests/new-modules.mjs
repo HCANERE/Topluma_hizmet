@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { createServer } from 'node:http';
-import { createReputationHandler, prepareAddress } from '../scripts/reputation-service.mjs';
+import { createReputationHandler, parseSafeBrowsingProtobuf, prepareAddress } from '../scripts/reputation-service.mjs';
 
 const root = new URL('../dist/', import.meta.url);
 const context = { window: {}, document: { getElementById: () => null } };
@@ -26,15 +26,21 @@ async function withServer(handler, action) {
   try { await action(`http://127.0.0.1:${server.address().port}`); }
   finally { await new Promise((resolve) => server.close(resolve)); }
 }
+assert.deepEqual(parseSafeBrowsingProtobuf(Buffer.from('120308ac02', 'hex')), { flagged: false, cacheSeconds: 300 });
+assert.deepEqual(parseSafeBrowsingProtobuf(Buffer.from('0a030a0178120308ac02', 'hex')), { flagged: true, cacheSeconds: 300 });
+assert.throws(() => parseSafeBrowsingProtobuf(Buffer.alloc(0)));
 await withServer(createReputationHandler({ apiKey: '' }), async (base) => {
   assert.deepEqual(await (await fetch(`${base}/api/reputation/status`)).json(), { available: false });
+  assert.deepEqual(await (await fetch(`${base}/api/reputation.php?action=status`)).json(), { available: false });
   assert.equal((await fetch(`${base}/api/reputation/check`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })).status, 503);
+  assert.equal((await fetch(`${base}/api/reputation.php?action=check`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })).status, 503);
 });
 let calls = 0;
-await withServer(createReputationHandler({ apiKey: 'test-key', fetchImpl: async (target) => {
+await withServer(createReputationHandler({ apiKey: 'test-key', fetchImpl: async (target, options) => {
   calls += 1;
   assert.equal(target.origin, 'https://safebrowsing.googleapis.com');
-  assert.equal(target.searchParams.get('key'), 'test-key');
+  assert.equal(target.searchParams.has('key'), false);
+  assert.equal(options.headers['x-goog-api-key'], 'test-key');
   assert.equal(target.searchParams.get('urls'), 'https://example.com/bad');
   return { ok: true, json: async () => ({ threats: [{ threatTypes: ['SOCIAL_ENGINEERING'] }], cacheDuration: '60s' }) };
 } }), async (base) => {
