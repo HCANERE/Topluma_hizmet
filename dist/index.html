@@ -28,11 +28,11 @@
   <link rel="stylesheet" href="site-theme.css?v=8">
   <script src="data.js?v=47" defer></script>
   <script src="extra-scenarios.js?v=46" defer></script>
-  <script src="lessons-data.js?v=47" defer></script>
+  <script src="lessons-data.js?v=50" defer></script>
   <script src="lessons.js?v=47" defer></script>
   <script src="onboarding-data.js" defer></script>
   <script src="onboarding.js?v=2" defer></script>
-  <script src="app.js?v=47" defer></script>
+  <script src="app.js?v=50" defer></script>
   <script src="lab-scenarios.js?v=46" defer></script>
   <script src="practice.js?v=46" defer></script>
   <script src="url-inspector.js?v=4" defer></script>
@@ -47,8 +47,15 @@
   <script src="chatbot-data.js" defer></script>
   <script src="chatbot.js" defer></script>
   <script src="media-lab.js" defer></script>
+  <link rel="stylesheet" href="fotograf-atolyesi.css?v=49">
+  <script src="fotograf-verileri.js?v=49" defer></script>
+  <script src="fotograf-atolyesi.js?v=49" defer></script>
+  <link rel="stylesheet" href="ses-atolyesi.css?v=50">
+  <script src="ses-verileri.js?v=50" defer></script>
+  <script src="ses-dalgalari.js?v=50" defer></script>
+  <script src="ses-atolyesi.js?v=50" defer></script>
   <link rel="stylesheet" href="kanal.css?v=48">
-  <script src="portal.js?v=21" defer></script>
+  <script src="portal.js?v=23" defer></script>
   <script src="kanal.js?v=48" defer></script>
   <script src="public-actions.js?v=2" defer></script>
 </head>
@@ -269,6 +276,8 @@
               <p>Elinizdeki mesaj, bağlantı veya QR kodda hangi işaretlere bakacağınızı öğrenin.</p>
               <ul class="home-stage-links">
                 <li><a href="#inceleme-araclari">İnceleme araçları</a></li>
+                <li><a href="#hangisi-yapay-zeka">Hangi fotoğraf değiştirildi?</a></li>
+                <li><a href="#ses-atolyesi">Hangi ses yapay zekâ?</a></li>
                 <li><a href="#medya-laboratuvari">Video ve ses doğrulama</a></li>
                 <li><a href="#rehber-asistani" aria-describedby="home-guide-description">Dijital güvenlik rehberine sor</a><small id="home-guide-description">Sorunuzla ilgili kısa ders ve uygulamaları öneren sohbetli rehber.</small></li>
               </ul>
@@ -503,6 +512,18 @@
             </div>
           </aside>
         </header>
+        <div class="workshop-links">
+          <a class="listen-teaser" href="#ses-atolyesi">
+            <span class="listen-art" aria-hidden="true"><span></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span><small>Ses atölyesi</small><strong>Hangi ses yapay zekâ?</strong><span>Aynı cümleyi iki sesten dinleyin. Ardından bir arama geldiğinde ne yapacağınıza karar verin.</span></span>
+            <b>Dinlemeye başla <span aria-hidden="true">→</span></b>
+          </a>
+          <a class="lens-teaser" href="#hangisi-yapay-zeka">
+            <span class="lens-preview" aria-hidden="true"><img loading="lazy" src="media/bakis-02a.jpg" alt=""><img loading="lazy" src="media/bakis-02f.jpg" alt=""></span>
+            <span><small>Fotoğraf atölyesi</small><strong>Hangisi yapay zekâyla değiştirildi?</strong><span>İki kareyi karşılaştırın, farkı bulun ve paylaşımın kaynağını kontrol edin.</span></span>
+            <b>Atölyeyi aç <span aria-hidden="true">→</span></b>
+          </a>
+        </div>
         <div class="academy-tools">
           <div class="lesson-filters" role="group" aria-label="Ders kitlesi">
             <button type="button" data-lesson-filter="all" aria-pressed="true">Tüm dersler</button>
@@ -742,8 +763,140 @@
         <p class="assessment-note"><a href="gizlilik.html#olcum">Ölçümde kullanılan bilgiler</a> · <a href="hakkinda.html#saha-etkisi">Yayımlanan saha sonuçları</a><span id="legacy-report-link" hidden> · <a href="#saha-raporu">Önceki yerel raporlar</a></span></p>
       </div>
     </main>
+    <main id="listen-screen" class="module-screen" aria-labelledby="listen-title" tabindex="-1" hidden>
+      <div class="wrap module-wrap">
+        <div class="listen-top">
+          <a href="#kisa-dersler">← Kısa dersler</a>
+          <span id="listen-step"></span>
+        </div>
+        <h1 id="listen-title" tabindex="-1">Hangi ses yapay zekâ?</h1>
+        <div id="listen-round">
+          <p class="listen-intro">Aynı cümleyi bir insan ve bir yapay zekâ seslendirdi. İki kaydı da dinleyip tahmin edin. Cevaplar son turda açılacak.</p>
+          <p id="listen-text"></p>
+          <div id="listen-players" aria-label="Karşılaştırılacak iki ses kaydı" role="group"></div>
+          <div id="listen-vote">
+            <p id="listen-progress" role="status"></p>
+            <div class="listen-buttons" role="group" aria-labelledby="listen-progress">
+              <button type="button" data-vote="0">A yapay zekâ</button>
+              <button type="button" data-vote="1">B yapay zekâ</button>
+              <button type="button" data-vote="unsure">Emin değilim</button>
+            </div>
+            <button id="listen-skip" type="button">Dinlemeden metinle devam et →</button>
+          </div>
+          <section id="listen-action" hidden aria-labelledby="listen-question">
+            <p id="listen-selection"></p>
+            <p class="listen-label" id="listen-topic"></p>
+            <p id="listen-scenario"></p>
+            <h2 id="listen-question" tabindex="-1" aria-describedby="listen-selection listen-scenario"></h2>
+            <div id="listen-options"></div>
+            <div id="listen-feedback" hidden>
+              <h3 id="listen-status" tabindex="-1" aria-describedby="listen-reason"></h3>
+              <p id="listen-reason"></p>
+              <a id="listen-guide" rel="noopener noreferrer" target="_blank"></a>
+              <button id="listen-next" class="listen-primary" type="button"></button>
+            </div>
+          </section>
+          <p class="listen-note">Kayıtlar kısa birer okuma örneğidir. Olaylar eğitim için kurgulandı. Bir sesin doğal gelmesi, arayanın kimliğini kanıtlamaz.</p>
+        </div>
+        <section id="listen-end" hidden>
+          <p class="listen-intro">Bir sesi tanımakla arayan kişinin isteğini doğrulamak farklı becerilerdir. Sonuçlar yalnızca bu turu gösterir.</p>
+          <div id="listen-scores"></div>
+          <h2>Hangi kaydı kim seslendirdi?</h2>
+          <p class="listen-intro">Her örneği yeniden dinleyebilir ve kaynağına bakabilirsiniz.</p>
+          <div id="listen-review"></div>
+          <div class="listen-buttons">
+            <button class="listen-primary" id="listen-retry" type="button">Tekrar dene</button>
+            <a href="#hangisi-yapay-zeka">Fotoğraf atölyesine geç →</a>
+          </div>
+        </section>
+        <details class="listen-credits">
+          <summary>Seslerin kaynağı ve kullanım koşulları</summary>
+          <p>İnsan kayıtları <a href="https://tatoeba.org/en/user/profile/languagelerner" rel="noopener noreferrer" target="_blank">Tatoeba katılımcısı languagelerner</a> tarafından seslendirildi (<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>). Cümleler ve yazarları sonuçlarda gösterilir. Cümlelerin lisansı <a href="https://creativecommons.org/licenses/by/2.0/fr/" target="_blank" rel="noopener noreferrer">CC BY 2.0 FR</a>.</p>
+          <p>Yapay sesler <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/tr/tr_TR/dfki/medium/MODEL_CARD" target="_blank" rel="noopener noreferrer">Piper Türkçe DFKI modeliyle</a> yalnızca yazıdan üretildi. Kayıtların ses düzeyi, baş ve son boşlukları ile dosya biçimi karşılaştırma için düzenlendi. Dinleme sonuçlarınız sayfa yenilendiğinde silinir.</p>
+        </details>
+      </div>
+    </main>
+    <main id="photo-screen" class="module-screen" aria-labelledby="photo-title" tabindex="-1" hidden>
+      <div class="wrap module-wrap">
+        <div class="lens-top">
+          <a href="#kisa-dersler">← Kısa dersler</a>
+          <a href="#ses-atolyesi">Ses atölyesi →</a>
+          <div id="lens-progress"><span id="lens-step"></span><span id="lens-dots" aria-hidden="true"></span></div>
+        </div>
+        <h1 id="photo-title" tabindex="-1">Hangisi yapay zekâyla değiştirildi?</h1>
+        <div id="lens-round">
+          <p class="lens-intro">Biri kaynak fotoğraf, diğeri onun yapay zekâyla düzenlenmiş hâli. Büyütmek için bir kareye dokunun.</p>
+          <div class="lens-pair" id="lens-pair" role="group" aria-label="Yapay zekâyla değiştirilen kareyi seçin"></div>
+          <div class="lens-tools" id="lens-tools">
+            <button id="lens-hint-btn" type="button" aria-controls="lens-hint" aria-expanded="false">İpucu al</button>
+            <button id="lens-compare" type="button">Kaydırarak karşılaştır</button>
+            <button id="lens-unsure" type="button">Emin değilim</button>
+          </div>
+          <p id="lens-hint" class="lens-note" role="status" hidden></p>
+          <div id="lens-explanation" hidden>
+            <section class="lens-proof">
+              <div>
+                <h2 id="lens-verdict" tabindex="-1"></h2>
+                <p id="lens-change"></p>
+                <button type="button" id="lens-detail">Farkı büyüt</button>
+              </div>
+              <div>
+                <h3>Kaynak ne söylüyor?</h3>
+                <p id="lens-context"></p>
+                <div class="lens-links">
+                  <a id="lens-source" target="_blank" rel="noopener noreferrer"></a>
+                  <a id="lens-original" target="_blank" rel="noopener noreferrer">Kaynak fotoğrafı aç ↗</a>
+                </div>
+                <details id="lens-how"><summary>Kaynağı nasıl kontrol ederim?</summary><p id="lens-check"></p></details>
+              </div>
+            </section>
+            <section class="lens-decision" aria-labelledby="lens-question">
+              <p class="lens-tag" id="lens-topic"></p>
+              <blockquote id="lens-claim"></blockquote>
+              <h2 id="lens-question"></h2>
+              <div id="lens-options"></div>
+              <div id="lens-feedback" hidden>
+                <h3 id="lens-status" tabindex="-1"></h3>
+                <p id="lens-reason"></p>
+                <a id="lens-guide" target="_blank" rel="noopener noreferrer" hreflang="en">FTC rehberini incele (İngilizce) ↗</a>
+                <button type="button" id="lens-next" class="lens-primary"></button>
+              </div>
+            </section>
+          </div>
+          <p class="lens-foot">Her fotoğrafın bir kopyasını yapay zekâyla düzenledik. Doğru cevabı elimizdeki kaynak dosyadan biliyoruz. Tek başına görsel bir fark, yapay zekâ kullanıldığını kanıtlamaz.</p>
+        </div>
+        <section id="lens-summary" hidden>
+          <p class="lens-intro">Bir fotoğraf gerçek olsa bile yanındaki iddia yanlış olabilir. Bu turda iki ayrı beceriyi denediniz.</p>
+          <div class="lens-scores" id="lens-scores"></div>
+          <h2>Günlük hayatta üç kontrol</h2>
+          <ol id="lens-review"></ol>
+          <div class="lens-actions">
+            <button type="button" class="lens-primary" id="lens-again">Tekrar dene</button>
+            <a href="#ses-atolyesi">Ses atölyesine geç →</a>
+            <a href="#medya-laboratuvari">Video ve ses doğrulamaya geç →</a>
+          </div>
+        </section>
+        <dialog id="lens-viewer" aria-labelledby="lens-viewer-title">
+          <div class="lens-toolbar"><h2 id="lens-viewer-title">Ayrıntıları karşılaştırın</h2><button type="button" id="lens-close" autofocus>Kapat ×</button></div>
+          <div id="lens-stage" aria-hidden="true">
+            <img id="lens-base" alt="">
+            <div class="lens-crop"><img id="lens-overlay" alt=""></div>
+            <span class="lens-divider"></span>
+            <span class="lens-id">A</span><span class="lens-id lens-right">B</span>
+          </div>
+          <div class="lens-slider">
+            <button type="button" id="lens-all-a" aria-label="Yalnızca A karesini göster">A</button>
+            <input type="range" min="0" max="100" value="50" aria-label="A karesinin görünür yüzdesi" id="lens-range">
+            <button type="button" id="lens-all-b" aria-label="Yalnızca B karesini göster">B</button>
+          </div>
+          <p id="lens-instructions">A veya B ile tek kareyi görün. Karşılaştırmak için çizgiyi sürükleyin ya da alttaki kaydırıcıyı kullanın.</p>
+          <button type="button" id="lens-zoom" aria-pressed="false">Yakınlaştır</button>
+        </dialog>
+      </div>
+    </main>
     <main id="media-screen" class="module-screen" aria-labelledby="media-title" tabindex="-1" hidden>
       <div class="wrap module-wrap"><div class="module-heading"><p class="eyebrow">GÖRDÜĞÜNÜZÜ DOĞRULAYIN</p><h1 id="media-title" tabindex="-1">Video ve ses doğrulama</h1><p>Gerçekçi bir görüntü veya tanıdık ses, anlatılan olayın doğru olduğunu kanıtlamaz. Üç kurgusal örnekte bilgiyi nasıl doğrulayacağınızı seçin.</p></div>
+        <p class="lens-invite"><a href="#ses-atolyesi">Ses atölyesi · İki kaydı dinleyip yapay sesi bulun →</a><br><a href="#hangisi-yapay-zeka">Fotoğraf atölyesi · İki kareden hangisi yapay zekâyla değiştirildi? →</a></p>
         <div class="media-layout"><section class="assessment-card"><p class="decision-step" id="media-progress"></p><h2 id="media-case-title" tabindex="-1"></h2><div class="media-frame" aria-label="Kurgusal medya paylaşımı"><span id="media-channel"></span><div class="media-play" aria-hidden="true">▷</div><p id="media-claim"></p><small id="media-source"></small></div><p class="media-clue"><strong>Elindeki bilgi:</strong> <span id="media-clue"></span></p></section>
         <section class="assessment-card"><h2>Bu iddiayı nasıl doğrularsın?</h2><div id="media-choices" class="decision-choices" role="group" aria-label="Doğrulama seçenekleri"></div><div id="media-feedback" class="decision-feedback" role="status" tabindex="-1" hidden><h3 id="media-feedback-title"></h3><p id="media-feedback-text"></p><button type="button" class="start-button" id="media-next">Sonraki örnek</button></div></section></div>
         <section class="assessment-card media-notes"><h2>Gerçek bir içerikte dört soru</h2><ol><li>İlk kaynak kim? Hesabın adı kimliği kanıtlıyor mu?</li><li>Görüntü hangi tarihte ve hangi bağlamda yayımlandı?</li><li>İddia bağımsız bir resmî kaynakta da var mı?</li><li>Para, şifre veya hemen paylaşma baskısı var mı?</li></ol><h3>Content Credentials ne söyler?</h3><p>Bir dosyada doğrulanabilir köken bilgisi bulunabilir. Bu bilgi içeriğin doğru olduğunu tek başına kanıtlamaz; bulunmaması da sahte olduğunu göstermez. Bu laboratuvar dosya imzasını doğrulamaz. <a href="https://spec.c2pa.org/specifications/specifications/2.3/explainer/Explainer.html" target="_blank" rel="noopener noreferrer" lang="en">C2PA açıklamasını oku</a>.</p></section>
@@ -757,7 +910,7 @@
     <footer class="site-footer">
       <div class="wrap footer-grid">
         <div class="footer-project"><h2>Bu site kimin, ne için?</h2><p>Tıklamadan Önce Düşün, Topluma Hizmet Uygulamaları dersi proje ekibinin hazırladığı ücretsiz bir eğitim çalışmasıdır. Gençlerin, ebeveynlerin ve yetişkinlerin sahte mesajları ve dolandırıcılık girişimlerini tanımasına yardımcı olur.</p><p><a href="hakkinda.html">Proje hakkında</a></p><p><a href="https://www.youtube.com/@guvenlidijitaltoplum" target="_blank" rel="noopener noreferrer" aria-label="YouTube · Güvenli Dijital Toplum (yeni sekmede açılır)">YouTube · Güvenli Dijital Toplum</a></p><p><a href="https://www.instagram.com/sibertoplum.1/" target="_blank" rel="noopener noreferrer" aria-label="Instagram · @sibertoplum.1 (yeni sekmede açılır)">Instagram · @sibertoplum.1</a></p></div>
-        <div><h2>Proje bilgileri</h2><a href="hakkinda.html#iletisim">İletişim / Hata bildir</a><p>Son güncelleme: <time data-release-date datetime="2026-12-13">13 Aralık 2026</time></p><a href="gizlilik.html">Gizlilik ve veri kullanımı</a></div>
+        <div><h2>Proje bilgileri</h2><a href="hakkinda.html#iletisim">İletişim / Hata bildir</a><p>Son güncelleme: <time data-release-date datetime="2026-12-14">14 Aralık 2026</time></p><a href="gizlilik.html">Gizlilik ve veri kullanımı</a></div>
         <div class="footer-sources"><h2>Bilgi kaynakları</h2><ul><li><a href="https://www.turkiye.gov.tr/siberguvenlik-internet-ihbar-basvurusu">Siber Güvenlik Başkanlığı · Zararlı bağlantı bildirimi</a></li><li><a href="https://www.usom.gov.tr/zararli-baglantilar/x.html">USOM · Zararlı bağlantı bildirimi hakkında duyuru</a></li><li><a href="https://www.turkiye.gov.tr/">e-Devlet Kapısı</a></li><li><a href="https://www.turkiye.gov.tr/emniyet-genel-mudurlugu">Emniyet Genel Müdürlüğü · e-Devlet hizmetleri</a></li><li><a href="https://www.isbank.com.tr/blog/telefon-dolandiriciligi-nasil-anlasilir">İş Bankası · Telefon dolandırıcılığı</a></li><li><a href="https://www.garantibbva.com.tr/dijital-bankacilik/guvenlik">Garanti BBVA · Dijital bankacılık güvenliği</a></li><li><a href="https://www.guvenliweb.org.tr/">BTK · Güvenli Web</a></li><li><a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" hreflang="en">CISA · Sahte mesajları tanıma (İngilizce)</a></li><li><a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams" hreflang="en">FTC · Sahte mesajları tanıma ve bildirme (İngilizce)</a></li><li><a href="https://www.w3.org/WAI/older-users/">W3C · Yaşa bağlı erişilebilirlik ihtiyaçları</a></li></ul><a href="hakkinda.html#kaynaklar">Tüm kaynakları görün</a></div>
       </div>
     </footer>

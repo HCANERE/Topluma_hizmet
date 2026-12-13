@@ -601,8 +601,8 @@ window.TOD_LESSONS = [
       "Doğrulamadan para veya kişisel bilgi göndermeyin."
     ],
     "takeaway": "Ses ve görüntü yerine bağımsız geri aramaya güvenin.",
-    "practice": "#medya-laboratuvari",
-    "practiceLabel": "Medya doğrulamayı dene",
+    "practice": "#ses-atolyesi",
+    "practiceLabel": "İki sesi karşılaştır",
     "source": "FTC · Ses taklidi ve acil durumlar (İngilizce)",
     "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
     "task": {

@@ -94,7 +94,7 @@ export const lessonPages = [
       <p>Şifre, kart bilgisi veya para verdiyseniz <a href="../acil-yardim.html">acil yardım adımlarına gidin</a>. Arama saati ve görünen numara gibi bilgileri daha sonra resmî başvuruda kullanmak için saklayabilirsiniz.</p>
       <p>Acil tehlikede <a href="${supportLinks.emergency}">112 Acil Çağrı Merkezi’ni</a> arayın. Diğer durumlarda <a href="${supportLinks.police}">Emniyet Genel Müdürlüğünün resmî hizmetlerine</a> bakın. Kartla ilgili şüphede <a href="${supportLinks.bank}">kartı veren kuruluşa ulaşma adımlarını</a> inceleyebilirsiniz.</p>
       <p class="lesson-takeaway"><strong>Beklenmedik bir aramada istenen işlemi durdurun ve ilgili kişiye veya kuruma kendi bulduğunuz numaradan ulaşın.</strong></p>
-      <div class="public-actions"><a class="start-button" href="../egitim-oyunlari.html#audio">Ses mi, Sahte mi? oyununu aç</a></div>
+      <div class="public-actions"><a class="start-button" href="../index.html#ses-atolyesi">İnsan sesiyle yapay sesi karşılaştır</a><a class="outline-button" href="../egitim-oyunlari.html#audio">Ses mi, Sahte mi? oyununu aç</a></div>
       <p><a href="https://www.youtube.com/shorts/J80JbHj3wsE">Polis olduğunu söyleyen ararsa (YouTube)</a></p>
     `
   },

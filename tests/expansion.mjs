@@ -9,7 +9,7 @@ const html = fs.readFileSync(new URL('index.html', root), 'utf8');
 const pages = ['mesaj-inceleme', 'baglanti-inceleme', 'acil-yardim', 'hakkinda', 'gizlilik'];
 const context = { window: {}, document: { getElementById: () => null } };
 vm.createContext(context);
-for (const file of ['report-merge.js', 'media-lab.js', 'message-analyzer.js']) vm.runInContext(fs.readFileSync(new URL(file, root), 'utf8'), context);
+for (const file of ['report-merge.js', 'media-lab.js', 'message-analyzer.js', 'fotograf-verileri.js', 'fotograf-atolyesi.js', 'ses-verileri.js', 'ses-dalgalari.js', 'ses-atolyesi.js']) vm.runInContext(fs.readFileSync(new URL(file, root), 'utf8'), context);
 
 const { parseExport, mergeReports, createCsv } = context.window.TOD_REPORT_MERGE;
 const first = { count: 2, preTotal: 3, postTotal: 8, feedbackYes: 1, feedbackCount: 2, postMisses: [0, 1, 0, 0, 1] };
@@ -30,10 +30,63 @@ for (const item of cases) {
 }
 assert.ok(context.window.TOD_MESSAGE_ANALYZER.analyzeMessage('Hemen 14 TL odeme yapin').findings.some((item) => item.id === 'payment'));
 
+const pairs = context.window.TOD_PHOTO_PAIRS;
+assert.ok(pairs.length >= 3);
+const photoFiles = new Set();
+for (const pair of pairs) {
+  assert.equal(pair.options.length, 3);
+  assert.equal(new Set(pair.options.map(([option]) => option)).size, 3);
+  assert.ok(pair.options.every(([option, reason]) => option && reason));
+  assert.ok(pair.point.length === 2 && pair.point.every(n => n > 0 && n < 100));
+  for (const link of [pair.source, pair.photo, pair.guide]) assert.equal(new URL(link).protocol, 'https:');
+  for (const kind of ['original','edited']) {
+    const path = `media/bakis-${pair[kind]}.jpg`;
+    assert.ok(!photoFiles.has(path) && pair.description[kind]);
+    photoFiles.add(path);
+  }
+}
+assert.ok(html.includes('href="#hangisi-yapay-zeka"') && html.includes('id="photo-screen"'));
+const listening = context.window.TOD_LISTENING;
+assert.ok(listening.length >= 4);
+const clips = new Set();
+for (const item of listening) {
+  assert.ok(item.recording && item.sentence && item.writer && item.text && item.takeaway);
+  assert.equal(new Set(item.choices.map(choice => choice[0])).size, 3);
+  assert.ok(item.choices.every(([option, reason]) => option && reason));
+  for (const id of [item.human, item.synthetic]) {
+    const file = 'media/duy-' + id + '.mp3';
+    const wave = context.window.TOD_WAVEFORMS[id];
+    assert.ok(wave.seconds > 1 && wave.bars.length === 42 && new Set(wave.bars).size > 6, file);
+    assert.ok(wave.bars.every(x => x > 0 && x <= 100));
+    assert.ok(!clips.has(file), file);
+    clips.add(file);
+  }
+}
+assert.ok(html.includes('href="#ses-atolyesi"') && html.includes('id="listen-screen"'));
+for (const path of ['egitim-oyunlari.html','ogrenme/sahte-arama.html']) {
+  assert.ok(fs.readFileSync(new URL(path,root),'utf8').includes('index.html#ses-atolyesi'), path);
+}
 const server = createServer(serveStatic);
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 try {
   const base = `http://127.0.0.1:${server.address().port}`;
+  const distinct = new Set();
+  for (const file of clips) {
+    const response = await fetch(base + '/' + file);
+    assert.equal(response.status, 200, file);
+    assert.equal(response.headers.get('content-type'), 'audio/mpeg', file);
+    const body = Buffer.from(await response.arrayBuffer());
+    assert.ok(body.length > 9000 && (body.readUInt16BE(0) & 0xffe0) === 0xffe0, file);
+    distinct.add(body.toString('base64'));
+  }
+  assert.equal(distinct.size, clips.size);
+  for (const file of photoFiles) {
+    const response = await fetch(`${base}/${file}`);
+    assert.equal(response.status, 200, file);
+    assert.equal(response.headers.get('content-type'), 'image/jpeg');
+    const image = Buffer.from(await response.arrayBuffer());
+    assert.equal(image.readUInt16BE(0), 0xffd8, file);
+  }
   for (const asset of ['vendor/ocr/tesseract.min.js', 'vendor/ocr/worker.min.js', 'vendor/ocr/core/tesseract-core-lstm.wasm.js', 'vendor/ocr/lang/tur.traineddata.gz']) {
     assert.equal((await fetch(`${base}/${asset}`, { method: 'HEAD' })).status, 200, asset);
   }
@@ -76,8 +129,12 @@ assert.ok(sections.every((id, index) => html.indexOf(`id="${id}"`) > (index ? ht
 assert.ok(html.includes('href="https://www.turkiye.gov.tr/siberguvenlik-internet-ihbar-basvurusu"'));
 for (const id of ['review-screen', 'media-screen', 'reports-screen', 'guest-progress', 'message-image']) assert.ok(html.includes(`id="${id}"`), id);
 const worker = fs.readFileSync(new URL('service-worker.js', root), 'utf8');
+for (const file of photoFiles) assert.ok(worker.includes(`'${file}'`), file);
+assert.ok(worker.includes('fotograf-atolyesi.css?v=49'));
+for (const file of clips) assert.ok(worker.includes("'" + file + "'"), file);
+assert.ok(worker.includes('ses-atolyesi.css?v=50'));
 const assets = [...html.matchAll(/<script src="([^"]+)" defer>/g)].map((match) => match[1]);
-for (const file of ['app.js', 'portal.js', 'kanal.js', 'extra-scenarios.js', 'image-ocr.js', 'guest-progress.js', 'report-merge.js', 'media-lab.js']) {
+for (const file of ['app.js', 'portal.js', 'kanal.js', 'extra-scenarios.js', 'image-ocr.js', 'guest-progress.js', 'report-merge.js', 'media-lab.js', 'fotograf-atolyesi.js', 'fotograf-verileri.js', 'ses-verileri.js', 'ses-dalgalari.js', 'ses-atolyesi.js']) {
   const asset = assets.find((path) => path.split('?')[0] === file);
   assert.ok(asset && worker.includes(`'${asset}'`), file);
 }
@@ -90,4 +147,4 @@ for (const file of ['index.html', 'hakkinda.html', 'gizlilik.html', 'ogrenme/sah
   assert.match(page, /href="https:\/\/www\.youtube\.com\/@guvenlidijitaltoplum"/);
   assert.match(page, /href="https:\/\/www\.instagram\.com\/sibertoplum\.1\/"/);
 }
-console.log('Expansion passed: adaptive review, OCR assets, report merging, media cases, and guest entry points.');
+console.log('Expansion passed: adaptive review, OCR assets, report merging, media cases, image pairs, Turkish audio pairs, and guest entry points.');

@@ -44,9 +44,12 @@ const training = `<main id="main" class="wrap training-page" tabindex="-1">
         <div class="training-game-grid">
         ${gameCards.map(([id, title, count, copy]) => {
           const lesson = lessonByGame.get(id);
+          const listenLink = id === 'audio'
+            ? '<a class="training-lesson" href="index.html#ses-atolyesi">İki sesi dinle ve yapay sesi bul →</a>\n            '
+            : '';
           return `<article class="training-card">
             <p class="training-eyebrow">${count}</p><h2>${title}</h2><p>${copy}</p>
-            <a class="training-lesson" data-training-lesson="${id}" href="${lesson.name}.html">${escape(lesson.title)}</a>
+            ${listenLink}<a class="training-lesson" data-training-lesson="${id}" href="${lesson.name}.html">${escape(lesson.title)}</a>
             <button class="start-button" type="button" data-training-game="${id}" aria-label="${title} oyununu aç">Oyunu aç</button>
           </article>`;
         }).join('\n        ')}

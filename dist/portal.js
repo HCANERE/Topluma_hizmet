@@ -32,12 +32,12 @@
     kategoriler: 'games', 'tekrar-turu': 'review', pratik: 'practice', laboratuvar: 'practice',
     'karar-simulatoru': 'decision', 'baglanti-incele': 'inspector',
     'inceleme-araclari': 'tools', 'mesaj-incele': 'message', 'rehber-asistani': 'chat', 'ogrenme-yolu': 'path', 'kisa-dersler': 'lessons',
-    'egitim-videolari': 'videos', 'dijital-oyun-secimi': 'gameguide', 'medya-laboratuvari': 'media', olcme: 'assessment', 'saha-raporu': 'reports',
+    'egitim-videolari': 'videos', 'dijital-oyun-secimi': 'gameguide', 'ses-atolyesi': 'listen', 'hangisi-yapay-zeka': 'photos', 'medya-laboratuvari': 'media', olcme: 'assessment', 'saha-raporu': 'reports',
     'taktik-rehberi': 'guide', 'zarar-kontrolu': 'recovery'
   };
   const navigationGroups = {
     path: 'learn', lessons: 'learn', videos: 'learn', gameguide: 'learn', guide: 'learn',
-    games: 'practice', decision: 'practice', practice: 'practice', media: 'practice', review: 'practice',
+    games: 'practice', decision: 'practice', practice: 'practice', listen: 'practice', photos: 'practice', media: 'practice', review: 'practice',
     tools: 'analyze', message: 'analyze', inspector: 'analyze', chat: 'analyze', recovery: 'analyze',
     assessment: 'measure', reports: 'measure'
   };
@@ -45,7 +45,7 @@
     home: 'Ana sayfa', path: 'Öğrenme yolu', lessons: 'Kısa dersler', videos: 'Eğitim videoları',
     gameguide: 'Çocuğunuzun oyunları (yaş işaretleri)', guide: 'Dolandırıcılık yöntemleri',
     games: 'Başlangıç turu', decision: 'Karar provası', practice: 'Yanlış kararın sonucu',
-    media: 'Video ve ses doğrulama', review: 'Eksiklerimi tekrar et', message: 'Mesajı incele', tools: 'İnceleme araçları',
+    listen: 'Ses atölyesi', photos: 'Fotoğraf atölyesi', media: 'Video ve ses doğrulama', review: 'Eksiklerimi tekrar et', message: 'Mesajı incele', tools: 'İnceleme araçları',
     inspector: 'Bağlantı veya QR kodu incele', chat: 'Sorumu sor', recovery: 'Bir şey yaptım, ne olacak?',
     assessment: 'Ön test / Son test', reports: 'Toplu sonuç raporu'
   };
