@@ -29,6 +29,17 @@
   let index = 0;
   let answered = false;
   const byId = (id) => document.getElementById(id);
+  const levels = window.TOD_LEVEL;
+  let level;
+  function refreshHelp() {
+    if (!levels || answered) return;
+    level = levels.get();
+    const help = byId('media-hint');
+    help.replaceChildren();
+    byId('media-clue').parentElement.hidden = true;
+    levels.hint(help,cases[index].clue,level);
+  }
+  if (levels) document.addEventListener('tod:level',refreshHelp);
   function render() {
     const item = cases[index];
     answered = false;
@@ -38,6 +49,8 @@
     byId('media-source').textContent = item.source;
     byId('media-claim').textContent = item.claim;
     byId('media-clue').textContent = item.clue;
+    byId('media-rating').replaceChildren();
+    refreshHelp();
     const choices = byId('media-choices');
     choices.replaceChildren();
     item.options.forEach((label, choiceIndex) => {
@@ -46,6 +59,11 @@
       button.addEventListener('click', () => {
         if (answered) return;
         answered = true;
+        if (levels) {
+          byId('media-hint').replaceChildren();
+          byId('media-clue').parentElement.hidden = false;
+          levels.rate(byId('media-rating'),'media-'+index,level,'örnek');
+        }
         [...choices.children].forEach((option) => { option.disabled = true; });
         const correct = choiceIndex === item.correct;
         byId('media-feedback-title').textContent = correct ? '✓ Güvenli adım' : '✕ Birlikte gözden geçirelim';

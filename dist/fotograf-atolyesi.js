@@ -32,11 +32,28 @@
   }
 
   // Yalnızca bu sayfa açıkken tutulur. Eğitim ölçümüyle veya saha formlarıyla paylaşılmaz.
+  const levels = window.TOD_LEVEL;
+  let level;
+  function showHelp() {
+    if (answer || results.length || $('lens-round').hidden) return;
+    level = levels.get();
+    photoTools();
+  }
+  function photoTools() {
+    const open = level === 1;
+    $('lens-hint').hidden = !open;
+    $('lens-hint-btn').hidden = $('lens-compare').hidden = level === 3;
+    $('lens-hint-btn').setAttribute('aria-expanded',String(open));
+    $('lens-hint-btn').textContent = open ? 'İpucunu gizle' : 'İpucu al';
+  }
   function restart() {
+    $('lens-level').hidden = false;
+    $('lens-level').replaceChildren(levels.picker('photo',showHelp));
     const first = Math.random() < 0.5 ? 0 : 1;
     const sides = shuffle(pairs.map((_, i) => (first + i) % 2));
     rounds = pairs.map((pair, i) => ({ pair, side: sides[i], options: shuffle(pair.options) }));
     results = [];
+    level = levels.get();
     $('photo-title').textContent = title;
     $('lens-summary').hidden = true;
     $('lens-round').hidden = false;
@@ -54,6 +71,7 @@
     $('lens-hint-btn').setAttribute('aria-expanded', 'false');
     $('lens-hint-btn').textContent = 'İpucu al';
     $('lens-hint').textContent = pair.hint;
+    photoTools();
     $('lens-pair').replaceChildren(...labels.map((letter, index) => {
       const key = index === side ? 'edited' : 'original';
       const card = create('div', 'lens-card');
@@ -82,6 +100,7 @@
     if (answer !== null) return;
     const { pair, side, options } = current;
     answer = { guess, correct: guess === side };
+    $('lens-level').hidden = true;
     $('lens-tools').hidden = $('lens-hint').hidden = true;
     Array.from($('lens-pair').children).forEach((card, i) => {
       const pick = card.querySelector('.lens-pick');
@@ -145,6 +164,7 @@
   function finish() {
     $('lens-round').hidden = true;
     $('lens-summary').hidden = false;
+    levels.rate($('lens-rating'),'photo',level,'atölye');
     $('photo-title').textContent = 'Atölyeyi tamamladınız';
     $('lens-step').textContent = `${results.length} tur tamamlandı`;
     const unsure = results.filter(item => item.guess === -1).length;
@@ -182,11 +202,18 @@
     stage.style.setProperty('--dy', offset(center[1]) + '%');
     $('lens-zoom').setAttribute('aria-pressed', String(on));
     $('lens-zoom').textContent = on ? 'Tüm kareyi göster' : 'Yakınlaştır';
+    if (range.parentElement.hidden) {
+      $('lens-instructions').textContent = on
+        ? 'Görüntüyü sürükleyin veya ok tuşlarıyla gezinin. Diğer kareyi görmek için büyütmeyi kapatın.'
+        : 'Bu kareyi yakınlaştırabilirsiniz. Kaydırmalı karşılaştırma tahmininizden sonra açılır.';
+      return;
+    }
     $('lens-instructions').textContent = on
       ? 'A ve B arasında geçiş yapın. Görüntüyü sürükleyin veya kaydırıcının dışındayken ok tuşlarını kullanın.'
       : 'A veya B ile tek kareyi görün. Karşılaştırmak için çizgiyi sürükleyin ya da alttaki kaydırıcıyı kullanın.';
   }
   function openViewer(percent, detail) {
+    range.parentElement.hidden = level === 3 && !answer;
     const { pair, side } = current;
     $('lens-overlay').src = sourcePath(side === 0 ? pair.edited : pair.original);
     $('lens-base').src = sourcePath(side === 1 ? pair.edited : pair.original);
@@ -215,11 +242,11 @@
   });
   let last, movingImage;
   stage.addEventListener('pointerdown', event => {
-    if (!event.isPrimary) return;
+    if (!event.isPrimary || (range.parentElement.hidden && !zoomed)) return;
     stage.setPointerCapture(event.pointerId);
     last = [event.clientX, event.clientY];
     const x = event.clientX - stage.getBoundingClientRect().left;
-    movingImage = zoomed && Math.abs(x - stage.clientWidth * range.value / 100) > 19;
+    movingImage = zoomed && (range.parentElement.hidden || Math.abs(x - stage.clientWidth * range.value / 100) > 19);
     if (!movingImage) split(x / stage.clientWidth * 100);
   });
   stage.addEventListener('pointermove', event => {

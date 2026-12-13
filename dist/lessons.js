@@ -2,6 +2,7 @@
   'use strict';
 
   const lessons = window.TOD_LESSONS;
+  const levels = window.TOD_LEVEL;
   const tasks = new Map([...Object.values(window.TOD_DATA).flatMap(g => g.questions), ...window.TOD_EXAMPLES].map(q => [q.id, q]));
   const common = ['oltalama', 'baglanti-qr', 'hesap-koruma', 'iban-kiralama'];
   const groups = { common:'Herkes için', youth:'Gençler', parents:'Ebeveynler', seniors:'60 yaş ve üzeri' };
@@ -57,7 +58,7 @@
   // Only store lesson progress within the active tab. Fieldwork codes and forms are separate.
   function save() {
     try {
-      const entries = [...attempts].map(([key,{phase,answers,clue,assisted}])=>[key,{phase,answers,clue,assisted}]);
+      const entries = [...attempts].map(([key,{phase,answers,clue,assisted,level}])=>[key,{phase,answers,clue,assisted,level}]);
       sessionStorage.setItem(storageKey, JSON.stringify(entries));
     } catch (_) {}
   }
@@ -67,9 +68,10 @@
       if (!savedKeys.has(key) || !s || !Array.isArray(s.answers) || s.answers.length > 3 ||
           !s.answers.every(i => [0,1,2].includes(i)) || ![0,1,2].includes(s.clue) ||
           ![null,0,1,2].includes(s.assisted)) continue;
-      const required = {read:key.startsWith('ortak-')?1:0,first:0,review:1, transfer:1, reason:2, result:3, retry:3};
+      const level = [1,2,3].includes(s.level) ? s.level : 2;
+      const required = {read:key.startsWith('ortak-') || level===3 ? 1:0,first:0,review:1, transfer:1, reason:2, result:3, retry:3};
       if (s.answers.length === required[s.phase] && (s.phase === 'result' || s.assisted === null)) {
-        attempts.set(key, {...s, layouts:{}});
+        attempts.set(key, {...s, level:key.startsWith('ortak-') ? 0 : level, layouts:{}});
       }
     }
   } catch (_) {}
@@ -143,9 +145,12 @@
     const retry = tasks.get(task.retry);
     const reason = {choices:[task.why, ...task.alternatives],choiceIds:['basis','other','unrelated'],correct:0};
     // Keep the independent first response for the four shared fieldwork lessons.
-    const order = core ? ['first','review','read','transfer','result'] : ['read','first','review','transfer','result'];
+    const saved = attempts.get(key);
+    const level = core ? 0 : (saved?.answers.length ? saved.level : levels?.get() || 2);
+    const decideFirst = core || level === 3;
+    const order = decideFirst ? ['first','review','read','transfer','result'] : ['read','first','review','transfer','result'];
     const labels = {read:'İncele',first:'Karar ver',review:'Çözüm',transfer:'Yeni durum',result:'Sonuç'};
-    const state = attempts.get(key) || {phase:order[0],layouts:{},answers:[],assisted:null,clue:0};
+    const state = saved && saved.level === level ? saved : {phase:order[0],layouts:{},answers:[],assisted:null,clue:0,level};
     attempts.set(key,state);
     catalog.hidden = true;
     panel.hidden = false;
@@ -161,6 +166,11 @@
     const heading = el('div','study-heading');
     heading.append(title,image(id));
     panel.replaceChildren(top,heading,content);
+    let control;
+    if (levels) {
+      control = el('div','study-level');
+      panel.insertBefore(control,content);
+    }
 
     function move(phase) {
       state.phase = phase;
@@ -232,7 +242,7 @@
       content.append(el('h2','','İpuçlarını keşfedin'),el('p','study-context',guide.context+' Açıklama için bir satır seçin.'),example,take,help);
       const controls = el('div','study-controls');
       const proceed = revisit ? button('Çalışmaya dön →',()=>move(state.phase))
-        : button(core?'Yeni duruma geç →':'İlk kararı ver →',()=>move(core?'transfer':'first'));
+        : button(decideFirst?'Yeni duruma geç →':'İlk kararı ver →',()=>move(decideFirst?'transfer':'first'));
       controls.append(link(lesson.sourceUrl,lesson.source+' ↗'),proceed);
       content.append(controls);
     }
@@ -246,6 +256,7 @@
       if (q.from) card.append(el('h3','',q.from));
       card.append(el('p','',q.message));
       if (phase === 'reason') card.append(el('p','study-choice','Seçiminiz · ' + transfer.choices[state.answers[1]]));
+      if (!core) levels?.hint(card, phase==='reason' ? guide.check : (q.clues?.[0] || guide.check),level);
       const options = el('div','study-options');
       options.setAttribute('role','group');
       options.setAttribute('aria-label',heading);
@@ -284,7 +295,7 @@
       compare.append(el('h3','','Aradaki fark'),el('p','',lesson.intro),el('p','',task.contrast));
       pair.append(feedback(first,state.answers[0]),compare);
       content.append(el('h2','','Kararınızı karşılaştırın'),pair,el('h3','','Günlük hayatta üç adım'),actionPlan(),
-        button(core?'İpuçlarını incele →':'Yeni duruma geç →',()=>move(core?'read':'transfer')));
+        button(decideFirst?'İpuçlarını incele →':'Yeni duruma geç →',()=>move(decideFirst?'read':'transfer')));
     }
     function summary() {
       const passed = state.answers[1] === transfer.correct && state.answers[2] === 0;
@@ -304,6 +315,7 @@
       const recovery = el('section','study-tip');
       recovery.append(el('strong','','Olay yaşandıysa'),el('p','',guide.help),link('acil-yardim.html','Acil yardım rehberi →'));
       content.append(recovery);
+      if (levels) content.append(levels.feedback('lesson-'+key,level,'ders'));
       const resources = el('div','lesson-links');
       resources.append(link(lesson.sourceUrl,lesson.source+' ↗'));
       if (lesson.video) resources.append(link(lesson.video,'İki öğrenci, tek havale · YouTube ↗'));
@@ -325,6 +337,15 @@
     }
     function draw() {
       content.replaceChildren(progress());
+      if (control) {
+        const text = core ? 'Ortak eğitim · Herkes aynı sırayla ilerler.' : 'Bu dersin seviyesi · ' + levels.label(level);
+        const selector = !core && !state.answers.length;
+        control.replaceChildren(selector ? levels.picker('lesson',()=>{
+          if (location.hash !== '#'+hash || panel.hidden || state.answers.length) return;
+          open(hash);
+          panel.querySelector('.lvl-btn[aria-pressed=true]')?.focus({preventScroll:true});
+        }) : el('p','lvl-fixed',text));
+      }
       switch(state.phase) {
         case 'read': explore(); break;
         case 'first': question(first,'İlk kararınız ne olur?',i=>{state.answers[0]=i;move('review');}); break;
@@ -334,7 +355,7 @@
         case 'retry': question(retry,'Başka bir durumda deneyin',i=>{state.assisted=i;move('result');}); break;
         case 'result': summary(); break;
       }
-      if (state.phase!=='read' && (!core || !['first','review'].includes(state.phase))) {
+      if (state.phase!=='read' && (!decideFirst || !['first','review'].includes(state.phase))) {
         content.append(button('Örneği tekrar incele',()=>{
           content.replaceChildren();
           explore(true);

@@ -51,6 +51,23 @@ for (const [mode, settings] of Object.entries(modes)) {
     const saved = { audience, ids, answers: [firstAnswer], index: 1, seconds: 0,
       layouts: first.map((item) => item.steps?.map((step) => step.id) || Object.keys(options(mode, item))) };
     assert.equal(validSnapshot(mode, entries, saved), true);
+    assert.equal(validSnapshot(mode, entries, {...saved, level:4}), false);
+    for (const level of [1,2,3]) {
+      assert.equal(validSnapshot(mode, entries, {...saved, level}), true);
+      const round = selectRound(mode,entries,audience,[],()=>.32,level);
+      assert.equal(new Set(round.map(q=>q.id)).size,settings.limit);
+      if (mode==='audio') {
+        assert.equal(round[0].audience,audience);
+        assert.equal(new Set(round.map(q=>q.audience)).size,3);
+      } else if (level!==2) {
+        const preferred = level===1 ? 'basic' : 'advanced';
+        const countPreferred = list=>list.filter(q=>q.level===preferred).length;
+        assert.equal(countPreferred(round),Math.min(settings.limit,countPreferred(entries)));
+      }
+      const seen = round.map(q=>q.id);
+      const replay = selectRound(mode,entries,audience,seen,()=>.32,level);
+      assert.ok(replay.some(q=>!seen.includes(q.id)));
+    }
     assert.equal(validSnapshot(mode, entries, { ...saved, answers: ['wrong-id', firstAnswer], index: 0 }), false);
     assert.equal(validSnapshot(mode, entries, { ...saved, ids: [...ids.slice(1), ids[1]] }), false);
     assert.equal(validSnapshot(mode, entries, { ...saved, layouts: [null, ...saved.layouts.slice(1)] }), false);
@@ -113,7 +130,7 @@ try {
   assert.equal((assessment.match(/data-fieldwork-frame/g) || []).length, 3);
   assert.ok(!assessment.includes('id="assessment-start"'));
   assert.ok(!home.includes('<script src="assessment.js"'));
-  assert.ok(home.includes('<script src="saha-oturumu.js?v=46" defer></script>'));
+  assert.ok(home.includes('<script src="saha-oturumu.js?v=51" defer></script>'));
   assert.ok(assessment.includes('id="legacy-report-link" hidden'));
   assert.ok(assessment.includes('id="fieldwork-share" type="button" hidden'));
   assert.ok(assessment.includes('href="hakkinda.html#olcum-iletisim"'));

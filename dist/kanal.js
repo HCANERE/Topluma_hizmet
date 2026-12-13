@@ -77,6 +77,8 @@
   function choose(item) {
     selected = item;
     heading.textContent = item.title;
+    const topic = {'tanidik-ses':'yapay-ses','sahte-video':'yapay-ses','ebeveynler-ludo':'oltalama'}[item.local] || 'video';
+    window.TOD_LEVEL?.reflect(get('activity'),topic,item.id,item.title);
     watch.href = 'https://www.youtube.com/watch?v=' + item.id;
     archive.hidden = !item.local;
     if (item.local) archive.href = '#video-' + item.local;
@@ -180,7 +182,17 @@
     if (oldLink) oldLink.replaceWith(button);
     else copy.querySelector('.video-transcript')?.before(button);
   }
-  for (const video of localVideos) video.addEventListener('play', () => { if (activeFrame) preview(); });
+  for (const video of localVideos) {
+    const card = video.closest('.video-card');
+    video.addEventListener('play', () => { if (activeFrame) preview(); });
+    video.addEventListener('ended', () => {
+      if (!card || !window.TOD_LEVEL) return;
+      const activity = card.querySelector('.archive-activity') || element('div','archive-activity');
+      card.querySelector('.video-copy').append(activity);
+      const item = fallback.find(entry=>'video-'+entry.local === card.id);
+      window.TOD_LEVEL.reflect(activity,'video',item?.id || card.id,card.querySelector('h2,h3')?.textContent || 'Video');
+    });
+  }
   window.addEventListener('hashchange', route);
   window.addEventListener('online', refresh);
   window.addEventListener('pagehide', () => { if (activeFrame) preview(); });

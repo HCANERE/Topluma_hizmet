@@ -1,31 +1,7 @@
 (function () {
   'use strict';
-  const menu = document.getElementById('menu-button');
-  const sidebar = document.getElementById('site-sidebar');
-  const scrim = document.getElementById('sidebar-scrim');
-  const navLinks = [...document.querySelectorAll('[data-site-nav]')];
-  const bottomLinks = [...document.querySelectorAll('[data-bottom-group]')];
-  const mobileNavigation = window.matchMedia('(max-width:900px)');
-  const currentSectionLabel = document.getElementById('current-section-label');
   const videos = [...document.querySelectorAll('#videos-screen video')];
   const pauseVideo = (video) => { if (video && !video.paused) video.pause(); };
-  function setMenu(open) {
-    document.body.classList.toggle('menu-open', open);
-    menu.setAttribute('aria-expanded', String(open));
-    menu.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
-    scrim.hidden = !open;
-  }
-  menu.addEventListener('click', () => {
-    const open = menu.getAttribute('aria-expanded') !== 'true';
-    setMenu(open);
-    if (open) sidebar.querySelector('a').focus();
-  });
-  scrim.addEventListener('click', () => { setMenu(false); menu.focus(); });
-  mobileNavigation.addEventListener('change', () => { setMenu(false); updateNavigation(); });
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape') return;
-    if (menu.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus(); }
-  });
 
   const routeGroups = {
     'ana-sayfa': 'home', baslangic: 'home', oneriler: 'home', icerikler: 'home', ozellikler: 'home', 'nasil-calisir': 'home', main: 'home',
@@ -35,37 +11,15 @@
     'egitim-videolari': 'videos', 'dijital-oyun-secimi': 'gameguide', 'ses-atolyesi': 'listen', 'hangisi-yapay-zeka': 'photos', 'medya-laboratuvari': 'media', olcme: 'assessment', 'saha-raporu': 'reports',
     'taktik-rehberi': 'guide', 'zarar-kontrolu': 'recovery'
   };
-  const navigationGroups = {
-    path: 'learn', lessons: 'learn', videos: 'learn', gameguide: 'learn', guide: 'learn',
-    games: 'practice', decision: 'practice', practice: 'practice', listen: 'practice', photos: 'practice', media: 'practice', review: 'practice',
-    tools: 'analyze', message: 'analyze', inspector: 'analyze', chat: 'analyze', recovery: 'analyze',
-    assessment: 'measure', reports: 'measure'
-  };
-  const sectionLabels = {
-    home: 'Ana sayfa', path: 'Öğrenme yolu', lessons: 'Kısa dersler', videos: 'Eğitim videoları',
-    gameguide: 'Çocuğunuzun oyunları (yaş işaretleri)', guide: 'Dolandırıcılık yöntemleri',
-    games: 'Başlangıç turu', decision: 'Karar provası', practice: 'Yanlış kararın sonucu',
-    listen: 'Ses atölyesi', photos: 'Fotoğraf atölyesi', media: 'Video ve ses doğrulama', review: 'Eksiklerimi tekrar et', message: 'Mesajı incele', tools: 'İnceleme araçları',
-    inspector: 'Bağlantı veya QR kodu incele', chat: 'Sorumu sor', recovery: 'Bir şey yaptım, ne olacak?',
-    assessment: 'Ön test / Son test', reports: 'Toplu sonuç raporu'
-  };
   function updateNavigation() {
     const hash = location.hash.slice(1);
     const detailRoute = hash.startsWith('ders-') ? 'lessons' : hash.startsWith('video-') ? 'videos' : hash.startsWith('taktik-') ? 'guide' : 'home';
     const section = routeGroups[hash] || detailRoute;
     document.body.dataset.section = section;
     document.getElementById('practice-screen')?.setAttribute('aria-labelledby', section === 'inspector' ? 'inspector-title' : 'practice-title');
-    const activeGroup = navigationGroups[section];
-    [...navLinks, ...bottomLinks].forEach((link) => {
-      if ((link.dataset.siteNav || link.dataset.bottomGroup) === activeGroup) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-    currentSectionLabel.textContent = sectionLabels[section];
     if (section !== 'videos') videos.forEach(pauseVideo);
     if (section !== 'chat') window.TOD_CHAT_GUIDE?.clearConversation();
-    setMenu(false);
   }
-  sidebar.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
   window.addEventListener('hashchange', updateNavigation);
   updateNavigation();
 
@@ -143,7 +97,7 @@
     if (!status) return;
     status.textContent = navigator.onLine
       ? 'Çevrimiçi · Eğitim araçları çevrimdışı da açılabilir.'
-      : 'Çevrimdışı · Oyun, simülasyon ve test kullanılabilir.';
+      : 'Çevrimdışı · Oyunlar ve alıştırmalar kullanılabilir. Testler için bağlantı gerekir.';
   }
   window.addEventListener('online', updateOnlineStatus);
   window.addEventListener('offline', updateOnlineStatus);

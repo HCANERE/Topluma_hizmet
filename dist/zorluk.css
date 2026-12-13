@@ -1,0 +1,75 @@
+/* Paylaşılan zorluk seçimi ve tur sonu değerlendirmesi */
+.lvl-picker, .lvl-feedback, .lvl-reflect, .lvl-hint {
+  --lvl-ink:#102e40;
+  --lvl-accent:#09675d;
+  box-sizing:border-box;
+  min-width:0;
+  width:100%;
+  max-width:100%;
+  margin:1rem 0;
+  border-radius:16px;
+  border:1px solid #c8dedb;
+  padding:1rem 1.15rem;
+  background:#f1f8f7;
+  color:var(--lvl-ink);
+  font:inherit;
+  line-height:1.5;
+  text-align:left;
+  overflow-wrap:anywhere;
+}
+.lvl-picker { display:flex; flex-wrap:wrap; gap:.85rem 1.25rem; align-items:center; justify-content:space-between; }
+.lvl-text {flex:1 1 18rem; min-width:0}
+.lvl-label,.lvl-question,.lvl-tag,.lvl-desc {display:block}
+.lvl-label,.lvl-question {font-size:1.1rem;font-weight:800;line-height:1.35;letter-spacing:-.025em}
+.lvl-desc,.lvl-msg,.lvl-tag {font-size:1rem;color:#395562}
+.lvl-desc {margin-top:.2rem}
+.lvl-group {min-width:0;display:flex;gap:.4rem;flex-wrap:wrap}
+.lvl-picker .lvl-group {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1 1 19rem;max-width:25rem}
+.lvl-group button.lvl-btn,.lvl-msg button.lvl-apply {
+  color:var(--lvl-ink);border:1px solid #a1bdbf;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  margin:0;background:#fff;min-height:48px;min-width:0;width:auto;
+  padding:.65rem .8rem;border-radius:11px;line-height:1.3;box-shadow:0 2px 0 #d2e0e0;
+  font:inherit;font-weight:750;font-size:1rem;white-space:normal;text-align:center;
+}
+.lvl-group .lvl-btn:hover,.lvl-msg .lvl-apply:hover {border-color:var(--lvl-accent);background:#e4f3ee}
+.lvl-group .lvl-btn[aria-pressed=true],.lvl-msg button.lvl-apply {background:#11344a;border-color:#11344a;color:#fff;box-shadow:0 2px 0 #072235}
+.lvl-msg button.lvl-apply:hover {color:white;background:#09675d}
+.lvl-msg button.lvl-apply[hidden],.lvl-picker[hidden],.lvl-hint[hidden],.lvl-feedback[hidden] {display:none!important}
+.lvl-feedback .lvl-btn[aria-pressed=true]::before {content:"✓";font-weight:800;color:#ffca65}
+.lvl-picker button:focus-visible,.lvl-feedback button:focus-visible,.lvl-hint summary:focus-visible,.lvl-reflect summary:focus-visible {outline:3px solid #046ad6;outline-offset:3px}
+.lvl-meter {display:inline-flex;gap:2px;align-items:flex-end;height:15px}
+.lvl-meter i {display:block;background:currentColor;height:7px;width:4px;border-radius:2px}
+.lvl-meter i:nth-child(2){height:11px}
+.lvl-meter i:nth-child(3){height:15px}
+[aria-pressed=true] .lvl-meter {color:#ffca65}
+.lvl-feedback {background:#fff;border-color:#cbdeda;border-left:5px solid #117366;padding:1.1rem 1.25rem}
+.lvl-feedback .lvl-group {margin:.9rem 0;gap:.6rem}
+.lvl-tag {font-size:.92rem;color:var(--lvl-accent);font-weight:750;margin-bottom:.3rem}
+.lvl-msg {display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
+.lvl-hint {background:#fff7df;border-color:#e7c979;padding:.8rem 1rem}
+.lvl-hint summary,.lvl-reflect summary {font-weight:750;cursor:pointer;min-height:40px;line-height:1.55;padding:.35rem 0;color:#66450e}
+.lvl-reflect summary {color:#114c4b}
+.lvl-hint p,.lvl-reflect p {margin:.4rem 0 0!important;color:var(--lvl-ink)!important;font-size:inherit!important}
+.lvl-reflect .lvl-picker {border:none;padding:0;background:none}
+.lvl-reflect .lvl-feedback {margin-bottom:0}
+.lvl-fixed {padding:.7rem 1rem;background:#eff4fa;color:#304e61;border-radius:12px;font-size:1rem}
+@media(max-width:650px) {
+  .lvl-picker,.lvl-feedback,.lvl-reflect {padding:.85rem}
+  .lvl-picker .lvl-group {max-width:none}
+  .lvl-group button.lvl-btn {padding:.65rem .32rem;gap:.28rem}
+  .lvl-feedback .lvl-btn {flex:1 1 9rem}
+  .lvl-feedback .lvl-btn:nth-child(2){flex-basis:12rem}
+}
+@media(max-width:420px) {
+  #practice-title {font-size:clamp(1.7rem,10vw,2.25rem);overflow-wrap:anywhere}
+  .lvl-picker .lvl-group button.lvl-btn {flex-direction:column}
+  .lvl-feedback .lvl-btn {flex-basis:100%}
+}
+/* Zor turda yalnızca oynatma ilerlemesi görünür. Çözümde dalga biçimleri geri gelir. */
+#listen-players.listen-blind .listen-wave i {height:12%!important}
+#listen-players.listen-blind .listen-time {visibility:hidden}
+@media (forced-colors:active) {
+  .lvl-picker .lvl-btn[aria-pressed=true],.lvl-feedback .lvl-btn[aria-pressed=true] {outline:3px double ButtonText;outline-offset:-5px}
+}
+@media print {.lvl-picker,.lvl-feedback {display:none}}

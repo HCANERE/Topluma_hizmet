@@ -26,19 +26,21 @@
   <link rel="stylesheet" href="onboarding.css?v=2">
   <link rel="stylesheet" href="public-pages.css?v=5">
   <link rel="stylesheet" href="site-theme.css?v=8">
+  <link rel="stylesheet" href="zorluk.css?v=51">
+  <script src="zorluk.js?v=51" defer></script>
   <script src="data.js?v=47" defer></script>
   <script src="extra-scenarios.js?v=46" defer></script>
   <script src="lessons-data.js?v=50" defer></script>
-  <script src="lessons.js?v=47" defer></script>
+  <script src="lessons.js?v=51" defer></script>
   <script src="onboarding-data.js" defer></script>
   <script src="onboarding.js?v=2" defer></script>
-  <script src="app.js?v=50" defer></script>
+  <script src="app.js?v=51" defer></script>
   <script src="lab-scenarios.js?v=46" defer></script>
-  <script src="practice.js?v=46" defer></script>
+  <script src="practice.js?v=51" defer></script>
   <script src="url-inspector.js?v=4" defer></script>
   <script src="decision-data.js?v=46" defer></script>
-  <script src="decision.js?v=46" defer></script>
-  <script src="saha-oturumu.js?v=46" defer></script>
+  <script src="decision.js?v=51" defer></script>
+  <script src="saha-oturumu.js?v=51" defer></script>
   <script src="report-merge.js?v=3" defer></script>
   <script src="message-analyzer.js?v=2" defer></script>
   <script src="image-ocr.js" defer></script>
@@ -46,44 +48,135 @@
   <script src="guest-progress.js" defer></script>
   <script src="chatbot-data.js" defer></script>
   <script src="chatbot.js" defer></script>
-  <script src="media-lab.js" defer></script>
+  <script src="media-lab.js?v=51" defer></script>
   <link rel="stylesheet" href="fotograf-atolyesi.css?v=49">
   <script src="fotograf-verileri.js?v=49" defer></script>
-  <script src="fotograf-atolyesi.js?v=49" defer></script>
+  <script src="fotograf-atolyesi.js?v=51" defer></script>
   <link rel="stylesheet" href="ses-atolyesi.css?v=50">
   <script src="ses-verileri.js?v=50" defer></script>
   <script src="ses-dalgalari.js?v=50" defer></script>
-  <script src="ses-atolyesi.js?v=50" defer></script>
+  <script src="ses-atolyesi.js?v=51" defer></script>
   <link rel="stylesheet" href="kanal.css?v=48">
-  <script src="portal.js?v=23" defer></script>
-  <script src="kanal.js?v=48" defer></script>
+  <link rel="stylesheet" href="navigation.css?v=52">
+  <script src="portal.js?v=52" defer></script>
+  <script src="navigation.js?v=52" defer></script>
+  <script src="kanal.js?v=51" defer></script>
   <script src="public-actions.js?v=2" defer></script>
 </head>
 <body>
   <a id="skip-link" class="skip-link" href="#main">İçeriğe geç</a>
   <div id="site-shell">
-    <div class="site-sidebar" id="site-sidebar">
-      <a class="sidebar-brand" href="#icerikler"><span class="brand-mark brand-shield" aria-hidden="true"></span><span>Tıklamadan<br> Önce Düşün</span></a>
-      <p class="sidebar-project">Dijital güvenlik eğitim platformu</p>
-      <nav class="sidebar-nav" aria-label="Ana gezinme">
-        <a href="#ogrenme-yolu" data-site-nav="learn">Öğren</a>
-        <a href="#kategoriler" data-site-nav="practice">Uygula</a>
-        <a href="#inceleme-araclari" data-site-nav="analyze">İncele</a>
-        <a href="#olcme" data-site-nav="measure">Değerlendir</a>
+    <!-- navigation:start -->
+    <header class="tn-header">
+    <div class="tn-bar">
+      <a class="tn-brand" href="#icerikler" aria-label="Tıklamadan Önce Düşün ana sayfa"><span class="brand-mark brand-shield" aria-hidden="true"></span><span>Tıklamadan <br>Önce Düşün</span></a>
+      <nav class="tn-nav" aria-label="Ana gezinme">
+        <details class="tn-group" name="site-navigation">
+          <summary data-site-nav="learn" aria-controls="tn-learn"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>Öğren</span><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="tn-panel" id="tn-learn">
+            <div class="tn-panel-head"><strong>Öğren</strong><button type="button" aria-label="Öğren menüsünü kapat"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+            <div class="tn-links">
+              <a href="#ogrenme-yolu" data-section-link="path">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0h10a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10m5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"/></svg><span><strong>Öğrenme yolu</strong><small>Eğitime nereden başlayacağınızı görün.</small></span>
+              </a>
+              <a href="#kisa-dersler" data-section-link="lessons">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span><strong>Kısa dersler</strong><small>Örnekleri inceleyin, kararınızı deneyin.</small></span>
+              </a>
+              <a href="#egitim-videolari" data-section-link="videos">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM10 9l5 3-5 3Z"/></svg><span><strong>Eğitim videoları</strong><small>Kısa videolara ve altyazılı arşive göz atın.</small></span>
+              </a>
+              <a href="#taktik-rehberi" data-section-link="guide">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5ZM8.5 12l2 2 5-5"/></svg><span><strong>Dolandırıcılık yöntemleri</strong><small>Mesajlardaki ikna taktiklerini tanıyın.</small></span>
+              </a>
+              <a href="#dijital-oyun-secimi" data-section-link="gameguide">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h8q4 0 5 5l1 6q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-6q1-5 5-5ZM6 11h4m-2-2v4m7-2h.1m2.4-2h.1"/></svg><span><strong>Çocuğunuzun oyunları</strong><small>Yaş ve içerik işaretlerini okuyun.</small></span>
+              </a>
+            </div>
+          </div>
+        </details>
+        <details class="tn-group" name="site-navigation">
+          <summary data-site-nav="practice" aria-controls="tn-practice"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h8q4 0 5 5l1 6q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-6q1-5 5-5ZM6 11h4m-2-2v4m7-2h.1m2.4-2h.1"/></svg><span>Uygula</span><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="tn-panel" id="tn-practice">
+            <div class="tn-panel-head"><strong>Uygula</strong><button type="button" aria-label="Uygula menüsünü kapat"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+            <div class="tn-links">
+              <a href="#kategoriler" data-section-link="games">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4q4-2 8 0t7 0v10q-3 2-7 0t-8 0"/></svg><span><strong>Başlangıç turu</strong><small>Bir grup seçin, beş soru çözün.</small></span>
+              </a>
+              <a href="egitim-oyunlari.html" data-section-link="training">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h8q4 0 5 5l1 6q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-6q1-5 5-5ZM6 11h4m-2-2v4m7-2h.1m2.4-2h.1"/></svg><span><strong>Eğitim oyunları</strong><small>Gelen kutusu, bağlantı ve haber oyunları.</small></span>
+              </a>
+              <a href="#karar-simulatoru" data-section-link="decision">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-6Q12 7 4 5v0m0 5V5h5m3 11q0-9 8-11m-5 0h5v5"/></svg><span><strong>Karar provası</strong><small>Bir olayda adım adım karar verin.</small></span>
+              </a>
+              <a href="#laboratuvar" data-section-link="practice">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg><span><strong>Yanlış kararın sonucu</strong><small>Aynı mesajın farklı sonlarını deneyin.</small></span>
+              </a>
+              <a href="#zarar-kontrolu" data-section-link="recovery">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5ZM8.5 12l2 2 5-5"/></svg><span><strong>Olay sonrası alıştırmaları</strong><small>Bir hata sonrası ilk adımları çalışın.</small></span>
+              </a>
+            </div>
+          </div>
+        </details>
+        <details class="tn-group" name="site-navigation">
+          <summary data-site-nav="analyze" aria-controls="tn-analyze"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 1 1 15 0ZM16 16l5 5"/></svg><span>İncele</span><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="tn-panel" id="tn-analyze">
+            <div class="tn-panel-head"><strong>İncele</strong><button type="button" aria-label="İncele menüsünü kapat"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+            <div class="tn-links">
+              <a href="#inceleme-araclari" data-section-link="tools">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 1 1 15 0ZM16 16l5 5"/></svg><span><strong>Nereden başlamalıyım?</strong><small>Durumunuza uygun aracı bulun.</small></span>
+              </a>
+              <a href="mesaj-inceleme.html" data-section-link="message">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM3 7l9 6 9-6"/></svg><span><strong>Mesajı incele</strong><small>SMS, e-posta veya ekran görüntüsü.</small></span>
+              </a>
+              <a href="baglanti-inceleme.html" data-section-link="inspector">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 1 1-7l2-2a5 5 0 0 1 7 7l-2 2m-4-2a5 5 0 0 1-1 7l-2 2a5 5 0 0 1-7-7l2-2"/></svg><span><strong>Bağlantı veya QR kodu incele</strong><small>Adresi açmadan kontrol edin.</small></span>
+              </a>
+              <a href="#rehber-asistani" data-section-link="chat">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16q2 0 2 2v10q0 2-2 2H9l-6 4V6q0-2 1-2ZM8 9h9m-9 4h5"/></svg><span><strong>Sorumu sor</strong><small>Dijital güvenlik rehberinden yardım alın.</small></span>
+              </a>
+              <span class="tn-divider">Medya atölyeleri</span>
+              <a href="#hangisi-yapay-zeka" data-section-link="photos">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM4 17l5-5 4 4 3-3 5 5M17 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg><span><strong>Fotoğraf atölyesi</strong><small>Hangi fotoğraf değiştirildi?</small></span>
+              </a>
+              <a href="#ses-atolyesi" data-section-link="listen">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4m4-9v14m4-16v18m4-14v10m4-12v14m4-9v4"/></svg><span><strong>Ses atölyesi</strong><small>Hangi ses yapay zekâ?</small></span>
+              </a>
+              <a href="#medya-laboratuvari" data-section-link="media">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM10 9l5 3-5 3Z"/></svg><span><strong>Video ve ses doğrulama</strong><small>Bir iddianın kaynağını araştırın.</small></span>
+              </a>
+            </div>
+          </div>
+        </details>
+        <details class="tn-group" name="site-navigation">
+          <summary data-site-nav="measure" aria-controls="tn-measure"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H5v16h14V5h-3m-8-2h8v4H8zM8.5 13l2.5 2.5 5-5"/></svg><span>Değerlendir</span><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="tn-panel" id="tn-measure">
+            <div class="tn-panel-head"><strong>Değerlendir</strong><button type="button" aria-label="Değerlendir menüsünü kapat"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+            <div class="tn-links">
+              <a href="#olcme" data-section-link="assessment">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H5v16h14V5h-3m-8-2h8v4H8zM8.5 13l2.5 2.5 5-5"/></svg><span><strong>Ön test ve son test</strong><small>Testleri çözün, geri bildirim verin.</small></span>
+              </a>
+              <a href="#tekrar-turu" data-section-link="review">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg><span><strong>Eksiklerimi tekrar et</strong><small>Zorlandığınız konulara geri dönün.</small></span>
+              </a>
+              <a href="#saha-raporu" data-section-link="reports">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H5V2ZM14 2v6h5M9 12h6m-6 4h5"/></svg><span><strong>Toplu sonuç raporu</strong><small>Önceki yerel raporları birleştirin.</small></span>
+              </a>
+              <a href="hakkinda.html#saha-etkisi" data-section-link="impact">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg><span><strong>Saha sonuçları</strong><small>Yayımlanan sonuçlara göz atın.</small></span>
+              </a>
+            </div>
+          </div>
+        </details>
       </nav>
-      <div class="sidebar-foot"><small id="offline-status" role="status"></small></div>
-    </div>
-    <button class="sidebar-scrim" id="sidebar-scrim" type="button" aria-label="Menüyü kapat" hidden></button>
-    <header class="site-header wrap">
-      <button class="menu-button" id="menu-button" type="button" aria-controls="site-sidebar" aria-expanded="false" aria-label="Menüyü aç"><span aria-hidden="true">☰</span></button>
-      <a class="brand" href="#icerikler" aria-label="Tıklamadan Önce Düşün ana sayfa"><span class="brand-mark brand-shield" aria-hidden="true"></span><span>Tıklamadan<br>Önce Düşün</span></a>
-      <div class="header-context"><strong id="current-section-label">Ana sayfa</strong></div>
-      <nav class="header-nav" aria-label="Görünüm ayarları ve yardım">
+      <div class="tn-shade" aria-hidden="true"></div>
+      <div class="tn-actions">
         <button class="text-size-button" id="text-size" type="button" aria-pressed="false" aria-label="Büyük metni aç"><span class="text-size-icon" aria-hidden="true">Aa</span><span>Büyük metin</span></button>
         <a class="nav-emergency" href="acil-yardim.html" aria-label="Acil yardım: Bir şey yaptım, ne olacak?"><span aria-hidden="true">!</span>Acil yardım</a>
-      </nav>
-    </header>
-    <nav class="mobile-bottom-nav" aria-label="Mobil ana gezinme"><a href="#ogrenme-yolu" data-bottom-group="learn">Öğren</a><a href="#kategoriler" data-bottom-group="practice">Uygula</a><a href="#inceleme-araclari" data-bottom-group="analyze">İncele</a><a href="#olcme" data-bottom-group="measure">Değerlendir</a></nav>
+      </div>
+    </div>
+    <span class="tn-status" id="offline-status" role="status"></span>
+  </header>
+    <!-- navigation:end -->
     <main id="onboarding-screen" class="onboarding-screen" aria-labelledby="onboarding-question" tabindex="-1" hidden>
       <form id="onboarding-form" class="onboarding-form">
         <div class="onboarding-progress-row">
@@ -119,6 +212,7 @@
         </nav>
       </div>
       <div>
+        <div data-difficulty="general"></div>
         <div id="recommended-content" class="recommended-content"></div>
         <div class="preference-settings">
           <label><input id="remember-preferences" type="checkbox" aria-describedby="preference-info"> Bu cihazda hatırla</label>
@@ -217,7 +311,8 @@
             <h2 id="category-title" tabindex="-1">Başlangıç turu</h2>
             <p>Size yakın örneklerle başlayın. Her başlangıç turu 5 sorudan oluşur ve süre sınırı yoktur. İstediğiniz grubu seçebilirsiniz.</p>
           </div>
-          <div class="category-grid">
+          <div data-difficulty="round"></div>
+        <div class="category-grid">
             <article class="category-card youth-card">
               <p class="card-kicker">Gençler</p>
               <h3>Burs, oyun ve sosyal medya</h3>
@@ -309,7 +404,7 @@
         <section id="yerel-kayitlar" class="wrap home-privacy" aria-labelledby="home-privacy-title">
           <div class="home-privacy-panel">
             <h2 id="home-privacy-title" tabindex="-1">Gizlilik ve veri kullanımı</h2>
-            <p>Oyun puanlarınız ve tekrar planınız bu tarayıcıda kalır. Ön test, son test ve geri bildirim yanıtlarınız, formu gönderdiğinizde oturum koduyla birlikte proje ekibinin sınırlı erişimli Google Sheets tablosuna kaydedilir. Seçtiğiniz görseller ve sohbet kaydedilmez. Canlı bağlantı sorgusu yalnızca siz onay verdiğinizde adresi gönderir.</p>
+            <p>Oyun puanlarınız, tekrar planınız, seviye tercihiniz ve zorluk yanıtlarınız bu tarayıcıda kalır. Ön test, son test ve geri bildirim yanıtlarınız, formu gönderdiğinizde oturum koduyla birlikte proje ekibinin sınırlı erişimli Google Sheets tablosuna kaydedilir. Seçtiğiniz görseller ve sohbet kaydedilmez. Canlı bağlantı sorgusu yalnızca siz onay verdiğinizde adresi gönderir.</p>
             <div class="public-actions">
               <button type="button" class="outline-button" id="clear-local-data">Bu cihazdaki kayıtlarımı sil</button>
               <a href="gizlilik.html">Gizlilik ve veri kullanımı</a>
@@ -335,7 +430,8 @@
             <h2 id="lab-title" tabindex="-1">Yanlış kararın sonucu</h2>
             <p>Bir örnek seçin. Mesajı inceleyin, kararınızı verin ve olayın nasıl geliştiğini görün.</p>
           </div>
-          <div class="practice-actions practice-picker" id="lab-scenarios" role="group" aria-label="Kurgu seç"></div>
+          <div data-difficulty="lab"></div>
+        <div class="practice-actions practice-picker" id="lab-scenarios" role="group" aria-label="Kurgu seç"></div>
           <div class="practice-grid">
             <div class="practice-phone">
               <div class="phone-heading">
@@ -348,7 +444,7 @@
             <div class="practice-panel">
               <h4>İnceleme notları</h4>
               <p id="lab-hint">Telefonu inceleyebilir veya doğrudan bir karar verebilirsin.</p>
-              <ul id="lab-evidence" class="practice-evidence" aria-live="polite" aria-relevant="additions"></ul>
+              <div id="lab-level-hint"></div><ul id="lab-evidence" class="practice-evidence" aria-live="polite" aria-relevant="additions"></ul>
               <div id="lab-decisions" class="practice-actions" role="group" aria-label="Sahnedeki kararın">
                 <button type="button" id="lab-accept" class="start-button"></button>
                 <button type="button" id="lab-hold" class="outline-button"></button>
@@ -362,6 +458,7 @@
                   <p id="lab-backstage"></p>
                   <ul class="lab-tactics" id="lab-tactics" aria-label="Bu sahneyle ilgili taktikler"></ul>
                 </details>
+                <div id="lab-rating"></div>
                 <div class="practice-actions">
                   <button type="button" id="lab-rewind" class="outline-button">Sahneyi geri sar</button>
                   <button type="button" id="lab-variant" class="start-button">Aynı mesajın diğer sonunu dene</button>
@@ -403,6 +500,7 @@
             </details>
           </div>
           <p class="practice-sources"><a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams" target="_blank" rel="noopener noreferrer" hreflang="en">FTC · Sahte mesajları tanıma (İngilizce)</a> <a href="https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money" target="_blank" rel="noopener noreferrer" hreflang="en">FTC · Sahte acil durum dolandırıcılıkları (İngilizce)</a></p>
+          <div data-reflect="taktikler"></div>
         </section>
 
         <section class="practice-block practice-recovery" id="zarar-kontrolu" aria-labelledby="recovery-title" data-practice-view hidden>
@@ -410,7 +508,8 @@
             <h2 id="recovery-title" tabindex="-1">Olay sonrası adımları deneyin</h2>
             <p>Kurgusal bir olay seçip güvenli adımları deneyin. Gerçek bir olay yaşıyorsanız <a href="acil-yardim.html">acil yardım rehberini açın</a>.</p>
           </div>
-          <div class="practice-actions practice-picker" role="group" aria-label="Olay seç">
+          <div data-difficulty="recovery"></div>
+        <div class="practice-actions practice-picker" role="group" aria-label="Olay seç">
             <button type="button" class="outline-button" id="recovery-link" aria-pressed="false">Şüpheli bağlantıyı açtım</button>
             <button type="button" class="outline-button" id="recovery-code" aria-pressed="false">Giriş kodumu paylaştım</button>
             <button type="button" class="outline-button" id="recovery-card" aria-pressed="false">Kart bilgilerimi girdim</button>
@@ -425,9 +524,9 @@
             <div class="practice-panel">
               <h4>Yaptığın işlemler</h4>
               <p id="recovery-count"></p>
-              <ul id="recovery-log" class="practice-evidence" aria-live="polite" aria-relevant="additions"></ul>
+              <div id="recovery-hint"></div><ul id="recovery-log" class="practice-evidence" aria-live="polite" aria-relevant="additions"></ul>
               <p id="recovery-complete" class="practice-complete" role="status" hidden></p>
-              <button id="recovery-reset" type="button" class="outline-button">Bu olayı yeniden dene</button>
+              <div id="recovery-rating"></div><button id="recovery-reset" type="button" class="outline-button">Bu olayı yeniden dene</button>
             </div>
           </div>
           <p class="practice-sources"><a href="https://support.google.com/accounts/answer/6294825?hl=tr" target="_blank" rel="noopener noreferrer">Google Hesap Yardımı · Ele geçirilen hesabı güvene alma</a></p>
@@ -490,7 +589,8 @@
       </div>
     </main>
     <main id="review-screen" class="module-screen" aria-labelledby="review-screen-title" tabindex="-1" hidden>
-      <div class="wrap module-wrap"><div class="module-heading"><p class="eyebrow">KENDİ HIZINIZDA TEKRAR</p><h1 id="review-screen-title" tabindex="-1">Eksiklerimi tekrar et</h1><p>Oyunlarda zorlandığınız senaryoları yeniden deneyin. İlk doğru tekrar bir gün, sonraki tekrarlar üç ve yedi gün sonra önerilir. Bu bölümün puanı ön test ve son teste eklenmez.</p></div><section class="assessment-card review-intro"><h2>Bu cihazdaki tekrarlar</h2><p id="review-due-count" role="status"></p><button type="button" id="review-start" class="start-button">Hazır sorularla başla</button><p id="review-status" role="status"></p><p>İlerleme yalnızca bu tarayıcıda tutulur. Her yanlış cevap yeni bir tekrar başlatır; doğru cevaplar aralığı açar. <a href="#kategoriler">Soru oyunlarına dön</a>.</p></section></div>
+      <div class="wrap module-wrap"><div class="module-heading"><p class="eyebrow">KENDİ HIZINIZDA TEKRAR</p><h1 id="review-screen-title" tabindex="-1">Eksiklerimi tekrar et</h1><p>Oyunlarda zorlandığınız senaryoları yeniden deneyin. İlk doğru tekrar bir gün, sonraki tekrarlar üç ve yedi gün sonra önerilir. Bu bölümün puanı ön test ve son teste eklenmez.</p></div><div data-difficulty="review"></div>
+        <section class="assessment-card review-intro"><h2>Bu cihazdaki tekrarlar</h2><p id="review-due-count" role="status"></p><button type="button" id="review-start" class="start-button">Hazır sorularla başla</button><p id="review-status" role="status"></p><p>İlerleme yalnızca bu tarayıcıda tutulur. Her yanlış cevap yeni bir tekrar başlatır; doğru cevaplar aralığı açar. <a href="#kategoriler">Soru oyunlarına dön</a>.</p></section></div>
     </main>
     <main id="lessons-screen" class="module-screen" aria-labelledby="lessons-title" tabindex="-1" hidden>
       <div class="wrap module-wrap">
@@ -507,11 +607,12 @@
             <div>
               <p class="course-label" id="course-status">4 DERS</p>
               <h2>Ortak eğitim</h2>
-              <p>Mesaj, bağlantı, hesap ve para güvenliği</p>
+              <p>Mesaj, bağlantı, hesap ve para güvenliği · Ortak derslerin seviyesi sabittir.</p>
               <a href="#ders-ortak-oltalama" id="course-start">Ortak eğitime başla →</a>
             </div>
           </aside>
         </header>
+        <div data-difficulty="lesson"></div>
         <div class="workshop-links">
           <a class="listen-teaser" href="#ses-atolyesi">
             <span class="listen-art" aria-hidden="true"><span></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -595,12 +696,13 @@
     <main id="decision-screen" class="module-screen" aria-labelledby="decision-title" tabindex="-1" hidden>
       <div class="wrap module-wrap">
         <div class="module-heading"><p class="eyebrow">ETKİLEŞİMLİ ÖĞRENME</p><h1 id="decision-title" tabindex="-1">Karar provası</h1><p>Bir mesajı üç adımda inceleyin. Her seçimden sonra dikkat etmeniz gereken işaretleri ve bir sonraki güvenli adımı görün. Tüm olaylar kurgudur.</p></div>
+        <div data-difficulty="decision"></div>
         <div class="scenario-picker" id="decision-picker" role="group" aria-label="Senaryo seç"></div>
         <section class="decision-layout" id="decision-activity" aria-labelledby="decision-scene-title" hidden>
           <div class="decision-message"><div class="decision-message-top"><span id="decision-channel"></span><span>KURGUSAL ÖRNEK</span></div><p class="decision-from" id="decision-from"></p><p class="decision-message-body" id="decision-message"></p><p class="decision-example" id="decision-example"></p></div>
-          <div class="decision-panel"><p class="decision-step" id="decision-step"></p><h2 id="decision-scene-title" tabindex="-1"></h2><p id="decision-context"></p><div id="decision-choices" class="decision-choices" role="group" aria-label="Karar seçenekleri"></div><div id="decision-feedback" class="decision-feedback" role="status" tabindex="-1" hidden><h3 id="decision-feedback-title"></h3><p id="decision-feedback-text"></p><button type="button" class="start-button" id="decision-next">Sonraki adım</button></div></div>
+          <div class="decision-panel"><p class="decision-step" id="decision-step"></p><h2 id="decision-scene-title" tabindex="-1"></h2><p id="decision-context"></p><div id="decision-hint"></div><div id="decision-choices" class="decision-choices" role="group" aria-label="Karar seçenekleri"></div><div id="decision-feedback" class="decision-feedback" role="status" tabindex="-1" hidden><h3 id="decision-feedback-title"></h3><p id="decision-feedback-text"></p><button type="button" class="start-button" id="decision-next">Sonraki adım</button></div></div>
         </section>
-        <section id="decision-summary" class="decision-summary" tabindex="-1" hidden><p class="eyebrow">SENARYO TAMAMLANDI</p><h2 id="decision-summary-title"></h2><p id="decision-summary-text"></p><div id="decision-recap"></div><div class="decision-summary-actions"><button type="button" class="start-button" id="decision-retry">Bu senaryoyu yeniden dene</button><button type="button" class="outline-button" id="decision-next-scenario">Başka bir senaryo dene</button></div></section>
+        <section id="decision-summary" class="decision-summary" tabindex="-1" hidden><p class="eyebrow">SENARYO TAMAMLANDI</p><h2 id="decision-summary-title"></h2><p id="decision-summary-text"></p><div id="decision-recap"></div><div id="decision-rating"></div><div class="decision-summary-actions"><button type="button" class="start-button" id="decision-retry">Bu senaryoyu yeniden dene</button><button type="button" class="outline-button" id="decision-next-scenario">Başka bir senaryo dene</button></div></section>
         <p><a href="#laboratuvar">Yanlış kararın sonucunu kurgusal örneklerle inceleyin</a></p>
       </div>
     </main>
@@ -626,6 +728,7 @@
           <article><span class="pegi-descriptor-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 12h20l-2 15H8zM12 12V9a4 4 0 0 1 8 0v3M12 19h8"/></svg></span><div><h3>Oyun içi satın alma</h3><p>Gerçek parayla dijital eşya, oyun parası veya ek içerik alınabilir. Rastgele ödül paketleri ve süreli teklifler varsa harcama koşullarına ayrıca bakın.</p></div></article>
         </div></section>
         <section class="gameguide-section gameguide-check" aria-labelledby="gameguide-check-title"><div><p class="gameguide-kicker">AİLE İÇİN KISA KONTROL</p><h2 id="gameguide-check-title">Oyuna başlamadan dört adım</h2><ol><li><strong>Yaş ve içerik:</strong> PEGI sınıfını ve tanımlayıcıları mağaza sayfasından birlikte okuyun.</li><li><strong>Çevrimiçi iletişim:</strong> Sohbet ve kullanıcı içerikleri için engelleme, bildirme ve gizlilik ayarlarını gözden geçirin.</li><li><strong>Harcama ve süre:</strong> Satın alma iznini ve oyun süresini cihazın ebeveyn denetimlerinden ayarlayın.</li><li><strong>Birlikte konuşma:</strong> Oyunda karşılaştığı rahatsız edici içerikleri ve yabancıların isteklerini size anlatabileceğini hatırlatın.</li></ol></div><aside><h3>Eski “çevrimiçi” simgesi</h3><p>Eski PEGI etiketlerinde çevrimiçi etkileşim işareti görülebilir. Güncel oyunlarda sohbet veya diğer oyuncularla iletişim olup olmadığını mağaza ve oyun ayarlarından ayrıca doğrulayın. Yaş işareti çevrimiçi deneyimin tamamını kapsamaz.</p><a href="https://pegi.info/page/online-safety" target="_blank" rel="noopener noreferrer" lang="en">Çevrimiçi güvenlik önerilerini oku</a></aside></section>
+        <div data-reflect="pegi"></div>
         <p class="gameguide-source">Kaynak: <a href="https://pegi.info/what-do-the-labels-mean" target="_blank" rel="noopener noreferrer" lang="en">PEGI yaş ve içerik işaretleri</a> · <a href="https://pegi.info/index.php/parental-controls" target="_blank" rel="noopener noreferrer" lang="en">PEGI ebeveyn denetimleri</a>. Özetler Kasım 2026’da resmî açıklamalara göre hazırlanmıştır. Bu sayfadaki çizimler resmî PEGI simgeleri değildir.</p>
       </div>
     </main>
@@ -652,6 +755,7 @@
           </div>
         </section>
         <p class="channel-note">Oynattığınızda <a href="gizlilik.html#youtube">YouTube’a bağlanırsınız</a>. <a href="#video-arsiv">Site arşivine geçin ↓</a></p>
+        <div id="channel-activity"></div>
         <div class="channel-archive" id="video-arsiv" tabindex="-1"><h2>Altyazılı video arşivi</h2>
           <p>Bu videoları YouTube’a bağlanmadan izleyebilirsiniz. Oynatıcıda altı dilde altyazı, her videonun altında Türkçe metin var.</p>
         </div>
@@ -697,6 +801,7 @@
           <h1 id="assessment-title" tabindex="-1">Çevrimiçi değerlendirme</h1>
           <p>Ön testi gönderin, eğitimleri tamamlayın, ardından son testi ve geri bildirim formunu gönderin.</p>
         </div>
+        <p class="lvl-fixed">Seviye sabit · Ön test ve son test aynı ölçütlerle değerlendirilir. Alıştırmalardaki zorluk seçiminiz bu testleri değiştirmez.</p>
         <section class="assessment-card" id="fieldwork" aria-labelledby="fieldwork-title">
           <h2 id="fieldwork-title">Saha değerlendirmesi</h2>
           <p>Katılım gönüllüdür. Formu açtığınızda oturum kodunuz ve ölçüm sürümü Google Forms’a iletilir. Formu gönderdiğinizde yanıtlar ve gönderim zamanı eğitimi değerlendirmek üzere sınırlı erişimli Google Sheets tablosuna kaydedilir. Formlarda ad, e-posta ve telefon istenmez.</p>
@@ -724,6 +829,7 @@
                 <p><span id="count-pre">Beş</span> soruyu yanıtlayın. Formun altındaki <strong>Gönder</strong> düğmesine basıp Google Forms’un onay ekranını bekleyin.</p>
                 <p><a data-fieldwork-external target="_blank" rel="noopener noreferrer">Ön testi ayrı sekmede aç</a></p>
                 <div data-fieldwork-frame></div>
+                <div data-rate-test="pre"></div>
                 <div class="public-actions">
                   <a class="outline-button" href="#ders-ortak-oltalama">Ön testi gönderdim, derslere geç</a>
                   <a class="outline-button" href="#egitim-videolari">Eğitim videolarına git</a>
@@ -734,6 +840,7 @@
                 <p>Eğitimi tamamladıktan sonra <span id="count-post">beş</span> soruyu yanıtlayın. <strong>Gönder</strong> düğmesine basıp Google Forms’un onay ekranını bekleyin.</p>
                 <p><a data-fieldwork-external target="_blank" rel="noopener noreferrer">Son testi ayrı sekmede aç</a></p>
                 <div data-fieldwork-frame></div>
+                <div data-rate-test="post"></div>
                 <div class="public-actions"><button class="outline-button" type="button" data-fieldwork-step="feedback">Son testi gönderdim, geri bildirime geç</button></div>
               </section>
               <section id="fieldwork-feedback" class="fieldwork-stage" aria-labelledby="fieldwork-feedback-title" hidden>
@@ -772,7 +879,7 @@
         <h1 id="listen-title" tabindex="-1">Hangi ses yapay zekâ?</h1>
         <div id="listen-round">
           <p class="listen-intro">Aynı cümleyi bir insan ve bir yapay zekâ seslendirdi. İki kaydı da dinleyip tahmin edin. Cevaplar son turda açılacak.</p>
-          <p id="listen-text"></p>
+          <div id="listen-level"></div><div id="listen-hint"></div><p id="listen-text"></p>
           <div id="listen-players" aria-label="Karşılaştırılacak iki ses kaydı" role="group"></div>
           <div id="listen-vote">
             <p id="listen-progress" role="status"></p>
@@ -801,6 +908,7 @@
         <section id="listen-end" hidden>
           <p class="listen-intro">Bir sesi tanımakla arayan kişinin isteğini doğrulamak farklı becerilerdir. Sonuçlar yalnızca bu turu gösterir.</p>
           <div id="listen-scores"></div>
+          <div id="listen-rating"></div>
           <h2>Hangi kaydı kim seslendirdi?</h2>
           <p class="listen-intro">Her örneği yeniden dinleyebilir ve kaynağına bakabilirsiniz.</p>
           <div id="listen-review"></div>
@@ -826,7 +934,7 @@
         <h1 id="photo-title" tabindex="-1">Hangisi yapay zekâyla değiştirildi?</h1>
         <div id="lens-round">
           <p class="lens-intro">Biri kaynak fotoğraf, diğeri onun yapay zekâyla düzenlenmiş hâli. Büyütmek için bir kareye dokunun.</p>
-          <div class="lens-pair" id="lens-pair" role="group" aria-label="Yapay zekâyla değiştirilen kareyi seçin"></div>
+          <div id="lens-level"></div><div class="lens-pair" id="lens-pair" role="group" aria-label="Yapay zekâyla değiştirilen kareyi seçin"></div>
           <div class="lens-tools" id="lens-tools">
             <button id="lens-hint-btn" type="button" aria-controls="lens-hint" aria-expanded="false">İpucu al</button>
             <button id="lens-compare" type="button">Kaydırarak karşılaştır</button>
@@ -868,6 +976,7 @@
         <section id="lens-summary" hidden>
           <p class="lens-intro">Bir fotoğraf gerçek olsa bile yanındaki iddia yanlış olabilir. Bu turda iki ayrı beceriyi denediniz.</p>
           <div class="lens-scores" id="lens-scores"></div>
+          <div id="lens-rating"></div>
           <h2>Günlük hayatta üç kontrol</h2>
           <ol id="lens-review"></ol>
           <div class="lens-actions">
@@ -897,8 +1006,9 @@
     <main id="media-screen" class="module-screen" aria-labelledby="media-title" tabindex="-1" hidden>
       <div class="wrap module-wrap"><div class="module-heading"><p class="eyebrow">GÖRDÜĞÜNÜZÜ DOĞRULAYIN</p><h1 id="media-title" tabindex="-1">Video ve ses doğrulama</h1><p>Gerçekçi bir görüntü veya tanıdık ses, anlatılan olayın doğru olduğunu kanıtlamaz. Üç kurgusal örnekte bilgiyi nasıl doğrulayacağınızı seçin.</p></div>
         <p class="lens-invite"><a href="#ses-atolyesi">Ses atölyesi · İki kaydı dinleyip yapay sesi bulun →</a><br><a href="#hangisi-yapay-zeka">Fotoğraf atölyesi · İki kareden hangisi yapay zekâyla değiştirildi? →</a></p>
-        <div class="media-layout"><section class="assessment-card"><p class="decision-step" id="media-progress"></p><h2 id="media-case-title" tabindex="-1"></h2><div class="media-frame" aria-label="Kurgusal medya paylaşımı"><span id="media-channel"></span><div class="media-play" aria-hidden="true">▷</div><p id="media-claim"></p><small id="media-source"></small></div><p class="media-clue"><strong>Elindeki bilgi:</strong> <span id="media-clue"></span></p></section>
-        <section class="assessment-card"><h2>Bu iddiayı nasıl doğrularsın?</h2><div id="media-choices" class="decision-choices" role="group" aria-label="Doğrulama seçenekleri"></div><div id="media-feedback" class="decision-feedback" role="status" tabindex="-1" hidden><h3 id="media-feedback-title"></h3><p id="media-feedback-text"></p><button type="button" class="start-button" id="media-next">Sonraki örnek</button></div></section></div>
+        <div data-difficulty="decision"></div>
+        <div class="media-layout"><section class="assessment-card"><p class="decision-step" id="media-progress"></p><h2 id="media-case-title" tabindex="-1"></h2><div class="media-frame" aria-label="Kurgusal medya paylaşımı"><span id="media-channel"></span><div class="media-play" aria-hidden="true">▷</div><p id="media-claim"></p><small id="media-source"></small></div><div id="media-hint"></div><p class="media-clue"><strong>Elindeki bilgi:</strong> <span id="media-clue"></span></p></section>
+        <section class="assessment-card"><h2>Bu iddiayı nasıl doğrularsın?</h2><div id="media-choices" class="decision-choices" role="group" aria-label="Doğrulama seçenekleri"></div><div id="media-feedback" class="decision-feedback" role="status" tabindex="-1" hidden><h3 id="media-feedback-title"></h3><p id="media-feedback-text"></p><div id="media-rating"></div><button type="button" class="start-button" id="media-next">Sonraki örnek</button></div></section></div>
         <section class="assessment-card media-notes"><h2>Gerçek bir içerikte dört soru</h2><ol><li>İlk kaynak kim? Hesabın adı kimliği kanıtlıyor mu?</li><li>Görüntü hangi tarihte ve hangi bağlamda yayımlandı?</li><li>İddia bağımsız bir resmî kaynakta da var mı?</li><li>Para, şifre veya hemen paylaşma baskısı var mı?</li></ol><h3>Content Credentials ne söyler?</h3><p>Bir dosyada doğrulanabilir köken bilgisi bulunabilir. Bu bilgi içeriğin doğru olduğunu tek başına kanıtlamaz; bulunmaması da sahte olduğunu göstermez. Bu laboratuvar dosya imzasını doğrulamaz. <a href="https://spec.c2pa.org/specifications/specifications/2.3/explainer/Explainer.html" target="_blank" rel="noopener noreferrer" lang="en">C2PA açıklamasını oku</a>.</p></section>
       </div>
     </main>    <main id="reports-screen" class="module-screen" aria-labelledby="reports-title" tabindex="-1" hidden>
@@ -916,7 +1026,7 @@
     </footer>
     <!-- public-footer:end -->
   </div>
-  <main id="game-screen" class="game-screen" hidden><div class="game-wrap"><header class="game-header"><div class="game-brand"><span class="brand-mark brand-shield" aria-hidden="true"></span><span>Tıklamadan Önce Düşün</span></div><div class="game-header-actions"><a class="nav-emergency" href="acil-yardim.html" aria-label="Acil yardım: Bir şey yaptım, ne olacak?"><span aria-hidden="true">!</span>Acil yardım</a><button type="button" class="plain-button" id="leave-game">Kategori Seçimine Dön</button></div></header><div class="game-meta"><div><p id="game-category" class="eyebrow"></p><p id="progress-text" class="progress-text"></p></div><div class="score-counter">Puan <strong id="live-score">0</strong> / 100</div></div><div class="progress-track" role="progressbar" aria-label="Oyun ilerlemesi" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"><div id="progress-fill"></div></div><section class="question-layout" aria-labelledby="question-title"><div class="question-main"><p class="fiction-label">KURGUSAL EĞİTİM SENARYOSU</p><h1 id="question-title" tabindex="-1"></h1><div id="scenario-frame" class="scenario-frame" aria-label="Örnek ileti"></div></div><div class="answer-panel"><h2>Bu durumda ne yaparsınız?</h2><div id="choices" class="choices" role="group" aria-label="Cevap seçenekleri"></div><div id="feedback" class="feedback" tabindex="-1" role="status" aria-live="polite" hidden><div class="feedback-heading"><span id="feedback-icon" class="feedback-icon" aria-hidden="true"></span><h3 id="feedback-title"></h3></div><p id="feedback-explanation"></p><div class="feedback-details"><strong>Dikkat edilecek noktalar</strong><ul id="clue-list"></ul><strong>Günlük öneri</strong><p id="tip-text"></p></div><button type="button" class="next-button" id="next-button">Sonraki Soru</button></div></div></section><p class="game-footnote">Bu örnekler gerçek kişi veya kurumları temsil etmez. Bağlantılar tıklanabilir değildir.</p></div></main>
-  <main id="result-screen" class="result-screen" hidden><div class="result-wrap"><header class="result-header"><div class="result-brand"><span class="brand-mark brand-shield" aria-hidden="true"></span><span>Tıklamadan Önce Düşün</span></div><a class="nav-emergency" href="acil-yardim.html" aria-label="Acil yardım: Bir şey yaptım, ne olacak?"><span aria-hidden="true">!</span>Acil yardım</a></header><p class="eyebrow">OYUN TAMAMLANDI</p><h1 id="result-title" tabindex="-1">Kararlarınızın sonucu</h1><p id="result-category" class="result-category"></p><div class="result-grid"><div class="score-card"><span>Bu oyundaki puanınız</span><strong id="final-score">0 / 100</strong><p id="correct-count"></p></div><div class="result-message"><h2>Önemli olan doğru adımı hatırlamak</h2><p>Bu puan genel siber güvenlik yeterliliğini ölçmez; yalnızca bu turdaki kurgusal senaryolardaki cevaplarınızı gösterir.</p></div></div><section class="review-card" aria-labelledby="review-title"><h2 id="review-title">Kısa tekrar önerileri</h2><div id="review-content"></div></section><section class="round-summary" aria-labelledby="round-summary-title"><h2 id="round-summary-title">Tur özeti ve güvenli adımlar</h2><p id="round-summary-score"></p><ul><li>Beklenmedik ödeme veya bilgi isteğinde işlemi durdurun.</li><li>Kurumun kendi sitesinden veya önceden bildiğiniz numaradan doğrulayın.</li><li>Şifrenizi ve tek kullanımlık kodunuzu paylaşmayın.</li></ul><div class="public-actions"><button type="button" class="outline-button" data-print-summary>Özeti yazdır veya PDF kaydet</button><a class="outline-button" data-family-share href="https://wa.me/?text=T%C4%B1klamadan%20%C3%96nce%20D%C3%BC%C5%9F%C3%BCn%20https%3A%2F%2Fsibertoplum.omeratici.com%2F" target="_blank" rel="noopener noreferrer">WhatsApp’ta ailenize gönderin</a></div><p class="share-note">Paylaşımda yalnızca eğitim bağlantısı yer alır.</p></section><div class="result-actions"><button type="button" class="start-button" id="replay-button">Tekrar Oyna</button><button type="button" class="outline-button" id="return-button">Kategori Seçimine Dön</button></div></div></main>
+  <main id="game-screen" class="game-screen" hidden><div class="game-wrap"><header class="game-header"><div class="game-brand"><span class="brand-mark brand-shield" aria-hidden="true"></span><span>Tıklamadan Önce Düşün</span></div><div class="game-header-actions"><a class="nav-emergency" href="acil-yardim.html" aria-label="Acil yardım: Bir şey yaptım, ne olacak?"><span aria-hidden="true">!</span>Acil yardım</a><button type="button" class="plain-button" id="leave-game">Kategori Seçimine Dön</button></div></header><div class="game-meta"><div><p id="game-category" class="eyebrow"></p><p id="progress-text" class="progress-text"></p></div><div class="score-counter">Puan <strong id="live-score">0</strong> / 100</div></div><div class="progress-track" role="progressbar" aria-label="Oyun ilerlemesi" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"><div id="progress-fill"></div></div><section class="question-layout" aria-labelledby="question-title"><div class="question-main"><p class="fiction-label">KURGUSAL EĞİTİM SENARYOSU</p><h1 id="question-title" tabindex="-1"></h1><div id="scenario-frame" class="scenario-frame" aria-label="Örnek ileti"></div></div><div class="answer-panel"><h2>Bu durumda ne yaparsınız?</h2><div id="round-hint"></div><div id="choices" class="choices" role="group" aria-label="Cevap seçenekleri"></div><div id="feedback" class="feedback" tabindex="-1" role="status" aria-live="polite" hidden><div class="feedback-heading"><span id="feedback-icon" class="feedback-icon" aria-hidden="true"></span><h3 id="feedback-title"></h3></div><p id="feedback-explanation"></p><div class="feedback-details"><strong>Dikkat edilecek noktalar</strong><ul id="clue-list"></ul><strong>Günlük öneri</strong><p id="tip-text"></p></div><button type="button" class="next-button" id="next-button">Sonraki Soru</button></div></div></section><p class="game-footnote">Bu örnekler gerçek kişi veya kurumları temsil etmez. Bağlantılar tıklanabilir değildir.</p></div></main>
+  <main id="result-screen" class="result-screen" hidden><div class="result-wrap"><header class="result-header"><div class="result-brand"><span class="brand-mark brand-shield" aria-hidden="true"></span><span>Tıklamadan Önce Düşün</span></div><a class="nav-emergency" href="acil-yardim.html" aria-label="Acil yardım: Bir şey yaptım, ne olacak?"><span aria-hidden="true">!</span>Acil yardım</a></header><p class="eyebrow">OYUN TAMAMLANDI</p><h1 id="result-title" tabindex="-1">Kararlarınızın sonucu</h1><p id="result-category" class="result-category"></p><div class="result-grid"><div class="score-card"><span>Bu oyundaki puanınız</span><strong id="final-score">0 / 100</strong><p id="correct-count"></p></div><div class="result-message"><h2>Önemli olan doğru adımı hatırlamak</h2><p>Bu puan genel siber güvenlik yeterliliğini ölçmez; yalnızca bu turdaki kurgusal senaryolardaki cevaplarınızı gösterir.</p></div></div><div id="round-rating"></div><section class="review-card" aria-labelledby="review-title"><h2 id="review-title">Kısa tekrar önerileri</h2><div id="review-content"></div></section><section class="round-summary" aria-labelledby="round-summary-title"><h2 id="round-summary-title">Tur özeti ve güvenli adımlar</h2><p id="round-summary-score"></p><ul><li>Beklenmedik ödeme veya bilgi isteğinde işlemi durdurun.</li><li>Kurumun kendi sitesinden veya önceden bildiğiniz numaradan doğrulayın.</li><li>Şifrenizi ve tek kullanımlık kodunuzu paylaşmayın.</li></ul><div class="public-actions"><button type="button" class="outline-button" data-print-summary>Özeti yazdır veya PDF kaydet</button><a class="outline-button" data-family-share href="https://wa.me/?text=T%C4%B1klamadan%20%C3%96nce%20D%C3%BC%C5%9F%C3%BCn%20https%3A%2F%2Fsibertoplum.omeratici.com%2F" target="_blank" rel="noopener noreferrer">WhatsApp’ta ailenize gönderin</a></div><p class="share-note">Paylaşımda yalnızca eğitim bağlantısı yer alır.</p></section><div class="result-actions"><button type="button" class="start-button" id="replay-button">Tekrar Oyna</button><button type="button" class="outline-button" id="return-button">Kategori Seçimine Dön</button></div></div></main>
 </body>
 </html>

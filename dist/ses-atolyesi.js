@@ -130,7 +130,21 @@
       'Seçim yapmak için iki kaydı da sonuna kadar dinleyin.';
     get('skip').hidden = ready;
   }
+  const levels = window.TOD_LEVEL;
+  let level;
+  function listenHint() {
+    get('players').classList.toggle('listen-blind',level === 3);
+    get('hint').replaceChildren();
+    levels.hint(get('hint'),current.item.listen,level);
+  }
   function start() {
+    level = levels.get();
+    get('level').hidden = false;
+    get('level').replaceChildren(levels.picker('sound', n=>{
+      if (index || current.vote !== undefined) return;
+      level = n;
+      listenHint();
+    }));
     // Aynı seslerin kullanıldığını ilk cevaptan öğrenmemek için anahtar sona saklanır.
     const sides = shuffled(records.map((_, i) => i % 2));
     trials = shuffled(records).map((item, i) => {
@@ -149,6 +163,7 @@
   }
   function renderRound() {
     current = trials[index];
+    listenHint();
     const trial = current;
     get('step').textContent = `Tur ${index + 1} / ${trials.length}`;
     get('text').textContent = `“${current.item.text}”`;
@@ -166,6 +181,8 @@
     if (current.vote !== undefined || (value !== 'skip' && !current.heard.every(Boolean))) return;
     pause();
     current.vote = value;
+    get('level').hidden = true;
+    get('hint').replaceChildren();
     const { item } = current;
     get('vote').hidden = true;
     get('selection').textContent = value === 'skip' ? 'Metinle devam ettiniz. Bu örnek ses tahminine dahil edilmeyecek.' :
@@ -227,6 +244,7 @@
   function finish() {
     get('round').hidden = true;
     get('end').hidden = false;
+    levels.rate(get('rating'),'sound',level,'atölye');
     get('step').textContent = 'Tur tamamlandı';
     get('title').textContent = 'Dinleme sonuçlarınız';
     const guesses = trials.filter(t => ['0', '1'].includes(t.vote));

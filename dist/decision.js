@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   const scenarios = window.TOD_DECISIONS;
+  const levels = window.TOD_LEVEL;
   const byId = (id) => document.getElementById(id);
   const picker = byId('decision-picker');
   if (!picker || !Array.isArray(scenarios)) return;
@@ -18,6 +19,7 @@
 
   function start(scenario) {
     state.scenario = scenario;
+    state.level = levels?.get() || 2;
     state.layouts = scenario.stages.map(stage => {
       const ids = stage.options.map(option => option.id);
       for (let i = ids.length - 1; i > 0; i--) {
@@ -46,11 +48,18 @@
   function renderStage() {
     const stage = state.scenario.stages[state.stage];
     state.answered = false;
-    byId('decision-step').textContent = `Adım ${state.stage + 1} / ${state.scenario.stages.length}`;
+    byId('decision-step').textContent = (levels ? levels.label(state.level) + ' · ' : '') + `Adım ${state.stage + 1} / ${state.scenario.stages.length}`;
     byId('decision-scene-title').textContent = stage.prompt;
     byId('decision-context').textContent = state.stage === 2
       ? (state.verified ? stage.verifiedContext : stage.unverifiedContext)
       : stage.context;
+    const help = byId('decision-hint');
+    help.replaceChildren();
+    levels?.hint(help,[
+      'İlk tepkinizde acele etmenizi isteyen bir koşul var mı?',
+      'Gönderenin sunduğu kanaldan bağımsız bir yol arayın.',
+      'Hangi bilgi gerçekten doğrulandı? Kararınızı buna dayandırın.'
+    ][state.stage],state.level);
     const list = byId('decision-choices');
     list.replaceChildren();
     state.layouts[state.stage].forEach(id => {
@@ -73,6 +82,7 @@
     const option = options.find(o => o.id === id);
     if (!option) return;
     state.answered = true;
+    byId('decision-hint').replaceChildren();
     state.choices[state.stage] = { correct: Boolean(option.correct), text: option.text };
     if (state.stage === 1) state.verified = Boolean(option.correct);
     [...byId('decision-choices').children].forEach((button, i) => {
@@ -110,10 +120,17 @@
       list.append(item);
     });
     byId('decision-recap').replaceChildren(list);
+    levels?.rate(byId('decision-rating'),'decision-'+scenario.id,state.level,'prova');
     byId('decision-next-scenario').textContent = `Sıradaki öneri: ${nextRecommendation().title}`;
     byId('decision-summary').focus();
   }
 
+  if (levels) document.addEventListener('tod:level',()=>{
+    if (state.scenario && !state.answered && state.stage === 0) {
+      state.level = levels.get();
+      renderStage();
+    }
+  });
   byId('decision-next').addEventListener('click', () => {
     if (!state.answered) return;
     if (state.stage === state.scenario.stages.length - 1) return showSummary();

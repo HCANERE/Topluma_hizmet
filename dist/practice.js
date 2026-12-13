@@ -8,6 +8,15 @@
   const decisions = byId('lab-decisions');
 
   const scenarios = window.TOD_LAB_SCENARIOS;
+  const levels = window.TOD_LEVEL;
+  let labLevel;
+  function labHelp() {
+    labLevel = levels?.get() || 2;
+    const area = byId('lab-level-hint');
+    area.replaceChildren();
+    const check = currentScenario.checks.find(c=>c.verifies);
+    if (check) levels?.hint(area,'Bağımsız bir kontrol için şunu deneyin · '+check.label,labLevel);
+  }
   const picker = byId('lab-scenarios');
   const checkList = byId('lab-checks');
   const tacticList = byId('lab-tactics');
@@ -38,6 +47,7 @@
   function resetLab(focusCheck = false) {
     inspected.clear();
     evidence.replaceChildren();
+    labHelp();
     hint.hidden = false;
     outcome.hidden = true;
     decisions.hidden = false;
@@ -131,6 +141,8 @@
     outcome.querySelector('details').open = true;
     decisions.hidden = true;
     outcome.hidden = false;
+    byId('lab-level-hint').replaceChildren();
+    levels?.rate(byId('lab-rating'),'lab-'+scenarios.indexOf(currentScenario),labLevel,'örnek');
     hint.hidden = true;
     for (const button of checkButtons) button.disabled = true;
     outcome.focus();
@@ -213,8 +225,10 @@
   const completion = byId('recovery-complete');
   let currentIncident = null;
 
-  function startIncident(key) {
+  function startIncident(key, focus = true) {
     const incident = incidents[key];
+    const level = levels?.get() || 2;
+    byId('recovery-rating').replaceChildren();
     const completed = new Set();
     currentIncident = key;
     Object.keys(incidents).forEach((id) => {
@@ -229,10 +243,21 @@
     simulator.hidden = false;
 
     function updateCount() {
+      const area = byId('recovery-hint');
+      area.replaceChildren();
+      const remaining = incident.steps.filter(step=>!completed.has(step));
+      if (remaining.length) levels?.hint(area,level===1 ? remaining.map(step=>step.note).join(' ') : remaining[0].note,level);
       count.textContent = completed.size + ' / ' + incident.steps.length + ' adım tamamlandı';
     }
 
-    recoveryActions.replaceChildren(...incident.steps.map((step) => {
+    const order = [...incident.steps];
+    if (level === 3) {
+      for (let i=order.length-1; i>0; i--) {
+        const j=Math.floor(Math.random()*(i+1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+    }
+    recoveryActions.replaceChildren(...order.map((step) => {
       const action = document.createElement('button');
       action.type = 'button';
       action.textContent = step.label;
@@ -246,15 +271,22 @@
         if (completed.size === incident.steps.length) {
           completion.hidden = false;
           completion.textContent = incident.done;
+          levels?.rate(byId('recovery-rating'),'recovery-'+key,level,'alıştırma');
         }
       });
       return action;
     }));
 
     updateCount();
-    byId('recovery-incident').focus();
+    if (focus) byId('recovery-incident').focus();
   }
 
+  if (levels) document.addEventListener('tod:level',()=>{
+    if (!inspected.size && outcome.hidden) labHelp();
+    if (currentIncident && !log.children.length) {
+      startIncident(currentIncident,false);
+    }
+  });
   Object.keys(incidents).forEach((key) => {
     byId('recovery-' + key).addEventListener('click', () => startIncident(key));
   });

@@ -19,6 +19,7 @@ class Node {
     };
   }
   append(...children) { this.children.push(...children); }
+  prepend(...children) { this.children.unshift(...children); }
   replaceChildren(...children) { this.children = children; }
   setAttribute(key, value) { this.attrs[key] = value; }
   getAttribute(key) { return this.attrs[key]; }
@@ -328,6 +329,20 @@ for(const [group, data] of Object.entries(training.bank)) {
     assert.ok(round.every(q=>!recently.includes(q.id)));
     recently=round.map(q=>q.id);
   }
+  for (const level of [1,3]) {
+    quiz.state.level = level;
+    let last = [];
+    for(let i=0;i<10;i++) {
+      const round = quiz.selectRound(group);
+      assert.equal(round.length,5);
+      assert.equal(new Set(round.map(q=>q.skill)).size,5);
+      assert.ok(round.every(q=>q.level===level));
+      assert.ok(round.some(q=>!last.includes(q.id)));
+      last=round.map(q=>q.id);
+    }
+  }
+  quiz.state.level = 2;
+  assert.equal(quiz.selectRound(group).map(q=>q.level).join(''),'11223');
   for (const q of data.questions) for(const sequence of permutations) {
     const order = sequence.map(i=>q.choiceIds[i]);
     for (const i of sequence) {
@@ -443,3 +458,43 @@ for(const button of labButtons){
   assert.equal(recovery.hidden,true);
 }
 console.log('All six incident recovery exercises passed.');
+
+// Rating a round must never change difficulty without an explicit second action.
+function loadLevels(storage) {
+  const events = new Node();
+  events.createElement = tag=>new Node(tag);
+  events.querySelectorAll = ()=>[];
+  events.dispatchEvent = event=>events.handlers[event.type]?.(event);
+  const window = {};
+  vm.runInNewContext(trainingSource('zorluk'), {
+    document:events, window, localStorage:storage,
+    CustomEvent:class { constructor(type){this.type=type;} }
+  });
+  return window.TOD_LEVEL;
+}
+const localPrefs = new Map();
+const prefs = {getItem:key=>localPrefs.get(key),setItem:(key,value)=>localPrefs.set(key,value)};
+const levels = loadLevels(prefs);
+assert.equal(levels.get(),2);
+const survey = levels.feedback('youth',2,'tur');
+const [, ,options, response] = survey.children;
+options.children[2].click();
+assert.equal(levels.get(),2);
+assert.equal(response.children[1].hidden,false);
+response.children[1].onclick();
+assert.equal(loadLevels(prefs).get(),1);
+assert.equal(levels.feedback('youth',2).children[2].children[2].attrs['aria-pressed'],'true');
+assert.equal(levels.feedback('parents',2).children[2].children[2].attrs['aria-pressed'],'false');
+options.children[1].click();
+assert.equal(response.children[1].hidden,true);
+const fixed = levels.feedback('pre',0,'test');
+fixed.children[2].children[0].click();
+assert.equal(fixed.children[3].children[1].hidden,true);
+levels.resetFieldwork();
+assert.equal(loadLevels(prefs).feedback('pre',0).children[2].children[0].attrs['aria-pressed'],'false');
+assert.deepEqual([...localPrefs.keys()],['tod-difficulty-v1']);
+const unavailable = loadLevels({getItem(){throw Error();},setItem(){throw Error();}});
+const transient = unavailable.feedback('youth');
+transient.children[2].children[0].click();
+assert.ok(transient.children[3].children[0].textContent.includes('açıkken'));
+console.log('Difficulty preferences, opt-in changes, local ratings, fieldwork reset and blocked storage passed.');

@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { createServer } from 'node:http';
 import { serveStatic } from '../scripts/serve.mjs';
+import { navigation } from '../scripts/site-navigation.mjs';
+import { lessonPages } from '../content/lesson-pages.mjs';
 
 const root = new URL('../dist/', import.meta.url);
 const html = fs.readFileSync(new URL('index.html', root), 'utf8');
@@ -133,6 +135,31 @@ for (const file of photoFiles) assert.ok(worker.includes(`'${file}'`), file);
 assert.ok(worker.includes('fotograf-atolyesi.css?v=49'));
 for (const file of clips) assert.ok(worker.includes("'" + file + "'"), file);
 assert.ok(worker.includes('ses-atolyesi.css?v=50'));
+// Pages at both directory depths must keep the same disclosure controls and targets.
+const navTargets = [...navigation().matchAll(/<a href="([^"]+)" data-section-link="([^"]+)"/g)];
+assert.equal(new Set(navTargets.map(([, ,key])=>key)).size, navTargets.length);
+for (const key of ['lessons','videos','path','games','training','photos','listen','message','inspector','assessment']) {
+  assert.ok(navTargets.some(([, ,id])=>id===key),key);
+}
+for (const slug of ['index', ...pages, 'egitim-oyunlari', ...lessonPages.map(l=>l.name)]) {
+  const pageURL = new URL(slug + '.html',root);
+  const page = fs.readFileSync(pageURL,'utf8').replaceAll('\r\n','\n');
+  const header = navigation(slug, slug.startsWith('ogrenme/')?'../':'');
+  assert.ok(page.includes(header), 'Navigation needs rebuilding on '+slug);
+  assert.deepEqual([...header.matchAll(/<summary data-site-nav="(\w+)"/g)].map(m=>m[1]),['learn','practice','analyze','measure']);
+  for (const [,panel] of header.matchAll(/aria-controls="(tn-\w+)"/g)) {
+    assert.equal(page.split('id="'+panel+'"').length,2,panel);
+  }
+  for (const [,href,key] of header.matchAll(/<a href="([^"]+)" data-section-link="([^"]+)"/g)) {
+    const expected = navTargets.find(([, ,id])=>id===key)[1];
+    const url = new URL(href,pageURL);
+    assert.equal(url.href,new URL(expected,new URL('index.html',root)).href,slug+' '+key);
+    assert.ok(fs.existsSync(url),url.href);
+  }
+  for(const [,file] of page.matchAll(/(?:src|href)="(?:\.\.\/)?(navigation\.(?:css|js)\?v=\d+)"/g)) {
+    assert.ok(worker.includes("'"+file+"'"),file);
+  }
+}
 const assets = [...html.matchAll(/<script src="([^"]+)" defer>/g)].map((match) => match[1]);
 for (const file of ['app.js', 'portal.js', 'kanal.js', 'extra-scenarios.js', 'image-ocr.js', 'guest-progress.js', 'report-merge.js', 'media-lab.js', 'fotograf-atolyesi.js', 'fotograf-verileri.js', 'ses-verileri.js', 'ses-dalgalari.js', 'ses-atolyesi.js']) {
   const asset = assets.find((path) => path.split('?')[0] === file);

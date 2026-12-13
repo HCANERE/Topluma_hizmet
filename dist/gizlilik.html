@@ -23,25 +23,126 @@
   <link rel="stylesheet" href="stitch-theme.css?v=1">
   <link rel="stylesheet" href="public-pages.css?v=5">
   <link rel="stylesheet" href="site-theme.css?v=8">
+  <link rel="stylesheet" href="navigation.css?v=52">
   <script src="public-actions.js?v=2" defer></script>
+  <script src="navigation.js?v=52" defer></script>
 </head>
 <body class="public-page">
   <a class="skip-link" href="#main">İçeriğe geç</a>
-  <header class="public-header">
-    <div class="wrap">
-      <a class="brand" href="index.html#icerikler"><span class="brand-mark brand-shield" aria-hidden="true"></span>Tıklamadan Önce Düşün</a>
-      <nav aria-label="Ana gezinme"><a href="index.html#ogrenme-yolu">Öğren</a><a href="index.html#kategoriler">Uygula</a><a href="index.html#inceleme-araclari">İncele</a><a href="index.html#olcme">Değerlendir</a></nav>
-      <nav class="header-nav" aria-label="Görünüm ayarları ve yardım">
-        <button type="button" class="text-size-button" data-public-text-size aria-pressed="false" aria-label="Büyük metni aç"><span class="text-size-icon" aria-hidden="true">Aa</span><span>Büyük metin</span></button>
-        <a class="nav-emergency" href="acil-yardim.html" aria-label="Acil yardım: Bir şey yaptım, ne olacak?"><span aria-hidden="true">!</span>Acil yardım</a>
+  <header class="tn-header">
+    <div class="tn-bar">
+      <a class="tn-brand" href="index.html#icerikler" aria-label="Tıklamadan Önce Düşün ana sayfa"><span class="brand-mark brand-shield" aria-hidden="true"></span><span>Tıklamadan <br>Önce Düşün</span></a>
+      <nav class="tn-nav" aria-label="Ana gezinme">
+        <details class="tn-group" name="site-navigation">
+          <summary data-site-nav="learn" aria-controls="tn-learn"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>Öğren</span><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="tn-panel" id="tn-learn">
+            <div class="tn-panel-head"><strong>Öğren</strong><button type="button" aria-label="Öğren menüsünü kapat"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+            <div class="tn-links">
+              <a href="index.html#ogrenme-yolu" data-section-link="path">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0h10a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10m5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"/></svg><span><strong>Öğrenme yolu</strong><small>Eğitime nereden başlayacağınızı görün.</small></span>
+              </a>
+              <a href="index.html#kisa-dersler" data-section-link="lessons">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span><strong>Kısa dersler</strong><small>Örnekleri inceleyin, kararınızı deneyin.</small></span>
+              </a>
+              <a href="index.html#egitim-videolari" data-section-link="videos">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM10 9l5 3-5 3Z"/></svg><span><strong>Eğitim videoları</strong><small>Kısa videolara ve altyazılı arşive göz atın.</small></span>
+              </a>
+              <a href="index.html#taktik-rehberi" data-section-link="guide">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5ZM8.5 12l2 2 5-5"/></svg><span><strong>Dolandırıcılık yöntemleri</strong><small>Mesajlardaki ikna taktiklerini tanıyın.</small></span>
+              </a>
+              <a href="index.html#dijital-oyun-secimi" data-section-link="gameguide">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h8q4 0 5 5l1 6q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-6q1-5 5-5ZM6 11h4m-2-2v4m7-2h.1m2.4-2h.1"/></svg><span><strong>Çocuğunuzun oyunları</strong><small>Yaş ve içerik işaretlerini okuyun.</small></span>
+              </a>
+            </div>
+          </div>
+        </details>
+        <details class="tn-group" name="site-navigation">
+          <summary data-site-nav="practice" aria-controls="tn-practice"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h8q4 0 5 5l1 6q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-6q1-5 5-5ZM6 11h4m-2-2v4m7-2h.1m2.4-2h.1"/></svg><span>Uygula</span><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="tn-panel" id="tn-practice">
+            <div class="tn-panel-head"><strong>Uygula</strong><button type="button" aria-label="Uygula menüsünü kapat"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+            <div class="tn-links">
+              <a href="index.html#kategoriler" data-section-link="games">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4q4-2 8 0t7 0v10q-3 2-7 0t-8 0"/></svg><span><strong>Başlangıç turu</strong><small>Bir grup seçin, beş soru çözün.</small></span>
+              </a>
+              <a href="egitim-oyunlari.html" data-section-link="training">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h8q4 0 5 5l1 6q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-6q1-5 5-5ZM6 11h4m-2-2v4m7-2h.1m2.4-2h.1"/></svg><span><strong>Eğitim oyunları</strong><small>Gelen kutusu, bağlantı ve haber oyunları.</small></span>
+              </a>
+              <a href="index.html#karar-simulatoru" data-section-link="decision">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-6Q12 7 4 5v0m0 5V5h5m3 11q0-9 8-11m-5 0h5v5"/></svg><span><strong>Karar provası</strong><small>Bir olayda adım adım karar verin.</small></span>
+              </a>
+              <a href="index.html#laboratuvar" data-section-link="practice">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg><span><strong>Yanlış kararın sonucu</strong><small>Aynı mesajın farklı sonlarını deneyin.</small></span>
+              </a>
+              <a href="index.html#zarar-kontrolu" data-section-link="recovery">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5ZM8.5 12l2 2 5-5"/></svg><span><strong>Olay sonrası alıştırmaları</strong><small>Bir hata sonrası ilk adımları çalışın.</small></span>
+              </a>
+            </div>
+          </div>
+        </details>
+        <details class="tn-group" name="site-navigation">
+          <summary data-site-nav="analyze" aria-controls="tn-analyze"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 1 1 15 0ZM16 16l5 5"/></svg><span>İncele</span><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="tn-panel" id="tn-analyze">
+            <div class="tn-panel-head"><strong>İncele</strong><button type="button" aria-label="İncele menüsünü kapat"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+            <div class="tn-links">
+              <a href="index.html#inceleme-araclari" data-section-link="tools">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 1 1 15 0ZM16 16l5 5"/></svg><span><strong>Nereden başlamalıyım?</strong><small>Durumunuza uygun aracı bulun.</small></span>
+              </a>
+              <a href="mesaj-inceleme.html" data-section-link="message">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM3 7l9 6 9-6"/></svg><span><strong>Mesajı incele</strong><small>SMS, e-posta veya ekran görüntüsü.</small></span>
+              </a>
+              <a href="baglanti-inceleme.html" data-section-link="inspector">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 1 1-7l2-2a5 5 0 0 1 7 7l-2 2m-4-2a5 5 0 0 1-1 7l-2 2a5 5 0 0 1-7-7l2-2"/></svg><span><strong>Bağlantı veya QR kodu incele</strong><small>Adresi açmadan kontrol edin.</small></span>
+              </a>
+              <a href="index.html#rehber-asistani" data-section-link="chat">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16q2 0 2 2v10q0 2-2 2H9l-6 4V6q0-2 1-2ZM8 9h9m-9 4h5"/></svg><span><strong>Sorumu sor</strong><small>Dijital güvenlik rehberinden yardım alın.</small></span>
+              </a>
+              <span class="tn-divider">Medya atölyeleri</span>
+              <a href="index.html#hangisi-yapay-zeka" data-section-link="photos">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM4 17l5-5 4 4 3-3 5 5M17 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg><span><strong>Fotoğraf atölyesi</strong><small>Hangi fotoğraf değiştirildi?</small></span>
+              </a>
+              <a href="index.html#ses-atolyesi" data-section-link="listen">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4m4-9v14m4-16v18m4-14v10m4-12v14m4-9v4"/></svg><span><strong>Ses atölyesi</strong><small>Hangi ses yapay zekâ?</small></span>
+              </a>
+              <a href="index.html#medya-laboratuvari" data-section-link="media">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM10 9l5 3-5 3Z"/></svg><span><strong>Video ve ses doğrulama</strong><small>Bir iddianın kaynağını araştırın.</small></span>
+              </a>
+            </div>
+          </div>
+        </details>
+        <details class="tn-group" name="site-navigation">
+          <summary data-site-nav="measure" aria-controls="tn-measure"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H5v16h14V5h-3m-8-2h8v4H8zM8.5 13l2.5 2.5 5-5"/></svg><span>Değerlendir</span><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="tn-panel" id="tn-measure">
+            <div class="tn-panel-head"><strong>Değerlendir</strong><button type="button" aria-label="Değerlendir menüsünü kapat"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+            <div class="tn-links">
+              <a href="index.html#olcme" data-section-link="assessment">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H5v16h14V5h-3m-8-2h8v4H8zM8.5 13l2.5 2.5 5-5"/></svg><span><strong>Ön test ve son test</strong><small>Testleri çözün, geri bildirim verin.</small></span>
+              </a>
+              <a href="index.html#tekrar-turu" data-section-link="review">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg><span><strong>Eksiklerimi tekrar et</strong><small>Zorlandığınız konulara geri dönün.</small></span>
+              </a>
+              <a href="index.html#saha-raporu" data-section-link="reports">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H5V2ZM14 2v6h5M9 12h6m-6 4h5"/></svg><span><strong>Toplu sonuç raporu</strong><small>Önceki yerel raporları birleştirin.</small></span>
+              </a>
+              <a href="hakkinda.html#saha-etkisi" data-section-link="impact">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg><span><strong>Saha sonuçları</strong><small>Yayımlanan sonuçlara göz atın.</small></span>
+              </a>
+            </div>
+          </div>
+        </details>
       </nav>
+      <div class="tn-shade" aria-hidden="true"></div>
+      <div class="tn-actions">
+        <button class="text-size-button" data-public-text-size type="button" aria-pressed="false" aria-label="Büyük metni aç"><span class="text-size-icon" aria-hidden="true">Aa</span><span>Büyük metin</span></button>
+        <a class="nav-emergency" href="acil-yardim.html" aria-label="Acil yardım: Bir şey yaptım, ne olacak?"><span aria-hidden="true">!</span>Acil yardım</a>
+      </div>
     </div>
+
   </header>
   <main class="wrap public-readable" id="main" tabindex="-1">
   <h1>Gizlilik ve veri kullanımı</h1>
   <h2>Tarayıcınızda çalışan özellikler</h2>
   <p>Site için hesap gerekmez. Mesaj metni, ekran görüntüsü, QR görseli ve rehber sohbetine yazdıklarınız tarayıcıda işlenir. Yerel bağlantı incelemesi de tarayıcıda yapılır. Şifre, doğrulama kodu, kart bilgisi veya kimlik numarası girmeyin.</p>
-  <p>Oyun puanları, tekrar listesi, metin büyüklüğü ve öğrenme işaretleri bu tarayıcıda tutulabilir. Etkileşimli derslerdeki seçimleriniz ve ilerlemeniz bu sekmede geçici olarak saklanır. Bu seçimler saha testine gönderilmez. Açılış yanıtlarınız bu tarayıcı sekmesinde öneriler için kullanılır. “Bu cihazda hatırla” seçeneğinde konu ve içerik biçimi tercihleri saklanır. Ana sayfadaki <a href="index.html#yerel-kayitlar">Bu cihazdaki kayıtlarımı sil</a> düğmesi, oturum kodunu ve önceki sürümde cihazda saklanan toplu sonuçları kaldırır. Gönderilmiş çevrimiçi yanıtlar için <a href="hakkinda.html#iletisim">proje ekibiyle iletişime geçebilirsiniz</a>.</p>
+  <p>Oyun puanları, tekrar listesi, metin büyüklüğü, seviye tercihiniz ve öğrenme işaretleri bu tarayıcıda tutulabilir. İsteğe bağlı zorluk yanıtlarınız etkinlik ve seviye başına bu tarayıcıda saklanır. Yanıtlar puanınızı değiştirmez ve Google Forms’a gönderilmez. Etkileşimli derslerdeki seçimleriniz ve ilerlemeniz bu sekmede geçici olarak saklanır. Bu seçimler saha testine gönderilmez. Açılış yanıtlarınız bu tarayıcı sekmesinde öneriler için kullanılır. “Bu cihazda hatırla” seçeneğinde konu ve içerik biçimi tercihleri saklanır. Ana sayfadaki <a href="index.html#yerel-kayitlar">Bu cihazdaki kayıtlarımı sil</a> düğmesi, oturum kodunu ve önceki sürümde cihazda saklanan toplu sonuçları kaldırır. Gönderilmiş çevrimiçi yanıtlar için <a href="hakkinda.html#iletisim">proje ekibiyle iletişime geçebilirsiniz</a>.</p>
   <h2 id="youtube">YouTube videoları</h2>
   <p>Video listesini ve kapakları sunucumuz getirir. Kanalımızdaki bir videoyu oynattığınızda tarayıcınız YouTube’a bağlanır. YouTube, IP adresiniz ve tarayıcı bilgileriniz gibi verileri işleyebilir. Oynatıcıyı <a href="https://support.google.com/youtube/answer/171780?hl=tr">gizlilik etkin modda</a> kullanıyoruz. YouTube’a bağlanmak istemiyorsanız <a href="index.html#video-arsiv">site arşivini</a> kullanabilirsiniz.</p>
   <h2 id="olcum">Saha değerlendirmesinde veri kullanımı</h2>

@@ -2,6 +2,7 @@
   'use strict';
 
   const bank = window.TOD_DATA;
+  const difficulty = window.TOD_LEVEL;
   const screens = {
     home: document.querySelector('#home-screen'),
     onboarding: document.querySelector('#onboarding-screen'),
@@ -79,10 +80,11 @@
     document.querySelectorAll('[data-progress]').forEach((node) => {
       const score = progress[node.dataset.progress];
       node.textContent = Number.isInteger(score) && score >= 0 && score <= 100
-        ? `✓ Tamamlandı · En iyi puan: ${score} / 100`
-        : `5 soruluk tur · ${bank[node.dataset.progress].questions.length} farklı örnek`;
+        ? `✓ Tüm seviyelerde en iyi puan: ${score} / 100`
+        : `5 soruluk tur · ${[1,3].includes(difficulty?.get()) ? 6 : bank[node.dataset.progress].questions.length} farklı örnek`;
     });
   }
+  if (difficulty) document.addEventListener('tod:level',updateProgress);
   const textToggle = document.querySelector('#text-size');
   function setLargeText(enabled) {
     document.documentElement.classList.toggle('large-text', enabled);
@@ -107,7 +109,7 @@
   document.querySelector('#clear-local-data').addEventListener('click', () => {
     if (!window.confirm('Oyun puanları, yarım turlar, ders ilerlemesi, oturum kodu, tekrar planı, tercihler ve bu cihazdaki toplu test sonuçları silinecek. Devam etmek istiyor musunuz?')) return;
     try {
-      for (const key of [storageKey, reviewKey, 'tod-large-text', 'tod-learning-path-v1', 'tod-content-preferences-v1', 'tod-assessment-aggregate-v1', 'tod-training-rounds-v1', 'tod-fieldwork-code-v1', 'tod-fieldwork-code-v1-test', 'tod-fieldwork-code-v1-pilot', 'tod-fieldwork-code-v43', 'tod-fieldwork-code-v43-pilot', 'tod-fieldwork-code-v43-test']) {
+      for (const key of [storageKey, reviewKey, 'tod-difficulty-v1', 'tod-large-text', 'tod-learning-path-v1', 'tod-content-preferences-v1', 'tod-assessment-aggregate-v1', 'tod-training-rounds-v1', 'tod-fieldwork-code-v1', 'tod-fieldwork-code-v1-test', 'tod-fieldwork-code-v1-pilot', 'tod-fieldwork-code-v43', 'tod-fieldwork-code-v43-pilot', 'tod-fieldwork-code-v43-test']) {
         localStorage.removeItem(key);
       }
       sessionStorage.removeItem('tod-lesson-session-v47');
@@ -253,6 +255,14 @@
   function selectRound(category) {
     const pool = bank[category].questions;
     const recent = previous[category] || [];
+    if (state.level === 1 || state.level === 3) {
+      // Six distinct skills at each level. Rotate the omitted question on a replay.
+      const round = shuffle(pool.filter(q => q.level === state.level))
+        .sort((a,b) => Number(recent.includes(a.id)) - Number(recent.includes(b.id)))
+        .slice(0, questionsPerRound);
+      previous[category] = round.map(q => q.id);
+      return shuffle(round);
+    }
     const picked = [];
     // Match five distinct skills to a progressive 2 + 2 + 1 round.
     function fill(levels) {
@@ -265,7 +275,10 @@
       }
       return false;
     }
-    if (!fill([1, 1, 2, 2, 3])) return shuffle(pool).slice(0, questionsPerRound);
+    if (!fill([1, 1, 2, 2, 3])) {
+      recent.length = 0;
+      if (!fill([1, 1, 2, 2, 3])) return shuffle(pool).slice(0, questionsPerRound);
+    }
     previous[category] = picked.map(q => q.id);
     return picked;
   }
@@ -283,6 +296,9 @@
     document.querySelector('#question-title').textContent = question.topic;
     renderFrame(question);
 
+    const help = document.querySelector('#round-hint');
+    help.replaceChildren();
+    difficulty?.hint(help,question.clues[0],state.level);
     const choiceList = document.querySelector('#choices');
     choiceList.replaceChildren();
     const layout = state.layouts[state.index] ||= shuffle(question.choiceIds);
@@ -303,6 +319,7 @@
     const choiceIndex = question.choiceIds.indexOf(id);
     if (choiceIndex < 0) return;
     state.answered = true;
+    document.querySelector('#round-hint').replaceChildren();
     const isCorrect = choiceIndex === question.correct;
     if (isCorrect) state.correct += 1;
     else state.missed.push({ lesson: question.lesson || lessonFor[question.skill], topic: question.topic, review: question.review });
@@ -366,6 +383,7 @@
     }
     document.querySelector('#replay-button').hidden = state.mode === 'review' && dueQuestions().length === 0;
     document.querySelector('#return-button').textContent = state.mode === 'review' ? 'Tekrar bölümüne dön' : 'Kategori Seçimine Dön';
+    difficulty?.rate(document.querySelector('#round-rating'),state.category || 'review',state.level,'tur');
     showScreen('result');
   }
 
@@ -374,6 +392,7 @@
     state.mode = 'normal';
     state.category = category;
     state.originals = null; state.layouts = [];
+    state.level = difficulty?.get() || 2;
     state.questions = selectRound(category);
     state.index = 0;
     state.correct = 0;
@@ -388,11 +407,14 @@
   function startReview() {
     const due = dueQuestions().slice(0, questionsPerRound);
     if (!due.length) { document.querySelector('#review-status').textContent = 'Şu anda tekrar için hazır soru yok.'; return; }
+    state.level = difficulty?.get() || 2;
     state.mode = 'review'; state.category = null; state.originals = due; state.layouts = [];
     const used = new Set(due.map(q => q.id));
     state.questions = due.map(original => {
       const group = Object.values(bank).find(g => g.questions.includes(original));
-      const replacement = shuffle(group.questions.filter(q => q.skill === original.skill && !used.has(q.id)))[0] || original;
+      const matches = group.questions.filter(q => q.skill === original.skill && !used.has(q.id));
+      const replacement = state.level === 2 ? shuffle(matches)[0] || original
+        : matches.find(q => q.level === state.level) || original;
       used.add(replacement.id);
       return replacement;
     });

@@ -1,3 +1,4 @@
+import { navigation } from './site-navigation.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { lessonPages, supportLinks } from '../content/lesson-pages.mjs';
 
@@ -37,6 +38,7 @@ const training = `<main id="main" class="wrap training-page" tabindex="-1">
         <p>Kurgusal örneklerle şüpheli istekleri inceleyin, karar verin ve güvenli adımı öğrenin. Konuya önce göz atmak isterseniz oyun kartındaki dersi açın.</p>
       </header>
       <section id="training-library" aria-label="Oyun seçimi">
+        <div data-difficulty="games"></div>
         <div class="training-setup"><label for="training-audience">Size yakın örnekler</label>
           <select id="training-audience"><option value="youth">Gençler</option><option value="parents">Ebeveynler</option><option value="seniors">60 yaş ve üzeri</option></select>
           <p>İstediğiniz grubu seçebilirsiniz. Seçiminiz bazı örneklerin temasını değiştirir.</p>
@@ -211,7 +213,7 @@ const privacy = article(`
   <h1>Gizlilik ve veri kullanımı</h1>
   <h2>Tarayıcınızda çalışan özellikler</h2>
   <p>Site için hesap gerekmez. Mesaj metni, ekran görüntüsü, QR görseli ve rehber sohbetine yazdıklarınız tarayıcıda işlenir. Yerel bağlantı incelemesi de tarayıcıda yapılır. Şifre, doğrulama kodu, kart bilgisi veya kimlik numarası girmeyin.</p>
-  <p>Oyun puanları, tekrar listesi, metin büyüklüğü ve öğrenme işaretleri bu tarayıcıda tutulabilir. Etkileşimli derslerdeki seçimleriniz ve ilerlemeniz bu sekmede geçici olarak saklanır. Bu seçimler saha testine gönderilmez. Açılış yanıtlarınız bu tarayıcı sekmesinde öneriler için kullanılır. “Bu cihazda hatırla” seçeneğinde konu ve içerik biçimi tercihleri saklanır. Ana sayfadaki <a href="index.html#yerel-kayitlar">Bu cihazdaki kayıtlarımı sil</a> düğmesi, oturum kodunu ve önceki sürümde cihazda saklanan toplu sonuçları kaldırır. Gönderilmiş çevrimiçi yanıtlar için <a href="hakkinda.html#iletisim">proje ekibiyle iletişime geçebilirsiniz</a>.</p>
+  <p>Oyun puanları, tekrar listesi, metin büyüklüğü, seviye tercihiniz ve öğrenme işaretleri bu tarayıcıda tutulabilir. İsteğe bağlı zorluk yanıtlarınız etkinlik ve seviye başına bu tarayıcıda saklanır. Yanıtlar puanınızı değiştirmez ve Google Forms’a gönderilmez. Etkileşimli derslerdeki seçimleriniz ve ilerlemeniz bu sekmede geçici olarak saklanır. Bu seçimler saha testine gönderilmez. Açılış yanıtlarınız bu tarayıcı sekmesinde öneriler için kullanılır. “Bu cihazda hatırla” seçeneğinde konu ve içerik biçimi tercihleri saklanır. Ana sayfadaki <a href="index.html#yerel-kayitlar">Bu cihazdaki kayıtlarımı sil</a> düğmesi, oturum kodunu ve önceki sürümde cihazda saklanan toplu sonuçları kaldırır. Gönderilmiş çevrimiçi yanıtlar için <a href="hakkinda.html#iletisim">proje ekibiyle iletişime geçebilirsiniz</a>.</p>
   <h2 id="youtube">YouTube videoları</h2>
   <p>Video listesini ve kapakları sunucumuz getirir. Kanalımızdaki bir videoyu oynattığınızda tarayıcınız YouTube’a bağlanır. YouTube, IP adresiniz ve tarayıcı bilgileriniz gibi verileri işleyebilir. Oynatıcıyı <a href="https://support.google.com/youtube/answer/171780?hl=tr">gizlilik etkin modda</a> kullanıyoruz. YouTube’a bağlanmak istemiyorsanız <a href="index.html#video-arsiv">site arşivini</a> kullanabilirsiniz.</p>
   <h2 id="olcum">Saha değerlendirmesinde veri kullanımı</h2>
@@ -234,7 +236,7 @@ const privacy = article(`
 
 const pages = [
   { name: 'egitim-oyunlari', title: 'Eğitim oyunları', description: 'Etkileşimli oyunlarla şüpheli mesajları, bağlantıları, aramaları ve haberleri inceleyin.', content: training,
-    styles: ['egitim-oyunlari.css?v=2'], scripts: ['url-inspector.js?v=4', 'egitim-oyunlari.js?v=46'] },
+    styles: ['egitim-oyunlari.css?v=2','zorluk.css?v=51'], scripts: ['url-inspector.js?v=4','zorluk.js?v=51','egitim-oyunlari.js?v=51'] },
   { name: 'mesaj-inceleme', title: 'Mesajı incele', description: 'Sahte SMS, e-posta ve sosyal medya mesajlarındaki acele, ödeme ve doğrulama kodu taleplerini tarayıcınızda inceleyin.',
     content: tool(entry, 'main', 'message-screen'), mainId: 'message-screen',
     scripts: ['message-analyzer.js?v=2', 'image-ocr.js'] },
@@ -245,10 +247,11 @@ const pages = [
   { name: 'hakkinda', title: 'Proje hakkında ve iletişim', description: 'Tıklamadan Önce Düşün eğitim platformunun amacı, kaynakları ve proje ekibine hata bildirimi.', content: about, scripts: ['saha-oturumu.js?v=46'] },
   { name: 'gizlilik', title: 'Gizlilik ve veri kullanımı', description: 'Tıklamadan Önce Düşün’de tarayıcıda yürütülen işlemler, oturum koduyla eşleştirilen ölçüm ve isteğe bağlı canlı bağlantı sorgusu.', content: privacy },
   ...lessonPages.map(({ name, title, description, content, workshop }) => ({
-    styles: ['lessons.css?v=47'],
+    styles: ['lessons.css?v=47','zorluk.css?v=51'], scripts: ['zorluk.js?v=51'],
     name, title, description, content: article(`<article class="lesson-article">
       <h1>${escape(title)}</h1>
       ${content.trim()}
+      <div data-reflect="${workshop.id}"></div>
       <a class="workshop-link" href="../index.html#ders-${workshop.id}">
         ${workshopImage(workshop.id, '../')}
         <span><small>Etkileşimli ders · 3–5 dk</small>${escape(workshop.prompt)} <span aria-hidden="true">→</span></span>
@@ -279,21 +282,12 @@ function page({ name, title, description, content, scripts = [], styles = [], ma
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Tıklamadan Önce Düşün · Türkçe dijital güvenlik eğitim platformu">
   <link rel="icon" href="${prefix}favicon.svg" type="image/svg+xml">
-  ${[...css, ...styles].map((href) => `<link rel="stylesheet" href="${prefix}${href}">`).join('\n  ')}
-  ${[...scripts, 'public-actions.js?v=2'].map((src) => `<script src="${prefix}${src}" defer></script>`).join('\n  ')}
+  ${[...css, ...styles, 'navigation.css?v=52'].map((href) => `<link rel="stylesheet" href="${prefix}${href}">`).join('\n  ')}
+  ${[...scripts, 'public-actions.js?v=2', 'navigation.js?v=52'].map((src) => `<script src="${prefix}${src}" defer></script>`).join('\n  ')}
 </head>
 <body class="public-page">
   <a class="skip-link" href="#${mainId}">İçeriğe geç</a>
-  <header class="public-header">
-    <div class="wrap">
-      <a class="brand" href="${prefix}index.html#icerikler"><span class="brand-mark brand-shield" aria-hidden="true"></span>Tıklamadan Önce Düşün</a>
-      <nav aria-label="Ana gezinme"><a href="${prefix}index.html#ogrenme-yolu">Öğren</a><a href="${prefix}index.html#kategoriler">Uygula</a><a href="${prefix}index.html#inceleme-araclari">İncele</a><a href="${prefix}index.html#olcme">Değerlendir</a></nav>
-      <nav class="header-nav" aria-label="Görünüm ayarları ve yardım">
-        <button type="button" class="text-size-button" data-public-text-size aria-pressed="false" aria-label="Büyük metni aç"><span class="text-size-icon" aria-hidden="true">Aa</span><span>Büyük metin</span></button>
-        <a class="nav-emergency" href="${name === 'acil-yardim' ? '#help-choice-title' : prefix + 'acil-yardim.html'}" aria-label="Acil yardım: Bir şey yaptım, ne olacak?"><span aria-hidden="true">!</span>Acil yardım</a>
-      </nav>
-    </div>
-  </header>
+  ${navigation(name, prefix)}
   ${content}
   <footer class="public-footer"><div class="wrap"><a href="${prefix}hakkinda.html">Hakkında</a><a href="${prefix}hakkinda.html#iletisim">İletişim ve hata bildirimi</a><a href="${prefix}gizlilik.html">Gizlilik ve veri kullanımı</a>${youtubeLink('YouTube')}${instagramLink('Instagram')}</div></footer>
 </body>
@@ -340,11 +334,14 @@ const channelPanel = `        <div class="channel-heading">
           </div>
         </section>
         <p class="channel-note">Oynattığınızda <a href="gizlilik.html#youtube">YouTube’a bağlanırsınız</a>. <a href="#video-arsiv">Site arşivine geçin ↓</a></p>
+        <div id="channel-activity"></div>
         <div class="channel-archive" id="video-arsiv" tabindex="-1"><h2>Altyazılı video arşivi</h2>
           <p>Bu videoları YouTube’a bağlanmadan izleyebilirsiniz. Oynatıcıda altı dilde altyazı, her videonun altında Türkçe metin var.</p>
         </div>`;
 
 let withTranscripts = entry
+  .replace(/<!-- navigation:start -->[\s\S]*?<!-- navigation:end -->/,
+    () => `<!-- navigation:start -->\n    ${navigation()}\n    <!-- navigation:end -->`)
   .replace(/<!-- channel:start -->[\s\S]*?<!-- channel:end -->/,
     () => `<!-- channel:start -->\n${channelPanel}\n        <!-- channel:end -->`)
   .replace(/<!-- public-footer:start -->[\s\S]*?<!-- public-footer:end -->/,

@@ -25,7 +25,7 @@
     return items;
   }
   // Prioritize unseen cases. Keep a balanced complement available for the next round.
-  function selectRound(mode, cases, audience, seen = [], random = Math.random) {
+  function selectRound(mode, cases, audience, seen = [], random = Math.random, levelChoice = 2) {
     const { limit, basic } = modes[mode];
     const pool = shuffle(cases, random).sort((a,b) =>
       Number(seen.includes(a.id)) - Number(seen.includes(b.id)) ||
@@ -39,6 +39,19 @@
         if (alt && !seen.includes(alt.id)) round[0] = alt;
       }
       return round;
+    }
+    if (levelChoice === 1 || levelChoice === 3) {
+      const preferred = levelChoice === 1 ? 'basic' : 'advanced';
+      const ranked = pool.filter(item => item.level === preferred)
+        .concat(pool.filter(item => item.level !== preferred));
+      // Some games have fewer basic cases than the round length.
+      // Keep at least one new item on replay, without changing the number of questions.
+      const picked = ranked.slice(0, limit);
+      if (picked.every(q=>seen.includes(q.id))) {
+        const fresh = ranked.find(q=>!seen.includes(q.id));
+        if (fresh) picked[limit-1] = fresh;
+      }
+      return shuffle(picked,random);
     }
     const round = [];
     for (const [level, count] of [['basic', basic], ['advanced', limit - basic]]) {
@@ -71,7 +84,7 @@
     return answer === item.correct;
   }
   function validSnapshot(mode, cases, entry) {
-    if (!entry || !Object.hasOwn(audiences, entry.audience) || !Array.isArray(entry.ids) ||
+    if (!entry || (entry.level !== undefined && ![1,2,3].includes(entry.level)) || !Object.hasOwn(audiences, entry.audience) || !Array.isArray(entry.ids) ||
         entry.ids.length !== modes[mode].limit || entry.ids.length !== new Set(entry.ids).size ||
         !Array.isArray(entry.answers) || !Array.isArray(entry.layouts) || entry.layouts.length !== entry.ids.length ||
         !Number.isInteger(entry.index) || entry.index < 0 || entry.index >= entry.ids.length ||
@@ -96,6 +109,7 @@
   }
   window.TOD_TRAINING_GAMES = { modes, selectRound, scoreAnswer, validSnapshot, options };
   const root = document.getElementById('training-games');
+  const levels = window.TOD_LEVEL;
   if (!root) return;
   const board = document.getElementById('training-board');
   const status = document.getElementById('training-status');
@@ -163,11 +177,12 @@
     const { mode, cases, audience } = current;
     const pool = stored.history[mode];
     const seen = Array.isArray(pool) ? pool : [];
-    const items = selectRound(mode, cases, audience, seen);
+    const level = levels.get();
+    const items = selectRound(mode, cases, audience, seen, Math.random, level);
     const entry = {
       audience, ids: items.map((item) => item.id), layouts: items.map((item) =>
         mode === 'order' ? shuffle(item.steps.map((part) => part.id)) : shuffle(Object.keys(options(mode, item)))),
-      answers: [], index: 0, seconds
+      answers: [], index: 0, seconds, level
     };
     stored.rounds[mode] = entry;
     stored.history[mode] = [...entry.ids];
@@ -185,6 +200,7 @@
       intro.textContent += ' Önceki tur bu sürümle uyumlu değil. Yeni tur başlatabilirsiniz.';
     }
     if (validSnapshot(mode, cases, saved)) {
+      intro.textContent += ' Yarım kalan turunuz ' + levels.label(saved.level || 2) + ' seviyesinde devam eder.';
       buttons.append(button('Tura devam et', () => { current.entry = saved; current.audience = saved.audience; renderQuestion(); }, 'start-button'));
     }
     if (mode === 'fast') {
@@ -197,11 +213,11 @@
       });
       label.append(timer);
       buttons.append(button('Yeni tur başlat', () => start(Number(timer.value))));
-      show(def.title, intro, label, buttons, button('Oyunlara dön', leave));
+      show(def.title, intro, levels.picker('games'), label, buttons, button('Oyunlara dön', leave));
       return;
     }
     buttons.append(button('Yeni tur başlat', () => start(), validSnapshot(mode, cases, saved) ? 'outline-button' : 'start-button'));
-    show(def.title, intro, buttons, button('Oyunlara dön', leave));
+    show(def.title, intro, levels.picker(mode === 'audio' ? 'decision' : 'games'), buttons, button('Oyunlara dön', leave));
   }
   async function open(mode) {
     if (!Object.hasOwn(modes, mode)) return;
@@ -265,7 +281,15 @@
       player.setAttribute('aria-label', 'Kurgusal ses kaydı');
       scenario.prepend(player);
     }
-    const counter = node('p', 'Örnek ' + (entry.index + 1) + ' / ' + entry.ids.length + ' · ' + audiences[entry.audience], 'training-count');
+    const level = entry.level || 2;
+    if (!complete) {
+      let clue = item.clue;
+      if (mode === 'profile') clue = 'Bağımsız doğrulama gerektiren ' + item.signals.filter(s=>s.risk).length + ' işaret arayın.';
+      if (mode === 'order') clue = 'İlk adımı bulun · ' + item.steps[0].text;
+      if (mode === 'link' && item.url) clue = 'Adreste asıl alan adını bulun. Soldaki tanıdık sözcükler tek başına yeterli mi?';
+      levels.hint(scenario,clue,level);
+    }
+    const counter = node('p', levels.label(level) + ' · Örnek ' + (entry.index + 1) + ' / ' + entry.ids.length + ' · ' + audiences[entry.audience], 'training-count');
     board.dataset.audience = entry.audience;
     const decision = complete ? feedback(mode, item, entry.answers.at(-1)) : controls(mode, item, entry.layouts[entry.index]);
     const queue = [];
@@ -388,7 +412,7 @@
     show('Tur tamamlandı', node('p', (total - missed.length) + ' / ' + total + ' doğru karar', 'training-score'),
       node('p', 'Bu puan yalnızca bu turdaki kararlarınızı gösterir.'),
       node('h3', missed.length ? 'Tekrar edebileceğiniz adımlar' : 'Tüm örnekleri doğru değerlendirdiniz'),
-      review, actions(button('Tekrar oyna', setup, 'start-button'), button('Başka bir oyun veya kitle seç', leave), share));
+      review, levels.feedback('game-' + mode,entry.level || 2,'oyun'), actions(button('Tekrar oyna', setup, 'start-button'), button('Başka bir oyun veya kitle seç', leave), share));
   }
   root.querySelectorAll('[data-training-game]').forEach((control) => control.addEventListener('click', () => open(control.dataset.trainingGame)));
   const initial = location.hash.slice(1);

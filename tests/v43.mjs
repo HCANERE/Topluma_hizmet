@@ -127,7 +127,8 @@ check('A/B',tests.map(q=>({choices:q.choices.slice(0,3),correct:'abc'.indexOf(q.
 const cache=vm.runInNewContext(src('service-worker.js')+'\n({CORE,CACHE})',{self:{addEventListener(){}}});
 for(const asset of cache.CORE) if(asset!=='./')assert.ok(src(asset.split('?')[0]).length,asset);
 for(const mode of Object.keys(games.modes))assert.ok(cache.CORE.includes('oyun-'+mode+'.json?v=46'));
-assert.equal(cache.CACHE,'tod-training-v50');
+assert.equal(cache.CACHE,'tod-training-v52');
+for (const asset of ['zorluk.js?v=51','zorluk.css?v=51']) assert.ok(cache.CORE.includes(asset));
 console.log('77 cases, 840 rounds, disjoint replay, quotas and offline assets passed.');
 
 // Exercise the Apps Script setup locally. No Google calls or student responses.
@@ -190,18 +191,18 @@ console.log('Offline Google adapter test: one isolated workbook, five draft form
 const handlers={},deleted=[],matched=[];
 const offline=vm.createContext({
  self:{location:{origin:'https://example.com'},addEventListener:(key,cb)=>{handlers[key]=cb;},clients:{claim(){}},skipWaiting(){}},
- URL,caches:{keys:async()=>['tod-training-v49','tod-training-v50','unrelated'],delete:async key=>deleted.push(key),
+ URL,caches:{keys:async()=>['tod-training-v50','tod-training-v51',cache.CACHE,'unrelated'],delete:async key=>deleted.push(key),
     open:async key=>({match:async r=>{matched.push(key);return 'new';}})}
 });
 vm.runInContext(src('service-worker.js'),offline);
 let done;
 handlers.activate({waitUntil:p=>{done=p;}});
 await done;
-assert.deepEqual(deleted,['tod-training-v49']);
+assert.deepEqual(deleted,['tod-training-v50','tod-training-v51']);
 const request={method:'GET',url:'https://example.com/data.js?v=47',headers:{has:()=>false}};
 handlers.fetch({request,respondWith:p=>{done=p;}});
 assert.equal(await done,'new');
-assert.deepEqual(matched,['tod-training-v50']);
+assert.deepEqual(matched,[cache.CACHE]);
 for(const path of ['saha-v43.json','saha-formlari.json?v=1','api/kanal.php','api/kanal.php?kapak=rXSOrJGp-Wk']){
   handlers.fetch({request:{...request,url:'https://example.com/'+path},respondWith:()=>assert.fail('Live configuration and channel requests must bypass the service worker cache')});
 }
