@@ -1,4 +1,4 @@
-const CACHE = 'tod-training-v47';
+const CACHE = 'tod-training-v48';
 const CORE = [
   './', 'index.html', 'style.css', 'practice.css', 'portal.css?v=16', 'portal.css?v=17', 'stitch-theme.css?v=1', 'lessons.css?v=47', 'onboarding.css?v=2', 'favicon.svg', 'manifest.webmanifest',
   'mesaj-inceleme.html', 'baglanti-inceleme.html', 'acil-yardim.html', 'hakkinda.html', 'gizlilik.html', 'egitim-oyunlari.html', 'saha-oturumu.html',
@@ -7,7 +7,7 @@ const CORE = [
   'fonts/plus-jakarta-sans-latin.woff2', 'fonts/plus-jakarta-sans-latin-ext.woff2',
   'data.js?v=47', 'extra-scenarios.js?v=46', 'app.js?v=47', 'lab-scenarios.js?v=46', 'practice.js?v=46', 'url-inspector.js?v=4',
   'decision-data.js?v=46', 'decision.js?v=46', 'report-merge.js?v=3', 'message-analyzer.js?v=2', 'image-ocr.js', 'learning-path.js', 'lessons-data.js?v=47', 'lessons.js?v=47', 'guest-progress.js',
-  'chatbot-data.js', 'chatbot.js', 'media-lab.js', 'portal.js?v=21', 'onboarding-data.js', 'onboarding.js?v=2',
+  'chatbot-data.js', 'chatbot.js', 'media-lab.js', 'portal.js?v=21', 'kanal.js?v=48', 'kanal.css?v=48', 'onboarding-data.js', 'onboarding.js?v=2',
   'vendor/jsQR.js', 'vendor/public_suffix_list.dat',
   'media/poster-wide.svg', 'media/poster-portrait.svg', 'media/stitch-shield.svg', 'media/lesson-art.svg',
   'egitim-oyunlari.css?v=2', 'egitim-oyunlari.js?v=46', 'saha-oturumu.js?v=46', 'saha-ozeti.json?v=1', 'itibar-sorgu.json?v=1',
@@ -34,6 +34,7 @@ self.addEventListener('fetch', (event) => {
     }));
     return;
   }
+  if (url.pathname.endsWith('/api/kanal.php')) return;
   if (url.pathname.endsWith('/saha-formlari.json') || url.pathname.endsWith('/saha-v43.json')) return;
   if (['saha-ozeti.json', 'itibar-sorgu.json'].some((file) => url.pathname.endsWith('/' + file))) {
     event.respondWith(fetch(request).catch(() => caches.match(request)));

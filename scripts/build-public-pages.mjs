@@ -5,6 +5,8 @@ const dist = new URL('../dist/', import.meta.url);
 const site = 'https://sibertoplum.omeratici.com/';
 const project = 'https://github.com/HCANERE/Topluma_hizmet';
 const instagram = 'https://www.instagram.com/sibertoplum.1/';
+const youtube = 'https://www.youtube.com/@guvenlidijitaltoplum';
+const youtubeLink = (label) => `<a href="${youtube}" target="_blank" rel="noopener noreferrer" aria-label="${escape(label)} (yeni sekmede açılır)">${escape(label)}</a>`;
 const instagramLink = (label) => `<a href="${instagram}" target="_blank" rel="noopener noreferrer" aria-label="${escape(label)} (yeni sekmede açılır)">${escape(label)}</a>`;
 const entry = await readFile(new URL('index.html', dist), 'utf8');
 const timeZone = 'Europe/Istanbul';
@@ -108,7 +110,7 @@ const allSources = [...sources, [source.ptt, 'PTT · Sahte kargo mesajları hakk
 const sourceList = (links) => `<ul>${links.map(([href, label, language]) => `<li><a href="${escape(href)}"${language ? ` hreflang="${language}"` : ''}>${escape(label)}</a></li>`).join('')}</ul>`;
 const footer = `<footer class="site-footer">
       <div class="wrap footer-grid">
-        <div class="footer-project"><h2>Bu site kimin, ne için?</h2><p>${projectOverview}</p><p><a href="hakkinda.html">Proje hakkında</a></p><p>${instagramLink('Instagram · @sibertoplum.1')}</p></div>
+        <div class="footer-project"><h2>Bu site kimin, ne için?</h2><p>${projectOverview}</p><p><a href="hakkinda.html">Proje hakkında</a></p><p>${youtubeLink('YouTube · Güvenli Dijital Toplum')}</p><p>${instagramLink('Instagram · @sibertoplum.1')}</p></div>
         <div><h2>Proje bilgileri</h2><a href="hakkinda.html#iletisim">İletişim / Hata bildir</a><p>Son güncelleme: ${updated}</p><a href="gizlilik.html">Gizlilik ve veri kullanımı</a></div>
         <div class="footer-sources"><h2>Bilgi kaynakları</h2>${sourceList(sources)}<a href="hakkinda.html#kaynaklar">Tüm kaynakları görün</a></div>
       </div>
@@ -181,7 +183,7 @@ const about = article(`
   <h1>Proje hakkında</h1>
   <p>${projectOverview}</p>
   <p>Kurgusal senaryolarda güvenli kararları deneyebilir, kısa dersler ve videolarla konuyu pekiştirebilirsiniz. İçerikler ücretsizdir ve hesap gerektirmez.</p>
-  <p>Yeni videolarımızı Instagram’da ${instagramLink('@sibertoplum.1')} hesabından takip edebilirsiniz.</p>
+  <p>Yeni videolarımızı ${youtubeLink('YouTube kanalımızdan')} ve ${instagramLink('Instagram hesabımızdan')} takip edebilirsiniz.</p>
   <p>Son içerik güncellemesi ${updated}.</p>
   <h2 id="saha-etkisi">Saha etki raporu</h2>
   <p>Oyun puanlarınız ve tekrar planınız bu tarayıcıda kalır. Ön test, son test ve geri bildirim yanıtlarınız, formu gönderdiğinizde oturum koduyla birlikte proje ekibinin sınırlı erişimli Google Sheets tablosuna kaydedilir.</p>
@@ -207,6 +209,8 @@ const privacy = article(`
   <h2>Tarayıcınızda çalışan özellikler</h2>
   <p>Site için hesap gerekmez. Mesaj metni, ekran görüntüsü, QR görseli ve rehber sohbetine yazdıklarınız tarayıcıda işlenir. Yerel bağlantı incelemesi de tarayıcıda yapılır. Şifre, doğrulama kodu, kart bilgisi veya kimlik numarası girmeyin.</p>
   <p>Oyun puanları, tekrar listesi, metin büyüklüğü ve öğrenme işaretleri bu tarayıcıda tutulabilir. Etkileşimli derslerdeki seçimleriniz ve ilerlemeniz bu sekmede geçici olarak saklanır. Bu seçimler saha testine gönderilmez. Açılış yanıtlarınız bu tarayıcı sekmesinde öneriler için kullanılır. “Bu cihazda hatırla” seçeneğinde konu ve içerik biçimi tercihleri saklanır. Ana sayfadaki <a href="index.html#yerel-kayitlar">Bu cihazdaki kayıtlarımı sil</a> düğmesi, oturum kodunu ve önceki sürümde cihazda saklanan toplu sonuçları kaldırır. Gönderilmiş çevrimiçi yanıtlar için <a href="hakkinda.html#iletisim">proje ekibiyle iletişime geçebilirsiniz</a>.</p>
+  <h2 id="youtube">YouTube videoları</h2>
+  <p>Video listesini ve kapakları sunucumuz getirir. Kanalımızdaki bir videoyu oynattığınızda tarayıcınız YouTube’a bağlanır. YouTube, IP adresiniz ve tarayıcı bilgileriniz gibi verileri işleyebilir. Oynatıcıyı <a href="https://support.google.com/youtube/answer/171780?hl=tr">gizlilik etkin modda</a> kullanıyoruz. YouTube’a bağlanmak istemiyorsanız <a href="index.html#video-arsiv">site arşivini</a> kullanabilirsiniz.</p>
   <h2 id="olcum">Saha değerlendirmesinde veri kullanımı</h2>
   <p>Oyun puanlarınız ve tekrar planınız bu tarayıcıda kalır. Ön test, son test ve geri bildirim yanıtlarınız, formu gönderdiğinizde oturum koduyla birlikte proje ekibinin sınırlı erişimli Google Sheets tablosuna kaydedilir.</p>
   <p><a href="index.html#olcme">Çevrimiçi değerlendirmeye</a> katılım gönüllüdür. Formu açtığınızda oturum kodu ve yapılandırılmışsa ölçüm sürümü formun adresiyle Google Forms’a aktarılır. Gönderim zamanı ve ön testte isterseniz belirttiğiniz yaş grubu ve cihaz türü de değerlendirme için saklanır. Ad, e-posta ve telefon istenmez. Yanıtları eşleştirmek için oturum kodu kullanılır. Sitede yalnızca gerçek saha oturumlarının toplu sonuçları yayımlanır.</p>
@@ -288,7 +292,7 @@ function page({ name, title, description, content, scripts = [], styles = [], ma
     </div>
   </header>
   ${content}
-  <footer class="public-footer"><div class="wrap"><a href="${prefix}hakkinda.html">Hakkında</a><a href="${prefix}hakkinda.html#iletisim">İletişim ve hata bildirimi</a><a href="${prefix}gizlilik.html">Gizlilik ve veri kullanımı</a></div></footer>
+  <footer class="public-footer"><div class="wrap"><a href="${prefix}hakkinda.html">Hakkında</a><a href="${prefix}hakkinda.html#iletisim">İletişim ve hata bildirimi</a><a href="${prefix}gizlilik.html">Gizlilik ve veri kullanımı</a>${youtubeLink('YouTube')}${instagramLink('Instagram')}</div></footer>
 </body>
 </html>
 `;
@@ -313,9 +317,33 @@ await writeFile(new URL('saha-oturumu.html', dist), `<!doctype html>
 </html>
 `);
 
+const channelPanel = `        <div class="channel-heading">
+          <div><p class="eyebrow">GÜVENLİ DİJİTAL TOPLUM</p><h1 id="videos-title" tabindex="-1">Eğitim videoları</h1></div>
+          <div class="channel-social">${youtubeLink('YouTube')} ${instagramLink('Instagram')}</div>
+        </div>
+        <section class="channel" aria-label="YouTube kanalındaki videolar">
+          <div class="channel-view">
+            <div class="channel-stage" id="channel-stage"></div>
+            <div class="channel-info">
+              <h2 id="channel-title" aria-live="polite">Güvenli Dijital Toplum</h2>
+              <div><a id="channel-watch" href="${youtube}" target="_blank" rel="noopener noreferrer">YouTube’da aç ↗</a>
+              <a id="channel-local" hidden>Altyazılı site kopyası ↓</a></div>
+            </div>
+          </div>
+          <div class="channel-side">
+            <div class="channel-label"><h2 id="channel-list-title">Kanaldan videolar</h2><span id="channel-count"></span></div>
+            <ol id="channel-list" aria-labelledby="channel-list-title"></ol>
+            <a class="channel-more" href="${youtube}" target="_blank" rel="noopener noreferrer">Tüm kanalı gör ↗</a>
+          </div>
+        </section>
+        <p class="channel-note">Oynattığınızda <a href="gizlilik.html#youtube">YouTube’a bağlanırsınız</a>. <a href="#video-arsiv">Site arşivine geçin ↓</a></p>
+        <div class="channel-archive" id="video-arsiv" tabindex="-1"><h2>Altyazılı video arşivi</h2>
+          <p>Bu videoları YouTube’a bağlanmadan izleyebilirsiniz. Oynatıcıda altı dilde altyazı, her videonun altında Türkçe metin var.</p>
+        </div>`;
+
 let withTranscripts = entry
-  .replace(/<!-- video-instagram:start -->[\s\S]*?<!-- video-instagram:end -->/,
-    () => `<!-- video-instagram:start --><p>${instagramLink('Kısa videoları Instagram’da izleyin ↗')}</p><!-- video-instagram:end -->`)
+  .replace(/<!-- channel:start -->[\s\S]*?<!-- channel:end -->/,
+    () => `<!-- channel:start -->\n${channelPanel}\n        <!-- channel:end -->`)
   .replace(/<!-- public-footer:start -->[\s\S]*?<!-- public-footer:end -->/,
     () => `<!-- public-footer:start -->\n    ${footer}\n    <!-- public-footer:end -->`)
   .replace(/<!-- home-lessons:start -->[\s\S]*?<!-- home-lessons:end -->/,

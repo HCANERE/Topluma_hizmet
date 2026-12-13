@@ -55,6 +55,15 @@ Kullanıcı önce adresi cihazında inceler. Canlı sorgu için ayrıca onay ver
 
 VirusTotal raporları, kullanıcı onayıyla ayrı bir [Cloudflare Worker](deployment/virustotal/README.md) üzerinden sorgulanır. API anahtarı Worker ortamında gizli değişken olarak saklanır.
 
+### YouTube videoları
+
+[Eğitim videoları](https://sibertoplum.omeratici.com/index.html#egitim-videolari) sayfasında kanalın herkese açık son 15 yayını listelenir. Videoyu YouTube’da herkese açık yayımlayın ve yerleştirmeye izin verin. Sitede yeni bir MP4, API anahtarı veya elle güncelleme gerekmez. YouTube akışı güncellendikten sonra ilk ziyaretçi, 15 dakikalık sunucu önbelleği dolduğunda yeni listeyi alır. Sayfa açık kalmışsa yenileyin.
+
+- `dist/api/kanal.php` yalnızca tanımlı kanaldan liste ve kapak alır. PHP, cURL, SimpleXML ve yazılabilir geçici dosya dizini kullanır. Ağ hatasında son başarılı listeyi bir güne kadar korur.
+- `dist/kanal.js` oynatma düğmesine basılınca gizlilik etkin YouTube oynatıcısını açar. Yerleştirme engellenirse “YouTube’da aç” bağlantısı kullanılabilir.
+- Statik önizleme ve kanal erişim hataları için `kanal.js` içinde bir yedek seçki bulunur. `npm start` bu seçkiyi gösterir. Gerçek akışı yerelde sınamak için `php -S 127.0.0.1:8863 -t dist` çalıştırın.
+- Altı dilde altyazı ve metin dökümleri olan yerel arşiv ayrı kalır. Yeni YouTube yayınları bu arşive otomatik kopyalanmaz.
+
 ### Saha ölçümünü yerelde deneme
 
 GitHub kopyasındaki örnek Apps Script dosyaları, başlangıç oyunlarındaki soruları kullanır. Otomatik testler için Google hesabı gerekmez. Gerçek saha soruları, cevap anahtarları ve ekibin yanıt tablosu depoya eklenmez. Ekip bilgisayarında özel betikler mevcutsa testler ve prova bunları kullanır.

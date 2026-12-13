@@ -77,10 +77,17 @@ assert.ok(html.includes('href="https://www.turkiye.gov.tr/siberguvenlik-internet
 for (const id of ['review-screen', 'media-screen', 'reports-screen', 'guest-progress', 'message-image']) assert.ok(html.includes(`id="${id}"`), id);
 const worker = fs.readFileSync(new URL('service-worker.js', root), 'utf8');
 const assets = [...html.matchAll(/<script src="([^"]+)" defer>/g)].map((match) => match[1]);
-for (const file of ['app.js', 'portal.js', 'extra-scenarios.js', 'image-ocr.js', 'guest-progress.js', 'report-merge.js', 'media-lab.js']) {
+for (const file of ['app.js', 'portal.js', 'kanal.js', 'extra-scenarios.js', 'image-ocr.js', 'guest-progress.js', 'report-merge.js', 'media-lab.js']) {
   const asset = assets.find((path) => path.split('?')[0] === file);
   assert.ok(asset && worker.includes(`'${asset}'`), file);
 }
 assert.equal([...html.matchAll(/class="video-transcript"/g)].length, [...html.matchAll(/<video\b/g)].length);
 for (const slug of pages) assert.ok(worker.includes(`'${slug}.html'`), slug);
+assert.ok(worker.includes("'kanal.css?v=48'"));
+assert.ok(!html.includes('<iframe src="https://www.youtube'));
+for (const file of ['index.html', 'hakkinda.html', 'gizlilik.html', 'ogrenme/sahte-mesaj.html']) {
+  const page = fs.readFileSync(new URL(file,root),'utf8');
+  assert.match(page, /href="https:\/\/www\.youtube\.com\/@guvenlidijitaltoplum"/);
+  assert.match(page, /href="https:\/\/www\.instagram\.com\/sibertoplum\.1\/"/);
+}
 console.log('Expansion passed: adaptive review, OCR assets, report merging, media cases, and guest entry points.');

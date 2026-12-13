@@ -29,6 +29,11 @@ export async function serveStatic(request, response) {
 
   const path = (request.url ?? '/').split('?', 1)[0];
   const file = path === '/' ? 'index.html' : path.slice(1);
+  // Statik önizlemede PHP yok. Oynatıcı hazır kanal listesini kullanır.
+  if (file === 'api/kanal.php') {
+    response.writeHead(200, { 'Content-Type': 'application/json' }).end('[]');
+    return;
+  }
   const parts = file.split('/');
   const safeDirectory = parts.length === 1 ||
     (['media', 'fonts'].includes(parts[0]) && parts.length === 2) ||
