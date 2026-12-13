@@ -22,30 +22,31 @@
   <link rel="stylesheet" href="practice.css">
   <link rel="stylesheet" href="portal.css?v=17">
   <link rel="stylesheet" href="stitch-theme.css?v=1">
-  <link rel="stylesheet" href="lessons.css?v=47">
-  <link rel="stylesheet" href="onboarding.css?v=2">
+  <link rel="stylesheet" href="lessons.css?v=55">
+  <link rel="stylesheet" href="onboarding.css?v=53">
   <link rel="stylesheet" href="public-pages.css?v=5">
-  <link rel="stylesheet" href="site-theme.css?v=8">
+  <link rel="stylesheet" href="site-theme.css?v=53">
   <link rel="stylesheet" href="zorluk.css?v=51">
   <script src="zorluk.js?v=51" defer></script>
   <script src="data.js?v=47" defer></script>
   <script src="extra-scenarios.js?v=46" defer></script>
   <script src="lessons-data.js?v=50" defer></script>
-  <script src="lessons.js?v=51" defer></script>
-  <script src="onboarding-data.js" defer></script>
-  <script src="onboarding.js?v=2" defer></script>
-  <script src="app.js?v=51" defer></script>
+  <script src="lessons.js?v=55" defer></script>
+  <script src="onboarding-data.js?v=53" defer></script>
+  <script src="onboarding.js?v=53" defer></script>
+  <script src="app.js?v=54" defer></script>
   <script src="lab-scenarios.js?v=46" defer></script>
   <script src="practice.js?v=51" defer></script>
   <script src="url-inspector.js?v=4" defer></script>
   <script src="decision-data.js?v=46" defer></script>
-  <script src="decision.js?v=51" defer></script>
-  <script src="saha-oturumu.js?v=51" defer></script>
+  <script src="decision.js?v=54" defer></script>
+  <script src="saha-oturumu.js?v=54" defer></script>
   <script src="report-merge.js?v=3" defer></script>
   <script src="message-analyzer.js?v=2" defer></script>
   <script src="image-ocr.js" defer></script>
-  <script src="learning-path.js" defer></script>
-  <script src="guest-progress.js" defer></script>
+  <link rel="stylesheet" href="learning-path.css?v=54">
+  <script src="learning-path.js?v=54" defer></script>
+  <script src="guest-progress.js?v=54" defer></script>
   <script src="chatbot-data.js" defer></script>
   <script src="chatbot.js" defer></script>
   <script src="media-lab.js?v=51" defer></script>
@@ -58,7 +59,7 @@
   <script src="ses-atolyesi.js?v=51" defer></script>
   <link rel="stylesheet" href="kanal.css?v=48">
   <link rel="stylesheet" href="navigation.css?v=52">
-  <script src="portal.js?v=52" defer></script>
+  <script src="portal.js?v=53" defer></script>
   <script src="navigation.js?v=52" defer></script>
   <script src="kanal.js?v=51" defer></script>
   <script src="public-actions.js?v=2" defer></script>
@@ -179,6 +180,10 @@
     <!-- navigation:end -->
     <main id="onboarding-screen" class="onboarding-screen" aria-labelledby="onboarding-question" tabindex="-1" hidden>
       <form id="onboarding-form" class="onboarding-form">
+        <div class="onboarding-top">
+          <strong>Size özel eğitim önerisi</strong>
+          <a href="#icerikler">Ana sayfaya dön</a>
+        </div>
         <div class="onboarding-progress-row">
           <button id="onboarding-back" class="onboarding-back" type="button" hidden><span aria-hidden="true">←</span> Geri</button>
           <progress id="onboarding-bar" class="onboarding-bar" max="4" value="1" aria-hidden="true"></progress>
@@ -188,27 +193,24 @@
           <h1 id="onboarding-question" tabindex="-1"></h1>
           <p id="onboarding-hint"></p>
         </header>
-        <fieldset aria-labelledby="onboarding-question" aria-describedby="onboarding-hint">
+        <fieldset aria-labelledby="onboarding-question" aria-describedby="onboarding-hint onboarding-privacy">
           <div id="onboarding-choices" class="onboarding-choices"></div>
         </fieldset>
         <div class="onboarding-actions">
           <button id="onboarding-skip" type="button" class="onboarding-skip">Bu soruyu geç</button>
-          <button id="onboarding-next" type="submit" class="onboarding-next">Devam et</button>
+          <button id="onboarding-next" type="submit" class="onboarding-next" disabled>Devam et</button>
         </div>
+        <p id="onboarding-privacy">Tüm sorular isteğe bağlıdır. Bu yanıtlar proje ekibine gönderilmez.</p>
       </form>
-      <nav class="onboarding-links" aria-label="Doğrudan erişim">
-        <a href="#icerikler">Tüm içerikler</a>
-        <a href="mesaj-inceleme.html">Mesajı incele</a>
-        <a href="baglanti-inceleme.html">Bağlantı veya QR kodu incele</a>
-      </nav>
     </main>
     <main id="recommendations-screen" class="intro-flow wrap" aria-labelledby="recommendation-title" tabindex="-1" hidden>
       <div class="intro-flow-copy">
-        <h1 id="recommendation-title" tabindex="-1">Sizin için öneriler</h1>
+        <h1 id="recommendation-title" tabindex="-1">Size uygun bir başlangıç</h1>
         <p id="recommendation-reason"></p>
+        <p id="recommended-topics"></p>
         <nav class="intro-flow-links" aria-label="İçerik tercihleri">
-          <a href="#icerikler">Tüm içerikler</a>
           <a id="edit-preferences" href="#baslangic">Tercihleri düzenle</a>
+          <a href="#icerikler">Ana sayfaya dön</a>
         </nav>
       </div>
       <div>
@@ -229,24 +231,44 @@
             <div class="home-intro-copy">
               <p class="home-kicker">Ücretsiz dijital güvenlik eğitimi</p>
               <h1 id="home-title" tabindex="-1">Tıklamadan<br> Önce <span>Düşün</span></h1>
-              <p class="home-lead">Sahte mesajı, tehlikeli bağlantıyı ve telefon dolandırıcılığını tanımayı kısa uygulamalarla öğrenin. Ad, e-posta veya telefon istenmez.</p>
+              <p class="home-lead">Bir mesaj, bağlantı ya da arama şüpheli mi? Günlük hayattan örneklerle uyarı işaretlerini tanıyın, nasıl davranacağınızı deneyin.</p>
               <div class="public-actions">
-                <a class="start-button" href="#kategoriler">5 dakikada başla <span aria-hidden="true">→</span></a>
+                <a class="start-button" id="home-personalize" href="#baslangic"><span>Bana eğitim öner</span><span aria-hidden="true">→</span></a>
                 <a class="outline-button" href="#inceleme-araclari">Şüpheli bir şeyle karşılaştım</a>
               </div>
-              <p class="home-access-note">Ücretsiz · Üyeliksiz · Türkçe</p>
-              <p class="hero-personalization"><a href="#baslangic">Birkaç soruyla size uygun içerikleri önerelim <span aria-hidden="true">→</span></a></p>
+              <p class="home-shortcut"><span id="home-steps">4 kısa soru</span><span aria-hidden="true">·</span><a href="#kategoriler">Doğrudan 5 dakikalık tura geç <span aria-hidden="true">→</span></a></p>
+              <p class="home-access-note"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5ZM8.5 12l2.5 2.5 5-5"/></svg>Üyelik gerekmez. Ad, e-posta veya telefon istenmez.</p>
             </div>
             <figure class="hero-demo" aria-labelledby="hero-demo-caption">
-              <div class="hero-phone">
-                <div class="hero-phone-header"><span class="hero-sms-icon" aria-hidden="true">✉</span><div><span>Mesajlar</span><strong>Örnek Kargo</strong></div></div>
-                <div class="hero-message">
-                  <p>Paketiniz bekliyor. Teslimat için bugün 24,90 TL ödemeniz gerekiyor.</p>
-                  <code>kargo.example.com/teslimat</code>
-                </div>
-                <div class="hero-message-hint"><span aria-hidden="true">!</span><p><strong>Acele ve ödeme isteği</strong>Gönderinizi kargo şirketinin kendi uygulamasından kontrol edin.</p></div>
-              </div>
               <figcaption id="hero-demo-caption">Kurgusal SMS örneği</figcaption>
+              <svg class="delivery-art" viewBox="0 0 218 162" aria-hidden="true" fill="none">
+                <path d="M3 93c24-37 62-8 44-33S34 17 78 29" stroke="#91d5c4" stroke-width="2.5" stroke-dasharray="5 7" stroke-linecap="round"/>
+                <path d="M116 8 194 39 117 74 39 43Z" fill="#ffdb92"/>
+                <path d="M39 43 117 74v81l-78-34Z" fill="#efac44"/>
+                <path d="M194 39 117 74v81l77-38Z" fill="#c77b27"/>
+                <path d="m68 30 20-9 78 31-21 10Z" fill="#fff2c9"/>
+                <path d="m145 62 21-10v29l-6-1-4 5-5-1-6 7Z" fill="#f7d58c"/>
+                <path d="m52 70 33 13v24L52 93Z" fill="#fff8e9"/>
+                <path d="m58 78 20 8m-20-2 12 5" stroke="#714711" stroke-width="3"/>
+                <circle cx="173" cy="113" r="31" fill="#10624e" stroke="#fbfaf5" stroke-width="5"/>
+                <path d="M173 95q9 6 16 6c0 17-6 24-16 30-10-6-16-13-16-30q7 0 16-6" fill="#c2f5df"/>
+                <path d="m165 112 6 6 10-12" stroke="#10624e" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/>
+                <path d="M28 25V9m-8 8h16m167 58h12m-6-6v12" stroke="#ffd184" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+              <div class="demo-sender">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2ZM7 9h10M7 13h6"/></svg>
+                Örnek Kargo
+              </div>
+              <blockquote class="hero-message">
+                Paketiniz bekliyor. Teslimat için <mark>bugün</mark> <mark>24,90 TL</mark> ödemeniz gerekiyor.
+                <code>kargo.example.com/teslimat</code>
+              </blockquote>
+              <fieldset class="demo-decision" hidden>
+                <legend>Paketi nasıl kontrol edersiniz?</legend>
+                <button type="button" data-demo="link" aria-pressed="false">SMS’teki bağlantıdan</button>
+                <button type="button" data-demo="app" aria-pressed="false">Kargo uygulamasından</button>
+              </fieldset>
+              <p id="demo-result" role="status" aria-live="polite" aria-atomic="true">Gönderinizi kargo şirketinin kendi uygulamasından kontrol edin.</p>
             </figure>
           </div>
         </section>
@@ -265,8 +287,9 @@
             <p>Önce durun. Bağlantıya basmayın, kod vermeyin, para göndermeyin. Sonra size uyan seçeneği açın.</p>
           </div>
           <ul class="home-tool-grid">
-            <li><h3><a href="mesaj-inceleme.html">Mesajı incele <span aria-hidden="true">↗</span></a></h3><p>SMS, e-posta veya ekran görüntüsündeki uyarı işaretlerini görün.</p></li>
-            <li><h3><a href="baglanti-inceleme.html">Bağlantı veya QR kodu incele <span aria-hidden="true">↗</span></a></h3><p>Adresi açmadan neye benzediğine bakın.</p></li>
+            <li><h3><a href="mesaj-inceleme.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>Mesajı incele <span aria-hidden="true">→</span></a></h3><p>SMS, e-posta veya ekran görüntüsündeki uyarı işaretlerini görün.</p></li>
+            <li><h3><a href="baglanti-inceleme.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 15 6-6m-5 0 4-4c6-6 12 2 6 7l-3 3M7 9l-3 3c-6 5 0 13 6 7l4-4"/></svg>Bağlantı veya QR kodu incele <span aria-hidden="true">→</span></a></h3><p>Adresi açmadan site adını ve dikkat gerektiren bölümleri inceleyin.</p></li>
+            <li><h3><a href="#rehber-asistani"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4V5a2 2 0 0 1 2-2ZM9.5 8a2.5 2.5 0 1 1 4 2L12 11.5m0 3h.01"/></svg>Rehbere sor <span aria-hidden="true">→</span></a></h3><p>Kişisel bilgi yazmadan sorun. Rehber, konunuza uygun hazır yanıt ve içerik önerir.</p></li>
           </ul>
           <aside class="home-tool-note" aria-label="İnceleme araçları hakkında">
             <p>Bu araçlar işaretleri fark etmenize yardımcı olur, kesin karar vermez. Emin olamazsanız kurumu, mesajdaki değil kendi bulduğunuz resmî numaradan arayın.</p>
@@ -596,60 +619,204 @@
       <div class="wrap module-wrap">
         <div id="lesson-work" hidden></div>
         <div id="lesson-catalog">
-        <header class="academy-head">
-          <div class="academy-intro">
-            <p class="academy-label">Eğitim merkezi</p>
-            <h1 id="lessons-title" tabindex="-1">Kısa dersler</h1>
-            <p>Bir örneği inceleyin, ipuçlarını keşfedin ve öğrendiklerinizi farklı bir durumda deneyin.</p>
-          </div>
-          <aside class="academy-course" aria-label="Ortak eğitim">
-            <svg aria-hidden="true" viewBox="0 0 260 200"><use href="media/lesson-art.svg#library"></use></svg>
-            <div>
-              <p class="course-label" id="course-status">4 DERS</p>
-              <h2>Ortak eğitim</h2>
-              <p>Mesaj, bağlantı, hesap ve para güvenliği · Ortak derslerin seviyesi sabittir.</p>
-              <a href="#ders-ortak-oltalama" id="course-start">Ortak eğitime başla →</a>
+          <header class="academy-head">
+            <div class="academy-intro">
+              <h1 id="lessons-title" tabindex="-1">Kısa dersler</h1>
+              <p>İpuçlarını bulun, karar verin ve öğrendiklerinizi yeni bir örnekte deneyin.</p>
             </div>
-          </aside>
-        </header>
-        <div data-difficulty="lesson"></div>
-        <div class="workshop-links">
-          <a class="listen-teaser" href="#ses-atolyesi">
-            <span class="listen-art" aria-hidden="true"><span></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <span><small>Ses atölyesi</small><strong>Hangi ses yapay zekâ?</strong><span>Aynı cümleyi iki sesten dinleyin. Ardından bir arama geldiğinde ne yapacağınıza karar verin.</span></span>
-            <b>Dinlemeye başla <span aria-hidden="true">→</span></b>
-          </a>
-          <a class="lens-teaser" href="#hangisi-yapay-zeka">
-            <span class="lens-preview" aria-hidden="true"><img loading="lazy" src="media/bakis-02a.jpg" alt=""><img loading="lazy" src="media/bakis-02f.jpg" alt=""></span>
-            <span><small>Fotoğraf atölyesi</small><strong>Hangisi yapay zekâyla değiştirildi?</strong><span>İki kareyi karşılaştırın, farkı bulun ve paylaşımın kaynağını kontrol edin.</span></span>
-            <b>Atölyeyi aç <span aria-hidden="true">→</span></b>
-          </a>
-        </div>
-        <div class="academy-tools">
-          <div class="lesson-filters" role="group" aria-label="Ders kitlesi">
-            <button type="button" data-lesson-filter="all" aria-pressed="true">Tüm dersler</button>
-            <button type="button" data-lesson-filter="common" aria-pressed="false">Herkes için</button>
-            <button type="button" data-lesson-filter="youth" aria-pressed="false">Gençler</button>
-            <button type="button" data-lesson-filter="parents" aria-pressed="false">Ebeveynler</button>
-            <button type="button" data-lesson-filter="seniors" aria-pressed="false">60 yaş ve üzeri</button>
+            <aside class="academy-progress" aria-label="Bu sekmedeki bireysel dersler">
+              <div class="academy-ring" id="lesson-ring" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 6Q6 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+              </div>
+              <div><strong id="personal-count"></strong><span id="lesson-scope">Bu sekmedeki bireysel dersler</span></div>
+            </aside>
+          </header>
+          <div class="academy-switch" role="group" aria-label="Çalışma türü">
+            <button type="button" id="browse-lessons" aria-controls="personal-lessons" aria-pressed="true">Dersler</button>
+            <button type="button" id="browse-labs" aria-controls="lesson-labs" aria-pressed="false">Atölyeler</button>
+            <button type="button" id="browse-course" aria-controls="lesson-course" aria-pressed="false">Ortak eğitim</button>
           </div>
-          <label class="academy-search">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-            <input id="lesson-search" type="search" aria-label="Derslerde ara" placeholder="Konu ara" autocomplete="off" maxlength="80">
-          </label>
-        </div>
-        <div class="academy-meta">
-          <p id="lesson-count" role="status" aria-live="polite"></p>
-          <p>Saha çalışmasına katılıyorsanız önce <a href="#olcme">ön testi</a> gönderin.</p>
-        </div>
-        <div id="lesson-list" class="lesson-list"></div>
-        <p class="lesson-note">Tüm örnekler eğitim amacıyla hazırlanmış kurgudur. Ders ilerlemeniz bu sekmede tutulur. Derslerde yaptığınız seçimler saha testine gönderilmez.</p>
+          <section id="personal-lessons" aria-labelledby="browse-lessons">
+            <a id="lesson-resume" class="lesson-resume" hidden>
+              <span><small>Kaldığınız yer</small><strong id="resume-title"></strong></span>
+              <span>Devam et <span aria-hidden="true">→</span></span>
+            </a>
+            <div class="academy-tools">
+              <label class="academy-search">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                <input id="lesson-search" type="search" aria-label="Derslerde ara" placeholder="Konu ara" autocomplete="off" maxlength="80">
+              </label>
+              <div class="lesson-filters" role="group" aria-label="Ders kitlesi">
+                <button type="button" data-lesson-filter="all" aria-pressed="true">Tümü</button>
+                <button type="button" data-lesson-filter="common" aria-pressed="false">Herkes için</button>
+                <button type="button" data-lesson-filter="youth" aria-pressed="false">Gençler</button>
+                <button type="button" data-lesson-filter="parents" aria-pressed="false">Ebeveynler</button>
+                <button type="button" data-lesson-filter="seniors" aria-pressed="false">60 yaş ve üzeri</button>
+              </div>
+              <button id="level-switch" type="button" aria-expanded="false" aria-controls="lesson-level">Seviye</button>
+            </div>
+            <div id="lesson-level" data-difficulty="lesson" hidden></div>
+            <div class="academy-meta">
+              <p id="lesson-count" role="status" aria-live="polite"></p>
+              <button type="button" id="lesson-clear" hidden>Filtreleri temizle</button>
+            </div>
+            <div id="lesson-list" class="lesson-list"></div>
+            <p class="lesson-note">Örnekler kurgudur. Ders ilerlemeniz bu sekmede tutulur. Seçimleriniz saha testine gönderilmez.</p>
+          </section>
+          <section id="lesson-labs" class="academy-panel" aria-labelledby="browse-labs" hidden>
+            <h2>Gördüğünüze ve duyduğunuza ne kadar güvenirsiniz?</h2>
+            <p>Fotoğrafları veya sesleri karşılaştırın. Ardından bir iddiayı nasıl doğrulayacağınıza karar verin.</p>
+            <div class="workshop-links">
+              <a class="listen-teaser" href="#ses-atolyesi">
+                <span class="listen-art" aria-hidden="true"><span></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span><small>Ses atölyesi</small><strong>Hangi ses yapay zekâ?</strong><span>Aynı cümleyi iki sesten dinleyin. Ardından bir arama geldiğinde ne yapacağınıza karar verin.</span></span>
+                <b>Dinlemeye başla <span aria-hidden="true">→</span></b>
+              </a>
+              <a class="lens-teaser" href="#hangisi-yapay-zeka">
+                <span class="lens-preview" aria-hidden="true"><img loading="lazy" src="media/bakis-02a.jpg" alt=""><img loading="lazy" src="media/bakis-02f.jpg" alt=""></span>
+                <span><small>Fotoğraf atölyesi</small><strong>Hangisi yapay zekâyla değiştirildi?</strong><span>İki kareyi karşılaştırın, farkı bulun ve paylaşımın kaynağını kontrol edin.</span></span>
+                <b>Atölyeyi aç <span aria-hidden="true">→</span></b>
+              </a>
+            </div>
+          </section>
+          <section id="lesson-course" class="academy-panel" aria-labelledby="browse-course" hidden>
+            <div class="course-grid">
+              <div class="academy-course">
+                <svg aria-hidden="true" viewBox="0 0 260 200"><use href="media/lesson-art.svg#library"></use></svg>
+                <div>
+                  <p class="course-label" id="course-status">4 ders</p>
+                  <h2>Ortak eğitim</h2>
+                  <p>Önce kararınızı verin, sonra ipuçlarını inceleyin. Bu dört dersin sırası ve seviyesi herkes için aynıdır.</p>
+                  <a href="#ders-ortak-oltalama" id="course-start">Ortak eğitime başla →</a>
+                </div>
+              </div>
+              <ol id="course-outline" aria-label="Ortak eğitim sırası"></ol>
+            </div>
+            <p class="course-info">Saha çalışmasına katılıyorsanız önce <a href="#olcme">ön testi</a> gönderin. Dersleri bu sekmede tamamlayıp aynı kodla son teste geçin. Bireysel dersler ortak eğitimin yerine geçmez.</p>
+          </section>
         </div>
       </div>
     </main>
     <main id="path-screen" class="module-screen" aria-labelledby="path-title" tabindex="-1" hidden>
-      <div class="wrap module-wrap"><div class="module-heading"><p class="eyebrow">KENDİ HIZINIZDA İLERLEYİN</p><h1 id="path-title" tabindex="-1">Öğrenme yolu</h1><p>Önce bilginizi ölçün, sonra örnekleri inceleyip öğrendiklerinizi uygulayın. Adımları istediğiniz sırada açabilirsiniz. İlerleme işaretleri bu cihazda kalır.</p></div><section class="learn-feature" aria-labelledby="learn-feature-title"><div><p class="home-kicker">BİLİNÇLİ DİJİTAL YAŞAM REHBERİ</p><h2 id="learn-feature-title">Şüphe duymak güvenli bir başlangıçtır.</h2><p>Beklenmedik bir mesajı hemen yanıtlamak zorunda değilsiniz. İsteği sakin biçimde inceleyin, bilgiyi paylaşmadan önce bağımsız bir kaynaktan doğrulayın.</p><div class="learn-feature-facts"><span><strong>5 adım</strong> öğrenme yolu</span><span><strong>15 video</strong> Türkçe anlatım</span><span><strong>3 kitle</strong> kurgusal örnekler</span></div></div><img src="media/stitch-shield.svg" alt="" width="720" height="520" loading="lazy"></section><section class="learn-lesson-link"><div><p class="home-kicker">KISA DERSLER</p><h2>Konuyu öğrenin, kararınızı deneyin</h2><p>Sahte mesajları, QR kodları ve hesap güvenliğini kısa örneklerle inceleyin.</p></div><div class="study-routes"><a href="#ders-ortak-oltalama">Ortak eğitime başla</a><a href="#kisa-dersler">18 dersi incele →</a></div></section>
-        <!-- lesson-catalog:start -->
+      <div class="wrap journey">
+        <header class="journey-head">
+          <h1 id="path-title" tabindex="-1">Öğrenme yolu</h1>
+          <div class="journey-modes" role="group" aria-label="Çalışma biçimi">
+            <button type="button" data-path-mode="personal" aria-pressed="true">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg>
+              Bireysel çalışma
+            </button>
+            <button type="button" data-path-mode="field" aria-pressed="false">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-2a7 5 0 0 1 14 0v2M16 5a3 3 0 0 1 0 6m2 3q4 1 4 6"/></svg>
+              Saha oturumu
+            </button>
+          </div>
+          <p id="path-intro">Kurgusal bir kargo SMS’ini üç adımda değerlendirin.</p>
+        </header>
+
+        <div class="journey-layout">
+          <section class="journey-next" aria-labelledby="path-next">
+            <div class="journey-art" aria-hidden="true">
+              <svg viewBox="0 0 200 79"><use id="path-art" href="media/lesson-art.svg#oltalama"></use></svg>
+            </div>
+            <div class="journey-prompt">
+              <p id="path-position"></p>
+              <h2 id="path-next"></h2>
+              <p id="path-goal"></p>
+              <a id="path-action" href="#mesaj-incele"><span>Mesajı incele</span><span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+
+          <section class="journey-plan" aria-labelledby="path-plan-title">
+            <div class="journey-plan-head">
+              <h2 id="path-plan-title">Adımlarınız</h2>
+              <strong id="path-count"></strong>
+            </div>
+            <progress id="path-progress" max="3" value="0" aria-label="Bu yoldaki ilerlemeniz"></progress>
+            <p class="journey-sr" id="path-status" role="status" aria-atomic="true"></p>
+
+            <ol class="journey-list" data-path-list="personal" id="path-list" role="list">
+              <li>
+                <div class="journey-row">
+                  <h3><a href="#mesaj-incele" data-step="message">Kargo mesajını inceleyin</a></h3>
+                  <p>“Sahte kargo” örneğinde hangi ifadelerin uyarı verdiğine bakın.</p>
+                  <label><input type="checkbox" data-path-step="message"> Örneği inceledim</label>
+                </div>
+              </li>
+              <li>
+                <div class="journey-row">
+                  <h3><a href="#video-kargo-mesaji" data-step="video">Kısa videoyu izleyin</a></h3>
+                  <p>Teslimat bilgisini nereden kontrol edebilirsiniz? Videoyu izleyin veya metnini okuyun.</p>
+                  <label><input type="checkbox" data-path-step="video"> İzledim veya okudum</label>
+                </div>
+              </li>
+              <li>
+                <div class="journey-row">
+                  <h3><a href="#karar-simulatoru" data-step="decision">Kararınızı deneyin</a></h3>
+                  <p>“Teslim edilemeyen paket” olayında üç karar verin. Sonuçta gerekçeleri karşılaştırın.</p>
+                  <label><input type="checkbox" data-path-step="decision"> Provayı bitirdim</label>
+                </div>
+              </li>
+            </ol>
+
+            <ol class="journey-list" data-path-list="field" role="list" hidden>
+              <li>
+                <div class="journey-row">
+                  <h3><a href="#olcme" data-step="pre">Ön test</a></h3>
+                  <p>Katılım açıklamasını okuyun. Katılmayı seçerseniz ön testi gönderin ve oturum kodunuzu saklayın.</p>
+                  <label><input type="checkbox" data-path-step="pre"> Ön test onayını gördüm</label>
+                </div>
+              </li>
+              <li>
+                <div class="journey-row">
+                  <h3><a href="#ders-ortak-oltalama" data-step="course">Ortak eğitim</a></h3>
+                  <p>Mesaj, bağlantı, hesap ve para güvenliği derslerini sırayla tamamlayın.</p>
+                  <strong id="path-course-progress"></strong>
+                </div>
+              </li>
+              <li>
+                <div class="journey-row">
+                  <h3><a href="#olcme" data-step="post">Son test ve geri bildirim</a></h3>
+                  <p>Aynı oturum koduyla “3. Son test”i gönderin. Ardından “4. Geri bildirim” bölümünde görüşünüzü paylaşabilirsiniz.</p>
+                  <label><input type="checkbox" data-path-step="post"> Son test onayını gördüm</label>
+                </div>
+              </li>
+            </ol>
+            <p class="journey-guide" id="path-guide"></p>
+          </section>
+        </div>
+
+        <div class="journey-record">
+          <p id="path-storage" role="status"></p>
+          <button type="button" id="path-reset" aria-expanded="false" aria-controls="path-confirm">İşaretleri temizle</button>
+          <div id="path-confirm" role="group" aria-labelledby="path-warning" hidden>
+            <p id="path-warning"></p>
+            <button id="path-cancel" type="button">Vazgeç</button>
+            <button id="path-confirm-reset" type="button">İşaretleri sil</button>
+          </div>
+          <p id="path-reset-status" role="status"></p>
+        </div>
+
+        <section class="journey-more" aria-labelledby="path-more-title">
+          <h2 id="path-more-title">Daha fazla çalışma</h2>
+          <div class="journey-links">
+            <a href="#kisa-dersler">Kısa dersler</a>
+            <a href="#egitim-videolari">Eğitim videoları</a>
+            <a href="#taktik-rehberi">Dolandırıcılık yöntemleri</a>
+            <a href="mesaj-inceleme.html">Mesajı incele</a>
+          </div>
+          <details>
+            <summary>Şüpheli mesaj için kontrol listesi</summary>
+            <ul class="journey-tips">
+              <li><strong>Göndereni doğrulayın.</strong> İsim ve logo tanıdık olsa bile isteği ayrı bir kanaldan kontrol edin.</li>
+              <li><strong>Acele baskısını fark edin.</strong> “Hemen yap” uyarısı geldiğinde işlemi durdurup iddiayı gözden geçirin.</li>
+              <li><strong>Adresi kontrol edin.</strong> Kurumun sitesini mesajdaki bağlantıyı kullanmadan kendiniz açın.</li>
+              <li><strong>Kod ve şifrenizi koruyun.</strong> Giriş kodunuzu veya şifrenizi paylaşmayın. Beklenmedik ödeme isteğini ayrıca doğrulayın.</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Okuma ve alıştırma arşivi</summary>
+            <!-- lesson-catalog:start -->
       <section class="learn-modules lesson-catalog" aria-labelledby="lesson-catalog-title">
     <h2 id="lesson-catalog-title">Uygulamalı dersler</h2>
     <div class="learn-module-grid">
@@ -691,7 +858,21 @@
     </div>
   </section>
         <!-- lesson-catalog:end -->
-        <section class="learn-clues" aria-labelledby="learn-clues-title"><p class="home-kicker">KISA KONTROL LİSTESİ</p><h2 id="learn-clues-title">Şüpheli mesajda neye bakılır?</h2><p>Tek bir işaret kesin kanıt değildir. İstek ve göndereni birlikte değerlendirin.</p><div class="learn-clue-grid"><article><span>01</span><h3>Göndereni doğrulayın</h3><p>İsim veya logo tanıdık görünse bile isteğin gerçekten o kişiden veya kurumdan geldiğini ayrı bir kanaldan kontrol edin.</p></article><article><span>02</span><h3>Acele baskısını fark edin</h3><p>“Hemen yap” uyarısı düşünmeyi zorlaştırabilir. İşlemi durdurup iddiayı gözden geçirin.</p></article><article><span>03</span><h3>Bağlantının tümünü okuyun</h3><p>Görünen metin ile adres farklı olabilir. Kurumun sitesini mesajdaki bağlantıdan bağımsız açın.</p></article><article><span>04</span><h3>Kod ve şifreyi koruyun</h3><p>Giriş kodunuzu veya şifrenizi paylaşmayın. Beklenmedik ödeme isteğini ayrıca doğrulayın.</p></article></div></section><section class="learn-modules" aria-labelledby="learn-modules-title"><p class="home-kicker">ÖĞRENME MODÜLLERİ</p><h2 id="learn-modules-title">Konuyu seçerek ilerleyin</h2><div class="learn-module-grid"><a href="#egitim-videolari"><span>01 · VİDEO</span><strong>Dolandırıcılık yöntemlerini izleyin</strong><p>Kısa Türkçe videolar ve altyazılarla temel örnekleri görün.</p><em>Eğitim videoları →</em></a><a href="#taktik-rehberi"><span>02 · REHBER</span><strong>Şüpheli işaretleri tanıyın</strong><p>Acele, ödül, kod ve para isteği gibi sık kullanılan taktikleri öğrenin.</p><em>Dolandırıcılık yöntemleri →</em></a><a href="mesaj-inceleme.html"><span>03 · UYGULAMA</span><strong>Bir mesajı adım adım inceleyin</strong><p>Metindeki dikkat gerektiren isteklerin açıklamasını görün.</p><em>Mesajı incele →</em></a></div></section><div class="path-progress"><strong id="path-count">0 / 5 adım işaretlendi</strong><p id="path-next" role="status"></p></div><ol class="path-list" id="path-list"><li><div><span>1 · BAŞLANGIÇ</span><h2>Ön test</h2><p>Eğitime başlamadan kısa bir testle mevcut bilginizi değerlendirin.</p><a href="#olcme">Ön testi aç</a></div><label><input type="checkbox" data-path-step="pre"> Bu adımı tamamladım</label></li><li><div><span>2 · FARK ET</span><h2>Mesajı inceleyin</h2><p>Bir mesajdaki acele, ödeme ve kod isteme işaretlerini nedenleriyle görün.</p><a href="mesaj-inceleme.html">Mesajı incele</a></div><label><input type="checkbox" data-path-step="message"> Bu adımı tamamladım</label></li><li><div><span>3 · İZLE</span><h2>Kısa video izleyin</h2><p>Sahte kargo mesajları gibi bir konuyu Türkçe altyazılı videodan öğrenin.</p><a href="#egitim-videolari">Eğitim videolarını aç</a></div><label><input type="checkbox" data-path-step="video"> Bu adımı tamamladım</label></li><li><div><span>4 · PROVA ET</span><h2>Güvenli bir karar verin</h2><p>Kurgusal bir olayda doğrulama adımını ve ne yapacağınızı seçin.</p><a href="#karar-simulatoru">Karar provasını aç</a></div><label><input type="checkbox" data-path-step="decision"> Bu adımı tamamladım</label></li><li><div><span>5 · TEKRAR ÖLÇ</span><h2>Son test</h2><p>Eğitimin ardından son testi çözün.</p><a href="#olcme">Son testi aç</a></div><label><input type="checkbox" data-path-step="post"> Bu adımı tamamladım</label></li></ol><button id="path-reset" type="button" class="plain-button">Bu cihazdaki öğrenme işaretlerini temizle</button><p id="path-reset-status" role="status"></p><section id="guest-progress" class="assessment-card guest-progress"><h2>Oturumsuz ilerleme</h2><p>Siteyi hesap açmadan kullanabilirsiniz. Oyun puanlarınız, tekrar planınız ve işaretlediğiniz adımlar bu cihazda kalır. İsterseniz ilerlemenizi bir yedek dosyasıyla başka cihazınıza taşıyabilirsiniz. Ön/son testin toplu saha verisi bu yedeğe eklenmez.</p><div class="guest-actions"><button type="button" class="outline-button" id="guest-export">İlerlememi yedekle</button><label for="guest-file">Yedek dosyası seç</label><input id="guest-file" type="file" accept=".json,application/json"><button type="button" class="outline-button" id="guest-import">Yedeği birleştir</button></div><p id="guest-status" role="status"></p><button type="button" class="plain-button" id="guest-clear">Bu cihazdaki misafir ilerlemesini temizle</button></section></div>
+          </details>
+          <details id="guest-progress">
+            <summary>İlerlemeyi yedekle veya başka cihazdan aktar</summary>
+            <p>Yedek dosyası oyun puanlarını, tekrar planını, öğrenme işaretlerini ve büyük metin tercihini içerir. Test yanıtları, oturum kodu ve bu sekmedeki ders kayıtları yedeğe eklenmez.</p>
+            <div class="guest-actions">
+              <button type="button" class="outline-button" id="guest-export">İlerlememi yedekle</button>
+              <label for="guest-file">Yedek dosyası seç</label>
+              <input id="guest-file" type="file" accept=".json,application/json">
+              <button type="button" class="outline-button" id="guest-import">Yedeği birleştir</button>
+            </div>
+            <p id="guest-status" role="status"></p>
+            <button type="button" class="plain-button" id="guest-clear">Bu cihazdaki misafir ilerlemesini temizle</button>
+          </details>
+        </section>
+      </div>
     </main>
     <main id="decision-screen" class="module-screen" aria-labelledby="decision-title" tabindex="-1" hidden>
       <div class="wrap module-wrap">

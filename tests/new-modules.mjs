@@ -153,6 +153,19 @@ await withServer(createReputationHandler({ apiKey: 'test-key', fetchImpl: async 
 const html = fs.readFileSync(new URL('index.html', root), 'utf8');
 for (const id of ['message-screen', 'path-screen', 'message-form', 'live-consent', 'live-check']) assert.ok(html.includes(`id="${id}"`), id);
 const worker = fs.readFileSync(new URL('service-worker.js', root), 'utf8');
+const journey = html.slice(html.indexOf('<main id="path-screen"')).split('</main>')[0];
+const pathLinks = [...journey.matchAll(/<a href="([^"]+)" data-step="([^"]+)"/g)].map(([, href, step]) => [step, href]);
+assert.deepEqual(pathLinks, [
+  ['message', '#mesaj-incele'], ['video', '#video-kargo-mesaji'], ['decision', '#karar-simulatoru'],
+  ['pre', '#olcme'], ['course', '#ders-ortak-oltalama'], ['post', '#olcme']
+]);
+assert.ok(html.includes('id="video-kargo-mesaji"') && html.includes('data-message-example="kargo"'));
+assert.deepEqual([...journey.matchAll(/data-path-mode="([^"]+)"/g)].map(m => m[1]), ['personal','field']);
+assert.deepEqual([...journey.matchAll(/data-path-step="([^"]+)"/g)].map(m => m[1]).sort(),
+  ['decision', 'message', 'post', 'pre', 'video'], 'Manual marks stay compatible with guest backups and exclude automatic course progress');
+assert.ok(journey.includes('id="path-cancel"') && journey.includes('id="path-confirm-reset"'));
+const journeyCss = html.match(/href="(learning-path\.css[^"]*)"/)[1];
+assert.ok(worker.includes("'" + journeyCss + "'"));
 for (const file of ['message-analyzer.js', 'learning-path.js']) {
   const src = [...html.matchAll(/<script src="([^"]+)" defer>/g)].map((match) => match[1]).find((path) => path.split('?')[0] === file);
   assert.ok(src && worker.includes(`'${src}'`), file);

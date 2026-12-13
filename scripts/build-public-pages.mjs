@@ -18,7 +18,7 @@ const releaseDate = process.argv.includes('--release')
 if (!releaseDate) throw new Error('index.html içinde yayın tarihi belirtilmeli.');
 const dateLabel = new Intl.DateTimeFormat('tr-TR', { timeZone, dateStyle: 'long' }).format(new Date(releaseDate + 'T12:00:00Z'));
 const updated = `<time data-release-date datetime="${releaseDate}">${dateLabel}</time>`;
-const css = ['style.css', 'practice.css', 'portal.css?v=17', 'stitch-theme.css?v=1', 'public-pages.css?v=5', 'site-theme.css?v=8'];
+const css = ['style.css', 'practice.css', 'portal.css?v=17', 'stitch-theme.css?v=1', 'public-pages.css?v=5', 'site-theme.css?v=53'];
 const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const lessonByGame = new Map(lessonPages.flatMap((lesson) => lesson.games.map((game) => [game, lesson])));
 const gameCards = [
@@ -247,7 +247,7 @@ const pages = [
   { name: 'hakkinda', title: 'Proje hakkında ve iletişim', description: 'Tıklamadan Önce Düşün eğitim platformunun amacı, kaynakları ve proje ekibine hata bildirimi.', content: about, scripts: ['saha-oturumu.js?v=46'] },
   { name: 'gizlilik', title: 'Gizlilik ve veri kullanımı', description: 'Tıklamadan Önce Düşün’de tarayıcıda yürütülen işlemler, oturum koduyla eşleştirilen ölçüm ve isteğe bağlı canlı bağlantı sorgusu.', content: privacy },
   ...lessonPages.map(({ name, title, description, content, workshop }) => ({
-    styles: ['lessons.css?v=47','zorluk.css?v=51'], scripts: ['zorluk.js?v=51'],
+    styles: ['lessons.css?v=55','zorluk.css?v=51'], scripts: ['zorluk.js?v=51'],
     name, title, description, content: article(`<article class="lesson-article">
       <h1>${escape(title)}</h1>
       ${content.trim()}

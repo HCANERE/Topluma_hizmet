@@ -125,6 +125,7 @@
     if (!config || cohort(value) !== currentCohort) return;
     if (value !== code) {
       window.TOD_LESSON_NAV?.resetCore();
+      window.TOD_LEARNING_PATH?.clearFieldMarks();
       window.TOD_LEVEL?.resetFieldwork();
       for (const phase of phases) {
         const panel = get('fieldwork-' + phase);

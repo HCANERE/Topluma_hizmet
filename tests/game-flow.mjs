@@ -388,6 +388,25 @@ console.log('540 choice permutations, all three answers, explanations, routes an
 vm.runInContext(trainingSource('lessons-data'),sandbox);
 vm.runInContext(trainingSource('lessons'),sandbox);
 const nav=trainingWindow.TOD_LESSON_NAV;
+const totalLessons=trainingWindow.TOD_LESSONS.length;
+nav.catalog();
+assert.equal(ui.get('personal-count').textContent,'0 / '+totalLessons+' ders tamamlandı');
+for(const [buttonId, panelId] of [['browse-labs','lesson-labs'],['browse-course','lesson-course'],['browse-lessons','personal-lessons']]){
+  ui.get(buttonId).click();
+  assert.equal(ui.get(buttonId).attrs['aria-pressed'],'true');
+  for(const name of ['personal-lessons','lesson-labs','lesson-course']) assert.equal(ui.get(name).hidden,name!==panelId);
+}
+assert.equal(ui.get('course-outline').children.length,4);
+ui.get('level-switch').click();
+assert.equal(ui.get('level-switch').attrs['aria-expanded'], String(!ui.get('lesson-level').hidden));
+ui.get('level-switch').click();
+const [lessonA,lessonB]=trainingWindow.TOD_LESSONS;
+for (const lesson of [lessonA,lessonB,lessonA]){
+  nav.open('ders-'+lesson.id);
+  nav.catalog();
+  assert.equal(ui.get('lesson-resume').hidden,false);
+  assert.equal(ui.get('lesson-resume').href,'#ders-'+lesson.id);
+}
 const findClass=(node,cls)=>node.className.split(' ').includes(cls)?node:node.children.map(child=>findClass(child,cls)).find(Boolean);
 for (const l of trainingWindow.TOD_LESSONS) {
   const heading=nav.open('ders-'+l.id);
@@ -419,8 +438,12 @@ for (const l of trainingWindow.TOD_LESSONS) {
   assert.ok(stage.children.some(b=>b.textContent==='Açıklamadan sonraki deneme'));
   nav.catalog();
 }
+assert.equal(ui.get('lesson-resume').hidden,true);
+assert.equal(ui.get('personal-count').textContent,totalLessons+' / '+totalLessons+' ders tamamlandı');
 const sharedLessons = ['oltalama','baglanti-qr','hesap-koruma','iban-kiralama'];
+assert.equal(nav.coreProgress().started, false, 'Individual lessons do not advance fieldwork');
 for (const [index,id] of sharedLessons.entries()) {
+  assert.deepEqual([...nav.coreProgress().remaining], sharedLessons.slice(index));
   nav.open('ders-ortak-' + id);
   const stage=ui.get('lesson-work').children.at(-1);
   assert.ok(!findClass(stage,'clue-message'),'Common lessons record a first decision before clues');
@@ -429,15 +452,20 @@ for (const [index,id] of sharedLessons.entries()) {
   assert.ok(findClass(stage,'clue-message'));
   findClass(stage,'study-next').click();
   findClass(stage,'study-options').children[0].click();
+  assert.equal(nav.coreProgress().finished, index, 'A decision alone does not complete the lesson');
   findClass(stage,'study-options').children.find(b=>b.dataset.answerId==='other').click();
+  assert.equal(nav.coreProgress().finished, index + 1);
   const lesson=trainingWindow.TOD_LESSONS.find(l=>l.id===id);
   assert.ok(findClass(stage,'answer-context').children.some(c=>c.textContent===lesson.task.corrections[0]));
   const next=sharedLessons[index+1];
   assert.equal(findClass(stage,'study-next').href,next?'#ders-ortak-'+next:'#olcme');
 }
 nav.catalog();
+assert.equal(ui.get('lesson-course').hidden,false);
 assert.equal(ui.get('course-start').href,'#olcme');
 nav.resetCore();
+assert.deepEqual([...nav.coreProgress().remaining], sharedLessons);
+assert.equal(nav.coreProgress().started, false);
 assert.equal(ui.get('course-start').href,'#ders-ortak-oltalama');
 console.log('18 lessons passed, covering transfer, reasoning, assisted practice and four shared lessons.');
 

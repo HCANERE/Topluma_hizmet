@@ -15,6 +15,7 @@
   const attempts = new Map();
   const storageKey = 'tod-lesson-session-v47';
   let activeFilter = 'all';
+  let canSave = true;
 
   function el(tag, style, value) {
     const node = document.createElement(tag);
@@ -60,7 +61,7 @@
     try {
       const entries = [...attempts].map(([key,{phase,answers,clue,assisted,level}])=>[key,{phase,answers,clue,assisted,level}]);
       sessionStorage.setItem(storageKey, JSON.stringify(entries));
-    } catch (_) {}
+    } catch (_) {canSave = false;}
   }
   const savedKeys = new Set([...lessons.map(l=>l.id),...common.map(id=>'ortak-'+id)]);
   try {
@@ -74,7 +75,7 @@
         attempts.set(key, {...s, level:key.startsWith('ortak-') ? 0 : level, layouts:{}});
       }
     }
-  } catch (_) {}
+  } catch (_) {canSave = false;}
 
   function normalize(value) {
     return value.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i');
@@ -86,15 +87,82 @@
     return lessons.filter((l, i) => (activeFilter === 'all' || l.group === activeFilter) &&
       terms.every(term => topics[i].includes(term)));
   }
-  function courseHeader() {
+  function coreProgress() {
     const remaining = common.filter(id => attempts.get('ortak-' + id)?.phase !== 'result');
-    const a = byId('course-start');
-    const n = common.length - remaining.length;
     const started = common.some(id => attempts.has('ortak-' + id));
-    byId('course-status').textContent = started ? n + ' / 4 DERS TAMAMLANDI' : '4 DERS';
+    return { remaining, started, finished:common.length - remaining.length, total:common.length };
+  }
+  const sections = [
+    ['browse-lessons','personal-lessons'],
+    ['browse-labs','lesson-labs'],
+    ['browse-course','lesson-course']
+  ];
+  function switchSection(section) {
+    for (const [id, panelId] of sections) {
+      byId(id).setAttribute('aria-pressed',String(id === section));
+      byId(panelId).hidden = id !== section;
+    }
+  }
+  for (const [id] of sections) byId(id).addEventListener('click',()=>switchSection(id));
+
+  const levelSwitch = byId('level-switch');
+  function labelLevel() {
+    levelSwitch.textContent = 'Seviye · ' + (levels?.label(levels.get()) || 'Orta');
+  }
+  levelSwitch.addEventListener('click',()=>{
+    const host = byId('lesson-level');
+    host.hidden = !host.hidden;
+    levelSwitch.setAttribute('aria-expanded',String(!host.hidden));
+  });
+  if (levels) document.addEventListener('tod:level',labelLevel);
+  labelLevel();
+
+  function personalProgress() {
+    // The most recently opened unfinished lesson comes last in this map.
+    const done = lessons.filter(l => attempts.get(l.id)?.phase === 'result').length;
+    const last = [...attempts.keys()].reverse().find(key =>
+      !key.startsWith('ortak-') && attempts.get(key).phase !== 'result');
+    const resume = byId('lesson-resume');
+    byId('personal-count').textContent = done + ' / ' + lessons.length + ' ders tamamlandı';
+    byId('lesson-ring').style.background =
+      'conic-gradient(#ffbf4b ' + (done * 100 / lessons.length) + '%, #ffffff3d 0)';
+    resume.hidden = !last;
+    if (last) {
+      resume.href = '#ders-' + last;
+      byId('resume-title').textContent = lessons.find(l => l.id === last).title;
+    }
+    byId('lesson-scope').textContent = canSave
+      ? 'Bu sekmedeki bireysel dersler' : 'İlerleme sayfa yenilenince silinebilir.';
+  }
+
+  function courseHeader() {
+    const {remaining, started, finished, total} = coreProgress();
+    const a = byId('course-start');
+    byId('course-status').textContent = finished + ' / ' + total + ' ders tamamlandı';
     a.href = remaining.length ? '#ders-ortak-' + remaining[0] : '#olcme';
     a.textContent = !remaining.length ? 'Değerlendirmeye geç →' : started ? 'Eğitime devam et →' : 'Ortak eğitime başla →';
+    const outline = byId('course-outline');
+    outline.replaceChildren();
+    common.forEach((id,i)=>{
+      const item = el('li');
+      const done = !remaining.includes(id);
+      const current = id === remaining[0];
+      const title = lessons.find(l=>l.id===id).title;
+      const label = done ? 'Tamamlandı' : current ? 'Sırada' : '';
+      const row = done || current ? link('#ders-ortak-' + id,undefined,'course-row') : el('div','course-row');
+      if (current) row.setAttribute('aria-current','step');
+      row.append(el('span','course-number',done ? '✓' : String(i+1)),el('span','',title));
+      if (label) row.append(el('small','',label));
+      item.append(row);
+      outline.append(item);
+    });
   }
+  function clearFilters() {
+    search.value = '';
+    render('all');
+    search.focus();
+  }
+  byId('lesson-clear').addEventListener('click',clearFilters);
   function render(filter) {
     activeFilter = filter;
     byId('lessons-screen').setAttribute('aria-labelledby','lessons-title');
@@ -102,6 +170,8 @@
     catalog.hidden = false;
     const visible = matching();
     courseHeader();
+    personalProgress();
+    byId('lesson-clear').hidden = filter === 'all' && !(search.value || '').trim();
     filters.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.lessonFilter === filter)));
     list.replaceChildren();
     let finished = 0;
@@ -128,12 +198,12 @@
     if (!visible.length) {
       const empty = el('div','lesson-empty');
       empty.append(el('h2','','Eşleşen ders bulunamadı'),el('p','','Daha kısa bir sözcük deneyin veya grubu değiştirin.'),
-        button('Tüm dersleri göster',()=>{search.value='';render('all');search.focus();}));
+        button('Tüm dersleri göster',clearFilters));
       list.append(empty);
     }
   }
 
-  function open(hash) {
+  function open(hash, expandPicker = false) {
     const core = hash.startsWith('ders-ortak-');
     const key = hash.slice(5);
     const id = core ? key.slice(6) : key;
@@ -151,7 +221,9 @@
     const order = decideFirst ? ['first','review','read','transfer','result'] : ['read','first','review','transfer','result'];
     const labels = {read:'İncele',first:'Karar ver',review:'Çözüm',transfer:'Yeni durum',result:'Sonuç'};
     const state = saved && saved.level === level ? saved : {phase:order[0],layouts:{},answers:[],assisted:null,clue:0,level};
+    attempts.delete(key);
     attempts.set(key,state);
+    switchSection(core ? 'browse-course' : 'browse-lessons');
     catalog.hidden = true;
     panel.hidden = false;
     byId('lessons-screen').setAttribute('aria-labelledby','active-lesson-title');
@@ -164,7 +236,10 @@
     top.append(link('#kisa-dersler','← Derslere dön'),el('span','',core ? 'Ortak eğitim · Ders ' + (common.indexOf(id)+1) + ' / 4' : groups[lesson.group]));
     const content = el('div','study-stage');
     const heading = el('div','study-heading');
-    heading.append(title,image(id));
+    const intro = el('div','study-intro');
+    intro.append(title);
+    if (!decideFirst) intro.append(el('p','study-goal',guide.goal));
+    heading.append(intro,image(id));
     panel.replaceChildren(top,heading,content);
     let control;
     if (levels) {
@@ -307,6 +382,10 @@
       why.append(el('p','',task.why),el('strong','',lesson.takeaway));
       pair.append(feedback(transfer,state.answers[1]),why);
       content.append(el('h2','',passed?'Karar ve gerekçe doğru':'Güvenli adımı gözden geçirin'),pair);
+      const recap = el('details','study-help recap');
+      recap.append(el('summary','','İlk kararımı ve açıklamasını gör'),
+        el('p','',first.message),feedback(first,state.answers[0]));
+      content.append(recap);
       if (state.assisted!==null) {
         content.append(el('h3','','Açıklamadan sonraki deneme'),feedback(retry,state.assisted));
       } else if (!passed || state.answers[0]!==first.correct) {
@@ -330,28 +409,43 @@
         actions.append(link(next?'#ders-ortak-'+next:'#olcme',next?'Sıradaki ortak ders →':'Değerlendirmeye dön →','study-next'));
       } else {
         const visible = matching();
-        const next = visible[visible.indexOf(lesson)+1];
-        if (next && visible.includes(lesson)) actions.append(link('#ders-'+next.id,'Sonraki ders →','study-next'));
+        const pos = visible.indexOf(lesson);
+        const order = pos < 0 ? [] : [...visible.slice(pos+1), ...visible.slice(0,pos)];
+        const next = order.find(l => attempts.get(l.id)?.phase !== 'result');
+        if (next) actions.append(link('#ders-'+next.id,'Sonraki ders →','study-next'));
       }
       content.append(el('h3','','Pekiştirme ve kaynaklar'),resources,actions);
     }
+    let choosingLevel = expandPicker;
     function draw() {
       content.replaceChildren(progress());
       if (control) {
         const text = core ? 'Ortak eğitim · Herkes aynı sırayla ilerler.' : 'Bu dersin seviyesi · ' + levels.label(level);
         const selector = !core && !state.answers.length;
-        control.replaceChildren(selector ? levels.picker('lesson',()=>{
-          if (location.hash !== '#'+hash || panel.hidden || state.answers.length) return;
-          open(hash);
-          panel.querySelector('.lvl-btn[aria-pressed=true]')?.focus({preventScroll:true});
-        }) : el('p','lvl-fixed',text));
+        if (selector) {
+          const picker = levels.picker('lesson',()=>{
+            if (location.hash !== '#'+hash || panel.hidden || state.answers.length) return;
+            open(hash, true);
+            panel.querySelector('.lvl-btn[aria-pressed=true]')?.focus({preventScroll:true});
+          });
+          const toggle = button('Seviye · ' + levels.label(level),()=>{
+            choosingLevel = !choosingLevel;
+            picker.hidden = !choosingLevel;
+            toggle.setAttribute('aria-expanded',String(choosingLevel));
+          },'study-adjust');
+          picker.id = 'study-picker';
+          picker.hidden = !choosingLevel;
+          toggle.setAttribute('aria-controls','study-picker');
+          toggle.setAttribute('aria-expanded',String(choosingLevel));
+          control.replaceChildren(toggle,picker);
+        } else control.replaceChildren(el('p','lvl-fixed',text));
       }
       switch(state.phase) {
         case 'read': explore(); break;
         case 'first': question(first,'İlk kararınız ne olur?',i=>{state.answers[0]=i;move('review');}); break;
         case 'review': review(); break;
         case 'transfer': question(transfer,id==='baglanti-qr'?'Adresi inceleyin':'Şimdi ne yaparsınız?',i=>{state.answers[1]=i;move('reason');}); break;
-        case 'reason': question({...reason,message:transfer.message},'Kararınızın en güçlü dayanağı hangisi?',i=>{state.answers[2]=i;move('result');}); break;
+        case 'reason': question({...reason,kind:transfer.kind,from:transfer.from,message:transfer.message},'Kararınızın en güçlü dayanağı hangisi?',i=>{state.answers[2]=i;move('result');}); break;
         case 'retry': question(retry,'Başka bir durumda deneyin',i=>{state.assisted=i;move('result');}); break;
         case 'result': summary(); break;
       }
@@ -374,7 +468,7 @@
   search.addEventListener('input',()=>render(activeFilter));
   render('all');
   window.TOD_LESSON_NAV = {
-    open, catalog:()=>render(activeFilter),
+    open, coreProgress, catalog:()=>render(activeFilter),
     resetCore:()=>{common.forEach(id=>attempts.delete('ortak-'+id));save();courseHeader();}
   };
 })();

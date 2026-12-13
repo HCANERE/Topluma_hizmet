@@ -141,5 +141,14 @@
   byId('decision-retry').addEventListener('click', () => start(state.scenario));
   byId('decision-next-scenario').addEventListener('click', () => start(nextRecommendation()));
 
-  window.TOD_DECISION_ENGINE = { nextRecommendation };
+  function openFromPath(id) {
+    // Never discard another exercise in progress when following a study link.
+    if (state.scenario && !byId('decision-activity').hidden) {
+      if (state.scenario.id === id) byId('decision-scene-title').focus();
+      return;
+    }
+    const scenario = scenarios.find(item => item.id === id);
+    if (scenario) start(scenario);
+  }
+  window.TOD_DECISION_ENGINE = { nextRecommendation, openFromPath };
 })();

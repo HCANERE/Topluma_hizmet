@@ -1,13 +1,13 @@
-const CACHE = 'tod-training-v52';
+const CACHE = 'tod-training-v55';
 const CORE = [
-  './', 'index.html', 'style.css', 'practice.css', 'portal.css?v=16', 'portal.css?v=17', 'stitch-theme.css?v=1', 'lessons.css?v=47', 'onboarding.css?v=2', 'favicon.svg', 'manifest.webmanifest',
+  './', 'index.html', 'style.css', 'practice.css', 'portal.css?v=16', 'portal.css?v=17', 'stitch-theme.css?v=1', 'lessons.css?v=55', 'onboarding.css?v=53', 'favicon.svg', 'manifest.webmanifest',
   'mesaj-inceleme.html', 'baglanti-inceleme.html', 'acil-yardim.html', 'hakkinda.html', 'gizlilik.html', 'egitim-oyunlari.html', 'saha-oturumu.html',
   'ogrenme/sahte-mesaj.html', 'ogrenme/baglanti-kontrolu.html', 'ogrenme/sahte-arama.html', 'ogrenme/dogrulama.html', 'ogrenme/hata-sonrasi.html',
-  'public-pages.css?v=5', 'public-actions.js?v=2', 'site-theme.css?v=8',
+  'public-pages.css?v=5', 'public-actions.js?v=2', 'site-theme.css?v=53',
   'fonts/plus-jakarta-sans-latin.woff2', 'fonts/plus-jakarta-sans-latin-ext.woff2',
-  'zorluk.js?v=51', 'zorluk.css?v=51', 'data.js?v=47', 'extra-scenarios.js?v=46', 'app.js?v=51', 'lab-scenarios.js?v=46', 'practice.js?v=51', 'url-inspector.js?v=4',
-  'decision-data.js?v=46', 'decision.js?v=51', 'report-merge.js?v=3', 'message-analyzer.js?v=2', 'image-ocr.js', 'learning-path.js', 'lessons-data.js?v=50', 'lessons.js?v=51', 'guest-progress.js',
-  'chatbot-data.js', 'chatbot.js', 'media-lab.js?v=51', 'portal.js?v=52', 'navigation.css?v=52', 'navigation.js?v=52', 'kanal.js?v=51', 'kanal.css?v=48', 'onboarding-data.js', 'onboarding.js?v=2',
+  'zorluk.js?v=51', 'zorluk.css?v=51', 'data.js?v=47', 'extra-scenarios.js?v=46', 'app.js?v=54', 'lab-scenarios.js?v=46', 'practice.js?v=51', 'url-inspector.js?v=4',
+  'decision-data.js?v=46', 'decision.js?v=54', 'report-merge.js?v=3', 'message-analyzer.js?v=2', 'image-ocr.js', 'learning-path.js?v=54', 'learning-path.css?v=54', 'lessons-data.js?v=50', 'lessons.js?v=55', 'guest-progress.js?v=54',
+  'chatbot-data.js', 'chatbot.js', 'media-lab.js?v=51', 'portal.js?v=53', 'navigation.css?v=52', 'navigation.js?v=52', 'kanal.js?v=51', 'kanal.css?v=48', 'onboarding-data.js?v=53', 'onboarding.js?v=53',
   'fotograf-atolyesi.css?v=49', 'fotograf-verileri.js?v=49', 'fotograf-atolyesi.js?v=51',
   'media/bakis-01a.jpg', 'media/bakis-01c.jpg', 'media/bakis-02a.jpg', 'media/bakis-02f.jpg', 'media/bakis-03b.jpg', 'media/bakis-03d.jpg',
   'ses-atolyesi.css?v=50', 'ses-verileri.js?v=50', 'ses-dalgalari.js?v=50', 'ses-atolyesi.js?v=51',
@@ -15,7 +15,7 @@ const CORE = [
   'media/duy-p3.mp3', 'media/duy-s8.mp3', 'media/duy-f6.mp3', 'media/duy-r1.mp3',
   'vendor/jsQR.js', 'vendor/public_suffix_list.dat',
   'media/poster-wide.svg', 'media/poster-portrait.svg', 'media/stitch-shield.svg', 'media/lesson-art.svg',
-  'egitim-oyunlari.css?v=2', 'egitim-oyunlari.js?v=51', 'saha-oturumu.js?v=51', 'saha-ozeti.json?v=1', 'itibar-sorgu.json?v=1',
+  'egitim-oyunlari.css?v=2', 'egitim-oyunlari.js?v=51', 'saha-oturumu.js?v=54', 'saha-ozeti.json?v=1', 'itibar-sorgu.json?v=1',
   'oyun-inbox.json?v=46', 'oyun-link.json?v=46', 'oyun-audio.json?v=46', 'oyun-news.json?v=46',
   'oyun-profile.json?v=46', 'oyun-order.json?v=46', 'oyun-fast.json?v=46'
 ];

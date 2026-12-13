@@ -75,7 +75,11 @@
   });
   try {
     const notice = sessionStorage.getItem('tod-guest-notice');
-    if (notice) { status.textContent = notice; sessionStorage.removeItem('tod-guest-notice'); }
+    if (notice) {
+      section.open = true;
+      status.textContent = notice;
+      sessionStorage.removeItem('tod-guest-notice');
+    }
   } catch (_) {}
   window.TOD_GUEST_PROGRESS = { validate };
 })();

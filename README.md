@@ -6,7 +6,7 @@ Selçuk Üniversitesi Topluma Hizmet Uygulamaları dersi için geliştirilen, T�
 
 ## Bölümler
 
-- **Ana sayfa:** Platformun dört ana bölümünü tanıtan giriş. Masaüstünde üst menü, telefonda açılır menü ve alt gezinme kullanılır.
+- **Ana sayfa:** İlk ziyarette doğrudan açılır. Kurgusal kargo SMS’inde iki kararı karşılaştırabilir, eğitim önerisi alabilir veya inceleme araçlarını kullanabilirsiniz. [Sayfa çalışma listesi](docs/sayfa-gelistirme-plani.md) her ekranın geliştirme sırasını ve kontrollerini içerir.
 - **Başlangıç turu** gençler, ebeveynler ve 60 yaş üzeri için hazırlanan 54 senaryodan seçilen gruba uygun beşini sunar. Oyun puanı yalnızca o turdaki kararları gösterir.
 - **Eğitim oyunları** 77 kurgusal vakayı yedi oyuna dağıtır. Gelen kutusu, bağlantı, arama, hızlı karar, profil, adım sıralama ve haber inceleme alıştırmaları içerir.
 - **Kısa tekrar:** Yanlış cevaplanan senaryoları bu cihazda yeniden sunar; doğru tekrarları 1, 3 ve 7 gün arayla önerir. Tekrar puanı ön/son teste katılmaz.
@@ -15,9 +15,9 @@ Selçuk Üniversitesi Topluma Hizmet Uygulamaları dersi için geliştirilen, T�
 - **Bağlantı ve QR inceleme:** Girilen adresi açmadan ana alan adını, alt alan adını ve dikkat gerektiren yapısal işaretleri açıklama. QR görseli cihazda okunur. Varsayılan akışta canlı sorgu yapılmaz; isteğe bağlı yardımcı servis bilinen tehdit listesi sorgusu ekler. Hiçbir sonuç güvenlik garantisi vermez.
 - **Şüpheli mesaj ve ekran görüntüsü inceleme:** SMS veya e-postadaki acele, ödeme, kod ve bağlantı gibi işaretleri açıklayan cihaz içi kural motoru. Seçilen ekran görüntüsünden Türkçe yazı yerel OCR ile alana aktarılabilir; kullanıcı metni gözden geçirip incelemeyi kendisi başlatır. Metin ve görsel gönderilmez veya saklanmaz; sonuç dolandırıcılık hükmü değildir.
 - **Dijital Güvenlik Rehberi:** Türkçe soruları küratörlü konu bankasıyla eşleştiren, ilgili site içeriğini kaynak gösteren yerel chatbot. Konu bulunamazsa bunu söyler. Üretken yapay zekâ veya canlı virüs tarayıcısı değildir.
-- **Öğrenme yolu:** Ön test, mesaj inceleme, video, karar simülatörü ve son test için isteğe bağlı ilerleme listesi.
-- **[Kısa dersler](dist/index.html#kisa-dersler)** bölümünde herkes için 6, gençler, ebeveynler ve 60 yaş üzeri için dörder olmak üzere 18 ders bulunur. Her derste üç ipucunu inceleyip iki durumda karar verir, gerekçenizi seçer ve gerekirse yeni bir örnekle tekrar edersiniz. Dört ortak derste ilk karar ipuçlarından önce alınır. İlerleme yalnızca açık sekmede tutulur ve saha ölçümüne gönderilmez.
-- **Kişisel başlangıç:** Atlanabilir dört soru, uygun bir ders, video ve uygulama önerir. İsteğe bağlı kalıcı kayıt yalnızca konu ve içerik biçimi tercihini içerir.
+- **Öğrenme yolu** bireysel çalışmada bir kargo SMS’ini inceleme, kısa video veya metin dökümü ve karar provası sunar. Saha oturumunda ön test, dört ortak ders ve son testin ardından isteğe bağlı geri bildirime yönlendirir. Test işaretleri kişisel hatırlatmadır, form teslimini doğrulamaz. Ortak derslerin ilerlemesi açık sekmede izlenir.
+- **[Kısa dersler](dist/index.html#kisa-dersler)** bölümünde herkes için 6, gençler, ebeveynler ve 60 yaş üzeri için dörder olmak üzere 18 ders bulunur. Konu arayabilir, hedef kitleye göre süzebilir, seviyeyi seçebilir ve yarım bıraktığınız derse dönebilirsiniz. Görsel ve ses atölyeleri ile ortak eğitime ayrı sekmelerden ulaşırsınız. Her derste üç ipucunu inceleyip iki durumda karar verir, gerekçenizi seçer ve gerekirse yeni bir örnekle tekrar edersiniz. Dört ortak derste ilk karar ipuçlarından önce alınır. İlerleme yalnızca açık sekmede tutulur ve saha ölçümüne gönderilmez.
+- **Kişisel başlangıç:** “Bana eğitim öner” ile başlayan dört isteğe bağlı soru konuya, kullanım alanına, yaş grubuna ve içerik biçimine göre ders, video ve uygulama önerir. İsteğe bağlı kalıcı kayıt yalnızca konu ve içerik biçimi tercihini içerir.
 - **Eğitim videoları:** Tanıtım filmi ve 14 kısa eğitim videosu. Türkçe seslendirmeye Türkçe, İngilizce, basitleştirilmiş Çince, Hintçe, İspanyolca ve Modern Standart Arapça altyazı eşlik eder. Konu filtresi, dikey video oynatıcısı ve açılabilir Türkçe metin dökümleri vardır.
 - **Medya doğrulama laboratuvarı:** Üç kurgusal video/ses iddiasında kaynak, tarih ve bağımsız kanıtı sorgulatır. Content Credentials kavramını açıklar; dosya imzası doğrulaması veya kesin sahte içerik tespiti yapmaz.
 - **Çevrimiçi değerlendirme:** Ön test, son test ve geri bildirim için sayfa içinde Google Forms formları. Her gönderim aynı oturum koduyla ekip erişimli Google Sheets dosyasına ulaşır. Oyun puanları bu ölçüme katılmaz.
@@ -89,7 +89,7 @@ Google’a yanıt göndermeden denemek için `npm run preview:v43` komutunu çal
 | `dist/saha-oturumu.js`, `deployment/saha-formlari.example.gs`, `deployment/saha-v43.example.gs` | Çevrimiçi test oturumu, Google Forms ve Sheets özeti |
 | `dist/report-merge.js` | Eski yerel ölçüm sonuçlarını dışa aktarma ve CSV birleştirme |
 | `dist/message-analyzer.js`, `dist/image-ocr.js`, `dist/vendor/ocr/` | Cihaz içi mesaj açıklaması ve yerel Türkçe OCR |
-| `dist/learning-path.js`, `dist/guest-progress.js` | Öğrenme adımları ve oturumsuz ilerleme yedeği |
+| `dist/learning-path.js`, `dist/learning-path.css`, `dist/guest-progress.js` | Öğrenme yolları, sıradaki görev ve oturumsuz ilerleme yedeği |
 | `dist/lessons-data.js`, `dist/lessons.js`, `dist/lessons.css`, `dist/media/lesson-art.svg` | Dersler, açıklamalı örnekler, karar akışı ve konu çizimleri |
 | `content/icerik-paketi-2026-12.md` | Üç kitle için kısa video ve kaydırmalı gönderi metin taslakları |
 | `content/altyazi/` | Beş dilde altyazı metinleri. `python scripts/build-subtitles.py` WebVTT dosyalarını üretir ve oynatıcılara bağlar. |

@@ -127,7 +127,19 @@ check('A/B',tests.map(q=>({choices:q.choices.slice(0,3),correct:'abc'.indexOf(q.
 const cache=vm.runInNewContext(src('service-worker.js')+'\n({CORE,CACHE})',{self:{addEventListener(){}}});
 for(const asset of cache.CORE) if(asset!=='./')assert.ok(src(asset.split('?')[0]).length,asset);
 for(const mode of Object.keys(games.modes))assert.ok(cache.CORE.includes('oyun-'+mode+'.json?v=46'));
-assert.equal(cache.CACHE,'tod-training-v52');
+assert.equal(cache.CACHE,'tod-training-v55');
+for (const asset of ['onboarding-data.js','onboarding.js','onboarding.css','portal.js','site-theme.css']) {
+  const path = asset + '?v=53';
+  assert.ok(cache.CORE.includes(path) && src('index.html').includes('"' + path + '"'), path);
+}
+for (const name of ['lessons.js','lessons.css']) {
+  const path = name + '?v=55';
+  assert.ok(cache.CORE.includes(path) && src('index.html').includes('"' + path + '"'), path);
+}
+for (const asset of ['app.js','decision.js','saha-oturumu.js','learning-path.js','learning-path.css']) {
+  const path = asset + '?v=54';
+  assert.ok(cache.CORE.includes(path) && src('index.html').includes('"' + path + '"'), path);
+}
 for (const asset of ['zorluk.js?v=51','zorluk.css?v=51']) assert.ok(cache.CORE.includes(asset));
 console.log('77 cases, 840 rounds, disjoint replay, quotas and offline assets passed.');
 

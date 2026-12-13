@@ -7,7 +7,7 @@ import { fieldworkSource } from '../scripts/fieldwork-source.mjs';
 const root = new URL('../dist/', import.meta.url);
 const context = { window: {}, document: { getElementById: () => null }, URL };
 vm.createContext(context);
-for (const file of ['decision-data.js', 'url-inspector.js', 'lessons-data.js']) {
+for (const file of ['decision-data.js', 'url-inspector.js', 'lessons-data.js', 'onboarding-data.js']) {
   vm.runInContext(fs.readFileSync(new URL(file, root), 'utf8'), context);
 }
 
@@ -39,6 +39,29 @@ assert.equal(forms.feedback.length, 3);
 const lessons = context.window.TOD_LESSONS;
 const artwork = fs.readFileSync(new URL('media/lesson-art.svg',root),'utf8');
 const html = fs.readFileSync(new URL('index.html',root),'utf8');
+const { questions, recommend } = context.window.TOD_ONBOARDING_DATA;
+assert.deepEqual(Array.from(questions, question => question.key), ['topic', 'uses', 'age', 'format']);
+const options = key => Object.keys(questions.find(question => question.key === key).options);
+const covered = new Set();
+for (const topic of ['', ...options('topic')]) {
+  for (const age of ['', ...options('age')]) {
+    for (const uses of [[], ...options('uses').map(use => [use]), ['social', 'games']]) {
+      const { path, format, selected } = recommend({ topic, age, uses, format: 'practice' });
+      if (topic && topic !== 'general') assert.equal(path.topic, topic);
+      assert.equal(format, 'practice');
+      assert.ok(!selected.includes(undefined));
+      assert.ok(lessons.some(lesson => lesson.id === path.lesson), path.lesson);
+      assert.ok(html.includes('id="video-' + path.video + '"'), path.video);
+      assert.ok(html.includes('href="' + path.route + '"'), path.route);
+      covered.add(path.id);
+    }
+  }
+}
+assert.equal(covered.size, 11);
+assert.equal(recommend({topic:'synthetic', uses:['messages']}).path.route, '#ses-atolyesi');
+assert.equal(recommend({topic:'synthetic', uses:['social']}).path.route, '#medya-laboratuvari');
+assert.equal(recommend({}).format, 'lesson');
+assert.equal(recommend({}).path.id, 'basics');
 const worker = fs.readFileSync(new URL('service-worker.js',root),'utf8');
 assert.ok(worker.includes('media/lesson-art.svg') && artwork.includes('<symbol id="library"'));
 for (const { name, workshop } of lessonPages) {

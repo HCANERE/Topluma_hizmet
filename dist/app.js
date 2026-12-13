@@ -113,6 +113,7 @@
         localStorage.removeItem(key);
       }
       sessionStorage.removeItem('tod-lesson-session-v47');
+      sessionStorage.removeItem('tod-path-view');
       sessionStorage.removeItem('tod-content-session-v1');
       sessionStorage.removeItem('tod-guest-notice');
       sessionStorage.setItem(clearNoticeKey, '1');
@@ -138,7 +139,6 @@
     const playing = name === 'game' || name === 'result';
     siteShell.hidden = playing;
     document.body.classList.toggle('playing', playing);
-    document.body.classList.toggle('onboarding-active', name === 'onboarding');
     if (!playing) document.body.classList.remove('senior-mode');
     skipLink.setAttribute('href', {
       onboarding: '#onboarding-screen', recommendations: '#recommendations-screen', practice: '#practice-screen', message: '#message-screen', chat: '#chat-screen', review: '#review-screen', reports: '#reports-screen', listen: '#listen-screen', photos: '#photo-screen', media: '#media-screen', path: '#path-screen', lessons: '#lessons-screen', decision: '#decision-screen', gameguide: '#gameguide-screen', videos: '#videos-screen', assessment: '#assessment-screen',
@@ -153,9 +153,10 @@
     const isVideoLink = id.startsWith('video-');
     const videoTarget = isVideoLink ? document.getElementById(id) : null;
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = videoTarget ? 'manual' : 'auto';
-    if (window.TOD_ONBOARDING && ['', 'ana-sayfa', 'baslangic', 'oneriler'].includes(id)) {
-      const screen = id === 'baslangic' ? 'onboarding' : id === 'oneriler' ? 'recommendations' : window.TOD_ONBOARDING.landing();
-      if (screen === 'recommendations') window.TOD_ONBOARDING.renderRecommendations();
+    if (window.TOD_ONBOARDING && ['baslangic', 'oneriler'].includes(id)) {
+      const screen = id === 'baslangic' ? 'onboarding' : 'recommendations';
+      if (screen === 'onboarding') window.TOD_ONBOARDING.begin();
+      else window.TOD_ONBOARDING.renderRecommendations();
       showScreen(screen);
       return;
     }

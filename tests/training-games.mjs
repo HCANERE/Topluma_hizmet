@@ -109,7 +109,10 @@ try {
   const home = await (await fetch(base)).text();
   const hero = home.match(/<section class="home-hero"[\s\S]*?<\/section>/)?.[0];
   assert.ok(hero?.includes('Ad, e-posta veya telefon istenmez.'));
-  assert.match(hero, /href="#baslangic">Birkaç soruyla/);
+  assert.match(hero, /href="#baslangic"><span>Bana eğitim öner/);
+  assert.ok(hero.includes('href="#kategoriler"') && hero.includes('href="#inceleme-araclari"'));
+  assert.ok(hero.includes('data-demo="link"') && hero.includes('data-demo="app"'));
+  assert.doesNotMatch(hero, /href="[^"]*example\.com/);
   const practice = home.match(/<li class="home-stage" id="pratik">[\s\S]*?<\/ul>/)?.[0];
   assert.equal((practice?.match(/<a href=/g) || []).length, 3);
   assert.ok(practice.includes('Başlangıç turu') && practice.includes('Eğitim oyunları'));
@@ -130,7 +133,7 @@ try {
   assert.equal((assessment.match(/data-fieldwork-frame/g) || []).length, 3);
   assert.ok(!assessment.includes('id="assessment-start"'));
   assert.ok(!home.includes('<script src="assessment.js"'));
-  assert.ok(home.includes('<script src="saha-oturumu.js?v=51" defer></script>'));
+  assert.ok(home.includes('<script src="saha-oturumu.js?v=54" defer></script>'));
   assert.ok(assessment.includes('id="legacy-report-link" hidden'));
   assert.ok(assessment.includes('id="fieldwork-share" type="button" hidden'));
   assert.ok(assessment.includes('href="hakkinda.html#olcum-iletisim"'));

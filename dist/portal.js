@@ -1,5 +1,24 @@
 (function () {
   'use strict';
+  // The sample never opens an address, stores a decision or changes a test score.
+  const demo = document.querySelector('.demo-decision');
+  const result = document.getElementById('demo-result');
+  const answers = demo.querySelectorAll('[data-demo]');
+  const safeStep = result.textContent;
+  result.textContent = '';
+  demo.hidden = false;
+  answers.forEach(button => button.addEventListener('click', () => {
+    const safe = button.dataset.demo === 'app';
+    answers.forEach(answer => answer.setAttribute('aria-pressed', String(button === answer)));
+    result.dataset.choice = button.dataset.demo;
+    const label = document.createElement('strong');
+    label.textContent = safe ? 'Güvenli seçim. ' : 'Önce durun. ';
+    result.replaceChildren(label, safe
+      ? '“Bugün” ifadesi sizi aceleye getirebilir. Uygulamayı kendiniz açarak ödeme isteğini bağımsız olarak kontrol edebilirsiniz.'
+      : 'Küçük bir tutar istenmesi bağlantıyı güvenilir kılmaz. ' + safeStep);
+    result.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  }));
+
   const videos = [...document.querySelectorAll('#videos-screen video')];
   const pauseVideo = (video) => { if (video && !video.paused) video.pause(); };
 
