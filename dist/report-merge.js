@@ -31,7 +31,7 @@
       if (row.length !== 2 || values.has(row[0])) throw new Error('CSV satırları eksik veya yinelenmiş.');
       values.set(row[0], row[1]);
     }
-    if (values.get('Biçim sürümü') !== '2') throw new Error('Eski CSV ham toplamları içermiyor. Güncel siteden yeniden dışa aktar.');
+    if (values.get('Biçim sürümü') !== '2') throw new Error('Eski CSV birleştirme için gerekli ham toplamları içermiyor.');
     const numbers = [...fields, ...topics.map((topic) => `Son test yanlış: ${topic}`)].map((key) => {
       const value = values.get(key);
       if (!/^(0|[1-9]\d*)$/.test(value || '')) throw new Error(`${key} değeri geçersiz.`);
@@ -74,6 +74,41 @@
   const accepted = [];
   const byId = (id) => document.getElementById(id);
   const status = byId('merge-status');
+
+  function downloadCsv(text, filename) {
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function readLegacyReport() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('tod-assessment-aggregate-v1') || 'null');
+      return saved ? parseExport(createCsv(saved)) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  const legacyReport = byId('legacy-report');
+  const legacyLink = byId('legacy-report-link');
+  if (legacyReport && readLegacyReport()) {
+    legacyReport.hidden = false;
+    if (legacyLink) legacyLink.hidden = false;
+    byId('legacy-report-export').addEventListener('click', () => {
+      const report = readLegacyReport();
+      if (report) downloadCsv(createCsv(report), 'tiklamadan-once-dusun-toplu-sonuc.csv');
+      else {
+        legacyReport.hidden = true;
+        if (legacyLink) legacyLink.hidden = true;
+      }
+    });
+  }
   function render() {
     const list = byId('merge-file-list');
     list.replaceChildren();
@@ -125,12 +160,7 @@
   });
   byId('merge-export').addEventListener('click', () => {
     if (!accepted.length) return;
-    const text = createCsv(mergeReports(accepted.map((item) => item.report)));
-    const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
-    const link = document.createElement('a');
-    link.href = url; link.download = 'birlesik-toplu-sonuc.csv';
-    document.body.append(link); link.click(); link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    downloadCsv(createCsv(mergeReports(accepted.map((item) => item.report))), 'birlesik-toplu-sonuc.csv');
     status.textContent = 'Birleşik toplu CSV indirildi.';
   });
   render();

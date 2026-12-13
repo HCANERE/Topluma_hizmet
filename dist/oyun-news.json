@@ -1,0 +1,82 @@
+[
+  {
+    "id": "haber-alisveris",
+    "level": "basic",
+    "title": "Kentte bütün pazarlar yarın kapalı",
+    "channel": "Kurgusal haber · Kaynak belirsiz",
+    "body": "Eski tarihli bir duyuru kırpılarak paylaşılmış. Paylaşımda tarih ve kurum kaynağı görünmüyor.",
+    "correct": "unknown",
+    "clue": "Tarih ve bağlam kaybolmuş. Görsel tek başına yarın için bir kapanış olduğunu göstermiyor.",
+    "step": "İddiayı belediyenin güncel duyurularından doğrulayın."
+  },
+  {
+    "id": "haber-okul",
+    "level": "basic",
+    "title": "Okulun sergi tarihi değişti",
+    "channel": "Kurgusal haber · Kaynaklı",
+    "body": "Haber, okulun bir gün önce kendi sitesinde yayımladığı imzalı duyuruya dayanıyor. Tarih iki yerde de aynı.",
+    "correct": "supported",
+    "clue": "Güncel birincil kaynak ve haber aynı ayrıntıyı destekliyor.",
+    "step": "Plan yapmadan önce duyurunun güncellenip güncellenmediğini kontrol edin."
+  },
+  {
+    "id": "haber-saglik",
+    "level": "advanced",
+    "title": "Yeni randevu ücreti başladı",
+    "channel": "Kurgusal haber · Görsel paylaşımı",
+    "body": "Haber, kimin yazdığı belli olmayan bir ekran görüntüsüne dayanıyor. İlgili kurum aynı gün yayımladığı açıklamada böyle bir ücret olmadığını söylüyor.",
+    "correct": "contradicted",
+    "clue": "İddia ile kurumun güncel birincil açıklaması çelişiyor.",
+    "step": "İddiayı paylaşmadan önce kurumun kendi açıklamasına bakın."
+  },
+  {
+    "id": "haber-oyun",
+    "level": "advanced",
+    "title": "Çevrim içi oyun kapatılıyor",
+    "channel": "Kurgusal haber · Tarih inceleniyor",
+    "body": "Paylaşım bir oyun sayfasındaki bakım notuna dayanıyor. Not geçen yıla ait ve bakımın bir saat süreceğini yazıyor.",
+    "correct": "contradicted",
+    "clue": "Eski ve geçici bakım haberi, güncel ve kalıcı bir kapanış iddiasını desteklemiyor.",
+    "step": "Tarihi görünür tutun ve oyunun bugünkü duyurusuna bakın."
+  },
+  {
+    "id": "news-ek-1",
+    "level": "basic",
+    "title": "Yüzme havuzu açılıyor",
+    "channel": "Kurgusal haber",
+    "body": "İddia pazartesi açılış yapılacağı yönünde. Tesisin bu haftaki duyurusu açılışın salıya ertelendiğini söylüyor.",
+    "correct": "contradicted",
+    "clue": "Son duyuru tarihi değiştirdi.",
+    "step": "Güncel çalışma takvimine bakın."
+  },
+  {
+    "id": "news-ek-2",
+    "level": "basic",
+    "title": "Yeni otobüs hattı",
+    "channel": "Kurgusal haber",
+    "body": "Yeni hat yarın açılıyor denmiş. Paylaşımda yalnızca tarihsiz bir otobüs fotoğrafı var.",
+    "correct": "unknown",
+    "clue": "Fotoğraf tarih ve güzergâhı açıklamıyor.",
+    "step": "Belediyenin hat bilgisine bakın."
+  },
+  {
+    "id": "news-ek-3",
+    "level": "advanced",
+    "title": "Öğrenci servisi",
+    "channel": "Kurgusal haber",
+    "body": "İddia yalnız kuzey kampüsüne ek sefer konulduğu. Ulaşım biriminin bu haftaki çizelgesinde sadece o kampüse ek sefer var.",
+    "correct": "supported",
+    "clue": "Kapsam ve zaman örtüşüyor.",
+    "step": "Duyuruyu kampüs adıyla aktarın."
+  },
+  {
+    "id": "news-ek-4",
+    "level": "advanced",
+    "title": "Pazar yeri değişikliği",
+    "channel": "Kurgusal haber",
+    "body": "Pazarın iki hafta boyunca meydanda kurulacağı yazıyor. Belediyenin tam duyurusunda aynı meydan ve aynı iki tarih var.",
+    "correct": "supported",
+    "clue": "Yer ve tarihler doğrulanıyor.",
+    "step": "Geçici değişimi kalıcı gibi aktarmayın."
+  }
+]

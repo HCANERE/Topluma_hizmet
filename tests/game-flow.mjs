@@ -5,7 +5,7 @@ import vm from 'node:vm';
 // Exercise real event handlers without requiring a browser or dependencies.
 class Node {
   constructor(tag = 'div') {
-    this.tagName = tag; this.children = []; this.dataset = {}; this.attrs = {};
+    this.isConnected = true; this.tagName = tag; this.children = []; this.dataset = {}; this.attrs = {};
     this.handlers = {}; this.style = {}; this.hidden = false; this.disabled = false;
     this.className = ''; this.textContent = '';
     this.classList = {
@@ -68,12 +68,14 @@ function launch(stored = {}, blocked = false, initialHash = '') {
   const document = {
     body: new Node('body'), documentElement: new Node('html'),
     createElement: (tag) => new Node(tag),
+    createElementNS: (_,tag) => new Node(tag),
     getElementById: (id) => ids.get(id) ?? null,
     querySelector: (selector) => {
       const node = selector === '.progress-track' ? track : selector === '.inspector-host-label' ? inspectorHostLabel : ids.get(selector.slice(1));
       assert.ok(node, `Missing DOM target: ${selector}`); return node;
     },
     querySelectorAll: (selector) => {
+      if (selector === '[data-lesson-filter]') return [];
       if (selector === '[data-category]') return starters;
       if (selector === '[data-progress]') return progress;
       if (selector === '[data-practice-view]') return views;
@@ -85,10 +87,14 @@ function launch(stored = {}, blocked = false, initialHash = '') {
   };
   let hash = initialHash;
   const windowEvents = {};
+  const session = new Map();
   const window = {
     scrollTo() {},
+    confirm: () => true,
+    history: { replaceState: (_, __, value) => { hash = value; } },
     addEventListener: (event, handler) => { windowEvents[event] = handler; },
     location: {
+      reload() { window.reloaded = true; },
       get hash() { return hash; },
       set hash(value) {
         hash = value && !value.startsWith('#') ? '#' + value : value;
@@ -105,14 +111,18 @@ function launch(stored = {}, blocked = false, initialHash = '') {
     naturalHeight = 2;
     async decode() {}
   }
-  const context = {document, window, URL: TestURL, Image: TestImage, localStorage: {
+  const context = {document, window, URL: TestURL, Image: TestImage, sessionStorage: {
+    getItem: (key) => session.get(key) ?? null,
+    setItem: (key, value) => session.set(key, value),
+    removeItem: (key) => session.delete(key)
+  }, localStorage: {
     getItem: (key) => { if (blocked) throw Error('Disabled'); return stored[key] ?? null; },
     setItem: (key, value) => { if (blocked) throw Error('Disabled'); stored[key] = value; },
     removeItem: (key) => { if (blocked) throw Error('Disabled'); delete stored[key]; }
   }};
   vm.createContext(context);
   for (const path of scriptFiles) vm.runInContext(fs.readFileSync(new URL(`../dist/${path}`, import.meta.url), 'utf8'), context);
-  return {ids, starters, progress, bank: window.TOD_DATA, stored, document, window, views, practiceLinks};
+  return {context, ids, starters, progress, bank: window.TOD_DATA, stored, session, document, window, views, practiceLinks};
 }
 function finish(game, category, correct = true) {
   game.starters.find((node) => node.dataset.category === category).click();
@@ -126,10 +136,12 @@ function finish(game, category, correct = true) {
     seen.add(question.id);
     assert.equal(game.ids.get('progress-text').textContent, `Soru ${index + 1} / ${roundLength}`);
     const buttons = game.ids.get('choices').children;
-    buttons[correct ? question.correct : (question.correct + 1) % 3].click();
+    const selected = correct ? question.correct : (question.correct + 1) % 3;
+    buttons.find(b => b.dataset.answerId === question.choiceIds[selected]).click();
+    assert.ok(game.ids.get('feedback-explanation').textContent.includes(question.feedback[selected]));
     const score = game.ids.get('live-score').textContent;
     assert.equal(score, String(correct ? (index + 1) * 20 : 0));
-    buttons[question.correct].click(); // Guard against duplicate answers.
+    buttons.find(b => b.textContent === question.choices[question.correct]).click(); // Guard against duplicate answers.
     assert.equal(game.ids.get('live-score').textContent, score);
     assert.ok(buttons.every((node) => node.disabled));
     assert.equal(game.ids.get('feedback').hidden, false);
@@ -155,7 +167,7 @@ game.ids.get('review-start').click();
 for (let index = 0; index < 5; index += 1) {
   const current = game.window.TOD_REVIEW.dueQuestions().find((item) => item.topic === game.ids.get('question-title').textContent) || game.bank.youth.questions.find((item) => item.topic === game.ids.get('question-title').textContent);
   assert.ok(current, 'Review question is from the existing bank');
-  game.ids.get('choices').children[current.correct].click();
+  game.ids.get('choices').children.find(b => b.dataset.answerId === current.choiceIds[current.correct]).click();
   game.ids.get('next-button').click();
 }
 assert.equal(game.ids.get('result-screen').hidden, false);
@@ -165,13 +177,24 @@ assert.equal(game.ids.get('replay-button').hidden, true);
 game.ids.get('text-size').click();
 assert.equal(game.document.documentElement.className, 'large-text');
 assert.equal(launch(game.stored).ids.get('text-size').getAttribute('aria-pressed'), 'true');
+game.stored['tod-learning-path-v1'] = '["pre"]';
+game.stored['tod-assessment-aggregate-v1'] = '{"count":1}';
+game.stored['tod-content-preferences-v1'] = '{"version":1}';
+game.stored.unrelated = 'keep';
+game.session.set('tod-content-session-v1', '{}');
+game.window.confirm = () => false;
 game.ids.get('clear-local-data').click();
-assert.equal(game.stored['tod-progress-v1'], undefined);
-assert.equal(game.stored['tod-review-v1'], undefined);
-assert.equal(game.stored['tod-large-text'], undefined);
-assert.equal(game.ids.get('text-size').getAttribute('aria-pressed'), 'false');
-assert.ok(game.progress.every((node) => node.textContent.includes('5 soruluk tur')));
-assert.equal(game.ids.get('clear-local-status').textContent, 'Bu cihazdaki oyun kayıtları temizlendi.');
+assert.equal(game.stored['tod-large-text'], 'true');
+game.window.confirm = () => true;
+game.ids.get('clear-local-data').click();
+assert.deepEqual(game.stored, { unrelated: 'keep' });
+assert.equal(game.session.has('tod-content-session-v1'), false);
+assert.equal(game.session.get('tod-cleared-notice'), '1');
+assert.equal(game.window.location.hash, '#yerel-kayitlar');
+assert.equal(game.window.reloaded, true);
+const restarted = launch(game.stored, false, game.window.location.hash);
+assert.equal(restarted.ids.get('text-size').getAttribute('aria-pressed'), 'false');
+assert.ok(restarted.progress.every((node) => node.textContent.includes('5 soruluk tur')));
 finish(launch({}, true), 'seniors');
 finish(launch({'tod-progress-v1': '{invalid'}), 'parents');
 finish(launch({'tod-progress-v1': 'null'}), 'youth');
@@ -208,7 +231,7 @@ labChecks.children.at(-1).click();
 assert.notEqual(evidenceText(), initialCall);
 
 const labButtons = ids.get('lab-scenarios').children;
-assert.deepEqual(labButtons.map((button) => button.textContent), ['Deniz’den mesaj', 'Kargo bildirimi', 'Hesaba giriş uyarısı']);
+assert.deepEqual(labButtons.map((button) => button.textContent), ['Deniz’den mesaj', 'Kargo bildirimi', 'Hesaba giriş uyarısı', 'Kampüs kaydı', 'Servis ödemesi', 'Klinikten arama']);
 for (const [index, sender, check, theme] of [
   [1, 'Ada Teslimat', 'Kargo uygulamasını aç', 'baglanti'],
   [2, 'Ada Hesap', 'Uygulamada oturumları aç', 'kod']
@@ -283,3 +306,140 @@ await ids.get('inspector-qr').handlers.change();
 assert.equal(ids.get('inspector-host').textContent, 'ornek.example.com');
 assert.ok(ids.get('inspector-qr-status').textContent.includes('bağlantı açılmadı'));
 console.log('Practice flows passed: section links, tactic links, scenarios, recovery exercises, and explainable address inspection.');
+
+// Inject state only in this VM. The production code has no answer override or debugger hook.
+const permutations = [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+const training = launch();
+const sandbox = training.context;
+const { window: trainingWindow, ids: ui } = training;
+const trainingSource = name => fs.readFileSync(new URL('../dist/'+name+'.js',import.meta.url),'utf8');
+function instrument(name,expose) {
+  vm.runInContext(trainingSource(name).replace(/\}\)\(\);\s*$/, 'window.testHooks = {'+expose+'};})();'),sandbox);
+  return trainingWindow.testHooks;
+}
+const quiz = instrument('app','state, renderQuestion, selectRound');
+let runs=0;
+for(const [group, data] of Object.entries(training.bank)) {
+  let recently=[];
+  for (let i=0;i<30;i++) {
+    const round = quiz.selectRound(group);
+    assert.equal(new Set(round.map(q=>q.skill)).size,5);
+    assert.equal(round.map(q=>q.level).join(''),'11223');
+    assert.ok(round.every(q=>!recently.includes(q.id)));
+    recently=round.map(q=>q.id);
+  }
+  for (const q of data.questions) for(const sequence of permutations) {
+    const order = sequence.map(i=>q.choiceIds[i]);
+    for (const i of sequence) {
+      Object.assign(quiz.state,{mode:'normal',category:group,index:0,questions:[q],layouts:[order],correct:0,missed:[]});
+      quiz.renderQuestion();
+      const buttons=ui.get('choices').children;
+      assert.equal(buttons.map(b=>b.dataset.answerId).join(),order.join());
+      const chosen=buttons[sequence.indexOf(i)];
+      assert.equal(chosen.textContent,q.choices[i]);
+      chosen.click();
+      buttons[sequence.indexOf(q.correct)].click();
+      assert.equal(quiz.state.correct,Number(i===q.correct));
+      assert.ok(ui.get('feedback-explanation').textContent.includes(q.feedback[i]));
+      assert.ok(buttons[sequence.indexOf(q.correct)].className.includes('is-correct'));
+    }
+    runs++;
+  }
+}
+vm.runInContext(trainingSource('decision-data'),sandbox);
+const stories=instrument('decision','state,start,renderStage');
+for (const d of trainingWindow.TOD_DECISIONS) for(const order of permutations) {
+  stories.start(d);
+  for(const [step,stage] of d.stages.entries()){
+    stories.state.stage=step;
+    const options = order.map(j=>stage.options[j]);
+    stories.state.layouts[step]=options.map(o=>o.id);
+    for(const [i,option] of options.entries()){
+      stories.renderStage();
+      const buttons=ui.get('decision-choices').children;
+      assert.equal(buttons[i].textContent,option.text);
+      buttons[i].click();
+      buttons[(i+1)%3].click();
+      assert.equal(ui.get('decision-feedback-text').textContent,option.feedback);
+      assert.equal(stories.state.choices[step].correct,Boolean(option.correct));
+      assert.equal(buttons.find(b=>b.attrs['data-correct']==='true').textContent,options.find(x=>x.correct).text);
+      if(step===1) assert.equal(stories.state.verified,Boolean(option.correct));
+    }
+    runs++;
+  }
+}
+assert.equal(runs,540);
+console.log('540 choice permutations, all three answers, explanations, routes and duplicate clicks passed.');
+vm.runInContext(trainingSource('lessons-data'),sandbox);
+vm.runInContext(trainingSource('lessons'),sandbox);
+const nav=trainingWindow.TOD_LESSON_NAV;
+const findClass=(node,cls)=>node.className.split(' ').includes(cls)?node:node.children.map(child=>findClass(child,cls)).find(Boolean);
+for (const l of trainingWindow.TOD_LESSONS) {
+  const heading=nav.open('ders-'+l.id);
+  assert.equal(heading.textContent,l.title);
+  const stage=ui.get('lesson-work').children.at(-1);
+  const clickChoice = id=>findClass(stage,'study-options').children.find(btn=>btn.dataset.answerId===id).click();
+  const q = id=>[...Object.values(training.bank).flatMap(g=>g.questions),...trainingWindow.TOD_EXAMPLES].find(q=>q.id===id);
+  const first=q(l.task.first),transfer=q(l.task.transfer),retry=q(l.task.retry);
+  assert.equal(new Set([first.id,transfer.id,retry.id]).size,3);
+  assert.equal(l.guide.clues.length,3);
+  const message=findClass(stage,'clue-message');
+  const detail=findClass(stage,'clue-explanation');
+  const quotes=message.children.filter(node=>node.className==='clue-quote');
+  assert.equal(quotes.length,3);
+  for(const i of [1,2,0]){
+    quotes[i].click();
+    assert.equal(detail.children[2].textContent,l.guide.clues[i].note);
+    assert.equal(quotes.filter(q=>q.attrs['aria-pressed']==='true').length,1);
+    assert.equal(quotes[i].attrs['aria-pressed'],'true');
+  }
+  findClass(stage,'study-next').click();
+  clickChoice(first.choiceIds[(first.correct+1)%3]);
+  findClass(stage,'study-next').click();
+  clickChoice(transfer.choiceIds[transfer.correct]);
+  clickChoice('basis');
+  assert.equal(stage.children[1].textContent,'Karar ve gerekçe doğru');
+  stage.children.find(b=>b.textContent.startsWith('Başka bir')).click();
+  clickChoice(retry.choiceIds[retry.correct]);
+  assert.ok(stage.children.some(b=>b.textContent==='Açıklamadan sonraki deneme'));
+  nav.catalog();
+}
+const sharedLessons = ['oltalama','baglanti-qr','hesap-koruma','iban-kiralama'];
+for (const [index,id] of sharedLessons.entries()) {
+  nav.open('ders-ortak-' + id);
+  const stage=ui.get('lesson-work').children.at(-1);
+  assert.ok(!findClass(stage,'clue-message'),'Common lessons record a first decision before clues');
+  findClass(stage,'study-options').children[0].click();
+  findClass(stage,'study-next').click();
+  assert.ok(findClass(stage,'clue-message'));
+  findClass(stage,'study-next').click();
+  findClass(stage,'study-options').children[0].click();
+  findClass(stage,'study-options').children.find(b=>b.dataset.answerId==='other').click();
+  const lesson=trainingWindow.TOD_LESSONS.find(l=>l.id===id);
+  assert.ok(findClass(stage,'answer-context').children.some(c=>c.textContent===lesson.task.corrections[0]));
+  const next=sharedLessons[index+1];
+  assert.equal(findClass(stage,'study-next').href,next?'#ders-ortak-'+next:'#olcme');
+}
+nav.catalog();
+assert.equal(ui.get('course-start').href,'#olcme');
+nav.resetCore();
+assert.equal(ui.get('course-start').href,'#ders-ortak-oltalama');
+console.log('18 lessons passed, covering transfer, reasoning, assisted practice and four shared lessons.');
+
+for(const button of labButtons){
+  button.click();
+  ids.get('lab-rewind').click();
+  ids.get('lab-accept').click();
+  const recovery=ids.get('lab-recovery');
+  assert.equal(recovery.hidden,false);
+  recovery.children[1].click();
+  const answer=recovery.children[3].textContent;
+  assert.ok(answer.length>10);
+  recovery.children[2].click();
+  assert.equal(recovery.children[3].textContent,answer);
+  assert.ok(trainingWindow.TOD_LESSONS.some(l=>'#ders-'+l.id===recovery.children[4].href));
+  ids.get('lab-rewind').click();
+  ids.get('lab-hold').click();
+  assert.equal(recovery.hidden,true);
+}
+console.log('All six incident recovery exercises passed.');

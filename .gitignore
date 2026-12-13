@@ -5,3 +5,22 @@ outputs/
 .ocr-build/
 __pycache__/
 content/uretim/*-taslaklar.zip
+
+# Yerel hesaplar, kimlik bilgileri ve geçici çalışma dosyaları
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+client_secret*.json
+node_modules/
+
+# Ekip içi saha belgeleri ve gerçek ölçüm soruları
+docs/*.local.md
+docs/pilot-izin-mesaji.md
+docs/kvkk-aydinlatma-taslaklari.md
+deployment/saha-formlari.gs
+deployment/saha-v43.gs

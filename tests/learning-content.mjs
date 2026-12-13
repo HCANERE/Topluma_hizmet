@@ -1,16 +1,18 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { lessonPages } from '../content/lesson-pages.mjs';
+import { fieldworkSource } from '../scripts/fieldwork-source.mjs';
 
 const root = new URL('../dist/', import.meta.url);
 const context = { window: {}, document: { getElementById: () => null }, URL };
 vm.createContext(context);
-for (const file of ['decision-data.js', 'assessment.js', 'url-inspector.js', 'lessons-data.js']) {
+for (const file of ['decision-data.js', 'url-inspector.js', 'lessons-data.js']) {
   vm.runInContext(fs.readFileSync(new URL(file, root), 'utf8'), context);
 }
 
 const scenarios = context.window.TOD_DECISIONS;
-assert.equal(scenarios.length, 7);
+assert.equal(scenarios.length, 12);
 assert.equal(new Set(scenarios.map((item) => item.id)).size, scenarios.length);
 for (const item of scenarios) {
   assert.equal(item.stages.length, 3, item.id);
@@ -27,24 +29,49 @@ for (const item of scenarios) {
   }
 }
 
-const assessments = context.window.TOD_ASSESSMENT_QUESTIONS;
-assert.equal(assessments.pre.length, 5);
-assert.equal(assessments.post.length, 5);
-for (const phase of ['pre', 'post']) assessments[phase].forEach((question, index) => {
-  assert.equal(question.topic, index);
-  assert.equal(question.options.length, 3);
-  assert.ok(Number.isInteger(question.answer) && question.answer >= 0 && question.answer < 3);
-});
+const formScript = fieldworkSource('v42');
+const forms = vm.runInContext(formScript + '\n({ tests: sahaSorular, feedback: sahaGeriBildirim })', context);
+assert.equal(forms.tests.length, 5);
+assert.ok(forms.tests.every(([question, options, answer]) =>
+  question && options.length === 3 && Number.isInteger(answer) && answer >= 0 && answer < options.length));
+assert.equal(forms.feedback.length, 3);
 
 const lessons = context.window.TOD_LESSONS;
-assert.equal(lessons.length, 12);
-assert.equal(new Set(lessons.map((lesson) => lesson.id)).size, 12);
+const artwork = fs.readFileSync(new URL('media/lesson-art.svg',root),'utf8');
+const html = fs.readFileSync(new URL('index.html',root),'utf8');
+const worker = fs.readFileSync(new URL('service-worker.js',root),'utf8');
+assert.ok(worker.includes('media/lesson-art.svg') && artwork.includes('<symbol id="library"'));
+for (const { name, workshop } of lessonPages) {
+  const article = fs.readFileSync(new URL(name + '.html', root), 'utf8');
+  assert.ok(lessons.some(l => l.id === workshop.id));
+  assert.ok(article.includes('href="../index.html#ders-' + workshop.id + '"'), name);
+  assert.ok(article.includes('href="../media/lesson-art.svg#' + workshop.id + '"'), name);
+}
+assert.equal(lessons.length, 18);
+assert.equal(new Set(lessons.map((lesson) => lesson.id)).size, 18);
 for (const group of ['common', 'youth', 'parents', 'seniors']) {
-  assert.equal(lessons.filter((lesson) => lesson.group === group).length, 3, group);
+  assert.equal(lessons.filter((lesson) => lesson.group === group).length, group === "common" ? 6 : 4, group);
 }
 for (const lesson of lessons) {
   assert.ok(lesson.title && lesson.intro && lesson.example && lesson.signals && lesson.takeaway, lesson.id);
   assert.equal(lesson.actions.length, 3, lesson.id);
+  const {guide, task, id} = lesson;
+  assert.ok(artwork.includes('<symbol id="' + id + '"'), id);
+  assert.ok(guide.goal && guide.from && guide.context && guide.check && guide.help && guide.channel, id);
+  assert.equal(guide.clues.length,3,id);
+  for (const part of ['quote','heading','note']) {
+    assert.ok(guide.clues.every(c => c[part].trim()),id);
+    assert.equal(new Set(guide.clues.map(c => c[part])).size,3,id);
+  }
+  for (const c of guide.clues) {
+    for (const match of c.quote.matchAll(/\b[a-z0-9.-]+\.[a-z]{2,}\b/gi)) {
+      assert.ok(/(^|\.)example\.com$/.test(match[0]),id);
+    }
+  }
+  assert.equal(task.alternatives.length,2,id);
+  assert.equal(task.corrections.length,task.alternatives.length,id);
+  assert.ok(task.corrections.every(c => c.trim()),id);
+  if (guide.watch) assert.ok(guide.watch.startsWith('#video-') && html.includes('id="'+guide.watch.slice(1)+'"'),id);
   assert.ok(lesson.practice.startsWith('#') && lesson.sourceUrl.startsWith('https://'), lesson.id);
   assert.ok(!/https?:\/\//.test(lesson.example), `${lesson.id}: example should not be clickable`);
   for (const match of lesson.example.matchAll(/\b[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b/g)) {
@@ -62,12 +89,31 @@ const special = parser.parseSuffixRules('*.ck\n!www.ck\n');
 assert.equal(parser.registeredDomain('a.b.ck', special), 'a.b.ck');
 assert.equal(parser.registeredDomain('a.www.ck', special), 'www.ck');
 
-const html = fs.readFileSync(new URL('index.html', root), 'utf8');
 assert.ok(html.includes('id="lessons-screen"') && html.includes('href="#kisa-dersler"'));
 const sources = [...html.matchAll(/<source src="(media\/[^"?]+\.mp4)(?:\?[^"]*)?"/g)].map((match) => match[1]);
 const captions = [...html.matchAll(/<track kind="captions" src="(media\/[^"?]+\.vtt)(?:\?[^"]*)?"/g)].map((match) => match[1]);
-assert.equal(sources.length, 10);
-assert.equal(captions.length, 10);
+assert.equal(sources.length, 15);
+assert.equal(captions.length, 15);
 for (const file of [...sources, ...captions]) assert.ok(fs.existsSync(new URL(file, root)), file);
 for (const file of captions) assert.ok(fs.readFileSync(new URL(file, root), 'utf8').startsWith('WEBVTT'), file);
-console.log('Learning content passed: 7 branched scenarios, paired test topics, domain rules, 10 local videos and captions.');
+const subtitleLanguages = ['en', 'zh-Hans', 'hi', 'es', 'ar'];
+const cueTime = /^(\d{2}:\d{2}:\d{2}\.\d{3}) --> (\d{2}:\d{2}:\d{2}\.\d{3})/gm;
+const videos = [...html.matchAll(/<video\b[\s\S]*?<\/video>/g)].map(([video]) => video);
+assert.equal(videos.length, sources.length);
+videos.forEach((video, index) => {
+  const tracks = [...video.matchAll(/<track kind="subtitles" src="(media\/[^"]+)" srclang="([^"]+)"/g)];
+  assert.deepEqual(tracks.map((track) => track[2]), subtitleLanguages);
+  const originalTimes = [...fs.readFileSync(new URL(captions[index], root), 'utf8').matchAll(cueTime)];
+  for (const [, file] of tracks) {
+    const translated = fs.readFileSync(new URL(file, root), 'utf8');
+    assert.ok(translated.startsWith('WEBVTT\n\n'), file);
+    const translatedTimes = [...translated.matchAll(cueTime)];
+    assert.ok(translatedTimes.length, file);
+    assert.equal(translatedTimes[0][1], originalTimes[0][1], file);
+    assert.equal(translatedTimes.at(-1)[2], originalTimes.at(-1)[2], file);
+    translatedTimes.forEach(([, start, end], cue) => {
+      assert.ok(start < end && (cue === 0 || translatedTimes[cue - 1][2] <= start), file);
+    });
+  }
+});
+console.log('Learning content passed: 12 branched scenarios, paired test topics, domain rules, 15 local videos and captions.');

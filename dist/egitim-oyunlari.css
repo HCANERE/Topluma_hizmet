@@ -1,0 +1,77 @@
+.training-page { padding-block: clamp(1.6rem, 5vw, 4rem) 4rem; }
+.training-heading { margin-bottom: 1.7rem; }
+.training-heading h1 { margin: .25rem 0 .75rem; font-size: clamp(2.1rem, 5vw, 3.8rem); line-height: 1.12; }
+.training-heading p { max-width: 62ch; }
+.training-eyebrow { margin: 0; color: var(--jade-deep); font-size: .82rem; font-weight: 800; letter-spacing: .06em; }
+.training-setup { margin-bottom: 1.3rem; }
+.training-setup p, .training-count { color: var(--paper-muted); }
+.training-setup label, .training-board label, #fieldwork label { font-weight: 750; }
+.training-setup select, .training-board select, #fieldwork input {
+  min-height: 44px;
+  max-width: 100%;
+  margin-inline: .35rem;
+  padding: .45rem .7rem;
+  border: 1px solid #72878d;
+  border-radius: .35rem;
+  background: white;
+  color: var(--paper-ink);
+  font-size: 1rem;
+}
+.training-game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.training-card, .training-board {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border: 1px solid var(--hairline);
+  border-radius: .45rem;
+  background: #fffefa;
+}
+.training-card { display: flex; flex-direction: column; border-top: 3px solid var(--jade); }
+.training-card h2 { margin: .45rem 0; font-size: 1.35rem; line-height: 1.25; }
+.training-card > p:not(.training-eyebrow) { margin: 0 0 1rem; }
+.training-card .training-lesson {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: .45rem;
+  color: var(--jade-deep);
+  text-underline-offset: .16em;
+}
+.training-card button { align-self: flex-start; margin-top: auto; }
+.training-board { max-width: 49rem; }
+.training-board > h2 { margin-top: 0; }
+.training-board h2, .training-board h3 { overflow-wrap: anywhere; }
+.training-board [tabindex="-1"]:focus { outline: 3px solid var(--jade); outline-offset: 5px; }
+.training-board :focus-visible, .training-setup :focus-visible { outline: 3px solid var(--jade); outline-offset: 3px; }
+.training-case, .training-feedback { margin-block: 1rem; padding: 1rem; border-left: 4px solid var(--jade); background: var(--jade-pale); }
+.training-case audio { display: block; max-width: 100%; margin-bottom: .6rem; }
+.training-inbox { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem; margin: .6rem 0 1rem; padding: 0; list-style: none; }
+.training-inbox li { padding: .4rem; border: 1px solid var(--hairline); font-size: .82rem; overflow-wrap: anywhere; }
+.training-inbox li[aria-current="step"] { border-color: var(--jade); background: var(--jade-pale); font-weight: 800; }
+.training-copy { display: block; margin: .5rem 0 .2rem; overflow-wrap: anywhere; font-size: 1.18rem; line-height: 1.55; }
+.training-board:has(.training-count) .training-choices button { font-size: 1.05rem; }
+.training-choices { display: grid; gap: .65rem; margin-block: 1rem; }
+.training-choices fieldset { min-width: 0; margin: 0; padding: .55rem; border: 1px solid var(--hairline); }
+.training-signal { display: flex; align-items: center; gap: .65rem; min-height: 44px; border-bottom: 1px solid var(--hairline); }
+.training-signal input { flex: none; width: 1.2rem; height: 1.2rem; }
+.training-actions, #fieldwork-restore { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.training-board button, .training-card button, .training-actions a { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.training-actions a { display: inline-flex; align-items: center; text-decoration: none; }
+.training-board > button, .training-feedback > button { margin-top: .8rem; }
+.training-order, .training-review-list { margin: .3rem 0 1rem; padding-inline-start: 1.35rem; }
+.training-order li { padding: .55rem 0; border-bottom: 1px solid var(--hairline); }
+.training-order li p { margin: 0 0 .45rem; }
+.training-url-parts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .3rem .65rem; }
+.training-url-parts dt { padding: .2rem; background: #d4e9dc; font-weight: 750; }
+.training-url-parts dd { margin: 0; padding: .2rem; overflow-wrap: anywhere; }
+.training-step, .training-score, .training-timer { font-weight: 800; }
+.training-score { font-size: 1.5rem; }
+.large-text .training-copy, .large-text .training-board:has(.training-count) .training-choices button,
+.training-board[data-audience="seniors"] .training-copy,
+.training-board[data-audience="seniors"] .training-choices button { font-size: max(20px, 1.15rem); }
+@media (max-width: 1000px) { .training-game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 650px) {
+  .training-game-grid { grid-template-columns: minmax(0, 1fr); }
+  .training-setup label { display: block; }
+  .training-setup select, .training-board select, #fieldwork input { margin-inline: 0; }
+}

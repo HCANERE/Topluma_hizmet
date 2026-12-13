@@ -1,0 +1,258 @@
+{
+  "dogrulama-kodu": {
+    "text": {
+      "en": [
+        "Did you get a sign-in code you weren’t expecting? Take it seriously if you didn’t try to sign in.",
+        "A caller may claim to be from your bank and ask for the code. Don’t share it, even if they sound convincing.",
+        "Don’t tell anyone your one-time code. Decline sign-in requests you didn’t initiate.",
+        "End the call. Open the official app yourself to check your account.",
+        "Keep your code private and leave multifactor authentication enabled on important accounts."
+      ],
+      "zh-Hans": [
+        "收到意外的登录验证码？如果你没有尝试登录，请认真对待。",
+        "有人可能自称银行工作人员，向你索要验证码。说得再可信也别透露。",
+        "不要把一次性验证码告诉任何人。拒绝不是你发起的登录确认请求。",
+        "挂断电话。自己打开官方应用，查看账户。",
+        "验证码只供你本人使用。为重要账户保持开启多因素验证。"
+      ],
+      "hi": [
+        "क्या अचानक लॉगिन कोड आया? अगर आपने लॉगिन की कोशिश नहीं की, तो इसे गंभीरता से लें।",
+        "कोई खुद को बैंक से बताकर कोड माँग सकता है। उसकी बात भरोसेमंद लगे तब भी कोड न दें।",
+        "एक बार इस्तेमाल होने वाला कोड किसी को न बताएं। अनचाहे लॉगिन अनुरोध भी ठुकराएं।",
+        "फ़ोन काटें। खाता जाँचने के लिए संस्था का आधिकारिक ऐप खुद खोलें।",
+        "कोड निजी रखें और ज़रूरी खातों पर बहु-कारक प्रमाणीकरण चालू रखें।"
+      ],
+      "es": [
+        "¿Recibiste un código de acceso inesperado? Si no intentabas iniciar sesión, tómalo en serio.",
+        "Alguien puede decir que llama del banco y pedirte el código. No lo compartas, aunque parezca convincente.",
+        "No le des a nadie tu código de un solo uso. Rechaza las solicitudes de acceso que no iniciaste.",
+        "Cuelga. Abre tú la aplicación oficial para revisar tu cuenta.",
+        "Mantén tu código en privado y deja activa la autenticación multifactor en las cuentas importantes."
+      ],
+      "ar": [
+        "هل وصلك رمز تسجيل دخول لم تطلبه؟ خذ الأمر بجدية إن لم تحاول الدخول.",
+        "قد يدّعي شخص أنه من البنك ويطلب الرمز. لا تشاركه حتى لو بدا مقنعًا.",
+        "لا تعطِ أحدًا رمزك المؤقت، وارفض طلبات تسجيل الدخول التي لم تبدأها.",
+        "أنه المكالمة وافتح التطبيق الرسمي بنفسك للتحقّق من حسابك.",
+        "احتفظ بالرمز لنفسك وأبقِ المصادقة متعددة العوامل مفعّلة في حساباتك المهمة."
+      ]
+    }
+  },
+  "ebeveynler-ludo-tr": {
+    "text": {
+      "en": [
+        "Your phone shows a message: “School bus registration is on hold. Pay into the new account today.”",
+        "It may look real because it concerns your child’s school.",
+        "Clear writing and the school’s name don’t prove the message came from the school.",
+        "If the account number has changed, stop the payment.",
+        "Check with the school through an official channel you’ve used before.",
+        "Pay only after you’ve verified the request. Think Before You Click."
+      ],
+      "zh-Hans": [
+        "手机收到消息：“校车登记已暂停，请今天向新账户付款。”",
+        "因为和孩子的学校有关，这条消息可能看起来是真的。",
+        "措辞得体、写着学校名称，都不能证明消息来自学校。",
+        "如果账号变了，先停下，不要付款。",
+        "通过以前用过的官方渠道向学校核实。",
+        "核实后再付款。点击之前，先想一想。"
+      ],
+      "hi": [
+        "फ़ोन पर संदेश आया: “स्कूल बस का पंजीकरण रुका है। आज ही नए खाते में भुगतान करें।”",
+        "बात बच्चे के स्कूल की है, इसलिए संदेश असली लग सकता है।",
+        "साफ़ भाषा और स्कूल का नाम यह साबित नहीं करते कि संदेश स्कूल से आया है।",
+        "खाता नंबर बदला हो तो भुगतान रोकें।",
+        "स्कूल के ऐसे आधिकारिक माध्यम से पुष्टि करें जिसे आप पहले इस्तेमाल कर चुके हैं।",
+        "पुष्टि होने के बाद ही भुगतान करें। क्लिक करने से पहले सोचें।"
+      ],
+      "es": [
+        "Te llega un mensaje: «La inscripción al transporte escolar está suspendida. Paga hoy en la nueva cuenta».",
+        "Puede parecer real porque tiene que ver con la escuela de tu hijo o hija.",
+        "Que esté bien escrito o incluya el nombre de la escuela no prueba quién lo envió.",
+        "Si ha cambiado el número de cuenta, detén el pago.",
+        "Consulta con la escuela por un canal oficial que hayas usado antes.",
+        "Paga solo después de verificar la solicitud. Piensa antes de hacer clic."
+      ],
+      "ar": [
+        "تصل رسالة إلى هاتفك: «تسجيل النقل المدرسي معلّق. ادفع اليوم إلى الحساب الجديد».",
+        "قد تبدو الرسالة حقيقية لأنها تتعلّق بمدرسة طفلك.",
+        "سلامة الصياغة ووجود اسم المدرسة لا يثبتان أن الرسالة صادرة عنها.",
+        "إذا تغيّر رقم الحساب، فأوقف عملية الدفع.",
+        "استفسر من المدرسة عبر قناة رسمية استخدمتها من قبل.",
+        "ادفع بعد التحقّق من الطلب فقط. فكّر قبل أن تنقر."
+      ]
+    }
+  },
+  "gencler-ludo-tr": {
+    "text": {
+      "en": [
+        "A familiar account messages you: “Send me the six-digit code you just got.”",
+        "Was it really your friend? Someone might have taken over their account.",
+        "A one-time verification code can be used to sign in to your account.",
+        "Don’t give the code to your friend or support staff, or enter it in a form from a link.",
+        "Stop chatting. Call your friend on a number you already know, or ask in person.",
+        "That verifies the request through a separate channel. Think Before You Click."
+      ],
+      "zh-Hans": [
+        "一个熟悉的账号发来消息：“把你刚收到的六位验证码发给我。”",
+        "真是朋友发的吗？对方的账号可能被盗了。",
+        "一次性验证码可能被用来登录你的账户。",
+        "不要把验证码给朋友或客服，也别填进链接打开的表单。",
+        "停止聊天。拨打你原本就知道的号码，或当面问朋友。",
+        "这样就能通过另一种渠道核实请求。点击之前，先想一想。"
+      ],
+      "hi": [
+        "जाने-पहचाने खाते से संदेश आया: “अभी आया छह अंकों का कोड मुझे भेज दो।”",
+        "क्या संदेश सच में दोस्त ने भेजा? हो सकता है किसी और ने उसके खाते पर कब्ज़ा कर लिया हो।",
+        "एक बार इस्तेमाल होने वाला सत्यापन कोड आपके खाते में लॉगिन के काम आ सकता है।",
+        "कोड दोस्त या सहायता कर्मी को न दें, और किसी लिंक से खुले फ़ॉर्म में न लिखें।",
+        "चैट रोकें। दोस्त को पहले से मालूम नंबर पर कॉल करें या सामने से पूछें।",
+        "इस तरह आप दूसरे माध्यम से अनुरोध की पुष्टि कर सकते हैं। क्लिक करने से पहले सोचें।"
+      ],
+      "es": [
+        "Una cuenta conocida te escribe: «Envíame el código de seis dígitos que te llegó».",
+        "¿De verdad fue tu amigo? Alguien pudo haber tomado el control de su cuenta.",
+        "Un código de verificación de un solo uso sirve para entrar en tu cuenta.",
+        "No se lo des a tu amigo ni a soporte, ni lo escribas en un formulario que abriste desde un enlace.",
+        "Deja el chat. Llama a tu amigo a un número que ya conozcas o pregúntale en persona.",
+        "Así verificas la solicitud por otro canal. Piensa antes de hacer clic."
+      ],
+      "ar": [
+        "تصلك رسالة من حساب مألوف: «أرسل لي الرمز المكوّن من ستة أرقام الذي وصلك».",
+        "هل أرسلها صديقك فعلًا؟ ربما استولى شخص آخر على حسابه.",
+        "قد يُستخدم رمز التحقّق المؤقت لتسجيل الدخول إلى حسابك.",
+        "لا تعطِ الرمز لصديقك أو لموظف دعم، ولا تدخله في نموذج فتحته عبر رابط.",
+        "أوقف المحادثة. اتصل بصديقك على رقمه المعروف لديك أو اسأله وجهًا لوجه.",
+        "بهذا تتحقّق من الطلب عبر قناة أخرى. فكّر قبل أن تنقر."
+      ]
+    }
+  },
+  "ileri-yas-ludo-tr": {
+    "text": {
+      "en": [
+        "A caller sounds like a loved one: “I changed phones. Send money now.”",
+        "AI can imitate voices and images.",
+        "Don’t make a decision based on the voice alone.",
+        "End the call. Call your loved one using the number already saved on your phone.",
+        "If you can’t reach them, ask another family member.",
+        "Verify before sending money or personal information. Think Before You Click."
+      ],
+      "zh-Hans": [
+        "来电听起来像你的亲友：“我换手机了，赶紧给我转钱。”",
+        "人工智能可以模仿人的声音和图像。",
+        "不要只凭声音作决定。",
+        "先挂断。用通讯录里原本就存着的号码给亲友打电话。",
+        "联系不上就向其他家人求证。",
+        "核实之前，不要转钱或提供个人信息。点击之前，先想一想。"
+      ],
+      "hi": [
+        "फ़ोन पर आवाज़ किसी अपने जैसी है: “मेरा फ़ोन बदल गया है। तुरंत पैसे भेजो।”",
+        "एआई आवाज़ और तस्वीर की नकल कर सकता है।",
+        "केवल आवाज़ के आधार पर फैसला न करें।",
+        "फ़ोन काटें। अपने करीबी को उसी नंबर पर कॉल करें जो पहले से आपके फ़ोन में है।",
+        "संपर्क न हो पाए तो परिवार के किसी और सदस्य से पूछें।",
+        "पुष्टि से पहले पैसे या निजी जानकारी न भेजें। क्लिक करने से पहले सोचें।"
+      ],
+      "es": [
+        "Una llamada suena como un familiar: «Cambié de teléfono. Mándame dinero ya».",
+        "La IA puede imitar voces e imágenes.",
+        "No tomes una decisión basándote solo en la voz.",
+        "Cuelga y llama a tu familiar al número que ya tienes guardado.",
+        "Si no logras contactar, pregunta a otro familiar.",
+        "Verifica antes de enviar dinero o datos personales. Piensa antes de hacer clic."
+      ],
+      "ar": [
+        "يتّصل بك شخص يبدو صوته كصوت قريب لك: «غيّرت هاتفي. أرسل المال الآن».",
+        "يمكن للذكاء الاصطناعي تقليد الأصوات والصور.",
+        "لا تتّخذ قرارك اعتمادًا على الصوت وحده.",
+        "أنه المكالمة، ثم اتصل بقريبك على رقمه المحفوظ مسبقًا في هاتفك.",
+        "إن لم تتمكّن من الوصول إليه، فاسأل فردًا آخر من العائلة.",
+        "تحقّق قبل إرسال المال أو المعلومات الشخصية. فكّر قبل أن تنقر."
+      ]
+    }
+  },
+  "kargo-mesaji": {
+    "text": {
+      "en": [
+        "Got a message saying your parcel couldn’t be delivered? A surprise message can pressure you to act fast.",
+        "Pause. Don’t tap the link or rush to pay or update your address.",
+        "Open the courier’s app yourself and check your delivery there.",
+        "If unsure, contact official support. A familiar sender name proves little.",
+        "Remember: pause, verify independently and stay safe."
+      ],
+      "zh-Hans": [
+        "收到“包裹未能送达”的消息？突如其来的消息可能让你匆忙作决定。",
+        "停一下。别点链接，也别急着付款或更新地址。",
+        "自己打开快递公司的官方应用，在里面查包裹。",
+        "有疑问就联系官方客服。单凭发件人名称，无法判断真伪。",
+        "记住：先停一下，独立核实，保护自己。"
+      ],
+      "hi": [
+        "क्या पार्सल न पहुँचने का संदेश आया? अचानक आया संदेश जल्द फैसला करने का दबाव डाल सकता है।",
+        "रुकें। लिंक न खोलें, और भुगतान या पता बदलने की जल्दबाज़ी न करें।",
+        "कूरियर का ऐप खुद खोलें और वहीं पार्सल की स्थिति जाँचें।",
+        "संदेह हो तो आधिकारिक सहायता से संपर्क करें। भेजने वाले का नाम अकेले भरोसे का सबूत नहीं है।",
+        "याद रखें: रुकें, अलग माध्यम से पुष्टि करें और सुरक्षित रहें।"
+      ],
+      "es": [
+        "¿Recibiste un mensaje sobre un paquete no entregado? Un aviso inesperado puede presionarte para actuar rápido.",
+        "Detente. No abras el enlace ni te apresures a pagar o cambiar tu dirección.",
+        "Abre tú la app de la empresa de mensajería y consulta el envío allí.",
+        "Si tienes dudas, contacta con el soporte oficial. El nombre del remitente no basta.",
+        "Recuerda: detente, verifica por tu cuenta y protégete."
+      ],
+      "ar": [
+        "هل وصلك إشعار بتعذّر تسليم طردك؟ قد يدفعك الإشعار المفاجئ إلى التصرّف بسرعة.",
+        "توقّف. لا تفتح الرابط ولا تتعجّل بالدفع أو بتحديث عنوانك.",
+        "افتح تطبيق شركة التوصيل بنفسك وتتبّع شحنتك فيه.",
+        "إذا ساورك الشك، فاتصل بالدعم الرسمي. اسم المرسل وحده لا يكفي لإثبات هويته.",
+        "تذكّر: توقّف، وتحقّق من مصدر مستقل، واحمِ نفسك."
+      ]
+    }
+  },
+  "teknik-destek": {
+    "ends": [
+      2,
+      4,
+      6,
+      8,
+      11
+    ],
+    "text": {
+      "en": [
+        "A warning pops up: “Your computer has a virus. Call now.”",
+        "The person who answers claims to be tech support and asks you to install a program.",
+        "This gives someone remote access. They can see or control your device.",
+        "Don’t trust the pop-up. End the call without installing anything.",
+        "Open the official support page yourself. Keep control of your device."
+      ],
+      "zh-Hans": [
+        "电脑弹出警告：“你的设备有病毒，请立即打电话。”",
+        "接电话的人自称技术支持，要求你安装一个程序。",
+        "这叫远程访问。对方可能看到甚至控制你的设备。",
+        "别把弹窗当成官方客服。挂断，不要安装程序。",
+        "自己打开官方支持页面。设备和屏幕由你自己掌控。"
+      ],
+      "hi": [
+        "कंप्यूटर पर चेतावनी आई: “आपके डिवाइस में वायरस है। तुरंत कॉल करें।”",
+        "फ़ोन उठाने वाला खुद को तकनीकी सहायता से बताकर प्रोग्राम इंस्टॉल करने को कहता है।",
+        "इसे रिमोट एक्सेस कहते हैं। दूसरा व्यक्ति आपका डिवाइस देख या नियंत्रित कर सकता है।",
+        "पॉप-अप को असली सहायता न समझें। कुछ भी इंस्टॉल किए बिना फ़ोन काट दें।",
+        "आधिकारिक सहायता पेज खुद खोलें। अपने डिवाइस का नियंत्रण अपने पास रखें।"
+      ],
+      "es": [
+        "Aparece un aviso: «Tu equipo tiene un virus. Llama ahora».",
+        "Quien responde se hace pasar por soporte técnico y te pide instalar un programa.",
+        "Eso da acceso remoto. Otra persona puede ver o controlar tu dispositivo.",
+        "No confíes en el aviso. Cuelga y no instales nada.",
+        "Abre tú la página oficial de soporte. Mantén el control de tu equipo."
+      ],
+      "ar": [
+        "يظهر تحذير على حاسوبك: «جهازك مصاب بفيروس. اتصل فورًا».",
+        "يدّعي من يردّ أنه من الدعم الفني ويطلب منك تثبيت برنامج.",
+        "هذا يتيح الوصول عن بُعد، فيمكن لشخص آخر رؤية جهازك أو التحكّم فيه.",
+        "لا تثق بالنافذة المنبثقة. أنه المكالمة ولا تثبّت شيئًا.",
+        "افتح صفحة الدعم الرسمية بنفسك، واحتفظ بالتحكّم في جهازك."
+      ]
+    }
+  }
+}

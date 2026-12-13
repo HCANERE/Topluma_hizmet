@@ -1,0 +1,197 @@
+{
+  "park-qr-ludo-tr": {
+    "text": {
+      "en": [
+        "You see a QR code for parking payment. Should you scan it right away?",
+        "A QR code can open a web address. Someone may have placed the sticker there later.",
+        "When your phone shows the address, read it before opening it.",
+        "Unsure? Cancel. Open the official app for the city or parking operator yourself.",
+        "Check that you’re in the right place before entering card details."
+      ],
+      "zh-Hans": [
+        "你看到停车付款用的二维码。要马上扫码吗？",
+        "二维码可能打开一个网址。这张贴纸可能是后来贴上去的。",
+        "手机显示网址时，先看清楚再打开。",
+        "拿不准就取消。自己打开市政部门或停车场运营方的官方应用。",
+        "输入银行卡信息前，确认你打开的是正确的页面。"
+      ],
+      "hi": [
+        "पार्किंग का भुगतान करने के लिए एक क्यूआर कोड दिखा। क्या उसे तुरंत स्कैन करें?",
+        "क्यूआर कोड से कोई वेबसाइट खुल सकती है। हो सकता है कि स्टिकर बाद में चिपकाया गया हो।",
+        "फ़ोन पर पता दिखे तो उसे खोलने से पहले पढ़ें।",
+        "संदेह हो तो रद्द करें। नगर पालिका या पार्किंग संचालक का आधिकारिक ऐप खुद खोलें।",
+        "कार्ड की जानकारी देने से पहले जाँचें कि आप सही जगह पर हैं।"
+      ],
+      "es": [
+        "Ves un código QR para pagar el estacionamiento. ¿Deberías escanearlo de inmediato?",
+        "El código puede llevarte a una web. Alguien pudo haber pegado la etiqueta después.",
+        "Cuando tu teléfono muestre la dirección, léela antes de abrirla.",
+        "Si tienes dudas, cancela y abre la app oficial del municipio o del estacionamiento.",
+        "Antes de introducir tus datos de tarjeta, comprueba que estás en el sitio correcto."
+      ],
+      "ar": [
+        "رأيت رمز استجابة سريعة لدفع رسوم موقف السيارات. هل تمسحه فورًا؟",
+        "قد يقودك الرمز إلى موقع إلكتروني. ربما أُلصقت هذه الملصقة لاحقًا.",
+        "عندما يعرض هاتفك العنوان، اقرأه قبل فتحه.",
+        "إذا ساورك الشك، ألغِ العملية وافتح بنفسك التطبيق الرسمي للبلدية أو لمشغّل الموقف.",
+        "تأكّد أنك في المكان الصحيح قبل إدخال بيانات بطاقتك."
+      ]
+    }
+  },
+  "oyun-parasi-ludo-tr": {
+    "text": {
+      "en": [
+        "Someone in game chat offers free in-game currency if you sign in on a page.",
+        "The page may look like the game. Verify who sent it and whether the offer is real.",
+        "Keep your password, sign-in code and recovery code to yourself.",
+        "Check for the announcement in the game’s own app.",
+        "Can’t verify it? Stop and report the message using the game’s report tool."
+      ],
+      "zh-Hans": [
+        "有人在游戏聊天里送免费游戏币，条件是在一个网页上登录。",
+        "页面可能很像游戏界面。核实发送者和活动是否真实。",
+        "不要分享密码、登录验证码或恢复码。",
+        "打开游戏自己的应用，查看有没有这条公告。",
+        "无法核实就停下来，用游戏内的举报功能报告这条消息。"
+      ],
+      "hi": [
+        "गेम की चैट में कोई मुफ़्त गेम मुद्रा देने के बदले एक पेज पर लॉग इन करने को कहता है।",
+        "पेज गेम जैसा दिख सकता है। भेजने वाले और ऑफ़र की पुष्टि करें।",
+        "अपना पासवर्ड, लॉगिन कोड या रिकवरी कोड साझा न करें।",
+        "घोषणा देखने के लिए गेम का अपना ऐप खोलें।",
+        "पुष्टि न हो तो रुकें और गेम की रिपोर्ट सुविधा से संदेश की शिकायत करें।"
+      ],
+      "es": [
+        "Alguien en el chat del juego te ofrece monedas gratis si inicias sesión en una página.",
+        "La página puede parecer la del juego. Verifica quién la envió y si la oferta es real.",
+        "No compartas tu contraseña ni tus códigos de acceso o recuperación.",
+        "Busca el anuncio en la propia aplicación del juego.",
+        "Si no puedes verificar la oferta, detente y denuncia el mensaje dentro del juego."
+      ],
+      "ar": [
+        "يعرض عليك شخص في دردشة اللعبة عملة مجانية مقابل تسجيل الدخول في صفحة.",
+        "قد تشبه الصفحة واجهة اللعبة. تحقّق من هوية المرسل ومن صحة العرض.",
+        "لا تشارك كلمة مرورك أو رمز تسجيل الدخول أو رمز الاسترداد.",
+        "افتح تطبيق اللعبة نفسه للبحث عن الإعلان.",
+        "إذا لم تستطع التحقّق من العرض، فتوقّف وأبلغ عن الرسالة بأداة الإبلاغ داخل اللعبة."
+      ]
+    }
+  },
+  "sahte-magaza-ludo-tr": {
+    "text": {
+      "en": [
+        "You see a huge discount. The site says the deal ends in minutes.",
+        "Pause the payment. Compare the price at other stores.",
+        "Research the seller elsewhere. Check the return policy and contact details.",
+        "If asked to transfer money to a personal account, take your time.",
+        "Buy through the store address you opened and verified yourself."
+      ],
+      "zh-Hans": [
+        "你看到超低折扣，网站说优惠几分钟后就结束。",
+        "先别付款，去其他商店对比同一件商品的价格。",
+        "从其他渠道了解卖家，查看退货政策和联系方式。",
+        "如果对方催你转账到个人账户，不要着急。",
+        "自己打开并核实商店网址，再购买。"
+      ],
+      "hi": [
+        "बड़ी छूट दिख रही है। साइट कहती है कि ऑफ़र कुछ ही मिनटों में खत्म होगा।",
+        "भुगतान रोकें और दूसरे स्टोर में उसी सामान की कीमत देखें।",
+        "अन्य स्रोतों से विक्रेता की जाँच करें। वापसी की शर्तें और संपर्क विवरण देखें।",
+        "निजी खाते में तुरंत पैसे भेजने को कहा जाए तो जल्दबाज़ी न करें।",
+        "उसी स्टोर पते से खरीदें जिसे आपने खुद खोलकर जाँचा है।"
+      ],
+      "es": [
+        "Ves un gran descuento. La web dice que la oferta acaba en unos minutos.",
+        "Detén el pago y compara el precio del mismo producto en otras tiendas.",
+        "Investiga al vendedor en otras fuentes. Revisa las devoluciones y el contacto.",
+        "Si te piden una transferencia inmediata a una cuenta personal, no te apresures.",
+        "Compra desde la dirección de la tienda que tú abriste y verificaste."
+      ],
+      "ar": [
+        "ظهر لك خصم كبير، ويقول الموقع إن العرض سينتهي خلال دقائق.",
+        "أوقف الدفع وقارن سعر المنتج نفسه في متاجر أخرى.",
+        "ابحث عن البائع في مصادر أخرى وراجع سياسة الإرجاع وبيانات الاتصال.",
+        "إذا طلبوا تحويلًا عاجلًا إلى حساب شخصي، فلا تتعجّل.",
+        "اشترِ عبر عنوان المتجر الذي فتحته وتحقّقت منه بنفسك."
+      ]
+    }
+  },
+  "banka-arama-ludo-tr": {
+    "text": {
+      "en": [
+        "A caller claims to be from your bank. They report suspicious activity and ask for the code sent to your phone.",
+        "Don’t share your sign-in code or password.",
+        "Hang up. Don’t call the number the caller gave you.",
+        "Open your bank’s app yourself or call the number on the back of your card.",
+        "If you shared a code, tell your bank immediately through an official channel."
+      ],
+      "zh-Hans": [
+        "有人自称银行工作人员，说账户有异常，接着索要发到你手机的验证码。",
+        "不要透露登录验证码或密码。",
+        "挂断电话，不要拨打对方提供的号码。",
+        "自己打开银行应用，或拨打银行卡背面的号码。",
+        "如果已经透露验证码，立即通过官方渠道联系银行。"
+      ],
+      "hi": [
+        "कॉल करने वाला खुद को बैंक से बताकर खाते में संदिग्ध लेन-देन की बात करता है और फ़ोन पर आया कोड माँगता है।",
+        "अपना लॉगिन कोड या पासवर्ड साझा न करें।",
+        "फ़ोन काट दें। कॉल करने वाले के दिए नंबर पर वापस फ़ोन न करें।",
+        "बैंक का ऐप खुद खोलें या कार्ड के पीछे दिए नंबर पर कॉल करें।",
+        "अगर कोड साझा किया है, तो बैंक को तुरंत उसके आधिकारिक माध्यम से बताएं।"
+      ],
+      "es": [
+        "Quien llama dice ser de tu banco. Alega que hay una operación sospechosa y pide el código que llegó a tu teléfono.",
+        "No compartas tu código de acceso ni tu contraseña.",
+        "Cuelga. No llames al número que te dio esa persona.",
+        "Abre tú la app de tu banco o llama al número del reverso de tu tarjeta.",
+        "Si compartiste un código, avisa de inmediato a tu banco por un canal oficial."
+      ],
+      "ar": [
+        "يتّصل بك شخص باسم البنك ويزعم وجود عملية مشبوهة، ثم يطلب الرمز الذي وصلك على هاتفك.",
+        "لا تشارك رمز تسجيل الدخول أو كلمة المرور.",
+        "أنه المكالمة ولا تتصل بالرقم الذي أعطاك إياه المتّصل.",
+        "افتح تطبيق البنك بنفسك أو اتصل بالرقم الموجود على ظهر بطاقتك.",
+        "إذا شاركت الرمز، فأبلغ البنك فورًا عبر إحدى قنواته الرسمية."
+      ]
+    }
+  },
+  "cocuk-bilgisi-ludo-tr": {
+    "text": {
+      "en": [
+        "About to share a photo of your child? Look at what else is visible first.",
+        "A school badge, background sign or location tag can reveal details about your child’s routine.",
+        "Crop unnecessary details and remove the live location tag.",
+        "Check the app’s settings to see who can view the post.",
+        "Ask your child if they want the photo shared, too."
+      ],
+      "zh-Hans": [
+        "准备分享孩子的照片？先看看画面里还有什么。",
+        "校徽、背景里的招牌或位置标签，都可能透露孩子的日常活动。",
+        "裁掉无关细节，移除实时位置标签。",
+        "到应用设置里看看谁能看到这条内容。",
+        "也问问孩子愿不愿意让你分享这张照片。"
+      ],
+      "hi": [
+        "बच्चे की तस्वीर साझा करने से पहले देखें कि उसमें और क्या दिखाई दे रहा है।",
+        "स्कूल का बैज, पीछे का बोर्ड या लोकेशन टैग बच्चे की दिनचर्या की जानकारी दे सकते हैं।",
+        "अनावश्यक हिस्से काट दें और लाइव लोकेशन टैग हटा दें।",
+        "ऐप की सेटिंग में देखें कि पोस्ट कौन देख सकता है।",
+        "बच्चे से भी पूछें कि वह तस्वीर साझा करना चाहता है या नहीं।"
+      ],
+      "es": [
+        "¿Vas a compartir una foto de tu hijo o hija? Mira primero qué más se ve.",
+        "Un escudo escolar, un cartel o una etiqueta de ubicación pueden revelar detalles de su rutina.",
+        "Recorta los detalles innecesarios y elimina la etiqueta de ubicación en tiempo real.",
+        "Comprueba en la configuración de la app quién puede ver la publicación.",
+        "Pregúntale también si quiere que compartas la foto."
+      ],
+      "ar": [
+        "هل ستشارك صورة لطفلك؟ انظر أولًا إلى ما يظهر فيها أيضًا.",
+        "قد يكشف شعار المدرسة أو لافتة في الخلفية أو وسم الموقع تفاصيل عن روتين طفلك.",
+        "اقتصّ التفاصيل غير الضرورية وأزل وسم الموقع المباشر.",
+        "راجع إعدادات التطبيق لتعرف من يمكنه رؤية المنشور.",
+        "واسأل طفلك أيضًا إن كان يرغب في مشاركة الصورة."
+      ]
+    }
+  }
+}

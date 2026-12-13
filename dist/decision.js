@@ -18,6 +18,14 @@
 
   function start(scenario) {
     state.scenario = scenario;
+    state.layouts = scenario.stages.map(stage => {
+      const ids = stage.options.map(option => option.id);
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+      return ids;
+    });
     state.stage = 0;
     state.answered = false;
     state.choices = [];
@@ -45,28 +53,32 @@
       : stage.context;
     const list = byId('decision-choices');
     list.replaceChildren();
-    stage.options.forEach((option, index) => {
+    state.layouts[state.stage].forEach(id => {
+      const option = stage.options.find(o => o.id === id);
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'decision-choice';
+      button.dataset.answerId = id;
       button.textContent = option.text;
-      button.addEventListener('click', () => choose(index));
+      button.addEventListener('click', () => choose(id));
       list.append(button);
     });
     byId('decision-feedback').hidden = true;
     byId('decision-next').textContent = state.stage === state.scenario.stages.length - 1 ? 'Sonucu gör' : 'Sonraki adım';
   }
 
-  function choose(index) {
+  function choose(id) {
     if (state.answered) return;
-    const option = state.scenario.stages[state.stage].options[index];
+    const options = state.scenario.stages[state.stage].options;
+    const option = options.find(o => o.id === id);
+    if (!option) return;
     state.answered = true;
     state.choices[state.stage] = { correct: Boolean(option.correct), text: option.text };
     if (state.stage === 1) state.verified = Boolean(option.correct);
     [...byId('decision-choices').children].forEach((button, i) => {
       button.disabled = true;
-      if (i === index) button.classList.add(option.correct ? 'is-correct' : 'is-incorrect');
-      if (state.scenario.stages[state.stage].options[i].correct) button.setAttribute('data-correct', 'true');
+      if (button.dataset.answerId === id) button.classList.add(option.correct ? 'is-correct' : 'is-incorrect');
+      if (options.find(o => o.id === button.dataset.answerId).correct) button.setAttribute('data-correct', 'true');
     });
     byId('decision-feedback-title').textContent = option.correct ? '✓ Güvenli seçim' : '○ Birlikte tekrar bakalım';
     byId('decision-feedback-text').textContent = option.feedback;

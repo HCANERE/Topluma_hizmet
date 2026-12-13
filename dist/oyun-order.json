@@ -1,0 +1,186 @@
+[
+  {
+    "id": "sira-mesaj",
+    "level": "basic",
+    "title": "Beklenmedik ödeme mesajı",
+    "channel": "Kurgusal SMS",
+    "body": "Bir kurum, mesajdaki bağlantıdan ödeme istiyor.",
+    "correct": null,
+    "clue": "İşlemi durdurmak, bağımsız kanaldan doğrulamak ve cevaba göre hareket etmek bu sırayla birbirini tamamlar.",
+    "step": "Mesajdaki bağlantıyı açmadan kurumun kendi kanalını bulun.",
+    "steps": [
+      {
+        "id": "pause",
+        "text": "Ödeme işlemini durdurun."
+      },
+      {
+        "id": "find",
+        "text": "Kurumun resmî iletişim kanalını kendiniz bulun."
+      },
+      {
+        "id": "ask",
+        "text": "Ödeme isteğini ve hesap bilgisini doğrulayın."
+      },
+      {
+        "id": "decide",
+        "text": "Kurum doğrularsa işlemi resmî kanalda yapın."
+      }
+    ]
+  },
+  {
+    "id": "sira-hesap",
+    "level": "advanced",
+    "title": "Hesabınıza başka biri girmiş olabilir",
+    "channel": "Kurgusal hesap bildirimi",
+    "body": "Doğrulamadığınız bir sayfada şifrenizi girdiniz.",
+    "correct": null,
+    "clue": "Şüpheli sayfadan ayrılmak ve resmî uygulamaya ulaşmak, parolanın yanlış yerde yeniden paylaşılmasını önler.",
+    "step": "Şifrenizi hesabın kendi uygulamasından değiştirin.",
+    "steps": [
+      {
+        "id": "leave",
+        "text": "Şüpheli sayfayı kapatın."
+      },
+      {
+        "id": "open",
+        "text": "Hesabın gerçek uygulamasını veya sitesini kendiniz açın."
+      },
+      {
+        "id": "change",
+        "text": "Şifrenizi değiştirin."
+      },
+      {
+        "id": "review",
+        "text": "Etkin oturumları ve kurtarma seçeneklerini kontrol edin."
+      }
+    ]
+  },
+  {
+    "id": "sira-arama",
+    "level": "advanced",
+    "title": "Bankadan geldiği söylenen arama",
+    "channel": "Kurgusal telefon araması",
+    "body": "Arayan kişi para aktarımı yapmanızı istiyor. Daha önce bu aramada herhangi bir bilgi paylaşmadınız.",
+    "correct": null,
+    "clue": "İşlemi durdurup gerçekten bankaya ulaştığınızdan emin olmak ilk adımdır.",
+    "step": "Bankaya kartınızdaki resmî numaradan ulaşın.",
+    "steps": [
+      {
+        "id": "end",
+        "text": "Görüşmeyi kapatın."
+      },
+      {
+        "id": "number",
+        "text": "Banka kartındaki resmî numarayı bulun."
+      },
+      {
+        "id": "call",
+        "text": "Bu numarayı kendiniz arayın."
+      },
+      {
+        "id": "follow",
+        "text": "Bankanın doğruladığı işlemler için resmî kanaldan ilerleyin."
+      }
+    ]
+  },
+  {
+    "id": "order-ek-1",
+    "level": "basic",
+    "title": "Oturum güvenliği",
+    "channel": "Kurgusal durum",
+    "body": "Ortak bilgisayardaki oturumunuzu telefonunuzdan kapatın.",
+    "correct": null,
+    "clue": "Cihazı belirlemeden doğru oturumu seçemezsiniz.",
+    "step": "Kapanışı listede doğrulayın.",
+    "steps": [
+      {
+        "id": "s0",
+        "text": "Kendi uygulamanızı açın."
+      },
+      {
+        "id": "s1",
+        "text": "Bağlı cihazlar bölümüne gidin."
+      },
+      {
+        "id": "s2",
+        "text": "Ortak bilgisayarı seçip oturumu kapatın."
+      },
+      {
+        "id": "s3",
+        "text": "Cihazın listeden kalktığını doğrulayın."
+      }
+    ]
+  },
+  {
+    "id": "order-ek-2",
+    "level": "advanced",
+    "title": "Başvuru dosyası",
+    "channel": "Kurgusal durum",
+    "body": "Bankaya haber verdiniz. Şimdi olay kaydını güvenle hazırlayın.",
+    "correct": null,
+    "clue": "Dekont ve konuşma kaydı iki ayrı kanıttır. İkisinin sırası değişebilir.",
+    "step": "Kanıtları yalnız resmî başvuruya ekleyin.",
+    "steps": [
+      {
+        "id": "s0",
+        "text": "Özel bir kayıt klasörü oluşturun."
+      },
+      {
+        "id": "s1",
+        "text": "Dekontu klasöre kaydedin."
+      },
+      {
+        "id": "s2",
+        "text": "Mesaj kaydını klasöre ekleyin."
+      },
+      {
+        "id": "s3",
+        "text": "İki dosyayı resmî başvuruya ekleyin."
+      }
+    ],
+    "alsoAccept": [
+      [
+        "s0",
+        "s2",
+        "s1",
+        "s3"
+      ]
+    ]
+  },
+  {
+    "id": "order-ek-3",
+    "level": "advanced",
+    "title": "Duyuru karşılaştırması",
+    "channel": "Kurgusal durum",
+    "body": "Bir gezi tarihi paylaşmadan önce iki ayrıntıyı doğrulayın.",
+    "correct": null,
+    "clue": "Tarihi ve ilgili sınıfı istediğiniz sırayla inceleyebilirsiniz.",
+    "step": "Sınıf ve tarihi birlikte belirtin.",
+    "steps": [
+      {
+        "id": "s0",
+        "text": "Okulun güncel duyurusunu açın."
+      },
+      {
+        "id": "s1",
+        "text": "Duyurudaki tarihi kontrol edin."
+      },
+      {
+        "id": "s2",
+        "text": "Hangi sınıfı kapsadığını okuyun."
+      },
+      {
+        "id": "s3",
+        "text": "İki bilgiyi de doğruladıktan sonra paylaşın."
+      }
+    ],
+    "alsoAccept": [
+      [
+        "s0",
+        "s2",
+        "s1",
+        "s3"
+      ]
+    ]
+  }
+]

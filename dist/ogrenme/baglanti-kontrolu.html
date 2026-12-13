@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1f2d">
+  <title>Bir bağlantıyı nasıl kontrol edersiniz? | Tıklamadan Önce Düşün</title>
+  <meta name="description" content="Web adresinin parçalarını altı adımda okuyun ve bir isteği doğru kanaldan doğrulayın.">
+  <link rel="canonical" href="https://sibertoplum.omeratici.com/ogrenme/baglanti-kontrolu.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Bir bağlantıyı nasıl kontrol edersiniz? | Tıklamadan Önce Düşün">
+  <meta property="og:description" content="Web adresinin parçalarını altı adımda okuyun ve bir isteği doğru kanaldan doğrulayın.">
+  <meta property="og:url" content="https://sibertoplum.omeratici.com/ogrenme/baglanti-kontrolu.html">
+  <meta property="og:image" content="https://sibertoplum.omeratici.com/media/paylasim-kapagi.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tıklamadan Önce Düşün · Türkçe dijital güvenlik eğitim platformu">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../practice.css">
+  <link rel="stylesheet" href="../portal.css?v=17">
+  <link rel="stylesheet" href="../stitch-theme.css?v=1">
+  <link rel="stylesheet" href="../public-pages.css?v=5">
+  <link rel="stylesheet" href="../site-theme.css?v=8">
+  <link rel="stylesheet" href="../lessons.css?v=47">
+  <script src="../public-actions.js?v=2" defer></script>
+</head>
+<body class="public-page">
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <header class="public-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html#icerikler"><span class="brand-mark brand-shield" aria-hidden="true"></span>Tıklamadan Önce Düşün</a>
+      <nav aria-label="Ana gezinme"><a href="../index.html#ogrenme-yolu">Öğren</a><a href="../index.html#kategoriler">Uygula</a><a href="../index.html#inceleme-araclari">İncele</a><a href="../index.html#olcme">Değerlendir</a></nav>
+      <nav class="header-nav" aria-label="Görünüm ayarları ve yardım">
+        <button type="button" class="text-size-button" data-public-text-size aria-pressed="false" aria-label="Büyük metni aç"><span class="text-size-icon" aria-hidden="true">Aa</span><span>Büyük metin</span></button>
+        <a class="nav-emergency" href="../acil-yardim.html" aria-label="Acil yardım: Bir şey yaptım, ne olacak?"><span aria-hidden="true">!</span>Acil yardım</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap public-readable" id="main" tabindex="-1"><article class="lesson-article">
+      <h1>Bir bağlantıyı nasıl kontrol edersiniz?</h1>
+      <p class="lesson-lead">Bir bağlantının görünen metni ile açacağı adres farklı olabilir. Adresi açmadan okumak, doğru yere gidip gitmediğinizi anlamanıza yardım eder.</p>
+      <section class="lesson-example" aria-labelledby="example-title">
+        <h2 id="example-title">Kurgusal bir kargo mesajı</h2>
+        <p>Bir SMS, teslimatı tamamlamak için adresinizi doğrulamanızı istiyor. Mesajda bu örnek adres görünüyor.</p>
+        <code>https://kargo.example.com/teslimat?ref=ornek</code>
+      </section>
+      <h2 id="alti-adim">Altı adımda adresi okuyun</h2>
+      <ol class="lesson-steps">
+        <li><strong>Adresin tamamına bakın.</strong> “Kargomu takip et” gibi bir düğme metni hedefi gizleyebilir. Gerçek adresi göremiyorsanız işlemi durdurun. Kısaltılmış adresler de son hedefi gizler.</li>
+        <li><strong>Asıl alan adını bulun.</strong> Örnekte siteyi ayırt eden bölüm <code>example.com</code>. <code>.com.tr</code> veya <code>.gov.tr</code> gibi çok parçalı uzantılarda araç bu bölümü ayırmanıza yardım eder.</li>
+        <li><strong>Soldaki alt alanı okuyun.</strong> <code>kargo</code>, <code>example.com</code> alan adının altındaki bir bölümdür. Burada bir kurum adı geçse bile o kurumdan geldiğini bağımsız olarak kontrol edin.</li>
+        <li><strong>Yolu ve ek parametreyi ayırın.</strong> <code>/teslimat</code> sayfanın yoludur. <code>?ref=ornek</code> adrese eklenen bir bilgidir. Gerçek adreslerde bu bölümler kişiye özel bilgi içerebilir.</li>
+        <li><strong>HTTPS işaretini doğru yorumlayın.</strong> <code>https://</code>, tarayıcınızla site arasındaki bağlantının şifrelendiğini gösterir. Sahte bir site de HTTPS kullanabilir.</li>
+        <li><strong>İsteği ayrı bir yerden doğrulayın.</strong> Kargo mesajı geldiyse kendi alışveriş hesabınızı veya kargo firmasının uygulamasını açıp gönderiyi kontrol edin. Emin olana kadar kart, şifre veya kod paylaşmayın.</li>
+      </ol>
+      <p class="lesson-takeaway"><strong>Bir bağlantıyı açmadan önce asıl alan adını okuyun ve istenen işlemi kendi bulduğunuz resmî kanaldan doğrulayın.</strong></p>
+      <div class="public-actions">
+        <a class="start-button" href="../egitim-oyunlari.html#link">Bağlantı Dedektifi’ni aç</a>
+        <a class="outline-button" href="../baglanti-inceleme.html">Kendi adresinizi inceleyin</a>
+      </div>
+      <h2 id="rapor-okuma">Harici sorgu sonucunu nasıl okursunuz?</h2>
+      <p><strong>Eşleşme bulundu</strong> ifadesi, bir tehdit listesinde uyarı olduğunu gösterir. <strong>Eşleşme yok</strong> ifadesi yalnızca sorgulanan listede kayıt görülmediği anlamına gelir.</p>
+      <p>VirusTotal’de <strong>rapor bulunamadı</strong> yanıtı, incelenebilecek kayıt olmadığını gösterir. Bir rapor varsa analiz tarihine bakın. Ortak adımınız, istenen işlemi kendi bulduğunuz resmî kanaldan doğrulamak olsun.</p>
+      <p>Zararlı bir bağlantıyı <a href="https://www.turkiye.gov.tr/siberguvenlik-internet-ihbar-basvurusu">Siber Güvenlik Başkanlığının e-Devlet İnternet İhbar Başvurusu</a> üzerinden bildirebilirsiniz.</p>
+      <a class="workshop-link" href="../index.html#ders-baglanti-qr">
+        <svg aria-hidden="true" class="workshop-image" viewBox="0 0 200 79" data-topic="baglanti-qr"><use href="../media/lesson-art.svg#baglanti-qr"></use></svg>
+        <span><small>Etkileşimli ders · 3–5 dk</small>Otoparktaki QR kodu inceleyin <span aria-hidden="true">→</span></span>
+      </a>
+      <p><a href="../index.html#ogrenme-yolu">Öğrenme yoluna dön</a></p>
+    </article></main>
+  <footer class="public-footer"><div class="wrap"><a href="../hakkinda.html">Hakkında</a><a href="../hakkinda.html#iletisim">İletişim ve hata bildirimi</a><a href="../gizlilik.html">Gizlilik ve veri kullanımı</a></div></footer>
+</body>
+</html>

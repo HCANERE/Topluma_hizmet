@@ -6,8 +6,11 @@
     "node": ">=18"
   },
   "scripts": {
+    "build:pages": "node scripts/build-public-pages.mjs",
+    "build:release": "node scripts/build-public-pages.mjs --release",
     "start": "node scripts/serve.mjs",
+    "preview:v43": "node scripts/preview-v43.mjs",
     "start:reputation": "node scripts/reputation-service.mjs",
-    "test": "node checks.mjs && node tests/game-flow.mjs && node tests/learning-content.mjs && node tests/new-modules.mjs && node tests/chatbot.mjs && node tests/expansion.mjs"
+    "test": "node checks.mjs && node tests/game-flow.mjs && node tests/learning-content.mjs && node tests/new-modules.mjs && node tests/chatbot.mjs && node tests/expansion.mjs && node tests/training-games.mjs && node tests/fieldwork-measurement.mjs && node tests/v43.mjs && node tests/virustotal.mjs"
   }
 }

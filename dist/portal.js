@@ -4,17 +4,16 @@
   const sidebar = document.getElementById('site-sidebar');
   const scrim = document.getElementById('sidebar-scrim');
   const navLinks = [...document.querySelectorAll('[data-site-nav]')];
-  const navGroups = [...document.querySelectorAll('[data-nav-group]')];
   const bottomLinks = [...document.querySelectorAll('[data-bottom-group]')];
   const mobileNavigation = window.matchMedia('(max-width:900px)');
   const currentSectionLabel = document.getElementById('current-section-label');
   const videos = [...document.querySelectorAll('#videos-screen video')];
+  const pauseVideo = (video) => { if (video && !video.paused) video.pause(); };
   function setMenu(open) {
     document.body.classList.toggle('menu-open', open);
     menu.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
     scrim.hidden = !open;
-    if (open) navGroups.find((group) => group.classList.contains('nav-group-active'))?.setAttribute('open', '');
   }
   menu.addEventListener('click', () => {
     const open = menu.getAttribute('aria-expanded') !== 'true';
@@ -25,67 +24,48 @@
   mobileNavigation.addEventListener('change', () => { setMenu(false); updateNavigation(); });
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    if (menu.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus(); return; }
-    const openGroup = navGroups.find((group) => group.open);
-    if (openGroup && !mobileNavigation.matches) { openGroup.open = false; openGroup.querySelector('summary').focus(); }
-  });
-  navGroups.forEach((group) => group.addEventListener('toggle', () => {
-    if (group.open && !mobileNavigation.matches) navGroups.forEach((other) => { if (other !== group) other.open = false; });
-  }));
-  document.addEventListener('click', (event) => {
-    if (!mobileNavigation.matches && !sidebar.contains(event.target)) navGroups.forEach((group) => { group.open = false; });
+    if (menu.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus(); }
   });
 
   const routeGroups = {
-    'ana-sayfa': 'home', ozellikler: 'home', 'nasil-calisir': 'home', main: 'home',
+    'ana-sayfa': 'home', baslangic: 'home', oneriler: 'home', icerikler: 'home', ozellikler: 'home', 'nasil-calisir': 'home', main: 'home',
     kategoriler: 'games', 'tekrar-turu': 'review', pratik: 'practice', laboratuvar: 'practice',
     'karar-simulatoru': 'decision', 'baglanti-incele': 'inspector',
-    'mesaj-incele': 'message', 'rehber-asistani': 'chat', 'ogrenme-yolu': 'path', 'kisa-dersler': 'lessons',
+    'inceleme-araclari': 'tools', 'mesaj-incele': 'message', 'rehber-asistani': 'chat', 'ogrenme-yolu': 'path', 'kisa-dersler': 'lessons',
     'egitim-videolari': 'videos', 'dijital-oyun-secimi': 'gameguide', 'medya-laboratuvari': 'media', olcme: 'assessment', 'saha-raporu': 'reports',
     'taktik-rehberi': 'guide', 'zarar-kontrolu': 'recovery'
   };
   const navigationGroups = {
     path: 'learn', lessons: 'learn', videos: 'learn', gameguide: 'learn', guide: 'learn',
     games: 'practice', decision: 'practice', practice: 'practice', media: 'practice', review: 'practice',
-    message: 'analyze', inspector: 'analyze', chat: 'analyze', recovery: 'analyze',
+    tools: 'analyze', message: 'analyze', inspector: 'analyze', chat: 'analyze', recovery: 'analyze',
     assessment: 'measure', reports: 'measure'
   };
   const sectionLabels = {
-    home: 'Ana sayfa', path: 'Öğrenme yolu', lessons: 'Kısa dersler', videos: 'Eğitim videoları', gameguide: 'Dijital oyun seçimi', guide: 'Taktik rehberi',
-    games: 'Soru oyunları', decision: 'Karar simülatörü', practice: 'Tuzak laboratuvarı',
-    media: 'Medya doğrulama', review: 'Kısa tekrar', message: 'Mesaj inceleme',
-    inspector: 'Bağlantı ve QR', chat: 'Dijital güvenlik rehberi', recovery: 'Şimdi ne yapacağım?',
-    assessment: 'Ön test / Son test', reports: 'Saha raporu'
+    home: 'Ana sayfa', path: 'Öğrenme yolu', lessons: 'Kısa dersler', videos: 'Eğitim videoları',
+    gameguide: 'Çocuğunuzun oyunları (yaş işaretleri)', guide: 'Dolandırıcılık yöntemleri',
+    games: 'Başlangıç turu', decision: 'Karar provası', practice: 'Yanlış kararın sonucu',
+    media: 'Video ve ses doğrulama', review: 'Eksiklerimi tekrar et', message: 'Mesajı incele', tools: 'İnceleme araçları',
+    inspector: 'Bağlantı veya QR kodu incele', chat: 'Sorumu sor', recovery: 'Bir şey yaptım, ne olacak?',
+    assessment: 'Ön test / Son test', reports: 'Toplu sonuç raporu'
   };
   function updateNavigation() {
     const hash = location.hash.slice(1);
-    const section = routeGroups[hash] || (hash.startsWith('taktik-') ? 'guide' : 'home');
+    const detailRoute = hash.startsWith('ders-') ? 'lessons' : hash.startsWith('video-') ? 'videos' : hash.startsWith('taktik-') ? 'guide' : 'home';
+    const section = routeGroups[hash] || detailRoute;
     document.body.dataset.section = section;
     document.getElementById('practice-screen')?.setAttribute('aria-labelledby', section === 'inspector' ? 'inspector-title' : 'practice-title');
-    navLinks.forEach((link) => {
-      if (link.dataset.siteNav === section) link.setAttribute('aria-current', 'page');
+    const activeGroup = navigationGroups[section];
+    [...navLinks, ...bottomLinks].forEach((link) => {
+      if ((link.dataset.siteNav || link.dataset.bottomGroup) === activeGroup) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
-    });
-    const activeGroup = navigationGroups[section] || 'learn';
-    const bottomGroup = section === 'home' ? 'home' : activeGroup;
-    bottomLinks.forEach((link) => {
-      if (link.dataset.bottomGroup === bottomGroup) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    });
-    navGroups.forEach((group) => {
-      const active = group.dataset.navGroup === activeGroup;
-      group.classList.toggle('nav-group-active', active);
-      group.open = mobileNavigation.matches && active;
     });
     currentSectionLabel.textContent = sectionLabels[section];
-    if (section !== 'videos') videos.forEach((video) => video.pause());
+    if (section !== 'videos') videos.forEach(pauseVideo);
     if (section !== 'chat') window.TOD_CHAT_GUIDE?.clearConversation();
     setMenu(false);
   }
-  navLinks.forEach((link) => link.addEventListener('click', () => {
-    setMenu(false);
-    if (!mobileNavigation.matches) navGroups.forEach((group) => { group.open = false; });
-  }));
+  sidebar.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
   window.addEventListener('hashchange', updateNavigation);
   updateNavigation();
 
@@ -97,9 +77,66 @@
     cards.forEach((card) => {
       const matches = filter === 'all' || card.dataset.videoGroup.split(' ').includes(filter);
       card.hidden = !matches;
-      if (!matches) card.querySelector('video')?.pause();
+      if (!matches) pauseVideo(card.querySelector('video'));
     });
   }));
+
+  videos.forEach((video) => {
+    const frame = video.parentElement;
+    const source = video.querySelector('source');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'video-play-button';
+    button.textContent = 'Videoyu oynat';
+    frame.append(button);
+
+    const errorNotice = document.createElement('p');
+    errorNotice.className = 'video-playback-error';
+    errorNotice.hidden = true;
+    const errorMessage = document.createElement('span');
+    errorMessage.setAttribute('role', 'status');
+    const file = document.createElement('a');
+    file.href = source.src;
+    file.target = '_blank';
+    file.rel = 'noopener';
+    file.textContent = 'Video dosyasını aç';
+    errorNotice.append(errorMessage, ' ', file);
+    frame.after(errorNotice);
+
+    function playbackError() {
+      button.hidden = false;
+      button.textContent = 'Yeniden dene';
+      errorNotice.hidden = false;
+      errorMessage.textContent = 'Video yüklenemedi.';
+    }
+
+    button.addEventListener('click', async () => {
+      if (button.getAttribute('aria-disabled') === 'true') return;
+      const needsReload = !errorNotice.hidden;
+      errorNotice.hidden = true;
+      button.setAttribute('aria-disabled', 'true');
+      button.textContent = 'Yükleniyor…';
+      if (needsReload) video.load();
+      try {
+        await video.play();
+      } catch (error) {
+        if (error.name !== 'AbortError') playbackError();
+      } finally {
+        button.removeAttribute('aria-disabled');
+        button.textContent = errorNotice.hidden ? 'Videoyu oynat' : 'Yeniden dene';
+      }
+    });
+    video.addEventListener('play', () => videos.forEach((other) => { if (other !== video) pauseVideo(other); }));
+    video.addEventListener('playing', () => {
+      if (document.activeElement === button) video.focus({ preventScroll: true });
+      button.hidden = true;
+      errorNotice.hidden = true;
+    });
+    video.addEventListener('pause', () => { button.hidden = false; });
+    video.addEventListener('ended', () => { button.hidden = false; });
+    video.addEventListener('error', playbackError);
+    source.addEventListener('error', playbackError);
+  });
 
   const status = document.getElementById('offline-status');
   function updateOnlineStatus() {

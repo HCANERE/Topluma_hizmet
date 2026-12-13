@@ -1,0 +1,86 @@
+[
+  {
+    "id": "ses-oyun",
+    "level": "basic",
+    "title": "Oyun hesabı desteği",
+    "channel": "Kurgusal arama · Metin dökümü",
+    "body": "Merhaba, oyun hesabınızda bir sorun gördük. Şimdi telefonunuza bir kod gelecek. Kodu söyleyin, hesabınızı geri açalım.",
+    "correct": "end",
+    "clue": "Türkçesinin düzgün olması ve oyun adını bilmesi, arayan kişinin yetkisini göstermez. Kod isteği işlemi durdurmak için yeterli.",
+    "step": "Görüşmeyi kapatın. Oyun hesabınızın kendi destek ekranını açın.",
+    "audience": "youth",
+    "video": "https://www.youtube.com/shorts/IQLLkXuFb3c"
+  },
+  {
+    "id": "ses-aile",
+    "level": "advanced",
+    "title": "Aileden geldiği söylenen arama",
+    "channel": "Kurgusal arama · Metin dökümü",
+    "body": "Benim, telefonum bozuldu. Bu yeni numara. Acilen ödeme yapmam lazım, şimdi para gönderebilir misiniz?",
+    "correct": "end",
+    "clue": "Tanıdık ses ve aciliyet, para isteğini doğrulamaz.",
+    "step": "Görüşmeyi kapatın. Yakınınızı önceden bildiğiniz numaradan arayın.",
+    "audience": "parents",
+    "video": "https://www.youtube.com/shorts/hA3_0N9jPok"
+  },
+  {
+    "id": "ses-banka",
+    "level": "advanced",
+    "title": "Banka güvenliği araması",
+    "channel": "Kurgusal arama · Metin dökümü",
+    "body": "Banka güvenlik ekibinden arıyorum. İşlemi iptal edebilmemiz için kısa mesajdaki doğrulama kodunu şimdi söyleyin.",
+    "correct": "end",
+    "clue": "Bir doğrulama kodu işlemi iptal etmek yerine onaylayabilir. Arayanın anlattığı gerekçe yeterli değildir.",
+    "step": "Görüşmeyi kapatın. Bankaya uygulamasından ya da kartınızdaki resmî numaradan ulaşın.",
+    "audience": "seniors",
+    "video": "https://www.youtube.com/shorts/J80JbHj3wsE"
+  },
+  {
+    "id": "audio-ek-1",
+    "level": "basic",
+    "title": "Takım yöneticisi",
+    "channel": "Kurgusal arama · Metin dökümü",
+    "body": "“Kodu okuyunca turnuvaya gireceksin.” Görüşme bitti. Kodu verdiniz ve hesabınızda tanımadığınız bir cihaz görünüyor.",
+    "correct": "report",
+    "clue": "Öncelik artık açık erişimi kesmek.",
+    "step": "Tanımadığınız oturumu sonlandırın ve hesabı güvenceye alın.",
+    "audience": "youth",
+    "choices": {
+      "end": "Numarayı engellemekle yetinirim",
+      "report": "Yabancı oturumu sonlandırırım",
+      "wait": "Maçtan sonra tekrar bakarım"
+    }
+  },
+  {
+    "id": "audio-ek-2",
+    "level": "advanced",
+    "title": "Kurs değişikliği",
+    "channel": "Kurgusal arama · Metin dökümü",
+    "body": "“Bugün atölye üst katta.” Arama bitti. Kursun kendi takviminde aynı değişiklik var. Ödeme veya bilgi istenmedi.",
+    "correct": "wait",
+    "clue": "Kendi kaydınız yeni yeri doğruluyor.",
+    "step": "Takvimi izleyin. Gereksiz bilgi göndermeyin.",
+    "audience": "parents",
+    "choices": {
+      "end": "Dersi sahte sayıp iptal ederim",
+      "report": "Kimlik belgesini mesajla yollarım",
+      "wait": "Derse takvimdeki yerde katılırım"
+    }
+  },
+  {
+    "id": "audio-ek-3",
+    "level": "advanced",
+    "title": "İade görüşmesi",
+    "channel": "Kurgusal arama · Metin dökümü",
+    "body": "“İadeniz tamamlandı.” Arama bitti. Banka uygulamasında ise sizin yapmadığınız bir para çıkışı görünüyor.",
+    "correct": "report",
+    "clue": "İade sözü ile para çıkışı çelişiyor.",
+    "step": "Kartınızdaki resmî numaraya hemen bildirin.",
+    "audience": "seniors",
+    "choices": {
+      "end": "Son arayan numaraya dönerim",
+      "report": "Bankama işlem itirazını bildiririm",
+      "wait": "İadenin yatmasını beklerim"
+    }
+  }
+]

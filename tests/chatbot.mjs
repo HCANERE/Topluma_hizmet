@@ -51,7 +51,7 @@ assert.equal(answer('Bugün matematik dersinde integral konusunu anlatır mısı
 assert.equal(answer('').type, 'empty');
 assert.equal(answer('x'.repeat(401)).type, 'empty');
 assert.ok(html.includes('id="chat-screen"') && html.includes('id="chat-input"'));
-assert.ok(html.includes('data-site-nav="chat"'));
+assert.ok(html.includes('href="#rehber-asistani"'));
 const worker = fs.readFileSync(new URL('service-worker.js', root), 'utf8');
 for (const file of ['chatbot-data.js', 'chatbot.js']) assert.ok(worker.includes(`'${file}'`), file);
 assert.ok(!fs.readFileSync(new URL('chatbot.js', root), 'utf8').includes('localStorage'));

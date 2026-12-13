@@ -1,0 +1,167 @@
+[
+  {
+    "id": "url-1",
+    "level": "basic",
+    "title": "Bu adresi nasıl değerlendirirsiniz?",
+    "channel": "Örnek adres",
+    "body": "https://hesap.example.com/yardim",
+    "correct": "ordinary",
+    "clue": "Senaryoda size verilen örnek kurum alan adı example.com. Alt alan adı hesap, yol ise /yardim.",
+    "step": "İşlemden önce kurumun resmî sitesini veya uygulamasını kendiniz açın.",
+    "url": "https://hesap.example.com/yardim"
+  },
+  {
+    "id": "url-2",
+    "level": "basic",
+    "title": "Bu adresi nasıl değerlendirirsiniz?",
+    "channel": "Örnek adres",
+    "body": "https://kurum.example.net/odeme",
+    "correct": "verify",
+    "clue": "Kurumun gerçek alan adı bu mesajda verilmedi. example.net üzerinde bir kurum alt alanı görünmesi tek başına yeterli değil.",
+    "step": "İşlemden önce kurumun resmî sitesini veya uygulamasını kendiniz açın.",
+    "url": "https://kurum.example.net/odeme"
+  },
+  {
+    "id": "url-3",
+    "level": "basic",
+    "title": "Bu adresi nasıl değerlendirirsiniz?",
+    "channel": "Örnek adres",
+    "body": "http://destek.example.org/giris",
+    "correct": "suspicious",
+    "clue": "Adres HTTP kullanıyor. Bu örnekte şifre isteyen bir sayfaya böyle bir adresten geçmeyin.",
+    "step": "İşlemden önce kurumun resmî sitesini veya uygulamasını kendiniz açın.",
+    "url": "http://destek.example.org/giris"
+  },
+  {
+    "id": "url-4",
+    "level": "basic",
+    "title": "Bu adresi nasıl değerlendirirsiniz?",
+    "channel": "Örnek adres",
+    "body": "https://kargo.example.org/takip",
+    "correct": "ordinary",
+    "clue": "Bu alıştırmada kurumun doğruladığınız adresi example.org. Görünen ana alan adı bununla aynı.",
+    "step": "İşlemden önce kurumun resmî sitesini veya uygulamasını kendiniz açın.",
+    "url": "https://kargo.example.org/takip"
+  },
+  {
+    "id": "url-5",
+    "level": "basic",
+    "title": "Bu adresi nasıl değerlendirirsiniz?",
+    "channel": "Örnek adres",
+    "body": "https://go.example.net/a5",
+    "correct": "verify",
+    "clue": "Kısa yol hedefi açıklamıyor. Bu kurgusal yönlendirmeyi açmadan kaynağı kontrol edin.",
+    "step": "İşlemden önce kurumun resmî sitesini veya uygulamasını kendiniz açın.",
+    "url": "https://go.example.net/a5"
+  },
+  {
+    "id": "url-6",
+    "level": "basic",
+    "title": "Bu adresi nasıl değerlendirirsiniz?",
+    "channel": "Örnek adres",
+    "body": "https://example.com/bilgi",
+    "correct": "ordinary",
+    "clue": "Adres, bu senaryoda bağımsız olarak kontrol ettiğiniz kurum alanıyla eşleşiyor.",
+    "step": "İşlemden önce kurumun resmî sitesini veya uygulamasını kendiniz açın.",
+    "url": "https://example.com/bilgi"
+  },
+  {
+    "id": "url-7",
+    "level": "basic",
+    "title": "Bu adresi nasıl değerlendirirsiniz?",
+    "channel": "Örnek adres",
+    "body": "https://192.0.2.20/odeme",
+    "correct": "suspicious",
+    "clue": "Bu örnek IP adresi kurum adını göstermez. Ödeme isteğini kuruluşun kendi kanalından doğrulayın.",
+    "step": "İşlemden önce kurumun resmî sitesini veya uygulamasını kendiniz açın.",
+    "url": "https://192.0.2.20/odeme"
+  },
+  {
+    "id": "url-8",
+    "level": "advanced",
+    "title": "Bu adresi nasıl değerlendirirsiniz?",
+    "channel": "Örnek adres",
+    "body": "https://kargo.example.com.example.net/takip",
+    "correct": "suspicious",
+    "clue": "example.com yazısı soldaki alt alanlarda geçiyor. Adresin ana alanı example.net.",
+    "step": "İşlemden önce kurumun resmî sitesini veya uygulamasını kendiniz açın.",
+    "url": "https://kargo.example.com.example.net/takip"
+  },
+  {
+    "id": "url-9",
+    "level": "advanced",
+    "title": "Bu adresi nasıl değerlendirirsiniz?",
+    "channel": "Örnek adres",
+    "body": "https://okul.example.com@kontrol.example.org/giris",
+    "correct": "suspicious",
+    "clue": "@ işaretinden önceki okul adı hedef değildir. Örnekte istek example.org alanına gider.",
+    "step": "İşlemden önce kurumun resmî sitesini veya uygulamasını kendiniz açın.",
+    "url": "https://okul.example.com@kontrol.example.org/giris"
+  },
+  {
+    "id": "url-10",
+    "level": "advanced",
+    "title": "Bu adresi nasıl değerlendirirsiniz?",
+    "channel": "Örnek adres",
+    "body": "https://hesap.аtlas.example.net/giris",
+    "correct": "suspicious",
+    "clue": "Bazı harfler tanıdık görünse de farklı alfabelere ait olabilir. Kurumun adresini kendiniz açın.",
+    "step": "İşlemden önce kurumun resmî sitesini veya uygulamasını kendiniz açın.",
+    "url": "https://hesap.аtlas.example.net/giris"
+  },
+  {
+    "id": "url-11",
+    "level": "advanced",
+    "title": "Bu adresi nasıl değerlendirirsiniz?",
+    "channel": "Örnek adres",
+    "body": "https://example.org/bilgi?ref=ornek",
+    "correct": "ordinary",
+    "clue": "Parametre bir ek bilgi taşır. Bu vakada ana alanı ayrıca doğruladınız ve adres yalnızca bilgi sayfasına ait.",
+    "step": "İşlemden önce kurumun resmî sitesini veya uygulamasını kendiniz açın.",
+    "url": "https://example.org/bilgi?ref=ornek"
+  },
+  {
+    "id": "url-12",
+    "level": "advanced",
+    "title": "Bu adresi nasıl değerlendirirsiniz?",
+    "channel": "Örnek adres",
+    "body": "https://example.net/destek?next=%2Fhesap",
+    "correct": "verify",
+    "clue": "Parametre bir sonraki sayfayı tarif ediyor olabilir. Yalnızca adrese bakarak işlem talebini doğrulayamazsınız.",
+    "step": "İşlemden önce kurumun resmî sitesini veya uygulamasını kendiniz açın.",
+    "url": "https://example.net/destek?next=%2Fhesap"
+  },
+  {
+    "id": "url-13",
+    "level": "advanced",
+    "title": "Bu adresi nasıl değerlendirirsiniz?",
+    "channel": "Örnek adres",
+    "body": "https://odeme.destek.kontrol.example.com/islem",
+    "correct": "verify",
+    "clue": "Uzun alt alan zinciri tek başına hüküm verdirmez. Kurumun bu sayfayı gerçekten kullandığını resmî kanaldan kontrol edin.",
+    "step": "İşlemden önce kurumun resmî sitesini veya uygulamasını kendiniz açın.",
+    "url": "https://odeme.destek.kontrol.example.com/islem"
+  },
+  {
+    "id": "url-14",
+    "level": "advanced",
+    "title": "Bu adresi nasıl değerlendirirsiniz?",
+    "channel": "Örnek adres",
+    "body": "https://example.com/kurum.example.org/odeme",
+    "correct": "suspicious",
+    "clue": "Yoldaki example.org, bağlantının gideceği alan değildir. Ana alan example.com.",
+    "step": "İşlemden önce kurumun resmî sitesini veya uygulamasını kendiniz açın.",
+    "url": "https://example.com/kurum.example.org/odeme"
+  },
+  {
+    "id": "url-15",
+    "level": "advanced",
+    "title": "Bu adresi nasıl değerlendirirsiniz?",
+    "channel": "Örnek adres",
+    "body": "https://example.org:8443/bildirim",
+    "correct": "verify",
+    "clue": "Özel bağlantı noktası meşru da olabilir. Beklenmedik bir istekse kurumun kendi kanalından teyit edin.",
+    "step": "İşlemden önce kurumun resmî sitesini veya uygulamasını kendiniz açın.",
+    "url": "https://example.org:8443/bildirim"
+  }
+]

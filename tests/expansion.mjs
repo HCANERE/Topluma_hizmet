@@ -5,6 +5,8 @@ import { createServer } from 'node:http';
 import { serveStatic } from '../scripts/serve.mjs';
 
 const root = new URL('../dist/', import.meta.url);
+const html = fs.readFileSync(new URL('index.html', root), 'utf8');
+const pages = ['mesaj-inceleme', 'baglanti-inceleme', 'acil-yardim', 'hakkinda', 'gizlilik'];
 const context = { window: {}, document: { getElementById: () => null } };
 vm.createContext(context);
 for (const file of ['report-merge.js', 'media-lab.js', 'message-analyzer.js']) vm.runInContext(fs.readFileSync(new URL(file, root), 'utf8'), context);
@@ -35,11 +37,50 @@ try {
   for (const asset of ['vendor/ocr/tesseract.min.js', 'vendor/ocr/worker.min.js', 'vendor/ocr/core/tesseract-core-lstm.wasm.js', 'vendor/ocr/lang/tur.traineddata.gz']) {
     assert.equal((await fetch(`${base}/${asset}`, { method: 'HEAD' })).status, 200, asset);
   }
+  for (const slug of pages) {
+    const response = await fetch(`${base}/${slug}.html`);
+    assert.equal(response.status, 200, slug);
+    const page = await response.text();
+    assert.ok(page.includes(`rel="canonical" href="https://sibertoplum.omeratici.com/${slug}.html"`), slug);
+    assert.equal([...page.matchAll(/<h1\b/g)].length, 1, slug);
+    assert.ok(page.includes('property="og:image"'), slug);
+    assert.ok(!/<main\b[^>]*\bhidden\b/.test(page), slug);
+    if (slug === 'acil-yardim') {
+      const choices = [...page.matchAll(/<details id="([^"]+)" name="help-choice">([\s\S]*?)<\/details>/g)];
+      assert.deepEqual(choices.map(([, id]) => id), ['baglanti', 'hesap', 'para', 'uygulama']);
+      assert.ok(choices.every(([, , steps]) => [...steps.matchAll(/<li>/g)].length <= 4));
+    }
+  }
+  assert.equal((await fetch(`${base}/media/paylasim-kapagi.png`, { method: 'HEAD' })).headers.get('content-type'), 'image/png');
+  for (const subset of ['latin', 'latin-ext']) {
+    const font = await fetch(`${base}/fonts/plus-jakarta-sans-${subset}.woff2`);
+    assert.equal(font.headers.get('content-type'), 'font/woff2');
+    assert.equal(Buffer.from(await font.arrayBuffer()).subarray(0, 4).toString(), 'wOF2');
+  }
+  const videos = [...html.matchAll(/<source src="([^"]+)" type="video\/mp4">/g)];
+  assert.equal(videos.length, [...html.matchAll(/<video\b/g)].length);
+  for (const [, path] of videos) {
+    const video = await fetch(`${base}/${path}`, { headers: { Range: 'bytes=0-11' } });
+    assert.equal(video.status, 206, path);
+    assert.equal(video.headers.get('content-type'), 'video/mp4', path);
+    assert.match(video.headers.get('content-range'), /^bytes 0-11\/\d+$/, path);
+    assert.equal(Buffer.from(await video.arrayBuffer()).subarray(4, 8).toString(), 'ftyp', path);
+  }
+  assert.equal((await fetch(`${base}/sitemap.xml`, { method: 'HEAD' })).headers.get('content-type'), 'application/xml; charset=utf-8');
   assert.equal((await fetch(`${base}/vendor/ocr/core/../secret.txt`)).status, 404);
 } finally { await new Promise((resolve) => server.close(resolve)); }
 
-const html = fs.readFileSync(new URL('index.html', root), 'utf8');
+assert.ok(html.includes('<title>Tıklamadan Önce Düşün | Ücretsiz Dijital Güvenlik Eğitimi</title>'));
+const sections = ['home-title', 'tools-title', 'category-title', 'features-title', 'how-title', 'home-privacy-title'];
+assert.ok(sections.every((id, index) => html.indexOf(`id="${id}"`) > (index ? html.indexOf(`id="${sections[index - 1]}"`) : -1)));
+assert.ok(html.includes('href="https://www.turkiye.gov.tr/siberguvenlik-internet-ihbar-basvurusu"'));
 for (const id of ['review-screen', 'media-screen', 'reports-screen', 'guest-progress', 'message-image']) assert.ok(html.includes(`id="${id}"`), id);
 const worker = fs.readFileSync(new URL('service-worker.js', root), 'utf8');
-for (const asset of ['extra-scenarios.js', 'image-ocr.js', 'guest-progress.js', 'report-merge.js', 'media-lab.js']) assert.ok(worker.includes(`'${asset}'`), asset);
+const assets = [...html.matchAll(/<script src="([^"]+)" defer>/g)].map((match) => match[1]);
+for (const file of ['app.js', 'portal.js', 'extra-scenarios.js', 'image-ocr.js', 'guest-progress.js', 'report-merge.js', 'media-lab.js']) {
+  const asset = assets.find((path) => path.split('?')[0] === file);
+  assert.ok(asset && worker.includes(`'${asset}'`), file);
+}
+assert.equal([...html.matchAll(/class="video-transcript"/g)].length, [...html.matchAll(/<video\b/g)].length);
+for (const slug of pages) assert.ok(worker.includes(`'${slug}.html'`), slug);
 console.log('Expansion passed: adaptive review, OCR assets, report merging, media cases, and guest entry points.');

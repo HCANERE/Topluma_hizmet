@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1f2d">
+  <title>Mesajı incele | Tıklamadan Önce Düşün</title>
+  <meta name="description" content="Sahte SMS, e-posta ve sosyal medya mesajlarındaki acele, ödeme ve doğrulama kodu taleplerini tarayıcınızda inceleyin.">
+  <link rel="canonical" href="https://sibertoplum.omeratici.com/mesaj-inceleme.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Mesajı incele | Tıklamadan Önce Düşün">
+  <meta property="og:description" content="Sahte SMS, e-posta ve sosyal medya mesajlarındaki acele, ödeme ve doğrulama kodu taleplerini tarayıcınızda inceleyin.">
+  <meta property="og:url" content="https://sibertoplum.omeratici.com/mesaj-inceleme.html">
+  <meta property="og:image" content="https://sibertoplum.omeratici.com/media/paylasim-kapagi.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tıklamadan Önce Düşün · Türkçe dijital güvenlik eğitim platformu">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="practice.css">
+  <link rel="stylesheet" href="portal.css?v=17">
+  <link rel="stylesheet" href="stitch-theme.css?v=1">
+  <link rel="stylesheet" href="public-pages.css?v=5">
+  <link rel="stylesheet" href="site-theme.css?v=8">
+  <script src="message-analyzer.js?v=2" defer></script>
+  <script src="image-ocr.js" defer></script>
+  <script src="public-actions.js?v=2" defer></script>
+</head>
+<body class="public-page">
+  <a class="skip-link" href="#message-screen">İçeriğe geç</a>
+  <header class="public-header">
+    <div class="wrap">
+      <a class="brand" href="index.html#icerikler"><span class="brand-mark brand-shield" aria-hidden="true"></span>Tıklamadan Önce Düşün</a>
+      <nav aria-label="Ana gezinme"><a href="index.html#ogrenme-yolu">Öğren</a><a href="index.html#kategoriler">Uygula</a><a href="index.html#inceleme-araclari">İncele</a><a href="index.html#olcme">Değerlendir</a></nav>
+      <nav class="header-nav" aria-label="Görünüm ayarları ve yardım">
+        <button type="button" class="text-size-button" data-public-text-size aria-pressed="false" aria-label="Büyük metni aç"><span class="text-size-icon" aria-hidden="true">Aa</span><span>Büyük metin</span></button>
+        <a class="nav-emergency" href="acil-yardim.html" aria-label="Acil yardım: Bir şey yaptım, ne olacak?"><span aria-hidden="true">!</span>Acil yardım</a>
+      </nav>
+    </div>
+  </header>
+  <main id="message-screen" class="module-screen" aria-labelledby="message-title" tabindex="-1">
+      <div class="wrap module-wrap"><div class="module-heading"><p class="eyebrow">ŞÜPHELİ İÇERİĞİ ANLA</p><h1 id="message-title" tabindex="-1">Mesajı incele</h1><p>SMS, e-posta ve sosyal medya mesajlarında acele, ödeme veya kod isteği gibi işaretleri görün. Metin tarayıcınızda işlenir.</p></div>
+        <div class="message-layout"><section class="assessment-card" aria-labelledby="message-input-title"><h2 id="message-input-title">Mesaj metni</h2><p>Ad, telefon, hesap numarası, şifre ve giriş kodlarını silin. Ardından metni bağlantıyı açmadan yapıştırın.</p><form id="message-form"><label for="message-input">İncelenecek metin</label><textarea id="message-input" rows="8" maxlength="2000" spellcheck="false" placeholder="Örnek: Paketiniz bekliyor. Bugün ödeme yapmanız gerekiyor…" aria-describedby="message-privacy"></textarea><p id="message-privacy">Metin yalnızca tarayıcınızda işlenir ve kaydedilmez.</p><div class="message-actions"><button type="submit" class="start-button">İşaretleri incele</button><button type="button" id="message-clear" class="outline-button">Metni temizle</button></div></form><div class="message-ocr"><h3>Ekran görüntüsünden yazıyı al</h3><p>Bir ekran görüntüsü seçin. Türkçe metin cihazınızda okunur ve metin alanına aktarılır. İncelemeden önce okuma hatalarını düzeltin ve kişisel bilgileri silin.</p><label for="message-image">Görsel seç</label><input id="message-image" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="message-ocr-help"><p id="message-ocr-help">PNG, JPG veya WebP · en fazla 8 MB. Görsel sunucuya yüklenmez. İlk kullanımdaki OCR dosyaları yaklaşık 14 MB olabilir.</p><button type="button" id="message-ocr-start" class="outline-button">Görselden metni çıkar</button><p id="message-ocr-status" role="status" aria-live="polite"></p></div><div class="message-examples" id="ornekler"><p>Türkiye’den esinlenen kurgusal örneklerle deneyin.</p><button type="button" data-message-example="kargo">Sahte kargo</button><button type="button" data-message-example="kod">WhatsApp kodu</button><button type="button" data-message-example="edevlet">e-Devlet / SGK taklidi</button><button type="button" data-message-example="mhrs">Sahte randevu bildirimi</button><button type="button" data-message-example="iade">Şüpheli iade isteği</button><button type="button" data-message-example="normal">Olağan duyuru</button></div></section>
+        <section id="message-result" class="assessment-card message-result" aria-labelledby="message-result-title" hidden><h2 id="message-result-title" tabindex="-1">İnceleme sonucu</h2><p id="message-summary" role="status"></p><ul id="message-findings" class="message-findings"></ul><div class="message-next"><h3>Şimdi ne yapabilirsiniz?</h3><p id="message-advice"></p><a href="index.html#karar-simulatoru">Karar provasında deneyin</a></div></section></div>
+      </div>
+    </main>
+  <footer class="public-footer"><div class="wrap"><a href="hakkinda.html">Hakkında</a><a href="hakkinda.html#iletisim">İletişim ve hata bildirimi</a><a href="gizlilik.html">Gizlilik ve veri kullanımı</a></div></footer>
+</body>
+</html>

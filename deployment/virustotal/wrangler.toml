@@ -1,0 +1,15 @@
+name = "sibertoplum-itibar-sorgu"
+main = "worker.mjs"
+compatibility_date = "2026-12-06"
+workers_dev = true
+
+[vars]
+SITE_ORIGIN = "https://sibertoplum.omeratici.com"
+
+[[durable_objects.bindings]]
+name = "REPUTATION_QUOTA"
+class_name = "ReputationQuota"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ReputationQuota"]

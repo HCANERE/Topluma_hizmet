@@ -2,24 +2,28 @@
 
 Selçuk Üniversitesi Topluma Hizmet Uygulamaları dersi için geliştirilen, Türkçe ve mobil uyumlu dijital güvenlik eğitim platformu. Resmî proje adı **Güvenli Dijital Toplum: Toplum Geneli Siber Güvenlik Farkındalık Projesi**. Dersin kapsamı ve saha uygulaması için [uyum planına](docs/ders-uyum-plani.md) bakın.
 
+[Siteyi aç](https://sibertoplum.omeratici.com/) · [Dersler](https://sibertoplum.omeratici.com/index.html#kisa-dersler) · [Eğitim oyunları](https://sibertoplum.omeratici.com/egitim-oyunlari.html)
+
 ## Bölümler
 
 - **Ana sayfa:** Platformun dört ana bölümünü tanıtan giriş. Masaüstünde üst menü, telefonda açılır menü ve alt gezinme kullanılır.
-- **Senaryo oyunları:** Gençler, ebeveynler ve ileri yaştaki kullanıcılar için 18 kurgusal durumdan kategori başına rastgele seçilen beş soruluk turlar. Oyun puanı sadece o turu anlatır.
+- **Başlangıç turu** gençler, ebeveynler ve 60 yaş üzeri için hazırlanan 54 senaryodan seçilen gruba uygun beşini sunar. Oyun puanı yalnızca o turdaki kararları gösterir.
+- **Eğitim oyunları** 77 kurgusal vakayı yedi oyuna dağıtır. Gelen kutusu, bağlantı, arama, hızlı karar, profil, adım sıralama ve haber inceleme alıştırmaları içerir.
 - **Kısa tekrar:** Yanlış cevaplanan senaryoları bu cihazda yeniden sunar; doğru tekrarları 1, 3 ve 7 gün arayla önerir. Tekrar puanı ön/son teste katılmaz.
-- **Karar simülatörü:** Yedi olayda işareti fark etme, bağımsız doğrulama ve güvenli eylem seçimini üç adımda prova etme.
+- **Karar provası** 12 olayda şüpheli işareti bulmayı, bağımsız doğrulamayı ve güvenli bir adım seçmeyi öğretir.
 - **Tuzak Laboratuvarı ve Taktik Rehberi:** Aynı görünen mesajların farklı sonuçlarını karşılaştırma ve sık kullanılan dolandırıcılık yöntemlerini öğrenme.
 - **Bağlantı ve QR inceleme:** Girilen adresi açmadan ana alan adını, alt alan adını ve dikkat gerektiren yapısal işaretleri açıklama. QR görseli cihazda okunur. Varsayılan akışta canlı sorgu yapılmaz; isteğe bağlı yardımcı servis bilinen tehdit listesi sorgusu ekler. Hiçbir sonuç güvenlik garantisi vermez.
 - **Şüpheli mesaj ve ekran görüntüsü inceleme:** SMS veya e-postadaki acele, ödeme, kod ve bağlantı gibi işaretleri açıklayan cihaz içi kural motoru. Seçilen ekran görüntüsünden Türkçe yazı yerel OCR ile alana aktarılabilir; kullanıcı metni gözden geçirip incelemeyi kendisi başlatır. Metin ve görsel gönderilmez veya saklanmaz; sonuç dolandırıcılık hükmü değildir.
 - **Dijital Güvenlik Rehberi:** Türkçe soruları küratörlü konu bankasıyla eşleştiren, ilgili site içeriğini kaynak gösteren yerel chatbot. Konu bulunamazsa bunu söyler. Üretken yapay zekâ veya canlı virüs tarayıcısı değildir.
 - **Öğrenme yolu:** Ön test, mesaj inceleme, video, karar simülatörü ve son test için isteğe bağlı ilerleme listesi.
-- **Kısa dersler:** Herkes için üç temel konu ve gençler, ebeveynler, ileri yaş için üçer konu; toplam 12 kurgusal örnek, güvenli adımlar, kaynak ve ilgili alıştırmaya geçiş. Kitle filtreleri yalnızca örnekleri seçer.
-- **Eğitim videoları:** Tanıtım filmi ve dokuz kısa eğitim videosu. Türkçe altyazı, konu filtresi ve dikey videolar için uygun oynatıcı vardır. Son üç video gençler, ebeveynler ve ileri yaştaki kullanıcılar için hazırlanmıştır.
+- **[Kısa dersler](dist/index.html#kisa-dersler)** bölümünde herkes için 6, gençler, ebeveynler ve 60 yaş üzeri için dörder olmak üzere 18 ders bulunur. Her derste üç ipucunu inceleyip iki durumda karar verir, gerekçenizi seçer ve gerekirse yeni bir örnekle tekrar edersiniz. Dört ortak derste ilk karar ipuçlarından önce alınır. İlerleme yalnızca açık sekmede tutulur ve saha ölçümüne gönderilmez.
+- **Kişisel başlangıç:** Atlanabilir dört soru, uygun bir ders, video ve uygulama önerir. İsteğe bağlı kalıcı kayıt yalnızca konu ve içerik biçimi tercihini içerir.
+- **Eğitim videoları:** Tanıtım filmi ve 14 kısa eğitim videosu. Türkçe seslendirmeye Türkçe, İngilizce, basitleştirilmiş Çince, Hintçe, İspanyolca ve Modern Standart Arapça altyazı eşlik eder. Konu filtresi, dikey video oynatıcısı ve açılabilir Türkçe metin dökümleri vardır.
 - **Medya doğrulama laboratuvarı:** Üç kurgusal video/ses iddiasında kaynak, tarih ve bağımsız kanıtı sorgulatır. Content Credentials kavramını açıklar; dosya imzası doğrulaması veya kesin sahte içerik tespiti yapmaz.
-- **Ön test / Son test:** Aynı beş kazanımı eğitim öncesi ve sonrası kısa sorularla ölçme; cihazdaki anonim toplu sonucu ve geri bildirimi CSV olarak dışa aktarma. Oyun puanları bu ölçüme katılmaz.
-- **Saha raporu:** Farklı cihazlardan indirilen yeni biçimli toplu CSV dosyalarını tarayıcıda birleştirir; katılımcı bazında kayıt tutmaz. Eski CSV'ler ham toplamları içermediğinden güncel siteden yeniden dışa aktarılmalıdır.
+- **Çevrimiçi değerlendirme:** Ön test, son test ve geri bildirim için sayfa içinde Google Forms formları. Her gönderim aynı oturum koduyla ekip erişimli Google Sheets dosyasına ulaşır. Oyun puanları bu ölçüme katılmaz.
+- **Önceki yerel raporlar:** Önceki sürümde cihazda kalmış toplu sonuçlar CSV olarak indirilebilir. Uyumlu CSV dosyaları tarayıcıda birleştirilebilir.
 - **Oturumsuz ilerleme:** Hesap gerektirmez. Oyun puanı, tekrar planı, öğrenme adımları ve metin tercihi JSON yedeğiyle cihazlar arasında kullanıcı tarafından taşınabilir. Gerçek giriş ve otomatik eşitleme henüz yoktur.
-- **Şimdi Ne Yapacağım?:** Bağlantı açma, kod paylaşma, kart bilgisi girme veya para gönderme gibi durumlarda ilk güvenli adımları gösterme.
+- **Acil yardım:** Bağlantı açma, kod paylaşma, kart bilgisi girme veya para gönderme durumlarında ilk adımlar ve Türkiye’deki resmî başvuru kanalları.
 
 Gerçek hesap desteğinin hangi koşullarda ekleneceği [oturum stratejisinde](docs/oturum-stratejisi.md) açıklanır.
 
@@ -31,9 +35,11 @@ Temel site için Node.js 18 veya üstü yeterlidir; harici npm paketi, üyelik, 
 npm start
 ```
 
-Tarayıcıda <http://127.0.0.1:8766> adresini açın. `npm test` içerik ve temel akış kontrollerini çalıştırır. Statik yayın dizini `dist/` klasörüdür. Bu depodaki kaynak kodu güncellemek siteyi kendiliğinden yayına almaz.
+Tarayıcıda <http://127.0.0.1:8766> adresini açın. `npm test` içerik ve temel akış kontrollerini çalıştırır. Statik yayın dizini `dist/` klasörüdür. Bu depodaki kaynak kodu güncellemek siteyi kendiliğinden yayına almaz. Bağımsız yardım, araç ve bilgi sayfalarını, site haritasını ve video dökümlerini yeniden üretmek için `npm run build:pages` çalıştırın.
 
 ### Canlı yayın
+
+Yayın paketi hazırlanırken `npm run build:release` komutunu çalıştırın. Komut, ana sayfa ve bilgi sayfalarındaki son güncelleme tarihini Türkiye saatine göre aynı tarihe ayarlar. Geliştirme sırasında `npm run build:pages` kullanıldığında son yayın tarihi korunur.
 
 Site [sibertoplum.omeratici.com](https://sibertoplum.omeratici.com/) adresinde Plesk üzerinden statik olarak yayımlanır. HTTP istekleri HTTPS'ye 301 ile yönlendirilir. Yeni sürüm için `npm test` çalıştırın, ardından `dist/` içeriğini alt alan adının web köküne yükleyin. `dist/web.config`, Windows/IIS sunucusunda video, altyazı, SVG ve yerel OCR dosyalarının doğru içerik türüyle sunulmasını sağlar. Yükleme arşivini web kökünde bırakmayın. GitHub'a gönderim otomatik yayın yapmaz.
 
@@ -47,11 +53,19 @@ Varsayılan `npm start` yalnızca statik siteyi çalıştırır. Ders kapsamınd
 
 Kullanıcı önce adresi cihazında inceler. Canlı sorgu için ayrıca onay verir ve ayrı düğmeye basar. Sunucu kullanıcı adresini **açmaz**; yalnızca sabit Google API adresine sorgu gönderir. `?` parametreleri ve `#` bölümü çıkarılır, ancak yol bölümünde kişisel bilgi varsa kullanıcı bunu da silmelidir. Google'ın listesinde eşleşme olmaması güvenlik garantisi değildir. [Safe Browsing kullanım koşulları](https://developers.google.com/safe-browsing/terms) ve [API açıklaması](https://developers.google.com/safe-browsing/reference/rest/v5/urls/search) kurulumdan önce gözden geçirilmelidir. Anahtar yapılandırılmadan canlı sorgu etkinleşmez.
 
+VirusTotal raporları, kullanıcı onayıyla ayrı bir [Cloudflare Worker](deployment/virustotal/README.md) üzerinden sorgulanır. API anahtarı Worker ortamında gizli değişken olarak saklanır.
+
+### Saha ölçümünü yerelde deneme
+
+GitHub kopyasındaki örnek Apps Script dosyaları, başlangıç oyunlarındaki soruları kullanır. Otomatik testler için Google hesabı gerekmez. Gerçek saha soruları, cevap anahtarları ve ekibin yanıt tablosu depoya eklenmez. Ekip bilgisayarında özel betikler mevcutsa testler ve prova bunları kullanır.
+
+Google’a yanıt göndermeden denemek için `npm run preview:v43` komutunu çalıştırın ve [yerel provayı](http://127.0.0.1:8794/index.html?olcum=v43&oturum=test#olcme) açın. Bu moddaki kayıtlar sunucu kapanınca silinir. Normal `npm start` ile açılan standart değerlendirme ise gerçek Google formlarını kullanır. [Prova kılavuzu](docs/v43-saha-prova.md)
+
 ## Veri ve çevrimdışı kullanım
 
-İsim, e-posta, telefon veya yaş bilgisi istenmez. Oyunların en iyi puanı, tekrar planı, metin boyutu tercihi, öğrenme yolu işaretleri ve tamamlanmış testlerin **yalnızca toplu sayıları** bu tarayıcının yerel depolamasında tutulur. Mesaj metni, OCR için seçilen görsel, chatbot soruları, bağlantı/QR içeriği ve bireysel test yanıtları kalıcı olarak saklanmaz. Chatbot konuşması bölümden ayrılınca temizlenir; adresler ve uzun sayılar soru balonunda gizlenir. Varsayılan akışta kullanıcı girdileri sunucuya gönderilmez; isteğe bağlı canlı sorgu açılırsa yalnızca kullanıcının ayrıca onayladığı adres Google'a gönderilir. Toplu CSV dışa aktarma ve toplu sonucu temizleme, ölçme ekranındadır. Farklı cihazların toplu CSV dosyaları saha raporu bölümünde elle birleştirilebilir. Misafir yedeği toplu test sonuçlarını içermez.
+Çevrimiçi ölçümde ad, e-posta veya telefon istenmez. Standart ön testte yaş grubu ve cihaz türü isteğe bağlıdır. Oyun puanları, tekrar planı, metin boyutu tercihi, öğrenme yolu işaretleri ve rastgele saha oturum kodu bu tarayıcıda saklanır. Katılımcı test veya geri bildirim formunu gönderdiğinde yanıtları ve oturum kodu proje ekibinin sınırlı erişimli Google Sheets tablosuna yazılır. Mesaj inceleme, OCR ve chatbot girdileri tarayıcıda işlenir. İsteğe bağlı bağlantı sorgusu için ayrıca onay alınır.
 
-İlk çevrimiçi açılıştan sonra temel sayfalar, oyunlar ve testler servis çalışanı ile çevrimdışı kullanılabilir. OCR motoru ve Türkçe dil dosyası yaklaşık 14 MB'tır; ilk kez kullanılınca yüklenir ve sonraki çevrimdışı kullanım için önbelleğe alınır. MP4 videolar boyutları nedeniyle otomatik önbelleğe alınmaz; çevrimdışı saha gösterimi için önceden indirilmeleri gerekir. Tarayıcıda servis çalışanı için HTTPS veya localhost gerekir.
+İlk çevrimiçi açılıştan sonra temel sayfalar ve oyunlar servis çalışanı ile çevrimdışı kullanılabilir. Çevrimiçi değerlendirme formları internet bağlantısı gerektirir. OCR motoru ve Türkçe dil dosyası ilk kullanımdan sonra önbelleğe alınır. Çevrimdışı gösterim için MP4 videolar önceden indirilebilir. Tarayıcıda servis çalışanı için HTTPS veya localhost gerekir.
 
 ## Kod yapısı
 
@@ -61,12 +75,15 @@ Kullanıcı önce adresi cihazında inceler. Canlı sorgu için ayrıca onay ver
 | `design/stitch-2026-11-22/` | Stitch ekran görüntüleri ve tasarım sistemi kaynakları |
 | `dist/data.js`, `dist/app.js` | Kategori oyununun içerik ve akışı |
 | `dist/extra-scenarios.js`, `content/extra-scenarios.json`, `tools/` | Ekipçe hazırlanıp doğrulanan ek senaryolar ve yerel senaryo atölyesi |
-| `dist/decision-data.js`, `dist/decision.js` | Karar simülatörü |
-| `dist/assessment.js`, `dist/report-merge.js` | Anonim ön/son test, toplu CSV ve cihaz içinde rapor birleştirme |
+| `dist/decision-data.js`, `dist/decision.js` | Karar provası |
+| `dist/egitim-oyunlari.js`, `dist/oyun-*.json` | Yedi oyunun kuralları ve vaka havuzları |
+| `dist/saha-oturumu.js`, `deployment/saha-formlari.example.gs`, `deployment/saha-v43.example.gs` | Çevrimiçi test oturumu, Google Forms ve Sheets özeti |
+| `dist/report-merge.js` | Eski yerel ölçüm sonuçlarını dışa aktarma ve CSV birleştirme |
 | `dist/message-analyzer.js`, `dist/image-ocr.js`, `dist/vendor/ocr/` | Cihaz içi mesaj açıklaması ve yerel Türkçe OCR |
 | `dist/learning-path.js`, `dist/guest-progress.js` | Öğrenme adımları ve oturumsuz ilerleme yedeği |
-| `dist/lessons-data.js`, `dist/lessons.js`, `dist/lessons.css` | Kısa ders içeriği, erişilebilir filtre ve ders kartları |
+| `dist/lessons-data.js`, `dist/lessons.js`, `dist/lessons.css`, `dist/media/lesson-art.svg` | Dersler, açıklamalı örnekler, karar akışı ve konu çizimleri |
 | `content/icerik-paketi-2026-12.md` | Üç kitle için kısa video ve kaydırmalı gönderi metin taslakları |
+| `content/altyazi/` | Beş dilde altyazı metinleri. `python scripts/build-subtitles.py` WebVTT dosyalarını üretir ve oynatıcılara bağlar. |
 | `content/uretim/2026-12/` | Üç Shorts videosu, Ludo ses dosyaları, altyazılar ve kaydırmalı gönderi görselleri |
 | `dist/media-lab.js` | Kurgusal medya doğrulama örnekleri |
 | `dist/chatbot-data.js`, `dist/chatbot.js` | Türkçe rehberin düzenlenebilir yanıt bankası ve yerel soru eşleştirmesi |

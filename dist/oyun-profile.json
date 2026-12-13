@@ -1,0 +1,194 @@
+[
+  {
+    "id": "profil-kampanya",
+    "level": "basic",
+    "title": "Mavi Oyun Hediyeleri",
+    "channel": "Kurgusal sosyal medya profili",
+    "body": "Hesap, bir oyun hediyesi dağıttığını söylüyor. Birden fazla anlamlı uyarı işaretini seçin.",
+    "correct": null,
+    "clue": "Kod isteği ve oyunun kendi duyurusuyla çelişen kampanya iddiası, bağımsız kontrol gerektirir.",
+    "step": "Hesaba kod vermeyin ve oyunun resmî duyurusuna bakın.",
+    "signals": [
+      {
+        "id": "code",
+        "label": "Özel mesajdan doğrulama kodu istiyor.",
+        "risk": true
+      },
+      {
+        "id": "rumor",
+        "label": "Oyun geliştiricisi aynı gün böyle bir kampanya olmadığını duyurmuş.",
+        "risk": true
+      },
+      {
+        "id": "small",
+        "label": "Hesabın 38 takipçisi var.",
+        "risk": false
+      },
+      {
+        "id": "avatar",
+        "label": "Profil simgesi mavi renkte.",
+        "risk": false
+      }
+    ]
+  },
+  {
+    "id": "profil-aile",
+    "level": "advanced",
+    "title": "Pınar Okul Servisi",
+    "channel": "Kurgusal sosyal medya profili",
+    "body": "Hesap velilerden yeni bir ödeme hesabına para göndermelerini istiyor.",
+    "correct": null,
+    "clue": "Yeni ödeme talebi ve okulun resmî rehberinde olmayan iletişim kanalı birlikte doğrulamayı gerektirir.",
+    "step": "Okulu daha önce kullandığınız numaradan arayın.",
+    "signals": [
+      {
+        "id": "iban",
+        "label": "Okul teyidi olmadan yeni kişisel hesaba ödeme istiyor.",
+        "risk": true
+      },
+      {
+        "id": "number",
+        "label": "İletişim numarası okulun kendi rehberiyle uyuşmuyor.",
+        "risk": true
+      },
+      {
+        "id": "new",
+        "label": "Hesap geçen ay açılmış.",
+        "risk": false
+      },
+      {
+        "id": "posting",
+        "label": "Hesap haftada bir paylaşım yapıyor.",
+        "risk": false
+      }
+    ]
+  },
+  {
+    "id": "profil-finans",
+    "level": "advanced",
+    "title": "Mercek Finans Destek",
+    "channel": "Kurgusal sosyal medya profili",
+    "body": "Destek hesabı bir güvenlik işlemi yaptığını söylüyor.",
+    "correct": null,
+    "clue": "Şifre istemek ve bankanın kullandığı alan adıyla uyuşmayan adres vermek birlikte işlemin durdurulmasını gerektirir.",
+    "step": "Bankanın kendi uygulamasından destek alın.",
+    "signals": [
+      {
+        "id": "password",
+        "label": "Özel mesajda banka şifrenizi istiyor.",
+        "risk": true
+      },
+      {
+        "id": "domain",
+        "label": "Verdiği adres, bankanın resmî alanıyla eşleşmiyor.",
+        "risk": true
+      },
+      {
+        "id": "small",
+        "label": "Paylaşım sayısı az.",
+        "risk": false
+      },
+      {
+        "id": "long",
+        "label": "Profil açıklaması iki satır.",
+        "risk": false
+      }
+    ]
+  },
+  {
+    "id": "profile-ek-1",
+    "level": "basic",
+    "title": "Burs danışmanı",
+    "channel": "Kurgusal sosyal medya profili",
+    "body": "Başvurunuzu takip ettiğini söyleyen hesabı inceleyin.",
+    "correct": null,
+    "clue": "Kurumla çelişen ücret ve şifre talebi belirleyici.",
+    "step": "Başvurunuzu kurumdan kontrol edin.",
+    "signals": [
+      {
+        "id": "s0",
+        "label": "Profilin takipçisi az.",
+        "risk": false
+      },
+      {
+        "id": "s1",
+        "label": "Öğrenci şifresini istiyor.",
+        "risk": true
+      },
+      {
+        "id": "s2",
+        "label": "Dün açılmış.",
+        "risk": false
+      },
+      {
+        "id": "s3",
+        "label": "Ücretsiz başvuru için ücret istiyor.",
+        "risk": true
+      }
+    ]
+  },
+  {
+    "id": "profile-ek-2",
+    "level": "advanced",
+    "title": "Mahalle pazarı",
+    "channel": "Kurgusal sosyal medya profili",
+    "body": "İkinci el bir bisiklet ilanını değerlendiriyorsunuz.",
+    "correct": null,
+    "clue": "Tanıdık çevreye rağmen ödeme koruması devre dışı bırakılıyor.",
+    "step": "Satış uygulamasının kendi ödeme akışını kullanın.",
+    "signals": [
+      {
+        "id": "s0",
+        "label": "Aynı semtte görünüyor.",
+        "risk": false
+      },
+      {
+        "id": "s1",
+        "label": "Sadece uygulama dışında ödeme kabul ediyor.",
+        "risk": true
+      },
+      {
+        "id": "s2",
+        "label": "Satıcı ile alıcı hesap adları farklı.",
+        "risk": true
+      },
+      {
+        "id": "s3",
+        "label": "Profil resmi çizim.",
+        "risk": false
+      }
+    ]
+  },
+  {
+    "id": "profile-ek-3",
+    "level": "advanced",
+    "title": "Destek merkezi",
+    "channel": "Kurgusal sosyal medya profili",
+    "body": "Kendini destek görevlisi olarak tanıtan bir profil size yazıyor.",
+    "correct": null,
+    "clue": "Kod ve ekran erişimi hesap kontrolü sağlayabilir.",
+    "step": "Destek ekranını kendiniz açın.",
+    "signals": [
+      {
+        "id": "s0",
+        "label": "Tek kullanımlık giriş kodunu soruyor.",
+        "risk": true
+      },
+      {
+        "id": "s1",
+        "label": "Binlerce takipçisi var.",
+        "risk": false
+      },
+      {
+        "id": "s2",
+        "label": "Kurumun renklerini kullanıyor.",
+        "risk": false
+      },
+      {
+        "id": "s3",
+        "label": "Ekran kontrol izni istiyor.",
+        "risk": true
+      }
+    ]
+  }
+]

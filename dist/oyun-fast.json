@@ -1,0 +1,282 @@
+[
+  {
+    "id": "hiz-1",
+    "level": "basic",
+    "title": "Yeni numaradan borç",
+    "channel": "Kurgusal durum",
+    "body": "Aileden biri olduğunu söyleyen bir numara acil borç istiyor.",
+    "correct": "pause",
+    "clue": "Yeni numara ve acele isteği doğrulanmalı.",
+    "step": "Yakınınızı kayıtlı numarasından arayın.",
+    "choices": {
+      "pause": "Yakınımın bildiğim numarasını ararım",
+      "proceed": "Parayı yeni numaranın istediği hesaba gönderirim"
+    }
+  },
+  {
+    "id": "hiz-2",
+    "level": "basic",
+    "title": "Oyun hediyesi",
+    "channel": "Kurgusal durum",
+    "body": "Bir hesap, oyun hediyesi vermek için doğrulama kodunuzu istiyor.",
+    "correct": "pause",
+    "clue": "Doğrulama kodu bir işleme izin verebilir.",
+    "step": "Kodu paylaşmayın.",
+    "choices": {
+      "pause": "Kodu paylaşmam ve oyunun duyurusunu kendim açarım",
+      "proceed": "Hediye için kodu hesaba yazarım"
+    }
+  },
+  {
+    "id": "hiz-3",
+    "level": "basic",
+    "title": "Okul ücreti",
+    "channel": "Kurgusal durum",
+    "body": "Okul adına gönderilen mesaj yeni bir hesaba ödeme istiyor.",
+    "correct": "pause",
+    "clue": "Yeni hesap bağımsız olarak doğrulanmalı.",
+    "step": "Okulu önceden bilinen numaradan arayın.",
+    "choices": {
+      "pause": "Okulu kayıtlı numaradan arayıp hesap değişikliğini doğrularım",
+      "proceed": "Okul adı yazdığı için yeni hesaba gönderirim"
+    }
+  },
+  {
+    "id": "hiz-4",
+    "level": "basic",
+    "title": "Randevu mesajı",
+    "channel": "Kurgusal durum",
+    "body": "Sağlık randevusu bahanesiyle bir bağlantıdan ödeme isteniyor.",
+    "correct": "pause",
+    "clue": "Randevu ve ödeme isteği resmî kanaldan kontrol edilmeli.",
+    "step": "Randevu uygulamasını kendiniz açın.",
+    "choices": {
+      "pause": "Kendi açtığım randevu uygulamasından kontrol ederim",
+      "proceed": "Mesajdaki ödeme ekranına geçerim"
+    }
+  },
+  {
+    "id": "hiz-5",
+    "level": "basic",
+    "title": "Güvenlik araması",
+    "channel": "Kurgusal durum",
+    "body": "Arayan kişi banka görevlisi olduğunu söyleyip şifrenizi istiyor.",
+    "correct": "pause",
+    "clue": "Şifre paylaşımı hesabınıza erişim verebilir.",
+    "step": "Aramayı kapatın ve bankayı resmî numaradan arayın.",
+    "choices": {
+      "pause": "Telefonu kapatıp bankanın resmî numarasını kendim ararım",
+      "proceed": "İşlem iptal olsun diye şifremi söylerim"
+    }
+  },
+  {
+    "id": "hiz-6",
+    "level": "advanced",
+    "title": "Kargo talebi",
+    "channel": "Kurgusal durum",
+    "body": "Kargo teslimi için kart bilgilerini mesajdaki sayfaya yazmanız isteniyor.",
+    "correct": "pause",
+    "clue": "Beklenen kargo, ödeme isteğinin kaynağını doğrulamaz.",
+    "step": "Takibi kendi sipariş hesabınızdan açın.",
+    "choices": {
+      "pause": "Sipariş hesabımdan kargo durumunu açarım",
+      "proceed": "Teslimat için kart bilgilerimi mesajdaki sayfaya girerim"
+    }
+  },
+  {
+    "id": "hiz-7",
+    "level": "advanced",
+    "title": "Film klibi",
+    "channel": "Kurgusal durum",
+    "body": "Bir video, tanıdığınız bir kişinin para topladığını söylüyor.",
+    "correct": "pause",
+    "clue": "Tek bir video, kimliği ve kampanyayı doğrulamaz.",
+    "step": "Kişiye bildiğiniz bir kanaldan ulaşın.",
+    "choices": {
+      "pause": "Kişiye bildiğim kanaldan ulaşırım",
+      "proceed": "Videoya bakıp doğrudan bağış yaparım"
+    }
+  },
+  {
+    "id": "hiz-8",
+    "level": "advanced",
+    "title": "İş teklifi",
+    "channel": "Kurgusal durum",
+    "body": "Kısa bir iş görüşmesinin sonunda dosya masrafı isteniyor.",
+    "correct": "pause",
+    "clue": "Başvuru sırasında beklenmedik ön ödeme kontrol gerektirir.",
+    "step": "Şirketin resmî işe alım kanalına ulaşın.",
+    "choices": {
+      "pause": "Şirketin resmî işe alım kanalına ulaşırım",
+      "proceed": "Başvuru tamamlanmadan dosya ücretini öderim"
+    }
+  },
+  {
+    "id": "hiz-9",
+    "level": "advanced",
+    "title": "QR ödeme",
+    "channel": "Kurgusal durum",
+    "body": "Otoparkta başka bir etiketin üstüne yapıştırılmış QR kod görüyorsunuz.",
+    "correct": "pause",
+    "clue": "Değiştirilmiş etiket ödeme adresini etkileyebilir.",
+    "step": "Otoparkın kendi ödeme noktasından teyit alın.",
+    "choices": {
+      "pause": "Otoparkın kendi ödeme noktasından kontrol ederim",
+      "proceed": "Etiket yeni göründüğü için QR kodla ödeme yaparım"
+    }
+  },
+  {
+    "id": "hiz-10",
+    "level": "advanced",
+    "title": "Ödül bildirimi",
+    "channel": "Kurgusal durum",
+    "body": "Kazandığınızı söyleyen biri işlem ücreti yatırmanızı istiyor.",
+    "correct": "pause",
+    "clue": "Ödül karşılığında ön ödeme talebi bir uyarı işaretidir.",
+    "step": "Para göndermeden önce kaynağı doğrulayın.",
+    "choices": {
+      "pause": "İşlemi durdurup ödülün kaynağını doğrularım",
+      "proceed": "Ödülü kaçırmamak için ücreti hemen yatırırım"
+    }
+  },
+  {
+    "id": "fast-ek-1",
+    "level": "basic",
+    "title": "Diş randevusu",
+    "channel": "Kurgusal durum",
+    "body": "Randevu saati kendi takviminizle eşleşiyor.",
+    "correct": "proceed",
+    "clue": "Beklediğiniz işlemle kayıt uyumlu. Yeni bir bilgi ya da ödeme istenmiyor.",
+    "step": "Kendi doğruladığınız kaydı esas alın.",
+    "choices": {
+      "pause": "Randevuyu iptal ederim",
+      "proceed": "Mevcut plana uyarım"
+    }
+  },
+  {
+    "id": "fast-ek-2",
+    "level": "basic",
+    "title": "Sinema bileti",
+    "channel": "Kurgusal durum",
+    "body": "Kendiniz aldığınız bilet uygulamanızda doğru seansla göründü.",
+    "correct": "proceed",
+    "clue": "Beklediğiniz işlemle kayıt uyumlu. Yeni bir bilgi ya da ödeme istenmiyor.",
+    "step": "Kendi doğruladığınız kaydı esas alın.",
+    "choices": {
+      "pause": "Bileti sahte bildiririm",
+      "proceed": "Bileti uygulamada tutarım"
+    }
+  },
+  {
+    "id": "fast-ek-3",
+    "level": "basic",
+    "title": "Abonelik",
+    "channel": "Kurgusal durum",
+    "body": "İstediğiniz iptal, kendi üyelik ekranınızda tamamlandı.",
+    "correct": "proceed",
+    "clue": "Beklediğiniz işlemle kayıt uyumlu. Yeni bir bilgi ya da ödeme istenmiyor.",
+    "step": "Kendi doğruladığınız kaydı esas alın.",
+    "choices": {
+      "pause": "Yeni bir iptal isterim",
+      "proceed": "İptal kaydını saklarım"
+    }
+  },
+  {
+    "id": "fast-ek-4",
+    "level": "basic",
+    "title": "Kurs notu",
+    "channel": "Kurgusal durum",
+    "body": "Öğretmenin duyurduğu notlar kursun kendi ekranına geldi.",
+    "correct": "proceed",
+    "clue": "Beklediğiniz işlemle kayıt uyumlu. Yeni bir bilgi ya da ödeme istenmiyor.",
+    "step": "Kendi doğruladığınız kaydı esas alın.",
+    "choices": {
+      "pause": "Dosyayı sahte bildiririm",
+      "proceed": "Kurs içinden okurum"
+    }
+  },
+  {
+    "id": "fast-ek-5",
+    "level": "basic",
+    "title": "Sıra numarası",
+    "channel": "Kurgusal durum",
+    "body": "Başvurduğunuz gişede aldığınız sıra ekranda göründü.",
+    "correct": "proceed",
+    "clue": "Beklediğiniz işlemle kayıt uyumlu. Yeni bir bilgi ya da ödeme istenmiyor.",
+    "step": "Kendi doğruladığınız kaydı esas alın.",
+    "choices": {
+      "pause": "İşlemi şüpheli bildiririm",
+      "proceed": "İlgili gişeye geçerim"
+    }
+  },
+  {
+    "id": "fast-ek-6",
+    "level": "advanced",
+    "title": "Servis bildirimi",
+    "channel": "Kurgusal durum",
+    "body": "Kayıtlı servis hattı ve okul takvimi aynı yeni saati gösteriyor.",
+    "correct": "proceed",
+    "clue": "Beklediğiniz işlemle kayıt uyumlu. Yeni bir bilgi ya da ödeme istenmiyor.",
+    "step": "Kendi doğruladığınız kaydı esas alın.",
+    "choices": {
+      "pause": "Servisi iptal ederim",
+      "proceed": "Yeni saati not alırım"
+    }
+  },
+  {
+    "id": "fast-ek-7",
+    "level": "advanced",
+    "title": "İade kaydı",
+    "channel": "Kurgusal durum",
+    "body": "Beklediğiniz iade banka hareketlerinde aynı mağazadan ve doğru tutarda artı olarak görünüyor.",
+    "correct": "proceed",
+    "clue": "Beklediğiniz işlemle kayıt uyumlu. Yeni bir bilgi ya da ödeme istenmiyor.",
+    "step": "Kendi doğruladığınız kaydı esas alın.",
+    "choices": {
+      "pause": "İşleme itiraz ederim",
+      "proceed": "İade kaydını saklarım"
+    }
+  },
+  {
+    "id": "fast-ek-8",
+    "level": "advanced",
+    "title": "Şifre değişikliği",
+    "channel": "Kurgusal durum",
+    "body": "Az önce şifrenizi değiştirdiniz. Uygulamada kendi cihazınızda aynı saatte değişiklik kaydı var.",
+    "correct": "proceed",
+    "clue": "Beklediğiniz işlemle kayıt uyumlu. Yeni bir bilgi ya da ödeme istenmiyor.",
+    "step": "Kendi doğruladığınız kaydı esas alın.",
+    "choices": {
+      "pause": "Hesabımı sildiririm",
+      "proceed": "Bildirim kaydını incelerim"
+    }
+  },
+  {
+    "id": "fast-ek-9",
+    "level": "advanced",
+    "title": "Otopark fişi",
+    "channel": "Kurgusal durum",
+    "body": "Kendiniz açtığınız otopark uygulamasında çıkış saati ve daha önce ödediğiniz tutar doğru.",
+    "correct": "proceed",
+    "clue": "Beklediğiniz işlemle kayıt uyumlu. Yeni bir bilgi ya da ödeme istenmiyor.",
+    "step": "Kendi doğruladığınız kaydı esas alın.",
+    "choices": {
+      "pause": "Kartı kayıp bildiririm",
+      "proceed": "Fişi kaydederim"
+    }
+  },
+  {
+    "id": "fast-ek-10",
+    "level": "advanced",
+    "title": "Doktor değişimi",
+    "channel": "Kurgusal durum",
+    "body": "Hastaneyi kendiniz aradınız. Güncel randevu belgesiyle aynı hekim değişikliğini doğruladı.",
+    "correct": "proceed",
+    "clue": "Beklediğiniz işlemle kayıt uyumlu. Yeni bir bilgi ya da ödeme istenmiyor.",
+    "step": "Kendi doğruladığınız kaydı esas alın.",
+    "choices": {
+      "pause": "Randevuyu sildiririm",
+      "proceed": "Güncel belgeye uyarım"
+    }
+  }
+]

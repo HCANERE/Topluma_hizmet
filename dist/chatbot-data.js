@@ -5,27 +5,27 @@
     {
       id: 'code-shared', title: 'Giriş kodu paylaşıldı', incident: true,
       answer: 'Kodu paylaştıysan ilgili hesabı kendi açtığın uygulamadan kontrol et. Şifreni değiştir, tanımadığın açık oturumları kapat ve iki aşamalı doğrulamayı gözden geçir. Yardım için mesajdaki numarayı değil, hizmetin resmî destek kanalını kullan.',
-      href: '#zarar-kontrolu', sourceTitle: 'Şimdi Ne Yapacağım? · Kod paylaştım'
+      href: '#zarar-kontrolu', sourceTitle: 'Bir şey yaptım, ne olacak? · Kod paylaştım'
     },
     {
       id: 'card-entered', title: 'Kart bilgisi girildi', incident: true,
       answer: 'Kart bilgilerini şüpheli bir sayfaya girdiysen bankana kendi bildiğin resmî numaradan veya uygulamadan hemen ulaş. Kartı durdurma ve işlemleri kontrol etme seçeneklerini bankanla görüş. Mesajdaki numarayı arama.',
-      href: '#zarar-kontrolu', sourceTitle: 'Şimdi Ne Yapacağım? · Kart bilgisi girdim'
+      href: '#zarar-kontrolu', sourceTitle: 'Bir şey yaptım, ne olacak? · Kart bilgisi girdim'
     },
     {
       id: 'money-sent', title: 'Para gönderildi', incident: true,
       answer: 'Şüpheli bir isteğe para gönderdiysen bankana resmî kanaldan gecikmeden haber ver. İşlem bilgilerini ve yazışmaları sakla; durumu ilgili resmî başvuru kanallarına bildir. Geri ödeme sözü veren yeni kişilere yeniden para gönderme.',
-      href: '#zarar-kontrolu', sourceTitle: 'Şimdi Ne Yapacağım? · Para gönderdim'
+      href: '#zarar-kontrolu', sourceTitle: 'Bir şey yaptım, ne olacak? · Para gönderdim'
     },
     {
       id: 'link-opened', title: 'Şüpheli bağlantı açıldı', incident: true,
       answer: 'Yalnızca bağlantıyı açtıysan sayfayı kapat ve cihazını güncel tut. Şifre, giriş kodu veya kart bilgisi de girdiysen ilgili hesabı ya da bankanı kendi bildiğin resmî kanaldan kontrol et. Bağlantıyı başkalarına iletme.',
-      href: '#zarar-kontrolu', sourceTitle: 'Şimdi Ne Yapacağım? · Bağlantı açtım'
+      href: '#zarar-kontrolu', sourceTitle: 'Bir şey yaptım, ne olacak? · Bağlantı açtım'
     },
     {
       id: 'password-entered', title: 'Şifre şüpheli sayfaya girildi', incident: true,
       answer: 'Şifreni şüpheli bir sayfaya girdiysen gerçek hizmetin uygulamasını kendin açıp şifreni değiştir. Aynı şifreyi kullandığın diğer hesapları da kontrol et, açık oturumları incele ve iki aşamalı doğrulamayı etkinleştir.',
-      href: '#zarar-kontrolu', sourceTitle: 'Şimdi Ne Yapacağım? · Hesabımı koru'
+      href: '#zarar-kontrolu', sourceTitle: 'Bir şey yaptım, ne olacak? · Hesabımı koru'
     },
     {
       id: 'phishing', title: 'Oltalama nedir?',
@@ -67,7 +67,7 @@
       keywords: ['para istiyor', 'odeme istiyor', 'havale', 'iban', 'islem ucreti'],
       examples: ['Biri benden para istiyor, göndermeli miyim?', 'Yeni IBAN ile ödeme isteniyor'],
       answer: 'Beklenmedik para isteğinde, özellikle acele baskısı veya yeni hesap bilgisi varsa işlemi durdur. Kişiyi ya da kurumu mesajdaki numaradan değil, önceden bildiğin başka bir kanaldan doğrula. Küçük bir deneme ödemesi de alıcının gerçek olduğunu kanıtlamaz.',
-      href: '#karar-simulatoru', sourceTitle: 'Karar simülatörü · Ödeme kararları'
+      href: '#karar-simulatoru', sourceTitle: 'Karar provası · Ödeme kararları'
     },
     {
       id: 'fake-video', title: 'Video gerçek mi?',
@@ -88,7 +88,7 @@
       keywords: ['burs', 'staj', 'is ilani', 'basvuru ucreti', 'on odeme'],
       examples: ['Burs için işlem ücreti isteniyor', 'İş başvurusu için para yatırmalı mıyım?'],
       answer: 'Burs veya iş başvurusu için beklenmedik ücret ve acele baskısı varsa işlemi durdur. İlanı ve başvuru durumunu kurumun önceden bildiğin resmî kanalı üzerinden kontrol et; mesajdaki formu doldurmadan önce doğrula.',
-      href: '#karar-simulatoru', sourceTitle: 'Karar simülatörü · Burs başvurusu'
+      href: '#karar-simulatoru', sourceTitle: 'Karar provası · Burs başvurusu'
     },
     {
       id: 'shopping', title: 'Sahte alışveriş sitesi',
@@ -102,21 +102,21 @@
       keywords: ['okul', 'gezi ucreti', 'veli', 'ogretmen'],
       examples: ['Okuldan kişisel hesaba para isteniyor', 'Gezi ödemesi mesajını nasıl doğrularım?'],
       answer: 'Okul adına gelen ödeme talebini e-postadaki veya mesajdaki numaradan doğrulama. Okulun önceden bildiğin iletişim kanalına kendin ulaş ve alıcı hesap bilgisini sor. Kişisel hesaba acil ödeme isteğinde durup kontrol et.',
-      href: '#karar-simulatoru', sourceTitle: 'Karar simülatörü · Okuldan acil ödeme'
+      href: '#karar-simulatoru', sourceTitle: 'Karar provası · Okuldan acil ödeme'
     },
     {
       id: 'authority', title: 'Kendini yetkili olarak tanıtan kişi',
       keywords: ['polis', 'savci', 'kamu gorevlisi', 'banka gorevlisi', 'yetkiliyim'],
       examples: ['Polis olduğunu söyleyen biri para istiyor', 'Banka görevlisi arayıp şifre istedi'],
       answer: 'Bir kişinin polis, savcı veya banka çalışanı olduğunu söylemesi kimliğini kanıtlamaz. Para, şifre veya doğrulama kodu istenirse işlemi durdur; ilgili kuruma kendi bildiğin resmî numaradan ulaş. Görüşmedeki numarayı doğrulama için kullanma.',
-      href: '#kategoriler', sourceTitle: 'Soru oyunları · İleri yaş'
+      href: '#kategoriler', sourceTitle: 'Senaryo oyunları · Telefon, banka ve sağlık'
     },
     {
       id: 'health', title: 'Sağlık randevusu mesajı',
       keywords: ['randevu', 'hastane', 'saglik', 'muayene'],
       examples: ['Sağlık randevusu için ödeme mesajı geldi', 'Hastane bağlantısı gerçek mi?'],
       answer: 'Beklemediğin randevu veya ödeme mesajındaki bağlantıyı açmadan önce işlemi kendi kullandığın resmî randevu kanalı üzerinden kontrol et. Sağlık ve kimlik bilgilerini mesajdaki sayfaya yazma.',
-      href: '#kategoriler', sourceTitle: 'Soru oyunları · İleri yaş'
+      href: '#kategoriler', sourceTitle: 'Senaryo oyunları · Telefon, banka ve sağlık'
     },
     {
       id: 'account', title: 'Hesabımı nasıl korurum?',

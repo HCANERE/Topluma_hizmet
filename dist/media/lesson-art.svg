@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<!-- Reusable editorial illustrations for the lesson covers. -->
+<defs>
+ <g id="tw"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z"/></g>
+ <g id="dots"><path d="M-40 0H40M-40 9H40M-40 18H40" stroke-linecap="round" stroke-dasharray=".3 10" stroke-width="2" stroke="currentColor" fill="none"/></g>
+ <g id="sky">
+  <path d="M-18 129Q30 101 78 130T202 139T317 79Q370 36 425 75V180H-18" fill="currentColor" opacity=".065"/>
+  <ellipse cx="205" cy="85" rx="149" ry="49" transform="rotate(-12 205 85)" stroke="currentColor" stroke-dasharray="5 6" stroke-width="1.2" fill="none" opacity=".52"/>
+  <circle cx="193" cy="89" r="69" fill="white" opacity=".50"/>
+  <use xlink:href="#dots" transform="translate(42 134)" opacity=".35"/>
+  <use xlink:href="#dots" transform="translate(382 9)" opacity=".32"/>
+  <use xlink:href="#tw" fill="currentColor" x="96" y="59"/><use xlink:href="#tw" fill="white" x="296" y="111"/>
+  <path d="M113 81h10m-5-5v10m191-41h10m-5-5v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="205" cy="137" rx="82" ry="6" fill="currentColor" opacity=".23"/>
+ </g>
+ <g id="letter">
+  <rect x="-60" y="-29" width="124" height="79" rx="8" fill="#112f40"/>
+  <rect x="-62" y="-34" width="123" height="79" rx="8" fill="#fbad44"/>
+  <path fill="#ffeabe" d="M-58-32 0 7 58-32Z"/>
+  <path fill="#ffcd70" d="M-60 42-12 3Q0 13 12 3L59 42Q57 45 51 45H-56Z"/>
+  <path fill="none" d="M-57-32-6 5Q0 9 6 5L57-32M-60 42-15 1M60 42 15 1"/>
+ </g>
+ <g id="magnify">
+  <path d="M26 25 56 55" stroke-width="16" stroke="#102f42" stroke-linecap="round"/>
+  <path d="M29 27 55 53" stroke-width="9" stroke="#ee735c" stroke-linecap="round"/>
+  <circle r="39" fill="#156c67"/><circle r="31.5" fill="#fffdf8"/>
+  <path d="M-23-2Q-21-17-7-21" stroke="#a0dbd5" stroke-width="4" fill="none" stroke-linecap="round"/>
+ </g>
+ <g id="warn">
+  <path d="M-4-26Q0-33 5-26L30 17Q35 26 25 26H-25Q-35 26-30 17Z" fill="#ef7255"/>
+  <path d="M-4-30Q0-37 5-30L30 13Q35 22 25 22H-25Q-35 22-30 13Z" fill="#ffca55"/>
+  <path d="M0-12v13m0 10v1" stroke-width="6" stroke-linecap="round"/>
+ </g>
+ <g id="phone">
+  <rect x="-34" y="-55" width="75" height="121" rx="14" fill="#113448"/>
+  <rect x="-38" y="-61" width="75" height="121" rx="14" fill="#216f76"/>
+  <rect x="-32" y="-55" width="63" height="109" rx="9" fill="#fffdf7"/>
+  <path d="M-9-48H9M-8 48H8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M-23 30H20M-23 37H5" stroke="#b6d7d4" stroke-width="3"/>
+ </g>
+ <g id="shield">
+  <path d="M0-57Q18-43 47-39Q50 30 0 57Q-50 30-47-39Q-18-43 0-57Z" fill="#114254"/>
+  <path d="M-3-60Q14-46 43-42Q46 25-3 52Q-53 25-50-42Q-21-46-3-60Z" fill="#34b692"/>
+  <path d="M-3-50Q11-39 34-35Q34 17-3 40Q-39 18-41-35Q-18-39-3-50Z" fill="#116157" stroke="#a2efc3"/>
+  <path d="m-22-6 13 13 24-27" stroke="#fffcec" stroke-width="10" stroke-linecap="round" fill="none"/>
+ </g>
+ <g id="padlock">
+  <rect x="-24" y="-45" rx="23" width="48" height="60" fill="none" stroke-width="13"/>
+  <rect x="-24" y="-45" rx="23" width="48" height="60" fill="none" stroke="#f5fafc" stroke-width="7"/>
+  <rect x="-40" y="-10" width="84" height="66" rx="10" fill="#153749"/>
+  <rect x="-43" y="-15" width="84" height="66" rx="10" fill="#ffc24f"/>
+  <circle r="8" cy="10" fill="#153749"/><path d="M0 14v14" stroke-width="8" stroke-linecap="round"/>
+ </g>
+ <g id="bubble">
+  <path d="M-42-30H42Q52-30 52-18V12Q52 24 39 24H-14L-37 40V24H-42Q-52 24-52 14V-18Q-52-30-42-30Z" fill="#fffdf7"/>
+  <path d="M-30-10H30M-30 3H9" stroke-width="6" stroke-linecap="round" stroke="#12665c"/>
+ </g>
+ <g id="coin">
+  <circle cy="3" r="26" fill="#dc762b"/><circle r="26" fill="#ffca54"/>
+  <circle r="20" fill="#f9a63a" stroke="#fff2af"/>
+  <path d="m0-14 4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1Z" fill="#fff1b5" stroke="none"/>
+ </g>
+ <g id="bank">
+  <rect x="-60" y="-22" width="120" height="70" rx="5" fill="#9fc7f5"/>
+  <path d="M-46-19h15v60h-15zm38 0H8v60H-8zm39 0h15v60H31z" fill="#fffbed"/>
+  <path d="M-70-21 0-60 70-21v7H-70Z" fill="#3979bc"/><circle r="8" cy="-33" fill="#ffcf61"/>
+  <path d="M-65 49v-9H65v9M-71 58v-9H71v9Z" fill="#fcfaf1"/>
+ </g>
+ <g id="card">
+  <rect x="-58" y="-36" width="116" height="73" rx="10" fill="#ee7056"/>
+  <path d="M-58-22H58v12H-58Z" fill="#143348"/>
+  <path d="M-42 10h20M-42 20H6" stroke="#ffe7c9" stroke-width="5"/>
+  <circle cx="35" cy="14" r="11" fill="#ffc856"/>
+ </g>
+ <g id="call">
+  <path d="M-36-39Q-17-55-14-35L-10-19-22-8Q-12 15 9 22L19 9 40 16Q52 25 34 40C13 60-63-8-36-39Z" fill="#ed6c53"/>
+  <path d="M6-20Q20-19 22-5M7-35Q35-34 37-5M9-49Q50-47 51-6" stroke-width="5" fill="none" stroke-linecap="round"/>
+ </g>
+ <g id="wave">
+  <rect x="-65" y="-30" width="130" height="59" rx="28" fill="#163c50"/>
+  <path d="M-47-4V4M-37-13V13M-27-7V7M-17-19V19M-7-10V10M3-4V4M13-16V16M23-7V7M33-13V13M43-4V4" stroke="#8aefd3" stroke-width="5" stroke-linecap="round"/>
+ </g>
+ <g id="laptop">
+  <rect x="-66" y="-52" width="132" height="90" rx="9" fill="#276da0"/>
+  <rect x="-58" y="-44" width="116" height="74" rx="3" fill="#fafffa"/>
+  <path d="M-81 38H81Q81 51 68 51H-68Q-81 51-81 38Z" fill="#92c2db"/>
+  <path d="M-14 41H14" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ <g id="paper">
+  <rect x="-43" y="-55" width="86" height="110" rx="8" fill="#fffef6"/>
+  <path d="M-26-13H24M-26 0H24M-26 13H12M-26 33H6" stroke="#7299af" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-26-34H6" stroke="#15665b" stroke-width="8"/>
+ </g>
+ <g id="pin"><path d="M-25 0a25 25 0 0 1 50 0Q25 17 0 43Q-25 17-25 0Z" fill="#ea664d"/><circle r="10" fill="#fffaf2"/></g>
+ <g id="qr">
+  <path d="M-20-20h14v14h-14ZM6-20h14v14H6ZM-20 6h14v14h-14Z" fill="none" stroke-width="5"/>
+  <path d="M6 20V6h8v8h8M-1-6V0H-18" fill="none" stroke-width="4"/>
+ </g>
+ <g id="bag">
+  <path d="M-48-24H50L60 56H-57Z" fill="#ec7056"/>
+  <path d="M-48-27H38L46 56H-57Z" fill="#f99579"/>
+  <path d="M-26-11V-35A20 20 0 0 1 14-35V-11" fill="none" stroke-width="6" stroke-linecap="round"/>
+  <path d="M-19 35 8 1" stroke-width="5"/><circle cx="-19" cy="6" r="6" fill="#fff"/><circle cx="7" cy="31" r="6" fill="#fff"/>
+ </g>
+ <g id="book">
+  <path d="M-110 30V-44L-14-22Q0-15 14-22L110-44V30L16 61Q0 70-16 61Z" fill="#ffc65d"/>
+  <path d="M-102-45V25Q-32 32 0 57Q35 32 102 25V-45L0-15Z" fill="#8ac7cc"/>
+  <path d="M0 51Q-32 21-94 17V-55Q-31-52 0-24Q31-52 94-55V17Q32 21 0 51Z" fill="#fffdf2"/>
+  <path d="M0 51V-24M-78-28Q-44-25-21-10M-78-13Q-44-10-21 5M-78 2Q-44 5-21 20M78-28Q44-25 21-10M78-13Q44-10 21 5M78 2Q44 5 21 20" fill="none" stroke="#90b2be" stroke-width="3"/>
+ </g>
+</defs>
+<symbol id="library" viewBox="0 0 260 200"><g stroke="#102e3e" stroke-width="3" stroke-linejoin="round">
+<ellipse cx="132" cy="175" rx="103" ry="9" fill="#061c29" stroke="none"/>
+<circle cx="128" cy="110" r="91" fill="#225061" stroke="none"/><circle cx="128" cy="110" r="81" fill="none" stroke="#639b98" stroke-width="1" stroke-dasharray="3 7"/>
+<use xlink:href="#book" transform="translate(128 118) rotate(-7) scale(0.95)"/><use xlink:href="#shield" transform="translate(128 67) rotate(8) scale(0.94)"/><g stroke="none" fill="#ffcb6d"><use xlink:href="#tw" transform="translate(53 42) rotate(-8) scale(1.05)"/><use xlink:href="#tw" transform="translate(209 35) rotate(0) scale(0.67)"/><use xlink:href="#tw" transform="translate(197 125) rotate(-12) scale(0.8)"/></g></g></symbol>
+<symbol id="oltalama" viewBox="0 0 400 158" preserveAspectRatio="xMidYMid slice"><use xlink:href="#sky"/><g stroke="#143248" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><use xlink:href="#letter" transform="translate(180 79) rotate(-12) scale(1.04)"/><use xlink:href="#magnify" transform="translate(241 80) rotate(6) scale(0.92)"/><use xlink:href="#warn" transform="translate(241 80) rotate(0) scale(0.53)"/></g></symbol>
+<symbol id="baglanti-qr" viewBox="0 0 400 158" preserveAspectRatio="xMidYMid slice"><use xlink:href="#sky"/><g stroke="#143248" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><use xlink:href="#phone" transform="translate(182 78) rotate(-11) scale(0.94)"/><use xlink:href="#qr" transform="translate(181 75) rotate(-11) scale(0.87)"/><use xlink:href="#magnify" transform="translate(239 77) rotate(-6) scale(0.96)"/><use xlink:href="#qr" transform="translate(239 77) rotate(0) scale(0.8)"/></g></symbol>
+<symbol id="hesap-koruma" viewBox="0 0 400 158" preserveAspectRatio="xMidYMid slice"><use xlink:href="#sky"/><g stroke="#143248" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><use xlink:href="#laptop" transform="translate(191 84) rotate(-4) scale(1)"/><use xlink:href="#padlock" transform="translate(199 68) rotate(6) scale(0.7)"/><use xlink:href="#shield" transform="translate(260 102) rotate(12) scale(0.54)"/></g></symbol>
+<symbol id="burs-staj" viewBox="0 0 400 158" preserveAspectRatio="xMidYMid slice"><use xlink:href="#sky"/><g stroke="#143248" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><use xlink:href="#paper" transform="translate(216 78) rotate(12) scale(0.93)"/><g transform="translate(159 75) rotate(-13)">
+<path d="M-38-8V24Q0 50 38 24V-8Z" fill="#357d8d"/><path d="M-61-9 0-34 61-9 0 14Z" fill="#123e59"/>
+<path d="M0-9 48-3V29" stroke="#ffb349" stroke-width="4" fill="none"/><circle cx="48" cy="30" r="5" fill="#ffca59"/></g><use xlink:href="#coin" transform="translate(243 107) rotate(16) scale(1.13)"/></g></symbol>
+<symbol id="oyun-hesabi" viewBox="0 0 400 158" preserveAspectRatio="xMidYMid slice"><use xlink:href="#sky"/><g stroke="#143248" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(190 87) rotate(-11)">
+<path d="M-71-26Q-57-48-31-36L0-32 31-36Q57-48 71-26L88 26Q88 65 57 48L30 24H-30L-57 48Q-88 65-88 26Z" fill="#273559"/>
+<path d="M-71-32Q-57-54-31-42L0-38 31-42Q57-54 71-32L88 20Q88 59 57 42L30 18H-30L-57 42Q-88 59-88 20Z" fill="#9b9bea"/>
+<path d="M-42-23v28M-56-9h28" stroke-width="10"/><circle cy="-6" r="10" fill="#fffdf7"/><circle cx="38" cy="-11" r="7" fill="#f97267"/><circle cx="56" cy="-22" r="7" fill="#fdd462"/></g><use xlink:href="#coin" transform="translate(264 40) rotate(8) scale(0.87)"/><use xlink:href="#coin" transform="translate(121 103) rotate(-12) scale(0.74)"/></g></symbol>
+<symbol id="arkadas-kodu" viewBox="0 0 400 158" preserveAspectRatio="xMidYMid slice"><use xlink:href="#sky"/><g stroke="#143248" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><use xlink:href="#phone" transform="translate(209 77) rotate(12) scale(0.93)"/><use xlink:href="#bubble" transform="translate(163 59) rotate(-10) scale(0.82)"/><g transform="rotate(-3 232 99)"><rect x="172" y="81" width="117" height="38" rx="17" fill="#20a68b"/><path d="M193 100h77" stroke="#fff" stroke-dasharray=".1 15" stroke-width="8" stroke-linecap="round"/></g></g></symbol>
+<symbol id="sahte-alisveris" viewBox="0 0 400 158" preserveAspectRatio="xMidYMid slice"><use xlink:href="#sky"/><g stroke="#143248" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><use xlink:href="#card" transform="translate(233 71) rotate(17) scale(0.89)"/><use xlink:href="#bag" transform="translate(175 80) rotate(-6) scale(1)"/><use xlink:href="#coin" transform="translate(245 115) rotate(10) scale(0.83)"/></g></symbol>
+<symbol id="okul-kargo" viewBox="0 0 400 158" preserveAspectRatio="xMidYMid slice"><use xlink:href="#sky"/><g stroke="#143248" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(180 80) rotate(-6)"><path d="M-59-34 0-57 59-34V33L0 57-59 33Z" fill="#ffc56c"/><path d="M0 57V-11L59-34V33Z" fill="#d97936"/><path d="M-59-34 0-11 59-34 0-57Z" fill="#ffe5ab"/><path d="m-36-43 60 23v25l16-6v-25l-59-23Z" fill="#288782"/><path d="M-50 2-17 15V34L-50 22Z" fill="white"/></g><use xlink:href="#pin" transform="translate(251 59) rotate(10) scale(0.95)"/><use xlink:href="#letter" transform="translate(244 106) rotate(10) scale(0.54)"/></g></symbol>
+<symbol id="cocuk-gizliligi" viewBox="0 0 400 158" preserveAspectRatio="xMidYMid slice"><use xlink:href="#sky"/><g stroke="#143248" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(185 79) rotate(-9)"><rect x="-63" y="-54" width="126" height="110" rx="5" fill="#fffef9"/><rect x="-54" y="-45" width="108" height="80" fill="#a1d5ed"/><circle cx="25" cy="-25" r="11" fill="#ffcc57"/><path d="M-54 9-23-17 4 4 28-7 54 12V35H-54Z" fill="#60b999"/><path d="M-40 35V8H0V35ZM-45 7-19-13 7 7Z" fill="#f49d72"/></g><use xlink:href="#pin" transform="translate(134 49) rotate(-6) scale(0.82)"/><use xlink:href="#padlock" transform="translate(253 92) rotate(11) scale(0.72)"/></g></symbol>
+<symbol id="gorevli-taklidi" viewBox="0 0 400 158" preserveAspectRatio="xMidYMid slice"><use xlink:href="#sky"/><g stroke="#143248" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><use xlink:href="#phone" transform="translate(181 78) rotate(-12) scale(0.93)"/><use xlink:href="#call" transform="translate(180 71) rotate(-12) scale(0.5)"/><use xlink:href="#warn" transform="translate(246 90) rotate(6) scale(1.2)"/></g></symbol>
+<symbol id="aile-sesi" viewBox="0 0 400 158" preserveAspectRatio="xMidYMid slice"><use xlink:href="#sky"/><g stroke="#143248" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><use xlink:href="#bubble" transform="translate(178 56) rotate(-8) scale(1.05)"/><use xlink:href="#call" transform="translate(247 65) rotate(17) scale(0.74)"/><use xlink:href="#wave" transform="translate(205 103) rotate(5) scale(0.9)"/></g></symbol>
+<symbol id="banka-promosyon" viewBox="0 0 400 158" preserveAspectRatio="xMidYMid slice"><use xlink:href="#sky"/><g stroke="#143248" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><use xlink:href="#bank" transform="translate(181 80) rotate(0) scale(0.96)"/><use xlink:href="#card" transform="translate(244 94) rotate(13) scale(0.79)"/><use xlink:href="#coin" transform="translate(264 47) rotate(12) scale(0.74)"/></g></symbol>
+<symbol id="iban-kiralama" viewBox="0 0 400 158" preserveAspectRatio="xMidYMid slice"><use xlink:href="#sky"/><g stroke="#143248" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><use xlink:href="#bank" transform="translate(197 76) rotate(0) scale(0.86)"/><use xlink:href="#coin" transform="translate(113 78) rotate(-10) scale(0.83)"/><use xlink:href="#coin" transform="translate(289 78) rotate(10) scale(0.83)"/><path d="M134 42q18-19 42-19l-8-7m8 7-8 8m61 100q29 0 43-17l-12 1m12-1-1 11" fill="none" stroke-width="3"/></g></symbol>
+<symbol id="beklenmeyen-havale" viewBox="0 0 400 158" preserveAspectRatio="xMidYMid slice"><use xlink:href="#sky"/><g stroke="#143248" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><use xlink:href="#card" transform="translate(177 83) rotate(-12) scale(1.1)"/><use xlink:href="#coin" transform="translate(246 97) rotate(5) scale(1.29)"/><path d="M263 58q-10-30-50-25l6-10-26 16 28 9-8-9q31-3 44 21Z" fill="#198575"/></g></symbol>
+<symbol id="bagli-cihazlar" viewBox="0 0 400 158" preserveAspectRatio="xMidYMid slice"><use xlink:href="#sky"/><g stroke="#143248" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><use xlink:href="#laptop" transform="translate(188 83) rotate(-6) scale(1)"/><use xlink:href="#qr" transform="translate(186 76) rotate(-6) scale(0.97)"/><use xlink:href="#phone" transform="translate(257 90) rotate(10) scale(0.78)"/><use xlink:href="#shield" transform="translate(255 90) rotate(10) scale(0.42)"/></g></symbol>
+<symbol id="teknik-destek" viewBox="0 0 400 158" preserveAspectRatio="xMidYMid slice"><use xlink:href="#sky"/><g stroke="#143248" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><use xlink:href="#laptop" transform="translate(198 90) rotate(-4) scale(1)"/><path d="M126 92Q120 19 192 15Q263 11 270 79" stroke-width="8" fill="none"/><rect x="114" y="65" width="24" height="42" rx="10" fill="#ef835f"/><rect x="258" y="65" width="24" height="42" rx="10" fill="#ef835f"/><use xlink:href="#warn" transform="translate(196 79) rotate(-4) scale(0.87)"/></g></symbol>
+<symbol id="yapay-ses" viewBox="0 0 400 158" preserveAspectRatio="xMidYMid slice"><use xlink:href="#sky"/><g stroke="#143248" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><use xlink:href="#phone" transform="translate(169 77) rotate(-10) scale(0.96)"/><use xlink:href="#wave" transform="translate(225 77) rotate(8) scale(1.02)"/><use xlink:href="#warn" transform="translate(250 112) rotate(4) scale(0.67)"/></g></symbol>
+<symbol id="kanit-saklama" viewBox="0 0 400 158" preserveAspectRatio="xMidYMid slice"><use xlink:href="#sky"/><g stroke="#143248" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M132 116 120 47 161 38 182 50 247 47 256 119Z" fill="#d78341"/><use xlink:href="#paper" transform="translate(199 73) rotate(12) scale(0.94)"/><path d="M132 126 141 65H267L258 126Q256 134 246 134H143Q130 134 132 126Z" fill="#f9bf50"/><use xlink:href="#magnify" transform="translate(224 85) rotate(3) scale(0.87)"/><path d="m211 85 8 8 18-21" stroke-width="5" stroke="#156557" fill="none"/></g></symbol>
+</svg>

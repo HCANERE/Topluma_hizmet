@@ -1,0 +1,215 @@
+[
+  {
+    "id": "tek-kullanimlik",
+    "level": "basic",
+    "title": "Giriş kodu isteği",
+    "channel": "SMS · Güven Desteği",
+    "body": "Hesabınızı açık tutmak için gelen doğrulama kodunu bu mesaja yazın.",
+    "correct": "suspicious",
+    "clue": "Doğrulama kodu, o anda yapılan işlemi onaylayabilir. Mesaj bir kodu geri istiyor.",
+    "step": "Kodu paylaşmadan hesabınızın kendi uygulamasını açın.",
+    "variants": {
+      "youth": {
+        "title": "Oyun hesabı kodu",
+        "channel": "Sohbet · Oyun Desteği",
+        "body": "Bedava oyun hediyenizi tanımlamamız için telefonunuza gelen kodu yazın."
+      },
+      "parents": {
+        "title": "Okul portalı kodu",
+        "channel": "SMS · Pınar Veli Desteği",
+        "body": "Öğrenci bilgisi onayı için gelen tek kullanımlık kodu bize yazın."
+      },
+      "seniors": {
+        "title": "Banka güvenlik kodu",
+        "channel": "SMS · Atlas Finans",
+        "body": "Hesabınız kapanmasın diye telefonunuza gelen tek kullanımlık kodu bize yazın."
+      }
+    }
+  },
+  {
+    "id": "duyuru",
+    "level": "basic",
+    "title": "Talebiniz alındı",
+    "channel": "E-posta · Açık Kurs",
+    "body": "Dün yaptığınız ders kaydı alındı. Tarihi kayıt yaptığınız platformda görebilirsiniz. Sizden işlem beklenmiyor.",
+    "correct": "ordinary",
+    "clue": "Hatırladığınız bir işlemle uyuşuyor ve kod, ödeme ya da yeni bilgi istenmiyor.",
+    "step": "Ayrıntı gerektiğinde kullandığınız platformu kendiniz açın.",
+    "variants": {
+      "youth": {
+        "title": "Kütüphane teslim bildirimi",
+        "channel": "E-posta · Kampüs Kütüphanesi",
+        "body": "Bugün ödünç aldığınız kitap kayda geçti. Ayrıntıyı kütüphane hesabınızda görebilirsiniz."
+      },
+      "parents": {
+        "title": "Toplantı hatırlatması",
+        "channel": "SMS · Pınar Okulu",
+        "body": "Dün bildirilen veli toplantısı yarın saat 18.00’de. Ek işlem gerekmiyor."
+      },
+      "seniors": {
+        "title": "Randevu hatırlatması",
+        "channel": "SMS · Çınar Sağlık",
+        "body": "Kendi aldığınız randevu yarın saat 10.30’da. Tarihi randevu uygulamanızdan görebilirsiniz."
+      }
+    }
+  },
+  {
+    "id": "islem-ucreti",
+    "level": "basic",
+    "title": "Teslimat bekliyor",
+    "channel": "SMS · Kuzey Kargo",
+    "body": "Paketiniz geri dönmeden bugün bağlantı üzerinden ek ödeme yapın: kargo.example.net/odeme",
+    "correct": "suspicious",
+    "clue": "Mesaj hemen ödeme yapılmasını istiyor ve kullanıcıyı mesajdaki adrese yönlendiriyor.",
+    "step": "Takibi kendi alışveriş hesabınızdan veya kargo uygulamanızdan açın."
+  },
+  {
+    "id": "bilgi-suresi",
+    "level": "basic",
+    "title": "Bilgilendirme",
+    "channel": "E-posta · Mercek Banka",
+    "body": "Bu ayki hesap özeti uygulamanızda hazır. Bu bildirim için yanıt veya ödeme gerekmez.",
+    "correct": "ordinary",
+    "clue": "Mesaj sadece bir bilgi sunuyor. Kart bilgisi, kod veya bağlantı kullanmanız istenmiyor.",
+    "step": "Özeti merak ederseniz banka uygulamanızı kendiniz açın."
+  },
+  {
+    "id": "hesap-degisti",
+    "level": "advanced",
+    "title": "Ödeme hesabı değişikliği",
+    "channel": "E-posta · Pınar Okulu",
+    "body": "Son toplantıda konuştuğumuz ücreti bu ay yeni bir hesaba alıyoruz. Hesap bilgisi için bu ileti dizisinden yanıt verin.",
+    "correct": "verify",
+    "clue": "Beklenen bir ödeme olabilir. Hesap değişikliği, aynı ileti dizisinden bağımsız doğrulanmalı.",
+    "step": "Daha önce kullandığınız kurum numarasından yeni hesap bilgisini sorun.",
+    "variants": {
+      "youth": {
+        "title": "Atölye kaydı",
+        "channel": "E-posta · Kıyı Atölyesi",
+        "body": "Konuştuğumuz atölye ücretini bu ay yeni hesaba alıyoruz. Hesap bilgisi için bu mesaja yanıt verin."
+      },
+      "parents": {
+        "title": "Servis hesabı değişmiş",
+        "channel": "SMS · Pınar Servis",
+        "body": "Bu ayki servis ödemesini yeni hesaba alıyoruz. Hesap bilgisini bu numaradan isteyin."
+      },
+      "seniors": {
+        "title": "Gezi ödemesi",
+        "channel": "SMS · Kent Atölyesi",
+        "body": "Konuştuğumuz gezi ücretini yeni hesaba alıyoruz. Hesap bilgisini bu numaradan isteyebilirsiniz."
+      }
+    }
+  },
+  {
+    "id": "beklenen-kargo",
+    "level": "advanced",
+    "title": "Adres teyidi",
+    "channel": "SMS · Kuzey Kargo",
+    "body": "Sistemde eksik adres görünüyor. Bu gönderinin size ait olup olmadığını bu bildirimden anlayamıyorsunuz.",
+    "correct": "verify",
+    "clue": "Bir gönderi bekliyor olmanız, bu bildirimin o gönderiye ait olduğunu göstermez.",
+    "step": "Siparişinizdeki takip ekranından gönderiyi kontrol edin."
+  },
+  {
+    "id": "yeni-numara",
+    "level": "advanced",
+    "title": "Yeni numara",
+    "channel": "SMS · Kayıtlı olmayan numara",
+    "body": "Telefon numaram değişti. Bu numarayı kaydet ve hemen bir ödeme yapmama yardım et.",
+    "correct": "suspicious",
+    "clue": "Yeni numaradan, tanıdık bir kişi adına gelen acele para isteği var.",
+    "step": "Yakınınıza önceki kayıtlı numaradan veya bildiğiniz başka bir kanaldan ulaşın."
+  },
+  {
+    "id": "hesap-uyarisi",
+    "level": "advanced",
+    "title": "Oturum bildirimi",
+    "channel": "E-posta · Mercek Hesap",
+    "body": "Cihazınızda yeni bir oturum açıldığı bildirildi. Cihazın size ait olup olmadığını bu mesajdan anlayamıyorsunuz.",
+    "correct": "verify",
+    "clue": "Beklenmedik bir oturum, gerçek bir uyarı da olabilir. Giriş kayıtlarını bağımsız kontrol etmek gerekir.",
+    "step": "Uygulamayı kendiniz açın ve etkin oturumları inceleyin."
+  },
+  {
+    "id": "whatsapp-kayit-kodu",
+    "level": "basic",
+    "required": true,
+    "title": "Arkadaşınız kayıt kodunu istiyor",
+    "channel": "WhatsApp · Kayıtlı arkadaş hesabı",
+    "body": "Bir arkadaşınızın hesabından mesaj geldi. Telefonunuza gelen altı haneli WhatsApp kayıt kodunu kendisine iletmenizi istiyor.",
+    "correct": "suspicious",
+    "clue": "Kayıt kodu sizin numaranızı doğrulamak için kullanılır. Bir kişinin adını ve fotoğrafını görmek, mesajı onun yazdığını kanıtlamaz.",
+    "step": "Kodu paylaşmayın. Arkadaşınızı daha önce kayıtlı numarasından arayın."
+  },
+  {
+    "id": "whatsapp-oylama",
+    "level": "advanced",
+    "required": true,
+    "title": "Gruptaki yarışma oylaması",
+    "channel": "WhatsApp · Kayıtlı grup sohbeti",
+    "body": "Tanıdığınız biri, bir etkinlik için destek oyu istiyor ve etkinlik.example.org/oylama adresini paylaşıyor. Grubun önceki duyurularında oylamaya ilişkin bilgi bulamıyorsunuz.",
+    "correct": "verify",
+    "clue": "Etkinlik gerçek olabilir. Ancak bir hesabın gruba üye olması, bağlantının o etkinliğe ait olduğunu göstermez.",
+    "step": "Bağlantıyı açmadan etkinliğin duyurusunu organizatörün kendi kanalından kontrol edin."
+  },
+  {
+    "id": "inbox-ek-1",
+    "level": "basic",
+    "title": "Kitabınız hazır",
+    "channel": "Kurgusal mesaj",
+    "body": "Ayırttığınız kitap danışmada. Kütüphane uygulamanız da aynı kitabın hazır olduğunu gösteriyor.",
+    "correct": "ordinary",
+    "clue": "Kayıtla uyumlu, yeni bir talep yok.",
+    "step": "Teslim gününü uygulamadan izleyin."
+  },
+  {
+    "id": "inbox-ek-2",
+    "level": "basic",
+    "title": "Spor saati",
+    "channel": "Kurgusal mesaj",
+    "body": "Antrenman saati değişti deniyor. Mesajda hangi takım için olduğu yazmıyor.",
+    "correct": "verify",
+    "clue": "Kimin etkilendiği eksik.",
+    "step": "Takımın ilan ettiği takvime bakın."
+  },
+  {
+    "id": "inbox-ek-3",
+    "level": "basic",
+    "title": "Çevrimiçi yardım",
+    "channel": "Kurgusal mesaj",
+    "body": "Bilgisayarı hızlandırmak için gelen kontrol isteğine izin verin.",
+    "correct": "suspicious",
+    "clue": "Destek istemediniz. Cihaz denetimi isteniyor.",
+    "step": "Erişim vermeden isteği kapatın."
+  },
+  {
+    "id": "inbox-ek-4",
+    "level": "advanced",
+    "title": "Ödeme özeti",
+    "channel": "Kurgusal mesaj",
+    "body": "Kartınızın kendi uygulamasında, az önce yaptığınız alışverişin tutarı ve saati doğru görünüyor.",
+    "correct": "ordinary",
+    "clue": "Kendi başlattığınız işlemle uyumlu.",
+    "step": "Beklenen kaydı saklayın."
+  },
+  {
+    "id": "inbox-ek-5",
+    "level": "advanced",
+    "title": "Davet listesi",
+    "channel": "Kurgusal mesaj",
+    "body": "Topluluk davetine kayıtlı olduğunuz yazıyor. İki etkinliğe başvurdunuz ama etkinlik adı eksik.",
+    "correct": "verify",
+    "clue": "Başvuru olabilir ancak hangisi bilinmiyor.",
+    "step": "Organizatörün kendi kayıt ekranını açın."
+  },
+  {
+    "id": "inbox-ek-6",
+    "level": "advanced",
+    "title": "Kayıp eşya",
+    "channel": "Kurgusal mesaj",
+    "body": "Cüzdanınız bulundu. Teslim için kimliğinizin ön ve arka yüzünü bu isimsiz hesaba yollayın.",
+    "correct": "suspicious",
+    "clue": "Belirsiz hesap kimlik kopyası istiyor.",
+    "step": "Kayıp eşya birimine doğrudan ulaşın."
+  }
+]

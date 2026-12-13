@@ -49,7 +49,10 @@
   const list = document.getElementById('message-findings');
   const samples = {
     kargo: 'Yıldız Teslimat: Paketiniz bekliyor. Bugün 14 TL yeniden teslim ücreti ödeyin: kargo.example.com',
-    kod: 'Oyun arkadaşın: Ücretsiz eşyan hazır. Giriş kodunu hemen bana yaz, kimseye söyleme.',
+    kod: 'Tanıdık hesap: WhatsApp için yanlışlıkla senin numaranı yazdım. Gelen doğrulama kodunu bana iletir misin?',
+    edevlet: 'Kurgusal Sosyal Ödeme Birimi: Ek ödemenizi almak için bugün e-Devlet şifrenizi odeme.example.com adresinde doğrulayın.',
+    mhrs: 'Kurgusal Randevu Birimi: Yeni sağlık randevunuzu korumak için randevu.example.com adresinden işlem ücreti ödeyin.',
+    iade: 'Tanımadığınız numara: Yanlışlıkla para gönderdim. Lütfen aynı tutarı acil olarak başka bir hesaba havale edin.',
     normal: 'Merhaba, yarın saat 14.00 için konuştuğumuz toplantı planı geçerli. Görüşmek üzere.'
   };
 

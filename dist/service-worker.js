@@ -1,15 +1,24 @@
-const CACHE = 'tod-training-v20';
+const CACHE = 'tod-training-v47';
 const CORE = [
-  './', 'index.html', 'style.css', 'practice.css', 'portal.css', 'stitch-theme.css', 'lessons.css', 'favicon.svg', 'manifest.webmanifest',
-  'data.js', 'extra-scenarios.js', 'app.js?v=20', 'lab-scenarios.js', 'practice.js', 'url-inspector.js',
-  'decision-data.js', 'decision.js', 'assessment.js', 'report-merge.js', 'message-analyzer.js', 'image-ocr.js', 'learning-path.js', 'lessons-data.js', 'lessons.js', 'guest-progress.js',
-  'chatbot-data.js', 'chatbot.js', 'media-lab.js', 'portal.js',
+  './', 'index.html', 'style.css', 'practice.css', 'portal.css?v=16', 'portal.css?v=17', 'stitch-theme.css?v=1', 'lessons.css?v=47', 'onboarding.css?v=2', 'favicon.svg', 'manifest.webmanifest',
+  'mesaj-inceleme.html', 'baglanti-inceleme.html', 'acil-yardim.html', 'hakkinda.html', 'gizlilik.html', 'egitim-oyunlari.html', 'saha-oturumu.html',
+  'ogrenme/sahte-mesaj.html', 'ogrenme/baglanti-kontrolu.html', 'ogrenme/sahte-arama.html', 'ogrenme/dogrulama.html', 'ogrenme/hata-sonrasi.html',
+  'public-pages.css?v=5', 'public-actions.js?v=2', 'site-theme.css?v=8',
+  'fonts/plus-jakarta-sans-latin.woff2', 'fonts/plus-jakarta-sans-latin-ext.woff2',
+  'data.js?v=47', 'extra-scenarios.js?v=46', 'app.js?v=47', 'lab-scenarios.js?v=46', 'practice.js?v=46', 'url-inspector.js?v=4',
+  'decision-data.js?v=46', 'decision.js?v=46', 'report-merge.js?v=3', 'message-analyzer.js?v=2', 'image-ocr.js', 'learning-path.js', 'lessons-data.js?v=47', 'lessons.js?v=47', 'guest-progress.js',
+  'chatbot-data.js', 'chatbot.js', 'media-lab.js', 'portal.js?v=21', 'onboarding-data.js', 'onboarding.js?v=2',
   'vendor/jsQR.js', 'vendor/public_suffix_list.dat',
-  'media/poster-wide.svg', 'media/poster-portrait.svg', 'media/stitch-shield.svg'
+  'media/poster-wide.svg', 'media/poster-portrait.svg', 'media/stitch-shield.svg', 'media/lesson-art.svg',
+  'egitim-oyunlari.css?v=2', 'egitim-oyunlari.js?v=46', 'saha-oturumu.js?v=46', 'saha-ozeti.json?v=1', 'itibar-sorgu.json?v=1',
+  'oyun-inbox.json?v=46', 'oyun-link.json?v=46', 'oyun-audio.json?v=46', 'oyun-news.json?v=46',
+  'oyun-profile.json?v=46', 'oyun-order.json?v=46', 'oyun-fast.json?v=46'
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE)
+    .then((cache) => cache.addAll(CORE.map((path) => new Request(path, { cache: 'reload' }))))
+    .then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (event) => {
   event.waitUntil(caches.keys().then((names) => Promise.all(names.filter((name) => name.startsWith('tod-training-') && name !== CACHE).map((name) => caches.delete(name)))).then(() => self.clients.claim()));
@@ -19,7 +28,15 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin || /\/media\/.*\.(?:mp4|vtt)$/.test(url.pathname) || request.headers.has('range')) return;
   if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).catch(() => caches.match('./')));
+    event.respondWith(fetch(request, { cache: 'no-cache' }).catch(async () => {
+      const cache = await caches.open(CACHE);
+      return (await cache.match(request, { ignoreSearch: true })) || cache.match('./');
+    }));
+    return;
+  }
+  if (url.pathname.endsWith('/saha-formlari.json') || url.pathname.endsWith('/saha-v43.json')) return;
+  if (['saha-ozeti.json', 'itibar-sorgu.json'].some((file) => url.pathname.endsWith('/' + file))) {
+    event.respondWith(fetch(request).catch(() => caches.match(request)));
     return;
   }
   if (url.pathname.includes('/vendor/ocr/')) {
@@ -32,5 +49,5 @@ self.addEventListener('fetch', (event) => {
     }));
     return;
   }
-  event.respondWith(caches.match(request).then((cached) => cached || fetch(request)));
+  event.respondWith(caches.open(CACHE).then(cache => cache.match(request)).then((cached) => cached || fetch(request)));
 });

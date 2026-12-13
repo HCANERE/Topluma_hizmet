@@ -1,0 +1,107 @@
+[
+  {
+    "slug": "park-qr", "audience": "BAĞLANTI VE QR", "group": "genel",
+    "title": "Otoparktaki QR Kod Güvenli mi?",
+    "summary": "Ödeme için QR kod okutmanız istenirse adresi açmadan doğrulayın.",
+    "source": "FTC · QR kod dolandırıcılığı",
+    "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information",
+    "slides": [
+      ["Otoparktaki QR kod", "Ödeme yapmadan önce durun.", "payment"],
+      ["Etiket sonradan eklenmiş olabilir", "QR kod bir internet adresi açabilir.", "account"],
+      ["Önizlemeyi okuyun", "Açılacak adresi kontrol edin.", "chat"],
+      ["Kendi bildiğiniz kanalı açın", "İşletmenin veya belediyenin resmî uygulamasını kullanın.", "call"],
+      ["Emin değilseniz iptal edin", "Kart bilgisi girmeden önce doğrulayın.", "shield"]
+    ],
+    "captions": [
+      "Otoparkta ödeme için bir kare kod gördünüz. Hemen okutmalı mısınız?",
+      "Kare kod, sizi bir internet adresine götürebilir. Etiket sonradan eklenmiş olabilir.",
+      "Telefon adresi gösterdiğinde, açmadan önce okuyun.",
+      "Emin değilseniz işlemi iptal edin. Belediyenin ya da işletmenin resmî uygulamasını kendiniz açın.",
+      "Kart bilgisi girmeden önce doğru yerde olduğunuzu doğrulayın."
+    ]
+  },
+  {
+    "slug": "oyun-parasi", "audience": "GENÇLER", "group": "genc",
+    "title": "Bedava Oyun Parası Vaadi Geldiyse",
+    "summary": "Ücretsiz oyun parası veya eşya teklifini oyunun kendi duyurularından doğrulayın.",
+    "source": "CISA · Oltalama uyarıları",
+    "sourceUrl": "https://www.cisa.gov/sites/default/files/2024-09/Secure-Our-World-Phishing-Tip-Sheet.pdf",
+    "slides": [
+      ["Bedava oyun parası mı?", "Teklif bir sohbet mesajından geldi.", "chat"],
+      ["Giriş ekranı taklit edilebilir", "Görünüş tek başına güvenilirlik kanıtı değildir.", "account"],
+      ["Şifreni ve kodunu koru", "Bir ödül için hesap erişimi verme.", "code"],
+      ["Duyuruyu oyunda ara", "Oyunun kendi uygulamasını aç.", "call"],
+      ["Şüpheli mesajı bildir", "Teklifi doğrulayamazsan işlem yapma.", "shield"]
+    ],
+    "captions": [
+      "Oyun sohbetinde biri ücretsiz oyun parası teklif etti. Bunun için bir sayfadan giriş yapmanı istiyor.",
+      "Sayfa oyunun ekranına benzeyebilir. Yine de göndereni ve teklifi doğrula.",
+      "Şifreni, giriş kodunu veya kurtarma kodunu paylaşma.",
+      "Duyuruyu görmek için oyunun kendi uygulamasını aç.",
+      "Teklifi doğrulayamazsan işlemi bırak. Şüpheli mesajı oyunun bildirme aracından bildir."
+    ]
+  },
+  {
+    "slug": "sahte-magaza", "audience": "GÜVENLİ ALIŞVERİŞ", "group": "genel ebeveyn",
+    "title": "Bir İndirim Gerçek Olamayacak Kadar İyiyse",
+    "summary": "İndirim ve süre baskısı varsa önce fiyatı, mağazayı ve ödeme koşullarını kontrol edin.",
+    "source": "FTC · Çevrimiçi alışveriş",
+    "sourceUrl": "https://consumer.ftc.gov/articles/online-shopping",
+    "slides": [
+      ["İndirim için acele etmeyin", "Ödeme yapmadan önce mağazayı kontrol edin.", "payment"],
+      ["Fiyatı karşılaştırın", "Olağan dışı bir teklifi bağımsız kaynaklarda araştırın.", "chat"],
+      ["Mağazayı araştırın", "Adres, satıcı ve iade koşullarını okuyun.", "account"],
+      ["Israr varsa işlemi durdurun", "Kişisel hesaba havale isteğini sorgulayın.", "payment"],
+      ["Kendi bildiğiniz yerden açın", "Ödemeden önce satıcıyı doğrulayın.", "shield"]
+    ],
+    "captions": [
+      "Karşınıza çok büyük bir indirim çıktı. Site, fırsatın birkaç dakika içinde biteceğini söylüyor.",
+      "Ödemeyi durdurup aynı ürünün fiyatını başka mağazalarda karşılaştırın.",
+      "Satıcıyı mağaza sayfası dışındaki kaynaklardan araştırın. İade ve iletişim bilgilerine bakın.",
+      "Kişisel hesaba hemen havale isteniyorsa acele etmeyin.",
+      "Alışverişi, kendi açtığınız ve doğruladığınız mağaza adresinden yapın."
+    ]
+  },
+  {
+    "slug": "banka-arama", "audience": "BANKA GÜVENLİĞİ", "group": "ileri-yas genel",
+    "title": "Banka Adına Arayıp Kod İstedilerse",
+    "summary": "Telefonu kapatın ve bankaya kendi uygulamasından veya kartındaki numaradan ulaşın.",
+    "source": "FTC · Beklenmedik banka aramaları",
+    "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/01/how-handle-unexpected-calls-claim-your-money-risk",
+    "slides": [
+      ["Banka adına gelen arama", "Hesabınızda sorun olduğu söylenebilir.", "call"],
+      ["Giriş kodu istendiğinde durun", "Şifrenizi ve doğrulama kodunuzu söylemeyin.", "code"],
+      ["Görüşmeyi kapatın", "Arayanın verdiği numarayı kullanmayın.", "call"],
+      ["Bankayı siz arayın", "Kartınızın arkasındaki numarayı kullanın.", "payment"],
+      ["Kod paylaştıysanız haber verin", "Bankanızın resmî kanalına hemen ulaşın.", "shield"]
+    ],
+    "captions": [
+      "Banka adına arayan biri hesabınızda şüpheli işlem olduğunu söylüyor. Ardından sizden telefonunuza gelen kodu istiyor.",
+      "Giriş kodunuzu ve şifrenizi paylaşmayın.",
+      "Telefonu kapatın. Arayanın verdiği numarayı geri aramayın.",
+      "Bankanızın uygulamasını kendiniz açın ya da kartınızın arkasındaki numarayı arayın.",
+      "Bir kod paylaştıysanız bankanıza hemen kendi resmî kanalı üzerinden haber verin."
+    ]
+  },
+  {
+    "slug": "cocuk-bilgisi", "audience": "EBEVEYNLER", "group": "ebeveyn",
+    "title": "Çocuğunuzun Fotoğrafını Paylaşmadan Önce",
+    "summary": "Bir fotoğraf paylaşırken okul, konum ve günlük rutin gibi ayrıntıları gözden geçirin.",
+    "source": "FTC · Çocukların çevrimiçi gizliliği",
+    "sourceUrl": "https://consumer.ftc.gov/articles/protecting-your-childs-privacy-online",
+    "slides": [
+      ["Fotoğrafta başka ne görünüyor?", "Paylaşmadan önce ayrıntılara bakın.", "account"],
+      ["Okul, konum ve rutin", "Rozet, tabela ve konum etiketi bilgi verebilir.", "chat"],
+      ["Gereksiz ayrıntıları çıkarın", "Okul kartını kırpın, konumu kaldırın.", "account"],
+      ["Kimlerin gördüğüne bakın", "Paylaşım kitlesini bilinçli seçin.", "call"],
+      ["Birlikte karar verin", "Çocuğun görüşünü de sorun.", "shield"]
+    ],
+    "captions": [
+      "Çocuğunuzun bir fotoğrafını paylaşacaksınız. Önce fotoğrafta başka ne göründüğüne bakın.",
+      "Okul rozeti, arka plandaki tabela ve konum etiketi, günlük hayatı hakkında bilgi verebilir.",
+      "Gerekmeyen ayrıntıları kırpın ve canlı konum etiketini kaldırın.",
+      "Paylaşımı kimlerin göreceğini uygulamanın ayarlarından kontrol edin.",
+      "Çocuğunuza da fotoğrafın paylaşılmasını isteyip istemediğini sorun."
+    ]
+  }
+]

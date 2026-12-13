@@ -191,7 +191,8 @@ def render_slide(topic: dict, slide_index: int, portrait: bool) -> Path:
 
     draw.rectangle((0, 0, width, 16), fill=LINE)
     draw.rectangle((0, 0, int(width * progress), 16), fill=TEAL)
-    round_rect(draw, (margin, 74 if portrait else 58, margin+180, 120 if portrait else 104), 23, PALE)
+    label_width = max(180, math.ceil(draw.textlength(topic["audience"], font=font(26, True))) + 40)
+    round_rect(draw, (margin, 74 if portrait else 58, margin+label_width, 120 if portrait else 104), 23, PALE)
     draw.text((margin+20, 79 if portrait else 63), topic["audience"], font=font(26, True), fill=BLUE)
     draw.text((width-margin-55, 75 if portrait else 59), f"{slide_index+1:02d}/05", font=font(27, True), fill=MUTED)
 
@@ -265,7 +266,8 @@ def render_video(topic: dict) -> dict:
     audio = OUTPUT / "ses" / topic["audio"]
     duration = audio_duration(audio)
     total = duration + 2.2
-    fractions = [0.17, 0.22, 0.21, 0.24, 0.16]
+    weights = [len(caption.split()) for caption in topic["captions"]]
+    fractions = [weight / sum(weights) for weight in weights] if len(weights) == 5 else [0.17, 0.22, 0.21, 0.24, 0.16]
     times = [round(total * fraction, 3) for fraction in fractions]
     times[-1] = round(total - sum(times[:-1]), 3)
     folder = OUTPUT / "videolar" / "_segments" / topic["slug"]

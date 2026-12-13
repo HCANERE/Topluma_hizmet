@@ -3,112 +3,309 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf8ff">
-  <meta name="description" content="Tıklamadan Önce Düşün: oyunlar, karar simülasyonları, bağlantı ve QR inceleme, eğitim videoları ve anonim ölçümle Türkçe dijital güvenlik eğitimi.">
-  <title>Tıklamadan Önce Düşün | Dijital Güvenlik Eğitim Platformu</title>
+  <meta name="theme-color" content="#0d1f2d">
+  <meta name="description" content="Sahte mesajı, bağlantıyı, QR kodu ve telefon dolandırıcılığını tanımayı öğrenin. Oyunlar, karar provaları ve inceleme araçlarıyla ücretsiz, üyeliksiz Türkçe eğitim.">
+  <link rel="canonical" href="https://sibertoplum.omeratici.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Tıklamadan Önce Düşün | Ücretsiz Dijital Güvenlik Eğitimi">
+  <meta property="og:description" content="Sahte mesajı, bağlantıyı, QR kodu ve telefon dolandırıcılığını tanımayı öğrenin. Oyunlar, karar provaları ve inceleme araçlarıyla ücretsiz, üyeliksiz Türkçe eğitim.">
+  <meta property="og:url" content="https://sibertoplum.omeratici.com/">
+  <meta property="og:image" content="https://sibertoplum.omeratici.com/media/paylasim-kapagi.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tıklamadan Önce Düşün · Türkçe dijital güvenlik eğitim platformu">
+  <title>Tıklamadan Önce Düşün | Ücretsiz Dijital Güvenlik Eğitimi</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="practice.css">
-  <link rel="stylesheet" href="portal.css?v=15">
+  <link rel="stylesheet" href="portal.css?v=17">
   <link rel="stylesheet" href="stitch-theme.css?v=1">
-  <link rel="stylesheet" href="lessons.css">
-  <script src="data.js" defer></script>
-  <script src="extra-scenarios.js" defer></script>
-  <script src="app.js?v=20" defer></script>
-  <script src="lab-scenarios.js" defer></script>
-  <script src="practice.js" defer></script>
-  <script src="url-inspector.js" defer></script>
-  <script src="decision-data.js" defer></script>
-  <script src="decision.js" defer></script>
-  <script src="assessment.js" defer></script>
-  <script src="report-merge.js" defer></script>
-  <script src="message-analyzer.js" defer></script>
+  <link rel="stylesheet" href="lessons.css?v=47">
+  <link rel="stylesheet" href="onboarding.css?v=2">
+  <link rel="stylesheet" href="public-pages.css?v=5">
+  <link rel="stylesheet" href="site-theme.css?v=8">
+  <script src="data.js?v=47" defer></script>
+  <script src="extra-scenarios.js?v=46" defer></script>
+  <script src="lessons-data.js?v=47" defer></script>
+  <script src="lessons.js?v=47" defer></script>
+  <script src="onboarding-data.js" defer></script>
+  <script src="onboarding.js?v=2" defer></script>
+  <script src="app.js?v=47" defer></script>
+  <script src="lab-scenarios.js?v=46" defer></script>
+  <script src="practice.js?v=46" defer></script>
+  <script src="url-inspector.js?v=4" defer></script>
+  <script src="decision-data.js?v=46" defer></script>
+  <script src="decision.js?v=46" defer></script>
+  <script src="saha-oturumu.js?v=46" defer></script>
+  <script src="report-merge.js?v=3" defer></script>
+  <script src="message-analyzer.js?v=2" defer></script>
   <script src="image-ocr.js" defer></script>
   <script src="learning-path.js" defer></script>
-  <script src="lessons-data.js" defer></script>
-  <script src="lessons.js" defer></script>
   <script src="guest-progress.js" defer></script>
   <script src="chatbot-data.js" defer></script>
   <script src="chatbot.js" defer></script>
   <script src="media-lab.js" defer></script>
-  <script src="portal.js?v=16" defer></script>
+  <script src="portal.js?v=21" defer></script>
+  <script src="public-actions.js?v=2" defer></script>
 </head>
 <body>
   <a id="skip-link" class="skip-link" href="#main">İçeriğe geç</a>
   <div id="site-shell">
     <div class="site-sidebar" id="site-sidebar">
-      <a class="sidebar-brand" href="#ana-sayfa"><span class="brand-mark" aria-hidden="true">T</span><span>Tıklamadan<br> Önce Düşün</span></a>
+      <a class="sidebar-brand" href="#icerikler"><span class="brand-mark brand-shield" aria-hidden="true"></span><span>Tıklamadan<br> Önce Düşün</span></a>
       <p class="sidebar-project">Dijital güvenlik eğitim platformu</p>
       <nav class="sidebar-nav" aria-label="Ana gezinme">
-        <a class="sidebar-home" href="#ana-sayfa" data-site-nav="home">Ana sayfa</a>
-        <details class="nav-group" data-nav-group="learn" open><summary>Öğren</summary><div class="nav-group-links">
-          <a href="#ogrenme-yolu" data-site-nav="path">Öğrenme yolu</a>
-          <a href="#kisa-dersler" data-site-nav="lessons">Kısa dersler</a>
-          <a href="#egitim-videolari" data-site-nav="videos">Eğitim videoları</a>
-          <a href="#dijital-oyun-secimi" data-site-nav="gameguide">Dijital oyun seçimi</a>
-          <a href="#taktik-rehberi" data-site-nav="guide">Taktik rehberi</a>
-        </div></details>
-        <details class="nav-group" data-nav-group="practice"><summary>Uygula</summary><div class="nav-group-links">
-          <a href="#kategoriler" data-site-nav="games">Soru oyunları</a>
-          <a href="#karar-simulatoru" data-site-nav="decision">Karar simülatörü</a>
-          <a href="#laboratuvar" data-site-nav="practice">Tuzak laboratuvarı</a>
-          <a href="#medya-laboratuvari" data-site-nav="media">Medya doğrulama</a>
-          <a href="#tekrar-turu" data-site-nav="review">Kısa tekrar</a>
-        </div></details>
-        <details class="nav-group" data-nav-group="analyze"><summary>İncele</summary><div class="nav-group-links">
-          <a href="#mesaj-incele" data-site-nav="message">Mesaj inceleme</a>
-          <a href="#baglanti-incele" data-site-nav="inspector">Bağlantı ve QR</a>
-          <a href="#rehber-asistani" data-site-nav="chat">Dijital güvenlik rehberi</a>
-          <a href="#zarar-kontrolu" data-site-nav="recovery">Şimdi ne yapacağım?</a>
-        </div></details>
-        <details class="nav-group" data-nav-group="measure"><summary>Değerlendir</summary><div class="nav-group-links">
-          <a href="#olcme" data-site-nav="assessment">Ön test / Son test</a>
-          <a href="#saha-raporu" data-site-nav="reports">Saha raporu</a>
-        </div></details>
+        <a href="#ogrenme-yolu" data-site-nav="learn">Öğren</a>
+        <a href="#kategoriler" data-site-nav="practice">Uygula</a>
+        <a href="#inceleme-araclari" data-site-nav="analyze">İncele</a>
+        <a href="#olcme" data-site-nav="measure">Değerlendir</a>
       </nav>
-      <div class="sidebar-foot"><strong>Dur. Düşün. Doğrula.</strong><span>Ücretsiz · Üyeliksiz · Türkçe</span><small id="offline-status" role="status"></small></div>
+      <div class="sidebar-foot"><small id="offline-status" role="status"></small></div>
     </div>
     <button class="sidebar-scrim" id="sidebar-scrim" type="button" aria-label="Menüyü kapat" hidden></button>
-    <header class="site-header wrap"><button class="menu-button" id="menu-button" type="button" aria-controls="site-sidebar" aria-expanded="false" aria-label="Menüyü aç">☰</button><a class="brand" href="#ana-sayfa" aria-label="Tıklamadan Önce Düşün ana sayfa"><span class="brand-mark" aria-hidden="true">T</span><span>Tıklamadan<br>Önce Düşün</span></a><div class="header-context"><strong id="current-section-label">Ana sayfa</strong></div><nav class="header-nav" aria-label="Görünüm ayarları"><button class="text-size-button" id="text-size" type="button" aria-pressed="false" aria-label="Büyük metni aç">Aa<span>Büyük metin</span></button></nav></header>
-    <nav class="mobile-bottom-nav" aria-label="Mobil ana gezinme"><a href="#ana-sayfa" data-bottom-group="home"><span aria-hidden="true">⌂</span>Ana sayfa</a><a href="#ogrenme-yolu" data-bottom-group="learn"><span aria-hidden="true">▤</span>Öğren</a><a href="#laboratuvar" data-bottom-group="practice"><span aria-hidden="true">◇</span>Uygula</a><a href="#baglanti-incele" data-bottom-group="analyze"><span aria-hidden="true">⌕</span>İncele</a><a href="#olcme" data-bottom-group="measure"><span aria-hidden="true">◎</span>Değerlendir</a></nav>
+    <header class="site-header wrap">
+      <button class="menu-button" id="menu-button" type="button" aria-controls="site-sidebar" aria-expanded="false" aria-label="Menüyü aç"><span aria-hidden="true">☰</span></button>
+      <a class="brand" href="#icerikler" aria-label="Tıklamadan Önce Düşün ana sayfa"><span class="brand-mark brand-shield" aria-hidden="true"></span><span>Tıklamadan<br>Önce Düşün</span></a>
+      <div class="header-context"><strong id="current-section-label">Ana sayfa</strong></div>
+      <nav class="header-nav" aria-label="Görünüm ayarları ve yardım">
+        <button class="text-size-button" id="text-size" type="button" aria-pressed="false" aria-label="Büyük metni aç"><span class="text-size-icon" aria-hidden="true">Aa</span><span>Büyük metin</span></button>
+        <a class="nav-emergency" href="acil-yardim.html" aria-label="Acil yardım: Bir şey yaptım, ne olacak?"><span aria-hidden="true">!</span>Acil yardım</a>
+      </nav>
+    </header>
+    <nav class="mobile-bottom-nav" aria-label="Mobil ana gezinme"><a href="#ogrenme-yolu" data-bottom-group="learn">Öğren</a><a href="#kategoriler" data-bottom-group="practice">Uygula</a><a href="#inceleme-araclari" data-bottom-group="analyze">İncele</a><a href="#olcme" data-bottom-group="measure">Değerlendir</a></nav>
+    <main id="onboarding-screen" class="onboarding-screen" aria-labelledby="onboarding-question" tabindex="-1" hidden>
+      <form id="onboarding-form" class="onboarding-form">
+        <div class="onboarding-progress-row">
+          <button id="onboarding-back" class="onboarding-back" type="button" hidden><span aria-hidden="true">←</span> Geri</button>
+          <progress id="onboarding-bar" class="onboarding-bar" max="4" value="1" aria-hidden="true"></progress>
+          <p id="onboarding-progress" role="status"></p>
+        </div>
+        <header class="onboarding-heading">
+          <h1 id="onboarding-question" tabindex="-1"></h1>
+          <p id="onboarding-hint"></p>
+        </header>
+        <fieldset aria-labelledby="onboarding-question" aria-describedby="onboarding-hint">
+          <div id="onboarding-choices" class="onboarding-choices"></div>
+        </fieldset>
+        <div class="onboarding-actions">
+          <button id="onboarding-skip" type="button" class="onboarding-skip">Bu soruyu geç</button>
+          <button id="onboarding-next" type="submit" class="onboarding-next">Devam et</button>
+        </div>
+      </form>
+      <nav class="onboarding-links" aria-label="Doğrudan erişim">
+        <a href="#icerikler">Tüm içerikler</a>
+        <a href="mesaj-inceleme.html">Mesajı incele</a>
+        <a href="baglanti-inceleme.html">Bağlantı veya QR kodu incele</a>
+      </nav>
+    </main>
+    <main id="recommendations-screen" class="intro-flow wrap" aria-labelledby="recommendation-title" tabindex="-1" hidden>
+      <div class="intro-flow-copy">
+        <h1 id="recommendation-title" tabindex="-1">Sizin için öneriler</h1>
+        <p id="recommendation-reason"></p>
+        <nav class="intro-flow-links" aria-label="İçerik tercihleri">
+          <a href="#icerikler">Tüm içerikler</a>
+          <a id="edit-preferences" href="#baslangic">Tercihleri düzenle</a>
+        </nav>
+      </div>
+      <div>
+        <div id="recommended-content" class="recommended-content"></div>
+        <div class="preference-settings">
+          <label><input id="remember-preferences" type="checkbox" aria-describedby="preference-info"> Bu cihazda hatırla</label>
+          <p id="preference-info">Konu ve içerik biçimi tercihlerinizi yalnızca bu tarayıcıya kaydeder.</p>
+          <button id="delete-preferences" type="button" class="plain-button">Tercihleri sil</button>
+          <p id="preference-status" role="status"></p>
+        </div>
+      </div>
+    </main>
     <div id="home-screen">
       <main id="main" tabindex="-1">
-        <section class="home-intro wrap" aria-labelledby="home-title">
-          <div class="home-intro-copy">
-            <p class="home-kicker">DİJİTAL OKURYAZARLIK PLATFORMU</p>
-            <h1 id="home-title" tabindex="-1">Tıklamadan Önce <span>Düşün</span></h1>
-            <p class="home-lead">Çevrimiçi dünyada sakin, bilinçli ve güvenli alışkanlıklar edinmek için hazırlanmış Türkçe bir öğrenme alanı.</p>
-            <p class="home-access-note">Ücretsiz · Üyeliksiz · Kişisel bilgi gerektirmez</p>
+        <section class="home-hero" aria-labelledby="home-title">
+          <div class="home-intro wrap">
+            <div class="home-intro-copy">
+              <p class="home-kicker">Ücretsiz dijital güvenlik eğitimi</p>
+              <h1 id="home-title" tabindex="-1">Tıklamadan<br> Önce <span>Düşün</span></h1>
+              <p class="home-lead">Sahte mesajı, tehlikeli bağlantıyı ve telefon dolandırıcılığını tanımayı kısa uygulamalarla öğrenin. Ad, e-posta veya telefon istenmez.</p>
+              <div class="public-actions">
+                <a class="start-button" href="#kategoriler">5 dakikada başla <span aria-hidden="true">→</span></a>
+                <a class="outline-button" href="#inceleme-araclari">Şüpheli bir şeyle karşılaştım</a>
+              </div>
+              <p class="home-access-note">Ücretsiz · Üyeliksiz · Türkçe</p>
+              <p class="hero-personalization"><a href="#baslangic">Birkaç soruyla size uygun içerikleri önerelim <span aria-hidden="true">→</span></a></p>
+            </div>
+            <figure class="hero-demo" aria-labelledby="hero-demo-caption">
+              <div class="hero-phone">
+                <div class="hero-phone-header"><span class="hero-sms-icon" aria-hidden="true">✉</span><div><span>Mesajlar</span><strong>Örnek Kargo</strong></div></div>
+                <div class="hero-message">
+                  <p>Paketiniz bekliyor. Teslimat için bugün 24,90 TL ödemeniz gerekiyor.</p>
+                  <code>kargo.example.com/teslimat</code>
+                </div>
+                <div class="hero-message-hint"><span aria-hidden="true">!</span><p><strong>Acele ve ödeme isteği</strong>Gönderinizi kargo şirketinin kendi uygulamasından kontrol edin.</p></div>
+              </div>
+              <figcaption id="hero-demo-caption">Kurgusal SMS örneği</figcaption>
+            </figure>
           </div>
-          <img class="home-hero-art" src="media/stitch-shield.svg" alt="Bir bağlantıyı durup incelemeyi simgeleyen mavi kalkan çizimi" width="720" height="520">
         </section>
-        <section class="home-sequence wrap" id="ozellikler" aria-labelledby="features-title">
-          <div class="home-section-heading"><p class="home-kicker">PLATFORM YAPISI</p><h2 id="features-title" tabindex="-1">Dört adımda güvenli alışkanlıklar</h2><p>Günlük dijital yaşamda karşılaşabileceğiniz durumları sade ve etkileşimli bölümlerde keşfedin.</p></div>
-          <ol class="home-stage-grid">
-            <li class="home-stage"><span class="stage-icon" aria-hidden="true">▤</span><span class="stage-number">01</span><h3>Öğren</h3><p>Oltalama, sahte bağlantılar ve temel gizlilik ilkelerini sade örneklerle kavrayın.</p><a href="#kisa-dersler">Kısa dersleri aç <span aria-hidden="true">→</span></a></li>
-            <li class="home-stage"><span class="stage-icon" aria-hidden="true">◇</span><span class="stage-number">02</span><h3>Uygula</h3><p>Kurgusal mesaj ve günlük durumlar üzerinde güvenli karar vermeyi prova edin.</p><a href="#laboratuvar">Senaryoları aç <span aria-hidden="true">→</span></a></li>
-            <li class="home-stage"><span class="stage-icon" aria-hidden="true">⌕</span><span class="stage-number">03</span><h3>İncele</h3><p>Şüpheli mesaj, bağlantı veya QR kodda hangi işaretlere bakacağınızı öğrenin.</p><a href="#baglanti-incele">İnceleme araçlarına geç <span aria-hidden="true">→</span></a></li>
-            <li class="home-stage"><span class="stage-icon" aria-hidden="true">◎</span><span class="stage-number">04</span><h3>Değerlendir</h3><p>Kısa ön test ve son testle yalnızca bu eğitimde öğrendiklerinizi karşılaştırın.</p><a href="#olcme">Testleri aç <span aria-hidden="true">→</span></a></li>
-          </ol>
+
+        <section class="home-emergency-band" aria-labelledby="home-emergency-title">
+          <div class="wrap">
+            <span class="emergency-symbol" aria-hidden="true">!</span>
+            <div><h2 id="home-emergency-title">Bir şey yaptım, ne olacak?</h2><p>Tıkladıysanız, kod verdiyseniz veya para gönderdiyseniz ilk adımları görün.</p></div>
+            <a href="acil-yardim.html">Acil yardımı aç <span aria-hidden="true">→</span></a>
+          </div>
         </section>
-        <section class="home-help-wrap wrap" aria-labelledby="home-help-title"><div class="home-help"><div><p class="home-help-kicker">HIZLI YARDIM</p><h2 id="home-help-title">Şüpheli bir içerikle mi karşılaştınız?</h2><p>İşlemi durdurun ve içeriği açmadan hangi ayrıntılara bakacağınızı öğrenin. Bu araçlar kesin güvenlik kararı veya virüs taraması sunmaz.</p></div><div class="home-help-links"><a href="#mesaj-incele"><strong>Mesajı incele</strong><span>SMS, e-posta veya ekran görüntüsü</span></a><a href="#baglanti-incele"><strong>Bağlantı veya QR incele</strong><span>Adresi açmadan yapısını gör</span></a><a href="#zarar-kontrolu"><strong>Bir işlem yaptım, şimdi ne olacak?</strong><span>Duruma göre güvenli ilk adımlar</span></a></div></div></section>
+
+        <section class="wrap home-quick-help" id="inceleme-araclari" aria-labelledby="tools-title">
+          <div class="home-section-heading">
+            <h2 id="tools-title" tabindex="-1">Şüpheli bir şeyle mi karşılaştınız?</h2>
+            <p>Önce durun. Bağlantıya basmayın, kod vermeyin, para göndermeyin. Sonra size uyan seçeneği açın.</p>
+          </div>
+          <ul class="home-tool-grid">
+            <li><h3><a href="mesaj-inceleme.html">Mesajı incele <span aria-hidden="true">↗</span></a></h3><p>SMS, e-posta veya ekran görüntüsündeki uyarı işaretlerini görün.</p></li>
+            <li><h3><a href="baglanti-inceleme.html">Bağlantı veya QR kodu incele <span aria-hidden="true">↗</span></a></h3><p>Adresi açmadan neye benzediğine bakın.</p></li>
+          </ul>
+          <aside class="home-tool-note" aria-label="İnceleme araçları hakkında">
+            <p>Bu araçlar işaretleri fark etmenize yardımcı olur, kesin karar vermez. Emin olamazsanız kurumu, mesajdaki değil kendi bulduğunuz resmî numaradan arayın.</p>
+            <p><a href="ogrenme/baglanti-kontrolu.html">Bir bağlantıyı nasıl kontrol edersiniz?</a></p>
+          </aside>
+        </section>
+
+        <!-- home-lessons:start -->
+        <section class="wrap home-lessons" aria-labelledby="home-lessons-title">
+          <div class="home-section-heading">
+            <h2 id="home-lessons-title">Kısa dersler</h2>
+          </div>
+          <div class="learn-module-grid">
+      <a href="ogrenme/sahte-mesaj.html">
+        <svg aria-hidden="true" class="workshop-image" viewBox="0 0 200 79" data-topic="oltalama"><use href="media/lesson-art.svg#oltalama"></use></svg>
+        <span>Yaklaşık 2 dk okuma</span>
+        <strong>Sahte mesaj nasıl çalışır?</strong>
+        <p>Tanıdık bir hesaptan gelen kod, ödeme ve oy verme isteklerini değerlendirin.</p>
+        <em>Derse git <span aria-hidden="true">→</span></em>
+      </a>
+      <a href="ogrenme/baglanti-kontrolu.html">
+        <svg aria-hidden="true" class="workshop-image" viewBox="0 0 200 79" data-topic="baglanti-qr"><use href="media/lesson-art.svg#baglanti-qr"></use></svg>
+        <span>Yaklaşık 2 dk okuma</span>
+        <strong>Bir bağlantıyı nasıl kontrol edersiniz?</strong>
+        <p>Web adresinin parçalarını altı adımda okuyun ve bir isteği doğru kanaldan doğrulayın.</p>
+        <em>Derse git <span aria-hidden="true">→</span></em>
+      </a>
+      <a href="ogrenme/sahte-arama.html">
+        <svg aria-hidden="true" class="workshop-image" viewBox="0 0 200 79" data-topic="gorevli-taklidi"><use href="media/lesson-art.svg#gorevli-taklidi"></use></svg>
+        <span>Yaklaşık 2 dk okuma</span>
+        <strong>Sahte arama nasıl anlaşılır?</strong>
+        <p>Banka, polis veya tanıdık adına gelen aramalarda güvenli yanıtı seçin.</p>
+        <em>Derse git <span aria-hidden="true">→</span></em>
+      </a>
+    </div>
+          <p class="category-more"><a href="#kisa-dersler">Tüm kısa dersleri görün <span aria-hidden="true">→</span></a></p>
+        </section>
+        <!-- home-lessons:end -->
+
         <section id="kategoriler" class="category-section" aria-labelledby="category-title"><div class="wrap">
-          <div class="home-section-heading"><p class="home-kicker">SENARYO OYUNLARI</p><h2 id="category-title" tabindex="-1">Size yakın örneklerle çalışın</h2><p>Kategoriler yalnızca örnekleri değiştirir. Dilediğiniz kategoriyi seçebilirsiniz; her tur beş sorudur ve süre sınırı yoktur.</p></div>
-          <div class="category-grid">
-            <article class="category-card youth-card"><p class="card-kicker">GENÇLER</p><h3>Burs, oyun ve sosyal medya</h3><p>Sahte burs duyuruları, hesap doğrulama istekleri ve arkadaş adına gönderilen mesajlar.</p><p class="category-progress" data-progress="youth">5 soruluk tur · 6 farklı örnek</p><button type="button" class="start-button" data-category="youth" aria-label="Gençler kategorisinde oyuna başla">Oyuna başla</button></article>
-            <article class="category-card parent-card"><p class="card-kicker">EBEVEYNLER</p><h3>Aile ve günlük işlemler</h3><p>Okul ödemeleri, alışveriş bağlantıları, kargo mesajları ve aile bireyi taklidi.</p><p class="category-progress" data-progress="parents">5 soruluk tur · 6 farklı örnek</p><button type="button" class="start-button" data-category="parents" aria-label="Ebeveynler kategorisinde oyuna başla">Oyuna başla</button></article>
-            <article class="category-card senior-card"><p class="card-kicker">İLERİ YAŞ</p><h3>Telefon, banka ve sağlık</h3><p>Resmî görevli taklidi, banka kodu talepleri, sağlık randevusu ve promosyon vaatleri.</p><p class="category-progress" data-progress="seniors">5 soruluk tur · 6 farklı örnek</p><button type="button" class="start-button" data-category="seniors" aria-label="İleri yaştaki kullanıcılar kategorisinde oyuna başla">Oyuna başla</button></article>
+          <div class="home-section-heading">
+            <h2 id="category-title" tabindex="-1">Başlangıç turu</h2>
+            <p>Size yakın örneklerle başlayın. Her başlangıç turu 5 sorudan oluşur ve süre sınırı yoktur. İstediğiniz grubu seçebilirsiniz.</p>
           </div>
+          <div class="category-grid">
+            <article class="category-card youth-card">
+              <p class="card-kicker">Gençler</p>
+              <h3>Burs, oyun ve sosyal medya</h3>
+              <p>Sahte burs duyuruları, hesap doğrulama istekleri ve arkadaşınızın hesabından gelen tuhaf mesajlar.</p>
+              <p class="category-progress" data-progress="youth">5 soruluk tur</p>
+              <button type="button" class="start-button" data-category="youth">Gençler için başla</button>
+            </article>
+            <article class="category-card parent-card">
+              <p class="card-kicker">Ebeveynler</p>
+              <h3>Aile ve günlük işlemler</h3>
+              <p>Okul ödemesi, kargo SMS’i, alışveriş bağlantısı ve “numaram değişti” diyen aile bireyi mesajları.</p>
+              <p class="category-progress" data-progress="parents">5 soruluk tur</p>
+              <button type="button" class="start-button" data-category="parents">Ebeveynler için başla</button>
+            </article>
+            <article class="category-card senior-card">
+              <p class="card-kicker">60 yaş ve üzeri</p>
+              <h3>Telefon, banka ve sağlık</h3>
+              <p>Kendini polis veya banka görevlisi olarak tanıtan aramalar, kod isteyen mesajlar, sahte randevu ve “kazandınız” vaatleri.</p>
+              <p class="category-progress" data-progress="seniors">5 soruluk tur</p>
+              <button type="button" class="start-button" data-category="seniors" aria-label="Bu gruba başla (60 yaş ve üzeri)">Bu gruba başla</button>
+            </article>
+          </div>
+          <p class="category-more"><a href="egitim-oyunlari.html">Daha fazlası için eğitim oyunlarına geçin <span aria-hidden="true">→</span></a></p>
+          <aside class="family-guide" aria-labelledby="family-guide-title">
+            <div>
+              <h3 id="family-guide-title">Çocuğunuzun oyunları ve yaş işaretleri</h3>
+              <p>Oyun seçerken yaş işaretlerini, içerik uyarılarını ve oyun içi satın alımları nasıl okuyacağınızı öğrenin.</p>
+            </div>
+            <a class="outline-button" href="#dijital-oyun-secimi">Aile rehberini aç <span aria-hidden="true">→</span></a>
+          </aside>
         </div></section>
-        <section class="home-library wrap" id="pratik" aria-labelledby="practice-home-title"><div class="home-section-heading"><p class="home-kicker">TÜM BÖLÜMLER</p><h2 id="practice-home-title" tabindex="-1">İhtiyacınız olan aracı bulun</h2><p>Bir konuyu öğrenebilir, kurgusal bir durum üzerinde çalışabilir veya elinizdeki içeriği inceleyebilirsiniz.</p></div>
-          <div class="home-library-grid">
-            <div class="home-library-group"><h3>Öğren ve uygula</h3><a href="#ogrenme-yolu"><strong>Öğrenme yolu</strong><span>Eğitim adımlarını sırayla izleyin</span></a><a href="#kisa-dersler"><strong>Kısa dersler</strong><span>Her kitle için sade örnekler ve güvenli adımlar</span></a><a href="#dijital-oyun-secimi"><strong>Dijital oyun seçimi</strong><span>PEGI yaş ve içerik işaretlerini tanıyın</span></a><a href="#taktik-rehberi"><strong>Taktik rehberi</strong><span>Dolandırıcılık yöntemlerini anlayın</span></a><a href="#karar-simulatoru"><strong>Karar simülatörü</strong><span>Güvenli kararı üç adımda prova edin</span></a><a href="#laboratuvar"><strong>Tuzak laboratuvarı</strong><span>Bir kararın sonucunu görün</span></a><a href="#tekrar-turu"><strong>Kısa tekrar</strong><span>Gözden kaçan konulara dönün</span></a></div>
-            <div class="home-library-group"><h3>İçeriği incele</h3><a href="#mesaj-incele"><strong>Mesaj inceleme</strong><span>Şüpheli ifadelerin nedenini görün</span></a><a href="#baglanti-incele"><strong>Bağlantı ve QR</strong><span>Adresi açmadan yapısını öğrenin</span></a><a href="#medya-laboratuvari"><strong>Medya doğrulama</strong><span>Video ve ses iddialarını sorgulayın</span></a><a href="#rehber-asistani"><strong>Dijital güvenlik rehberi</strong><span>Sorunuza ilgili eğitim bölümünü bulun</span></a><a href="#zarar-kontrolu"><strong>Şimdi ne yapacağım?</strong><span>Olay sonrası ilk adımları öğrenin</span></a></div>
-            <div class="home-library-group"><h3>Eğitimi değerlendir</h3><a href="#egitim-videolari"><strong>Eğitim videoları</strong><span>Konuları kısa anlatımlarla izleyin</span></a><a href="#olcme"><strong>Ön test / Son test</strong><span>Eğitimdeki değişimi karşılaştırın</span></a><a href="#saha-raporu"><strong>Anonim saha raporu</strong><span>Toplu sonuçları cihazınızda birleştirin</span></a></div>
+
+        <section class="home-sequence" id="ozellikler" aria-labelledby="features-title"><div class="wrap">
+          <div class="home-section-heading"><h2 id="features-title" tabindex="-1">Dört adımda öğrenin</h2><p>Her adım kısa sürer. İsterseniz herhangi birinden başlayabilirsiniz.</p></div>
+          <ol class="home-stage-grid">
+            <li class="home-stage">
+              <h3>Öğren</h3>
+              <p>Sahte mesajların nasıl çalıştığını kısa derslerle ve günlük hayattan örneklerle görün.</p>
+              <ul class="home-stage-links">
+                <li><a href="#kisa-dersler">Kısa dersler</a></li>
+                <li><a href="#egitim-videolari">Eğitim videoları</a></li>
+                <li><a href="#taktik-rehberi">Dolandırıcılık yöntemleri</a></li>
+              </ul>
+            </li>
+            <li class="home-stage" id="pratik">
+              <h3 id="practice-home-title" tabindex="-1">Uygula</h3>
+              <p>Kurgusal durumlarda karar verin ve seçiminizin sonucunu hemen görün.</p>
+              <ul class="home-stage-links">
+                <li><a href="#kategoriler">Başlangıç turu</a></li>
+                <li><a href="egitim-oyunlari.html">Eğitim oyunları</a></li>
+                <li><a href="#karar-simulatoru">Karar provası</a></li>
+              </ul>
+            </li>
+            <li class="home-stage">
+              <h3>İncele</h3>
+              <p>Elinizdeki mesaj, bağlantı veya QR kodda hangi işaretlere bakacağınızı öğrenin.</p>
+              <ul class="home-stage-links">
+                <li><a href="#inceleme-araclari">İnceleme araçları</a></li>
+                <li><a href="#medya-laboratuvari">Video ve ses doğrulama</a></li>
+                <li><a href="#rehber-asistani" aria-describedby="home-guide-description">Dijital güvenlik rehberine sor</a><small id="home-guide-description">Sorunuzla ilgili kısa ders ve uygulamaları öneren sohbetli rehber.</small></li>
+              </ul>
+            </li>
+            <li class="home-stage">
+              <h3>Değerlendir</h3>
+              <p>Eğitimden önce ve sonra kısa bir test çözün, nasıl ilerlediğinizi görün.</p>
+              <ul class="home-stage-links">
+                <li><a href="#olcme">Çevrimiçi değerlendirme</a></li>
+                <li><a href="#tekrar-turu">Eksiklerimi tekrar et</a></li>
+              </ul>
+            </li>
+          </ol>
+        </div></section>
+
+        <section id="nasil-calisir" class="home-approach" aria-labelledby="how-title">
+          <div class="wrap">
+            <div class="home-section-heading"><p class="home-kicker">Dur. Düşün. Doğrula.</p><h2 id="how-title" tabindex="-1">Üç basit kural</h2></div>
+            <ol class="home-rules">
+              <li><strong>Durun.</strong> Sizi acele ettiren her mesaj bir uyarı işaretidir.</li>
+              <li><strong>Düşünün.</strong> Logo, düzgün yazım ya da bağlantıdaki kilit simgesi tek başına güvenilirlik kanıtı değildir.</li>
+              <li><strong>Doğrulayın.</strong> Mesajdaki numara veya bağlantı yerine kendi bulduğunuz resmî kanalı kullanın.</li>
+            </ol>
+            <p class="home-footnote">Senaryolardaki kişi, kurum, mesaj ve olaylar eğitim amacıyla hazırlanmış kurgudur. Oyun puanı yalnızca o turdaki cevaplarınızı gösterir.</p>
+            <p><a data-family-share href="https://wa.me/?text=T%C4%B1klamadan%20%C3%96nce%20D%C3%BC%C5%9F%C3%BCn%20https%3A%2F%2Fsibertoplum.omeratici.com%2F" target="_blank" rel="noopener noreferrer">WhatsApp’ta ailenize gönderin</a></p>
           </div>
         </section>
-        <section class="home-method" id="nasil-calisir" aria-labelledby="how-title"><div class="wrap home-method-inner"><div><p class="home-kicker">YAKLAŞIMIMIZ</p><h2 id="how-title" tabindex="-1">Durun. Düşünün. Bağımsız kaynaktan doğrulayın.</h2></div><div><p>Bir mesajın logosu, düzgün yazılması veya bağlantıdaki kilit simgesi tek başına güvenilirlik kanıtı değildir. Kuruma, mesajın içindeki numara veya bağlantı yerine kendi bulduğunuz resmî kanaldan ulaşın.</p><p>Senaryolar kurgusaldır. Araçlar dikkat edilmesi gereken işaretleri açıklar; kesin dolandırıcılık ya da virüs kararı vermez.</p></div></div></section>
+
+        <section id="yerel-kayitlar" class="wrap home-privacy" aria-labelledby="home-privacy-title">
+          <div class="home-privacy-panel">
+            <h2 id="home-privacy-title" tabindex="-1">Gizlilik ve veri kullanımı</h2>
+            <p>Oyun puanlarınız ve tekrar planınız bu tarayıcıda kalır. Ön test, son test ve geri bildirim yanıtlarınız, formu gönderdiğinizde oturum koduyla birlikte proje ekibinin sınırlı erişimli Google Sheets tablosuna kaydedilir. Seçtiğiniz görseller ve sohbet kaydedilmez. Canlı bağlantı sorgusu yalnızca siz onay verdiğinizde adresi gönderir.</p>
+            <div class="public-actions">
+              <button type="button" class="outline-button" id="clear-local-data">Bu cihazdaki kayıtlarımı sil</button>
+              <a href="gizlilik.html">Gizlilik ve veri kullanımı</a>
+            </div>
+            <p id="clear-local-status" role="status"></p>
+          </div>
+        </section>
       </main>
     </div>
     <main id="practice-screen" class="practice-section practice-screen" aria-labelledby="practice-title" tabindex="-1" hidden>
@@ -116,16 +313,16 @@
         <h1 id="practice-title">İnteraktif pratik simülasyonları</h1>
         <p class="practice-page-lead">Kurgusal mesajlar üzerinde güvenli karar verme adımlarını deneyin. Her seçimin gerekçesini görün.</p>
         <nav class="practice-nav" aria-label="Pratik bölümleri">
-          <a href="#laboratuvar" data-practice-link>Tuzak Laboratuvarı</a>
-          <a href="#taktik-rehberi" data-practice-link>Taktik Rehberi</a>
-          <a href="#zarar-kontrolu" data-practice-link>Şimdi Ne Yapacağım?</a>
-          <a href="#baglanti-incele" data-practice-link>Bağlantı ve QR incele</a>
+          <a href="#laboratuvar" data-practice-link>Yanlış kararın sonucu</a>
+          <a href="#taktik-rehberi" data-practice-link>Dolandırıcılık yöntemleri</a>
+          <a href="#zarar-kontrolu" data-practice-link>Olay sonrası senaryoları</a>
+          <a href="#baglanti-incele" data-practice-link>Bağlantı veya QR kodu incele</a>
         </nav>
 
         <section class="practice-block" id="laboratuvar" aria-labelledby="lab-title" data-practice-view hidden>
           <div class="practice-intro">
-            <h2 id="lab-title" tabindex="-1">Tuzak Laboratuvarı</h2>
-            <p>Bir kurgu seç. Mesajı incele, kararını ver ve olayın perde arkasını gör.</p>
+            <h2 id="lab-title" tabindex="-1">Yanlış kararın sonucu</h2>
+            <p>Bir örnek seçin. Mesajı inceleyin, kararınızı verin ve olayın nasıl geliştiğini görün.</p>
           </div>
           <div class="practice-actions practice-picker" id="lab-scenarios" role="group" aria-label="Kurgu seç"></div>
           <div class="practice-grid">
@@ -148,6 +345,7 @@
               <div id="lab-outcome" class="lab-outcome" tabindex="-1" hidden>
                 <h4 id="lab-outcome-title"></h4>
                 <p id="lab-outcome-text"></p>
+                <div id="lab-recovery" class="study-recovery" hidden></div>
                 <details class="practice-details" open>
                   <summary>Perde arkası</summary>
                   <p id="lab-backstage"></p>
@@ -164,8 +362,8 @@
 
         <section class="practice-block practice-guide" id="taktik-rehberi" aria-labelledby="guide-title" data-practice-view hidden>
           <div class="practice-intro">
-            <h2 id="guide-title" tabindex="-1">Taktik Rehberi</h2>
-            <p>Bir kart aç ve günlük hayatta hangi ayrıntıya bakabileceğini öğren.</p>
+            <h2 id="guide-title" tabindex="-1">Dolandırıcılık yöntemleri</h2>
+            <p>Bir kart açın ve günlük hayatta hangi ayrıntıları kontrol edebileceğinizi öğrenin.</p>
           </div>
           <div class="tactic-grid">
             <details class="tactic-card" id="taktik-tanidik">
@@ -193,13 +391,13 @@
               <dl><dt>İlk tepkin</dt><dd>Bir paketi ya da hesabı kontrol etmek için gösterilen bağlantıyı açmak kolay gelebilir.</dd><dt>Neye bak?</dt><dd>Giriş, kart bilgisi veya ödeme isteği beklediğin işlemle uyumlu mu?</dd><dt>Nasıl doğrula?</dt><dd>İşlemi mesajdaki yönlendirmeden bağımsız olarak bildiğin uygulamadan kontrol et.</dd></dl>
             </details>
           </div>
-          <p class="practice-sources"><a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams" target="_blank" rel="noopener noreferrer" lang="en">FTC · How To Recognize and Avoid Phishing Scams</a> <a href="https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money" target="_blank" rel="noopener noreferrer" lang="en">FTC · Fake Emergency Scams</a></p>
+          <p class="practice-sources"><a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams" target="_blank" rel="noopener noreferrer" hreflang="en">FTC · Sahte mesajları tanıma (İngilizce)</a> <a href="https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money" target="_blank" rel="noopener noreferrer" hreflang="en">FTC · Sahte acil durum dolandırıcılıkları (İngilizce)</a></p>
         </section>
 
         <section class="practice-block practice-recovery" id="zarar-kontrolu" aria-labelledby="recovery-title" data-practice-view hidden>
           <div class="practice-intro">
-            <h2 id="recovery-title" tabindex="-1">Şimdi Ne Yapacağım?</h2>
-            <p>Bir olay seç. Kurgusal telefonda atabileceğin adımları uygula.</p>
+            <h2 id="recovery-title" tabindex="-1">Olay sonrası adımları deneyin</h2>
+            <p>Kurgusal bir olay seçip güvenli adımları deneyin. Gerçek bir olay yaşıyorsanız <a href="acil-yardim.html">acil yardım rehberini açın</a>.</p>
           </div>
           <div class="practice-actions practice-picker" role="group" aria-label="Olay seç">
             <button type="button" class="outline-button" id="recovery-link" aria-pressed="false">Şüpheli bağlantıyı açtım</button>
@@ -225,71 +423,167 @@
         </section>
         <section class="practice-block inspector-block" id="baglanti-incele" aria-labelledby="inspector-title" data-practice-view hidden>
           <div class="practice-intro">
-            <h1 id="inspector-title" tabindex="-1">Şüpheli bağlantı ve QR inceleme</h1>
-            <p>Bir web adresini yapıştır veya QR görseli seç. Gerçek adresi ve dikkat edilecek işaretleri birlikte inceleyelim.</p>
+            <h1 id="inspector-title" tabindex="-1">Bağlantı veya QR kodu incele</h1>
+            <p>Web adresini yapıştırın veya bir QR görseli seçin. Bağlantıyı açmadan alan adını ve dikkat gerektiren işaretleri görün.</p>
           </div>
-          <div class="inspector-notice"><strong>Bu bir virüs taraması değildir.</strong> Yerel inceleme bir adresin güvenli olduğunu kesin olarak söyleyemez. Bağlantıyı açmadan yapısını açıklar. İsteğe bağlı canlı sorgu yalnızca ayrıca etkinleştirilip onaylanırsa çalışır.</div>
+          <div class="inspector-notice"><strong>İnceleme sınırları.</strong> Araç, adresin yapısını açıklar ve isteğe bağlı olarak bilinen tehdit listesine bakar. Bir virüs taraması yapmaz ve adresin güvenli olduğunu garanti etmez.</div>
+          <p><a href="ogrenme/baglanti-kontrolu.html#alti-adim">Bir adresi altı adımda okumayı öğrenin.</a></p>
           <form id="inspector-form" novalidate>
-            <label for="inspector-input">İncelemek istediğin web adresi</label>
-            <div class="inspector-controls"><input id="inspector-input" name="address" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="2048" placeholder="https://ornek.example.com" aria-describedby="inspector-help"><button type="submit" class="start-button">Adresi İncele</button></div>
+            <label for="inspector-input">İncelemek istediğiniz web adresi</label>
+            <div class="inspector-controls"><input id="inspector-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="2048" placeholder="https://ornek.example.com" aria-describedby="inspector-help"><button type="submit" class="start-button">Adresi İncele</button></div>
             <p id="inspector-help">Kişisel bilgi veya giriş kodu içeren adresleri girmeyin. Yerel incelemede adres cihazınızda kalır; canlı sorgu ancak aşağıda ayrıca onaylanırsa yapılır.</p>
           </form>
-          <div class="inspector-upload"><label for="inspector-qr">QR kod görseli seç (isteğe bağlı)</label><input id="inspector-qr" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="inspector-qr-help"><p id="inspector-qr-help">Görsel yalnızca cihazınızda okunur. Okunamazsa QR kodun gösterdiği adresi yukarıya elle yazabilirsiniz.</p><p id="inspector-qr-status" role="status" aria-live="polite"></p></div>
+          <div class="inspector-upload"><label for="inspector-qr">QR kod görseli seçin (isteğe bağlı)</label><input id="inspector-qr" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="inspector-qr-help"><p id="inspector-qr-help">Görsel yalnızca cihazınızda okunur. Okunamazsa QR kodun gösterdiği adresi yukarıya elle yazabilirsiniz.</p><p id="inspector-qr-status" role="status" aria-live="polite"></p></div>
           <section id="inspector-result" class="inspector-result" aria-labelledby="inspector-result-title" hidden><h3 id="inspector-result-title" tabindex="-1">Adres incelemesi</h3><p id="inspector-summary"></p><p class="inspector-host-label">Bağlantının gittiği tam adres adı</p><p id="inspector-host" class="inspector-host"></p><p id="inspector-registered" class="inspector-registered"></p><div id="inspector-domain-parts" class="inspector-domain-parts" aria-label="Adresin parçaları"></div><ul id="inspector-findings"></ul><p class="inspector-next"><strong>Güvenli adım:</strong> Kuruma ulaşmak için mesajdaki adresi veya numarayı kullanmadan, bildiğin resmî siteyi ya da uygulamayı kendin aç ve işlemi oradan doğrula.</p></section>
-          <section class="inspector-guidance" aria-labelledby="inspector-guidance-title"><p class="home-kicker">ADIM ADIM DOĞRULAMA</p><h2 id="inspector-guidance-title">Tıklamadan önce dört kontrol</h2><div class="inspector-guidance-grid"><article><span>01</span><h3>Adresi bütünüyle oku</h3><p>Bağlantı metni ile açılacak gerçek adres farklı olabilir. Şüpheli içeriği açmadan adresin tamamını incele.</p></article><article><span>02</span><h3>Alan adını ayır</h3><p>Kuruma benzer kelimeler, gerçek kurumun alan adı olduğu anlamına gelmez. Alt alan adı ve uzantıyı birlikte oku.</p></article><article><span>03</span><h3>Acele ettiren isteği durdur</h3><p>Ödeme, şifre veya giriş kodu isteyen beklenmedik bir mesajda hemen işlem yapma.</p></article><article><span>04</span><h3>Bağımsız kanaldan doğrula</h3><p>Mesajdaki numara veya bağlantı yerine, kendin açtığın resmî uygulama ya da siteyi kullan.</p></article></div></section>
-          <section class="inspector-live" aria-labelledby="live-title"><h3 id="live-title">İsteğe bağlı bilinen tehdit sorgusu</h3><p>Bu sorgu yalnızca sunucu tarafı servis yapılandırılırsa kullanılabilir. Adresin alan adı ve yolu <a href="https://safebrowsing.google.com/" target="_blank" rel="noopener noreferrer">Google Safe Browsing</a> hizmetine gönderilir; <strong>?</strong> ile başlayan parametreler ve <strong>#</strong> bölümü çıkarılır. Yolun kendisinde de kişisel bilgi bulunmadığını kontrol et. Google gönderilen veriyi kendi koşullarına göre işleyebilir ve üçüncü taraflarla paylaşabilir. Liste eksik veya hatalı olabilir; eşleşme bulunmaması adresin güvenli olduğu anlamına gelmez.</p><label class="live-consent"><input id="live-consent" type="checkbox"> Adreste kişisel bilgi veya giriş kodu olmadığını kontrol ettim; bu adresin Google'a gönderilmesini istiyorum.</label><button id="live-check" type="button" class="outline-button" disabled>Bilinen tehdit listesinde sorgula</button><p id="live-status" role="status">Canlı sorgu yapılandırılmadı; yerel inceleme kullanılabilir.</p><p id="live-google-attribution" hidden>Bu uyarı için bilgi kaynağı: <a href="https://safebrowsing.google.com/" target="_blank" rel="noopener noreferrer">Google Safe Browsing</a>. Liste eksik veya hatalı olabilir; bağımsız doğrulamayı sürdür.</p></section>
-          <p class="practice-sources"><a href="https://consumer.ftc.gov/articles/online-shopping" target="_blank" rel="noopener noreferrer" lang="en">FTC · HTTPS ve alışveriş sitesi güvenilirliği</a> <a href="https://www.cisa.gov/sites/default/files/2024-09/Secure-Our-World-4-Easy-Ways-Stay-Safe-Online-Tip-Sheet.pdf" target="_blank" rel="noopener noreferrer" lang="en">CISA · Oltalama mesajlarını tanıma</a></p>
+          <section class="inspector-guidance" aria-labelledby="inspector-guidance-title"><p class="home-kicker">ADIM ADIM DOĞRULAMA</p><h2 id="inspector-guidance-title">Tıklamadan önce dört kontrol</h2><div class="inspector-guidance-grid"><article><span>01</span><h3>Adresi bütünüyle okuyun</h3><p>Bağlantı metni ile açılacak gerçek adres farklı olabilir. Şüpheli içeriği açmadan adresin tamamını inceleyin.</p></article><article><span>02</span><h3>Alan adını ayırın</h3><p>Kuruma benzer kelimeler, gerçek kurumun alan adı olduğu anlamına gelmez. Alt alan adı ve uzantıyı birlikte oku.</p></article><article><span>03</span><h3>Acele ettiren isteği durdurun</h3><p>Ödeme, şifre veya giriş kodu isteyen beklenmedik bir mesajda hemen işlem yapma.</p></article><article><span>04</span><h3>Bağımsız kanaldan doğrulayın</h3><p>Mesajdaki numara veya bağlantı yerine, kendin açtığın resmî uygulama ya da siteyi kullan.</p></article></div></section>
+          <section class="inspector-live" aria-labelledby="live-title">
+            <h3 id="live-title">İsteğe bağlı bilinen tehdit sorgusu</h3>
+            <p>Onay verirseniz aşağıda gösterilen adres <a href="https://safebrowsing.google.com/" target="_blank" rel="noopener noreferrer">Google Safe Browsing</a> listesinde sorgulanır. Tarayıcı, göndermeden önce <strong>?</strong> ve <strong>#</strong> ile başlayan bölümleri çıkarır. Eşleşme bulunmaması adresin güvenli olduğunu göstermez.</p>
+            <div id="live-address-preview" class="live-address-preview" hidden>
+              <p><strong>Google’a gönderilecek adres</strong></p>
+              <code id="live-address"></code>
+            </div>
+            <p id="live-privacy-note">Adresin yolu kişiye özel bilgi içerebilir. Davet, şifre sıfırlama veya giriş bağlantılarını cihazınızda inceleyin.</p>
+            <label class="live-consent"><input id="live-consent" type="checkbox" aria-describedby="live-address-preview live-privacy-note" disabled> Gösterilen adresi kontrol ettim ve Google’a gönderilmesini onaylıyorum.</label>
+            <button id="live-check" type="button" class="outline-button" disabled>Bilinen tehdit listesinde sorgula</button>
+            <p id="live-status" role="status">Önce adresi cihazınızda inceleyin.</p>
+            <p id="live-google-attribution" hidden>Bilgi kaynağı <a href="https://safebrowsing.google.com/" target="_blank" rel="noopener noreferrer">Google Safe Browsing</a>. Kurumu bağımsız kanaldan doğrulayın.</p>
+          </section>
+          <section id="vt-panel" class="inspector-live" aria-labelledby="vt-title" hidden>
+            <h3 id="vt-title">VirusTotal raporuna bakın</h3>
+            <p>Bu sorgu daha önce kaydedilmiş bir raporu arar. Sonuç, adresin bugün nasıl davrandığını tek başına göstermez.</p>
+            <div id="vt-address-preview" class="live-address-preview" hidden>
+              <p><strong>VirusTotal’e gönderilecek adres</strong></p>
+              <code id="vt-address"></code>
+            </div>
+            <p id="vt-privacy-note">Şifre sıfırlama, özel davet ve giriş bağlantılarını cihazınızda inceleyin. Adresin yolu kişiye özel bilgi içerebilir.</p>
+            <label class="live-consent"><input id="vt-consent" type="checkbox" aria-describedby="vt-address-preview vt-privacy-note" disabled> Gösterilen adresin VirusTotal’e gönderilmesini onaylıyorum.</label>
+            <button id="vt-check" type="button" class="outline-button" disabled>VirusTotal raporunu sorgula</button>
+            <p id="vt-status" role="status"></p>
+            <p><a href="ogrenme/baglanti-kontrolu.html#rapor-okuma">Sorgu sonuçları nasıl yorumlanır?</a></p>
+          </section>
+          <p class="practice-sources"><a href="https://consumer.ftc.gov/articles/online-shopping" target="_blank" rel="noopener noreferrer" hreflang="en">FTC · HTTPS ve alışveriş sitesi güvenilirliği (İngilizce)</a> <a href="https://www.cisa.gov/sites/default/files/2024-09/Secure-Our-World-4-Easy-Ways-Stay-Safe-Online-Tip-Sheet.pdf" target="_blank" rel="noopener noreferrer" hreflang="en">CISA · Oltalama mesajlarını tanıma (İngilizce)</a></p>
         </section>
       </div>
     </main>
     <main id="message-screen" class="module-screen" aria-labelledby="message-title" tabindex="-1" hidden>
-      <div class="wrap module-wrap"><div class="module-heading"><p class="eyebrow">ŞÜPHELİ İÇERİĞİ ANLA</p><h1 id="message-title" tabindex="-1">Mesajı birlikte inceleyelim</h1><p>Bir SMS, e-posta veya sosyal medya mesajında dikkat gerektiren istekleri öğren. Bu araç metni yalnızca cihazında işler; kesin dolandırıcılık kararı vermez.</p></div>
-        <div class="message-layout"><section class="assessment-card" aria-labelledby="message-input-title"><h2 id="message-input-title">Mesaj metni</h2><p>Ad, telefon, hesap numarası, şifre ve tek kullanımlık kodları önce sil. Mesajı buraya yapıştır; bağlantılara tıklama.</p><form id="message-form"><label for="message-input">İncelenecek metin</label><textarea id="message-input" rows="8" maxlength="2000" spellcheck="false" placeholder="Örnek: Paketiniz bekliyor. Bugün ödeme yapmanız gerekiyor…" aria-describedby="message-privacy"></textarea><p id="message-privacy">Metin kaydedilmez, sunucuya gönderilmez ve başka bir adrese istek yapılmaz.</p><div class="message-actions"><button type="submit" class="start-button">İşaretleri incele</button><button type="button" id="message-clear" class="outline-button">Metni temizle</button></div></form><div class="message-ocr"><h3>Ekran görüntüsünden yazıyı al</h3><p>SMS veya sosyal medya ekran görüntüsünü seç. Türkçe metin cihazında okunup yukarıdaki alana aktarılır; yanlış okunan yerleri düzeltip kişisel bilgileri silmeden inceleme başlatma.</p><label for="message-image">Görsel seç</label><input id="message-image" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="message-ocr-help"><p id="message-ocr-help">PNG, JPG veya WebP · en fazla 8 MB. Görsel sunucuya yüklenmez. İlk kullanımdaki OCR dosyaları yaklaşık 14 MB olabilir.</p><button type="button" id="message-ocr-start" class="outline-button">Görselden metni çıkar</button><p id="message-ocr-status" role="status" aria-live="polite"></p></div><div class="message-examples"><p>Önce kurgusal örneklerle deneyebilirsin:</p><button type="button" data-message-example="kargo">Sahte kargo</button><button type="button" data-message-example="kod">Giriş kodu isteği</button><button type="button" data-message-example="normal">Olağan duyuru</button></div></section>
-        <section id="message-result" class="assessment-card message-result" aria-labelledby="message-result-title" hidden><h2 id="message-result-title" tabindex="-1">İnceleme sonucu</h2><p id="message-summary" role="status"></p><ul id="message-findings" class="message-findings"></ul><div class="message-next"><h3>Şimdi ne yapabilirsin?</h3><p id="message-advice"></p><a href="#karar-simulatoru">Karar simülatöründe prova et</a></div></section></div>
+      <div class="wrap module-wrap"><div class="module-heading"><p class="eyebrow">ŞÜPHELİ İÇERİĞİ ANLA</p><h1 id="message-title" tabindex="-1">Mesajı incele</h1><p>SMS, e-posta ve sosyal medya mesajlarında acele, ödeme veya kod isteği gibi işaretleri görün. Metin tarayıcınızda işlenir.</p></div>
+        <div class="message-layout"><section class="assessment-card" aria-labelledby="message-input-title"><h2 id="message-input-title">Mesaj metni</h2><p>Ad, telefon, hesap numarası, şifre ve giriş kodlarını silin. Ardından metni bağlantıyı açmadan yapıştırın.</p><form id="message-form"><label for="message-input">İncelenecek metin</label><textarea id="message-input" rows="8" maxlength="2000" spellcheck="false" placeholder="Örnek: Paketiniz bekliyor. Bugün ödeme yapmanız gerekiyor…" aria-describedby="message-privacy"></textarea><p id="message-privacy">Metin yalnızca tarayıcınızda işlenir ve kaydedilmez.</p><div class="message-actions"><button type="submit" class="start-button">İşaretleri incele</button><button type="button" id="message-clear" class="outline-button">Metni temizle</button></div></form><div class="message-ocr"><h3>Ekran görüntüsünden yazıyı al</h3><p>Bir ekran görüntüsü seçin. Türkçe metin cihazınızda okunur ve metin alanına aktarılır. İncelemeden önce okuma hatalarını düzeltin ve kişisel bilgileri silin.</p><label for="message-image">Görsel seç</label><input id="message-image" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="message-ocr-help"><p id="message-ocr-help">PNG, JPG veya WebP · en fazla 8 MB. Görsel sunucuya yüklenmez. İlk kullanımdaki OCR dosyaları yaklaşık 14 MB olabilir.</p><button type="button" id="message-ocr-start" class="outline-button">Görselden metni çıkar</button><p id="message-ocr-status" role="status" aria-live="polite"></p></div><div class="message-examples" id="ornekler"><p>Türkiye’den esinlenen kurgusal örneklerle deneyin.</p><button type="button" data-message-example="kargo">Sahte kargo</button><button type="button" data-message-example="kod">WhatsApp kodu</button><button type="button" data-message-example="edevlet">e-Devlet / SGK taklidi</button><button type="button" data-message-example="mhrs">Sahte randevu bildirimi</button><button type="button" data-message-example="iade">Şüpheli iade isteği</button><button type="button" data-message-example="normal">Olağan duyuru</button></div></section>
+        <section id="message-result" class="assessment-card message-result" aria-labelledby="message-result-title" hidden><h2 id="message-result-title" tabindex="-1">İnceleme sonucu</h2><p id="message-summary" role="status"></p><ul id="message-findings" class="message-findings"></ul><div class="message-next"><h3>Şimdi ne yapabilirsiniz?</h3><p id="message-advice"></p><a href="#karar-simulatoru">Karar provasında deneyin</a></div></section></div>
       </div>
     </main>
     <main id="chat-screen" class="module-screen" aria-labelledby="chat-title" tabindex="-1" hidden>
-      <div class="wrap module-wrap"><div class="module-heading"><p class="eyebrow">DİJİTAL GÜVENLİK REHBERİ</p><h1 id="chat-title" tabindex="-1">Aklındaki soruyu sor</h1><p>Bu rehber, sitedeki hazırlanmış eğitim içerikleri arasında arama yapar. Üretken yapay zekâ değildir; bir bağlantının güvenli olduğunu veya bir mesajın kesin sahte olduğunu söylemez.</p></div>
-        <div class="chat-layout"><section class="chat-panel" aria-label="Rehber sohbeti"><div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="Sohbet yanıtları"></div><form id="chat-form"><label for="chat-input">Sorun</label><textarea id="chat-input" rows="3" maxlength="400" placeholder="Örnek: Bana kargo mesajı geldi, nasıl doğrularım?" aria-describedby="chat-privacy"></textarea><p id="chat-privacy">Ad, telefon, şifre, giriş kodu veya gerçek bağlantı yazma. Sorular cihazında işlenir; sohbet kaydedilmez ve sayfadan ayrılınca temizlenir.</p><div class="chat-actions"><button type="submit" class="start-button">Soruyu gönder</button><button type="button" class="outline-button" id="chat-clear">Sohbeti temizle</button></div><p id="chat-status" role="status"></p></form></section>
-        <aside class="chat-side" aria-labelledby="chat-examples-title"><h2 id="chat-examples-title">Örnek sorular</h2><p>Başlamak için bir kurgusal durum seçebilirsin.</p><div class="chat-suggestions"><button type="button" data-chat-example="Bana kargo mesajı geldi, nasıl doğrularım?">Kargo mesajı geldi</button><button type="button" data-chat-example="Giriş kodumu paylaştım, şimdi ne yapmalıyım?">Kodumu paylaştım</button><button type="button" data-chat-example="Gördüğüm video gerçek mi, nasıl anlarım?">Video gerçek mi?</button><button type="button" data-chat-example="Bu bağlantı güvenli mi?">Bağlantıyı kontrol et</button></div><div class="chat-side-note"><strong>Önemli sınır</strong><p>Rehber bir virüs tarayıcısı veya acil yardım hattı değildir. Para veya hesap riski varsa işlemi durdur, bankana ya da ilgili kuruma kendi bildiğin resmî kanaldan ulaş.</p></div></aside></div>
+      <div class="wrap module-wrap"><div class="module-heading"><p class="eyebrow">DİJİTAL GÜVENLİK REHBERİ</p><h1 id="chat-title" tabindex="-1">Sorumu sor</h1><p>Bu rehber, sorunuzun konusuna göre sitedeki kısa ders ve uygulamaları önerir. Birkaç kelimeyle sorunuzu yazabilirsiniz.</p></div>
+        <div class="chat-layout"><section class="chat-panel" aria-label="Rehber sohbeti"><div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="Sohbet yanıtları"></div><form id="chat-form"><label for="chat-input">Sorun</label><textarea id="chat-input" rows="3" maxlength="400" placeholder="Örnek: Bana kargo mesajı geldi, nasıl doğrularım?" aria-describedby="chat-privacy"></textarea><p id="chat-privacy">Ad, telefon, şifre, giriş kodu veya gerçek bağlantı yazmayın. Sorular tarayıcınızda işlenir. Sohbeti temizleyebilir veya sayfadan ayrılabilirsiniz.</p><div class="chat-actions"><button type="submit" class="start-button">Soruyu gönder</button><button type="button" class="outline-button" id="chat-clear">Sohbeti temizle</button></div><p id="chat-status" role="status"></p></form></section>
+        <aside class="chat-side" aria-labelledby="chat-examples-title"><h2 id="chat-examples-title">Örnek sorular</h2><p>Başlamak için kurgusal bir durum seçebilirsiniz.</p><div class="chat-suggestions"><button type="button" data-chat-example="Bana kargo mesajı geldi, nasıl doğrularım?">Kargo mesajı geldi</button><button type="button" data-chat-example="Giriş kodumu paylaştım, şimdi ne yapmalıyım?">Kodumu paylaştım</button><button type="button" data-chat-example="Gördüğüm video gerçek mi, nasıl anlarım?">Video gerçek mi?</button><button type="button" data-chat-example="Bu bağlantı güvenli mi?">Bağlantıyı kontrol et</button></div><div class="chat-side-note"><strong>Önemli sınır</strong><p>Para veya hesap riski varsa <a href="acil-yardim.html">acil yardım adımlarını</a> izleyin.</p></div></aside></div>
       </div>
     </main>
     <main id="review-screen" class="module-screen" aria-labelledby="review-screen-title" tabindex="-1" hidden>
-      <div class="wrap module-wrap"><div class="module-heading"><p class="eyebrow">KENDİ HIZINDA TEKRAR</p><h1 id="review-screen-title" tabindex="-1">Kısa tekrar turu</h1><p>Oyunlarda zorlandığın senaryoları yeniden dene. İlk doğru tekrar bir gün, sonraki tekrarlar üç ve yedi gün sonra önerilir. Bu bölümün puanı ön test ve son teste eklenmez.</p></div><section class="assessment-card review-intro"><h2>Bu cihazdaki tekrarlar</h2><p id="review-due-count" role="status"></p><button type="button" id="review-start" class="start-button">Hazır sorularla başla</button><p id="review-status" role="status"></p><p>İlerleme yalnızca bu tarayıcıda tutulur. Her yanlış cevap yeni bir tekrar başlatır; doğru cevaplar aralığı açar. <a href="#kategoriler">Soru oyunlarına dön</a>.</p></section></div>
+      <div class="wrap module-wrap"><div class="module-heading"><p class="eyebrow">KENDİ HIZINIZDA TEKRAR</p><h1 id="review-screen-title" tabindex="-1">Eksiklerimi tekrar et</h1><p>Oyunlarda zorlandığınız senaryoları yeniden deneyin. İlk doğru tekrar bir gün, sonraki tekrarlar üç ve yedi gün sonra önerilir. Bu bölümün puanı ön test ve son teste eklenmez.</p></div><section class="assessment-card review-intro"><h2>Bu cihazdaki tekrarlar</h2><p id="review-due-count" role="status"></p><button type="button" id="review-start" class="start-button">Hazır sorularla başla</button><p id="review-status" role="status"></p><p>İlerleme yalnızca bu tarayıcıda tutulur. Her yanlış cevap yeni bir tekrar başlatır; doğru cevaplar aralığı açar. <a href="#kategoriler">Soru oyunlarına dön</a>.</p></section></div>
     </main>
     <main id="lessons-screen" class="module-screen" aria-labelledby="lessons-title" tabindex="-1" hidden>
       <div class="wrap module-wrap">
-        <div class="module-heading"><p class="eyebrow">EĞİTİM MERKEZİ</p><h1 id="lessons-title" tabindex="-1">Kısa dersler</h1><p>Günlük hayattaki dijital dolandırıcılıkları sade örneklerle tanıyın. Önce ortak konuları okuyun, ardından size yakın örnekleri seçin. Bütün örnekler eğitim amaçlı kurgudur.</p></div>
-        <div class="lesson-start"><div><strong>Önerilen sıra</strong><p>Bir dersi okuyun, güvenli adımı öğrenin, ardından ilgili kurgusal senaryoda kararınızı deneyin.</p></div><a href="#olcme">Ön testi aç <span aria-hidden="true">→</span></a></div>
-        <div class="lesson-filters" role="group" aria-label="Ders kitlesi">
-          <button type="button" data-lesson-filter="all" aria-pressed="true">Tüm dersler</button>
-          <button type="button" data-lesson-filter="common" aria-pressed="false">Herkes için</button>
-          <button type="button" data-lesson-filter="youth" aria-pressed="false">Gençler</button>
-          <button type="button" data-lesson-filter="parents" aria-pressed="false">Ebeveynler</button>
-          <button type="button" data-lesson-filter="seniors" aria-pressed="false">İleri yaş</button>
+        <div id="lesson-work" hidden></div>
+        <div id="lesson-catalog">
+        <header class="academy-head">
+          <div class="academy-intro">
+            <p class="academy-label">Eğitim merkezi</p>
+            <h1 id="lessons-title" tabindex="-1">Kısa dersler</h1>
+            <p>Bir örneği inceleyin, ipuçlarını keşfedin ve öğrendiklerinizi farklı bir durumda deneyin.</p>
+          </div>
+          <aside class="academy-course" aria-label="Ortak eğitim">
+            <svg aria-hidden="true" viewBox="0 0 260 200"><use href="media/lesson-art.svg#library"></use></svg>
+            <div>
+              <p class="course-label" id="course-status">4 DERS</p>
+              <h2>Ortak eğitim</h2>
+              <p>Mesaj, bağlantı, hesap ve para güvenliği</p>
+              <a href="#ders-ortak-oltalama" id="course-start">Ortak eğitime başla →</a>
+            </div>
+          </aside>
+        </header>
+        <div class="academy-tools">
+          <div class="lesson-filters" role="group" aria-label="Ders kitlesi">
+            <button type="button" data-lesson-filter="all" aria-pressed="true">Tüm dersler</button>
+            <button type="button" data-lesson-filter="common" aria-pressed="false">Herkes için</button>
+            <button type="button" data-lesson-filter="youth" aria-pressed="false">Gençler</button>
+            <button type="button" data-lesson-filter="parents" aria-pressed="false">Ebeveynler</button>
+            <button type="button" data-lesson-filter="seniors" aria-pressed="false">60 yaş ve üzeri</button>
+          </div>
+          <label class="academy-search">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input id="lesson-search" type="search" aria-label="Derslerde ara" placeholder="Konu ara" autocomplete="off" maxlength="80">
+          </label>
         </div>
-        <p id="lesson-count" class="lesson-count" role="status" aria-live="polite"></p>
+        <div class="academy-meta">
+          <p id="lesson-count" role="status" aria-live="polite"></p>
+          <p>Saha çalışmasına katılıyorsanız önce <a href="#olcme">ön testi</a> gönderin.</p>
+        </div>
         <div id="lesson-list" class="lesson-list"></div>
-        <p class="lesson-note">Bu dersler bir mesajın veya bağlantının kesin güvenli olduğunu belirlemez. İddiaları mesajda verilen bağlantı ya da numarayı kullanmadan ilgili kurumun bağımsız resmî kanalından doğrulayın.</p>
+        <p class="lesson-note">Tüm örnekler eğitim amacıyla hazırlanmış kurgudur. Ders ilerlemeniz bu sekmede tutulur. Derslerde yaptığınız seçimler saha testine gönderilmez.</p>
+        </div>
       </div>
     </main>
     <main id="path-screen" class="module-screen" aria-labelledby="path-title" tabindex="-1" hidden>
-      <div class="wrap module-wrap"><div class="module-heading"><p class="eyebrow">KENDİ HIZINDA İLERLE</p><h1 id="path-title" tabindex="-1">Öğrenme yolu</h1><p>Önce bilgini ölç, sonra örnekleri incele ve öğrendiklerini uygula. Adımları istediğin sırada açabilirsin; işaretlediğin ilerleme yalnızca bu cihazda kalır.</p></div><section class="learn-feature" aria-labelledby="learn-feature-title"><div><p class="home-kicker">BİLİNÇLİ DİJİTAL YAŞAM REHBERİ</p><h2 id="learn-feature-title">Şüphe duymak güvenli bir başlangıçtır.</h2><p>Beklenmedik bir mesajı hemen yanıtlamak zorunda değilsiniz. İsteği sakin biçimde inceleyin, bilgiyi paylaşmadan önce bağımsız bir kaynaktan doğrulayın.</p><div class="learn-feature-facts"><span><strong>5 adım</strong> öğrenme yolu</span><span><strong>10 video</strong> Türkçe anlatım</span><span><strong>3 kitle</strong> kurgusal örnekler</span></div></div><img src="media/stitch-shield.svg" alt="" width="720" height="520" loading="lazy"></section><section class="learn-lesson-link"><div><p class="home-kicker">KISA DERSLER</p><h2>Konuyu öğren, sonra kararını dene</h2><p>Oltalama, QR kod, hesap güvenliği ve her yaş grubuna yakın örnekleri kısa derslerle incele.</p></div><a href="#kisa-dersler">12 kısa dersi aç →</a></section><section class="learn-clues" aria-labelledby="learn-clues-title"><p class="home-kicker">KISA KONTROL LİSTESİ</p><h2 id="learn-clues-title">Şüpheli mesajda neye bakılır?</h2><p>Tek bir işaret kesin kanıt değildir. İstek ve göndereni birlikte değerlendirin.</p><div class="learn-clue-grid"><article><span>01</span><h3>Göndereni doğrula</h3><p>İsim veya logo tanıdık görünse bile isteğin gerçekten o kişiden veya kurumdan geldiğini ayrı kanaldan kontrol et.</p></article><article><span>02</span><h3>Acele baskısını fark et</h3><p>“Hemen yap” uyarısı düşünmeyi zorlaştırabilir. İşlemi durdurup iddiayı gözden geçir.</p></article><article><span>03</span><h3>Bağlantının tümünü oku</h3><p>Görünen metin ile adres farklı olabilir. Kurumun sitesini mesajdaki bağlantıdan bağımsız aç.</p></article><article><span>04</span><h3>Kod ve şifreyi koru</h3><p>Giriş kodunu veya şifreni bir başkasına söyleme. Beklenmedik ödeme isteğini ayrıca doğrula.</p></article></div></section><section class="learn-modules" aria-labelledby="learn-modules-title"><p class="home-kicker">ÖĞRENME MODÜLLERİ</p><h2 id="learn-modules-title">Konuyu seçerek ilerleyin</h2><div class="learn-module-grid"><a href="#egitim-videolari"><span>01 · VİDEO</span><strong>Dolandırıcılık yöntemlerini izleyin</strong><p>Kısa Türkçe videolar ve altyazılarla temel örnekleri görün.</p><em>Eğitim videoları →</em></a><a href="#taktik-rehberi"><span>02 · REHBER</span><strong>Şüpheli işaretleri tanıyın</strong><p>Acele, ödül, kod ve para isteği gibi sık kullanılan taktikleri öğrenin.</p><em>Taktik rehberi →</em></a><a href="#dijital-oyun-secimi"><span>03 · AİLE</span><strong>Dijital oyunları bilinçli seçin</strong><p>PEGI yaş ve içerik işaretlerini ailece değerlendirin.</p><em>Oyun rehberi →</em></a><a href="#mesaj-incele"><span>04 · UYGULAMA</span><strong>Bir mesajı adım adım inceleyin</strong><p>Metindeki dikkat gerektiren isteklerin açıklamasını görün.</p><em>Mesaj inceleme →</em></a></div></section><div class="path-progress"><strong id="path-count">0 / 5 adım işaretlendi</strong><p id="path-next" role="status"></p></div><ol class="path-list" id="path-list"><li><div><span>1 · BAŞLANGIÇ</span><h2>Ön test</h2><p>Eğitime başlamadan beş kısa soruyla mevcut bilgini gör.</p><a href="#olcme">Ön testi aç</a></div><label><input type="checkbox" data-path-step="pre"> Bu adımı tamamladım</label></li><li><div><span>2 · FARK ET</span><h2>Mesajı incele</h2><p>Bir mesajdaki acele, ödeme ve kod isteme işaretlerini gerekçeleriyle öğren.</p><a href="#mesaj-incele">Mesaj incelemeyi aç</a></div><label><input type="checkbox" data-path-step="message"> Bu adımı tamamladım</label></li><li><div><span>3 · İZLE</span><h2>Kısa video izle</h2><p>Oltalama veya sahte kargo gibi bir konuyu Türkçe altyazılı videodan öğren.</p><a href="#egitim-videolari">Eğitim videolarını aç</a></div><label><input type="checkbox" data-path-step="video"> Bu adımı tamamladım</label></li><li><div><span>4 · PROVA ET</span><h2>Güvenli karar ver</h2><p>Kurgusal bir olayda doğrulama ve eylem seçimini uygula.</p><a href="#karar-simulatoru">Karar simülatörünü aç</a></div><label><input type="checkbox" data-path-step="decision"> Bu adımı tamamladım</label></li><li><div><span>5 · TEKRAR ÖLÇ</span><h2>Son test</h2><p>Ön testten sonra eğitim aldığın bu oturumdaki ikinci beş soruyu çöz.</p><a href="#olcme">Son testi aç</a></div><label><input type="checkbox" data-path-step="post"> Bu adımı tamamladım</label></li></ol><button id="path-reset" type="button" class="plain-button">Bu cihazdaki öğrenme işaretlerini temizle</button><p id="path-reset-status" role="status"></p><section id="guest-progress" class="assessment-card guest-progress"><h2>Oturumsuz ilerleme</h2><p>Siteyi hesap açmadan kullanabilirsin. Oyun puanların, tekrar planın ve işaretlediğin öğrenme adımları bu cihazda kalır. İstersen bunları bir JSON dosyasıyla başka cihazına taşı. Ön/son testin toplu saha verisi bu yedeğe eklenmez.</p><div class="guest-actions"><button type="button" class="outline-button" id="guest-export">İlerlememi yedekle</button><label for="guest-file">Yedek dosyası seç</label><input id="guest-file" type="file" accept=".json,application/json"><button type="button" class="outline-button" id="guest-import">Yedeği birleştir</button></div><p id="guest-status" role="status"></p><button type="button" class="plain-button" id="guest-clear">Bu cihazdaki misafir ilerlemesini temizle</button></section></div>
+      <div class="wrap module-wrap"><div class="module-heading"><p class="eyebrow">KENDİ HIZINIZDA İLERLEYİN</p><h1 id="path-title" tabindex="-1">Öğrenme yolu</h1><p>Önce bilginizi ölçün, sonra örnekleri inceleyip öğrendiklerinizi uygulayın. Adımları istediğiniz sırada açabilirsiniz. İlerleme işaretleri bu cihazda kalır.</p></div><section class="learn-feature" aria-labelledby="learn-feature-title"><div><p class="home-kicker">BİLİNÇLİ DİJİTAL YAŞAM REHBERİ</p><h2 id="learn-feature-title">Şüphe duymak güvenli bir başlangıçtır.</h2><p>Beklenmedik bir mesajı hemen yanıtlamak zorunda değilsiniz. İsteği sakin biçimde inceleyin, bilgiyi paylaşmadan önce bağımsız bir kaynaktan doğrulayın.</p><div class="learn-feature-facts"><span><strong>5 adım</strong> öğrenme yolu</span><span><strong>15 video</strong> Türkçe anlatım</span><span><strong>3 kitle</strong> kurgusal örnekler</span></div></div><img src="media/stitch-shield.svg" alt="" width="720" height="520" loading="lazy"></section><section class="learn-lesson-link"><div><p class="home-kicker">KISA DERSLER</p><h2>Konuyu öğrenin, kararınızı deneyin</h2><p>Sahte mesajları, QR kodları ve hesap güvenliğini kısa örneklerle inceleyin.</p></div><div class="study-routes"><a href="#ders-ortak-oltalama">Ortak eğitime başla</a><a href="#kisa-dersler">18 dersi incele →</a></div></section>
+        <!-- lesson-catalog:start -->
+      <section class="learn-modules lesson-catalog" aria-labelledby="lesson-catalog-title">
+    <h2 id="lesson-catalog-title">Uygulamalı dersler</h2>
+    <div class="learn-module-grid">
+      <a href="ogrenme/sahte-mesaj.html">
+        <svg aria-hidden="true" class="workshop-image" viewBox="0 0 200 79" data-topic="oltalama"><use href="media/lesson-art.svg#oltalama"></use></svg>
+        <span>Yaklaşık 2 dk okuma · Gelen Kutusu Simülatörü</span>
+        <strong>Sahte mesaj nasıl çalışır?</strong>
+        <p>Tanıdık bir hesaptan gelen kod, ödeme ve oy verme isteklerini değerlendirin.</p>
+        <em>Derse git <span aria-hidden="true">→</span></em>
+      </a>
+      <a href="ogrenme/baglanti-kontrolu.html">
+        <svg aria-hidden="true" class="workshop-image" viewBox="0 0 200 79" data-topic="baglanti-qr"><use href="media/lesson-art.svg#baglanti-qr"></use></svg>
+        <span>Yaklaşık 2 dk okuma · Bağlantı Dedektifi</span>
+        <strong>Bir bağlantıyı nasıl kontrol edersiniz?</strong>
+        <p>Web adresinin parçalarını altı adımda okuyun ve bir isteği doğru kanaldan doğrulayın.</p>
+        <em>Derse git <span aria-hidden="true">→</span></em>
+      </a>
+      <a href="ogrenme/sahte-arama.html">
+        <svg aria-hidden="true" class="workshop-image" viewBox="0 0 200 79" data-topic="gorevli-taklidi"><use href="media/lesson-art.svg#gorevli-taklidi"></use></svg>
+        <span>Yaklaşık 2 dk okuma · Ses mi, Sahte mi?</span>
+        <strong>Sahte arama nasıl anlaşılır?</strong>
+        <p>Banka, polis veya tanıdık adına gelen aramalarda güvenli yanıtı seçin.</p>
+        <em>Derse git <span aria-hidden="true">→</span></em>
+      </a>
+      <a href="ogrenme/dogrulama.html">
+        <svg aria-hidden="true" class="workshop-image" viewBox="0 0 200 79" data-topic="yapay-ses"><use href="media/lesson-art.svg#yapay-ses"></use></svg>
+        <span>Yaklaşık 2 dk okuma · Haber Dedektifi ve Profil Analisti</span>
+        <strong>Doğrulama neden önemli?</strong>
+        <p>Bir haberin, görselin veya profilin kaynağını kontrol edip ne kadarına güvenebileceğinizi değerlendirin.</p>
+        <em>Derse git <span aria-hidden="true">→</span></em>
+      </a>
+      <a href="ogrenme/hata-sonrasi.html">
+        <svg aria-hidden="true" class="workshop-image" viewBox="0 0 200 79" data-topic="kanit-saklama"><use href="media/lesson-art.svg#kanit-saklama"></use></svg>
+        <span>Yaklaşık 2 dk okuma · Acil yardım</span>
+        <strong>Şüpheli bir işlemden sonra ne yaparsınız?</strong>
+        <p>Tıkladıysanız, kod verdiyseniz veya para gönderdiyseniz ilk güvenli adımları bulun.</p>
+        <em>Derse git <span aria-hidden="true">→</span></em>
+      </a>
+    </div>
+  </section>
+        <!-- lesson-catalog:end -->
+        <section class="learn-clues" aria-labelledby="learn-clues-title"><p class="home-kicker">KISA KONTROL LİSTESİ</p><h2 id="learn-clues-title">Şüpheli mesajda neye bakılır?</h2><p>Tek bir işaret kesin kanıt değildir. İstek ve göndereni birlikte değerlendirin.</p><div class="learn-clue-grid"><article><span>01</span><h3>Göndereni doğrulayın</h3><p>İsim veya logo tanıdık görünse bile isteğin gerçekten o kişiden veya kurumdan geldiğini ayrı bir kanaldan kontrol edin.</p></article><article><span>02</span><h3>Acele baskısını fark edin</h3><p>“Hemen yap” uyarısı düşünmeyi zorlaştırabilir. İşlemi durdurup iddiayı gözden geçirin.</p></article><article><span>03</span><h3>Bağlantının tümünü okuyun</h3><p>Görünen metin ile adres farklı olabilir. Kurumun sitesini mesajdaki bağlantıdan bağımsız açın.</p></article><article><span>04</span><h3>Kod ve şifreyi koruyun</h3><p>Giriş kodunuzu veya şifrenizi paylaşmayın. Beklenmedik ödeme isteğini ayrıca doğrulayın.</p></article></div></section><section class="learn-modules" aria-labelledby="learn-modules-title"><p class="home-kicker">ÖĞRENME MODÜLLERİ</p><h2 id="learn-modules-title">Konuyu seçerek ilerleyin</h2><div class="learn-module-grid"><a href="#egitim-videolari"><span>01 · VİDEO</span><strong>Dolandırıcılık yöntemlerini izleyin</strong><p>Kısa Türkçe videolar ve altyazılarla temel örnekleri görün.</p><em>Eğitim videoları →</em></a><a href="#taktik-rehberi"><span>02 · REHBER</span><strong>Şüpheli işaretleri tanıyın</strong><p>Acele, ödül, kod ve para isteği gibi sık kullanılan taktikleri öğrenin.</p><em>Dolandırıcılık yöntemleri →</em></a><a href="mesaj-inceleme.html"><span>03 · UYGULAMA</span><strong>Bir mesajı adım adım inceleyin</strong><p>Metindeki dikkat gerektiren isteklerin açıklamasını görün.</p><em>Mesajı incele →</em></a></div></section><div class="path-progress"><strong id="path-count">0 / 5 adım işaretlendi</strong><p id="path-next" role="status"></p></div><ol class="path-list" id="path-list"><li><div><span>1 · BAŞLANGIÇ</span><h2>Ön test</h2><p>Eğitime başlamadan kısa bir testle mevcut bilginizi değerlendirin.</p><a href="#olcme">Ön testi aç</a></div><label><input type="checkbox" data-path-step="pre"> Bu adımı tamamladım</label></li><li><div><span>2 · FARK ET</span><h2>Mesajı inceleyin</h2><p>Bir mesajdaki acele, ödeme ve kod isteme işaretlerini nedenleriyle görün.</p><a href="mesaj-inceleme.html">Mesajı incele</a></div><label><input type="checkbox" data-path-step="message"> Bu adımı tamamladım</label></li><li><div><span>3 · İZLE</span><h2>Kısa video izleyin</h2><p>Sahte kargo mesajları gibi bir konuyu Türkçe altyazılı videodan öğrenin.</p><a href="#egitim-videolari">Eğitim videolarını aç</a></div><label><input type="checkbox" data-path-step="video"> Bu adımı tamamladım</label></li><li><div><span>4 · PROVA ET</span><h2>Güvenli bir karar verin</h2><p>Kurgusal bir olayda doğrulama adımını ve ne yapacağınızı seçin.</p><a href="#karar-simulatoru">Karar provasını aç</a></div><label><input type="checkbox" data-path-step="decision"> Bu adımı tamamladım</label></li><li><div><span>5 · TEKRAR ÖLÇ</span><h2>Son test</h2><p>Eğitimin ardından son testi çözün.</p><a href="#olcme">Son testi aç</a></div><label><input type="checkbox" data-path-step="post"> Bu adımı tamamladım</label></li></ol><button id="path-reset" type="button" class="plain-button">Bu cihazdaki öğrenme işaretlerini temizle</button><p id="path-reset-status" role="status"></p><section id="guest-progress" class="assessment-card guest-progress"><h2>Oturumsuz ilerleme</h2><p>Siteyi hesap açmadan kullanabilirsiniz. Oyun puanlarınız, tekrar planınız ve işaretlediğiniz adımlar bu cihazda kalır. İsterseniz ilerlemenizi bir yedek dosyasıyla başka cihazınıza taşıyabilirsiniz. Ön/son testin toplu saha verisi bu yedeğe eklenmez.</p><div class="guest-actions"><button type="button" class="outline-button" id="guest-export">İlerlememi yedekle</button><label for="guest-file">Yedek dosyası seç</label><input id="guest-file" type="file" accept=".json,application/json"><button type="button" class="outline-button" id="guest-import">Yedeği birleştir</button></div><p id="guest-status" role="status"></p><button type="button" class="plain-button" id="guest-clear">Bu cihazdaki misafir ilerlemesini temizle</button></section></div>
     </main>
     <main id="decision-screen" class="module-screen" aria-labelledby="decision-title" tabindex="-1" hidden>
       <div class="wrap module-wrap">
-        <div class="module-heading"><p class="eyebrow">ETKİLEŞİMLİ ÖĞRENME</p><h1 id="decision-title" tabindex="-1">Karar simülatörü</h1><p>Bir mesajı üç adımda incele. Her seçimden sonra neyi fark ettiğini ve bir sonraki güvenli adımı öğren. Tüm olaylar kurgudur.</p></div>
+        <div class="module-heading"><p class="eyebrow">ETKİLEŞİMLİ ÖĞRENME</p><h1 id="decision-title" tabindex="-1">Karar provası</h1><p>Bir mesajı üç adımda inceleyin. Her seçimden sonra dikkat etmeniz gereken işaretleri ve bir sonraki güvenli adımı görün. Tüm olaylar kurgudur.</p></div>
         <div class="scenario-picker" id="decision-picker" role="group" aria-label="Senaryo seç"></div>
         <section class="decision-layout" id="decision-activity" aria-labelledby="decision-scene-title" hidden>
           <div class="decision-message"><div class="decision-message-top"><span id="decision-channel"></span><span>KURGUSAL ÖRNEK</span></div><p class="decision-from" id="decision-from"></p><p class="decision-message-body" id="decision-message"></p><p class="decision-example" id="decision-example"></p></div>
           <div class="decision-panel"><p class="decision-step" id="decision-step"></p><h2 id="decision-scene-title" tabindex="-1"></h2><p id="decision-context"></p><div id="decision-choices" class="decision-choices" role="group" aria-label="Karar seçenekleri"></div><div id="decision-feedback" class="decision-feedback" role="status" tabindex="-1" hidden><h3 id="decision-feedback-title"></h3><p id="decision-feedback-text"></p><button type="button" class="start-button" id="decision-next">Sonraki adım</button></div></div>
         </section>
         <section id="decision-summary" class="decision-summary" tabindex="-1" hidden><p class="eyebrow">SENARYO TAMAMLANDI</p><h2 id="decision-summary-title"></h2><p id="decision-summary-text"></p><div id="decision-recap"></div><div class="decision-summary-actions"><button type="button" class="start-button" id="decision-retry">Bu senaryoyu yeniden dene</button><button type="button" class="outline-button" id="decision-next-scenario">Başka bir senaryo dene</button></div></section>
+        <p><a href="#laboratuvar">Yanlış kararın sonucunu kurgusal örneklerle inceleyin</a></p>
       </div>
     </main>
     <main id="gameguide-screen" class="module-screen" aria-labelledby="gameguide-title" tabindex="-1" hidden>
       <div class="wrap module-wrap gameguide">
-        <div class="module-heading"><p class="eyebrow">AİLELER İÇİN REHBER</p><h1 id="gameguide-title" tabindex="-1">Dijital oyun seçimi</h1><p>Çocukların ve gençlerin oynadığı oyunu seçerken yaş işaretine, içerik uyarılarına ve oyunun çevrimiçi özelliklerine birlikte bakın. Çocukla oyunu konuşmak ve gerektiğinde birlikte denemek, seçim yapmayı kolaylaştırır.</p></div>
+        <div class="module-heading"><p class="eyebrow">AİLELER İÇİN REHBER</p><h1 id="gameguide-title" tabindex="-1">Çocuğunuzun oyunları (yaş işaretleri)</h1><p>Çocukların ve gençlerin oynadığı oyunu seçerken yaş işaretine, içerik uyarılarına ve oyunun çevrimiçi özelliklerine birlikte bakın. Çocukla oyunu konuşmak ve gerektiğinde birlikte denemek, seçim yapmayı kolaylaştırır.</p></div>
         <section class="gameguide-intro" aria-labelledby="pegi-intro-title"><div><p class="gameguide-kicker">İLK BAKIŞTA</p><h2 id="pegi-intro-title">PEGI ne anlatır?</h2><p>PEGI (Pan European Game Information), oyun içeriğinin hangi yaştan itibaren uygun görüldüğünü ve hangi içerik veya etkileşim risklerinin bulunduğunu gösterir. Yaş işareti oyunun zorluk derecesini söylemez. Çocuğun gelişimine uygun son kararı aile verir.</p></div><div class="gameguide-intro-action"><strong>Bir oyunu seçmeden önce</strong><p>Oyunun resmî mağaza sayfasında yaş işaretini ve içerik tanımlayıcılarını bulun. Sohbet, satın alma ve ekran süresi ayarlarını da kontrol edin.</p><a href="https://pegi.info/what-do-the-labels-mean" target="_blank" rel="noopener noreferrer" lang="en">PEGI işaretlerini resmî kaynaktan incele</a></div></section>
         <section class="gameguide-section" aria-labelledby="pegi-age-title"><div class="gameguide-section-head"><div><p class="gameguide-kicker">YAŞ SINIFLANDIRMASI</p><h2 id="pegi-age-title">3, 7, 12, 16 ve 18 ne demek?</h2></div><p>Bu sayılar önerilen asgari yaş gruplarını belirtir. Aşağıdaki kutular, resmî PEGI simgelerinin yerine geçmeyen metin özetleridir.</p></div><div class="pegi-age-grid">
           <article><span class="pegi-age pegi-age-3">3+</span><h3>Genel yaş grubu</h3><p>Küçük çocukları korkutacak görüntü veya ses beklenmez; çok hafif, çizgi film benzeri şiddet olabilir.</p></article>
@@ -313,41 +607,136 @@
       </div>
     </main>
     <main id="videos-screen" class="module-screen" aria-labelledby="videos-title" tabindex="-1" hidden>
-      <div class="wrap module-wrap"><div class="module-heading"><p class="eyebrow">KISA EĞİTİM İÇERİKLERİ</p><h1 id="videos-title" tabindex="-1">Eğitim videoları</h1><p>Dolandırıcılık yöntemlerini basit örneklerle öğren. Videolardaki olaylar eğitim amaçlı kurgudur; Türkçe altyazıyı oynatıcıdan açabilirsin.</p></div>
-        <div class="video-filters" role="group" aria-label="Video konusu"><button type="button" data-video-filter="all" aria-pressed="true">Tümü</button><button type="button" data-video-filter="genel" aria-pressed="false">Genel</button><button type="button" data-video-filter="genc" aria-pressed="false">Gençler</button><button type="button" data-video-filter="ebeveyn" aria-pressed="false">Ebeveynler</button><button type="button" data-video-filter="ileri-yas" aria-pressed="false">İleri yaş</button></div>
+      <div class="wrap module-wrap"><div class="module-heading"><p class="eyebrow">KISA EĞİTİM İÇERİKLERİ</p><h1 id="videos-title" tabindex="-1">Eğitim videoları</h1><p>Dolandırıcılık yöntemlerini basit örneklerle öğrenin. Videolardaki olaylar eğitim amaçlı kurgudur. Altyazı dilini oynatıcıdan seçebilir, Türkçe metin dökümünü videonun altında açabilirsiniz.</p><!-- video-instagram:start --><p><a href="https://www.instagram.com/sibertoplum.1/" target="_blank" rel="noopener noreferrer" aria-label="Kısa videoları Instagram’da izleyin ↗ (yeni sekmede açılır)">Kısa videoları Instagram’da izleyin ↗</a></p><!-- video-instagram:end --></div>
+        <div class="video-filters" role="group" aria-label="Video konusu"><button type="button" data-video-filter="all" aria-pressed="true">Tümü</button><button type="button" data-video-filter="genel" aria-pressed="false">Genel</button><button type="button" data-video-filter="genc" aria-pressed="false">Gençler</button><button type="button" data-video-filter="ebeveyn" aria-pressed="false">Ebeveynler</button><button type="button" data-video-filter="ileri-yas" aria-pressed="false">60 yaş ve üzeri</button></div>
         <div class="video-grid">
-          <article class="video-card video-featured" data-video-group="genel"><div class="video-frame widescreen"><video controls preload="metadata" poster="media/poster-wide.svg?v=17" playsinline aria-label="Güvenli Dijital Toplum tanıtım videosu"><source src="media/tanitim.mp4?v=17" type="video/mp4"><track kind="captions" src="media/tanitim.vtt?v=17" srclang="tr" label="Türkçe">Tarayıcınız video oynatmayı desteklemiyor.</video></div><div class="video-copy"><span class="video-kicker">GENEL · TANITIM</span><h2>Güvenli dijital toplum</h2><p>Günlük karşılaşılan tuzakları ve güvenli davranışın temel adımlarını tanıyın.</p><a href="#karar-simulatoru">Şimdi bir karar dene</a></div></article>
-          <article class="video-card" data-video-group="genel genc"><div class="video-frame portrait"><video controls preload="none" poster="media/poster-portrait.svg" playsinline aria-label="Oltalama nedir eğitim videosu"><source src="media/oltalama.mp4" type="video/mp4"><track kind="captions" src="media/oltalama.vtt" srclang="tr" label="Türkçe">Tarayıcınız video oynatmayı desteklemiyor.</video></div><div class="video-copy"><span class="video-kicker">GENÇLER · TEMEL KONU</span><h2>Oltalama nedir?</h2><p>Oltalama, sahte mesaj veya sayfayla bilgi ele geçirme girişimidir. Örneği ve korunma yolunu izle.</p></div></article>
-          <article class="video-card" data-video-group="genel genc"><div class="video-frame portrait"><video controls preload="none" poster="media/poster-portrait.svg" playsinline aria-label="Sahte teknik destek eğitim videosu"><source src="media/teknik-destek.mp4" type="video/mp4"><track kind="captions" src="media/teknik-destek.vtt" srclang="tr" label="Türkçe">Tarayıcınız video oynatmayı desteklemiyor.</video></div><div class="video-copy"><span class="video-kicker">GENEL · YÖNTEMLER</span><h2>Sahte teknik destek</h2><p>Korkutucu bir uyarı ve uzaktan erişim isteğiyle karşılaşırsan nasıl durup doğrulayacağını öğren.</p></div></article>
-          <article class="video-card" data-video-group="ileri-yas genel"><div class="video-frame portrait"><video controls preload="none" poster="media/poster-portrait.svg" playsinline aria-label="Yapay zeka ile üretilmiş sahte video eğitimi"><source src="media/sahte-video.mp4" type="video/mp4"><track kind="captions" src="media/sahte-video.vtt" srclang="tr" label="Türkçe">Tarayıcınız video oynatmayı desteklemiyor.</video></div><div class="video-copy"><span class="video-kicker">İLERİ YAŞ · YAPAY ZEKA</span><h2>Gördüğün video gerçek mi?</h2><p>İkna edici görünen bir videodaki iddiayı resmî kaynaklardan bağımsız doğrulama adımları.</p></div></article>
-          <article class="video-card" data-video-group="ileri-yas genel"><div class="video-frame portrait"><video controls preload="none" poster="media/poster-portrait.svg" playsinline aria-label="Tanıdık sesle sahte arama eğitimi"><source src="media/tanidik-ses.mp4" type="video/mp4"><track kind="captions" src="media/tanidik-ses.vtt" srclang="tr" label="Türkçe">Tarayıcınız video oynatmayı desteklemiyor.</video></div><div class="video-copy"><span class="video-kicker">İLERİ YAŞ · YAPAY SES</span><h2>Tanıdık ses, şüpheli istek</h2><p>Ses tanıdık gelse bile para isteğini önceden bildiğin numaradan geri arayarak doğrula.</p></div></article>
-          <article class="video-card" data-video-group="genel"><div class="video-frame portrait"><video controls preload="none" poster="media/poster-portrait.svg" playsinline aria-label="Doğrulama kodu güvenliği videosu"><source src="media/dogrulama-kodu.mp4" type="video/mp4"><track kind="captions" src="media/dogrulama-kodu.vtt" srclang="tr" label="Türkçe">Tarayıcınız video oynatmayı desteklemiyor.</video></div><div class="video-copy"><span class="video-kicker">GENEL · HESAP GÜVENLİĞİ</span><h2>Doğrulama kodunu paylaşma</h2><p>Tek kullanımlık giriş kodunu isteyen birine karşı hangi adımı atman gerektiğini gör.</p></div></article>
-          <article class="video-card" data-video-group="genel"><div class="video-frame portrait"><video controls preload="none" poster="media/poster-portrait.svg" playsinline aria-label="Sahte kargo mesajı eğitim videosu"><source src="media/kargo-mesaji.mp4" type="video/mp4"><track kind="captions" src="media/kargo-mesaji.vtt" srclang="tr" label="Türkçe">Tarayıcınız video oynatmayı desteklemiyor.</video></div><div class="video-copy"><span class="video-kicker">GENEL · SAHTE MESAJ</span><h2>Kargo mesajına dikkat</h2><p>Teslimat veya ödeme isteğini mesajdaki bağlantıdan değil, bildiğin uygulamadan kontrol et.</p></div></article>
-          <article class="video-card" data-video-group="genc"><div class="video-frame portrait"><video controls preload="none" poster="media/gencler-ludo-poster.png" playsinline aria-label="Arkadaşın kod isteği ve hesap güvenliği videosu"><source src="media/gencler-ludo-9x16.mp4" type="video/mp4"><track kind="captions" src="media/gencler-ludo-tr.vtt" srclang="tr" label="Türkçe">Tarayıcınız video oynatmayı desteklemiyor.</video></div><div class="video-copy"><span class="video-kicker">GENÇLER · HESAP GÜVENLİĞİ</span><h2>Arkadaşın kod isterse</h2><p>Tanıdık bir hesaptan gelen giriş kodu isteğini ayrı kanaldan doğrula.</p><a href="https://youtube.com/shorts/IQLLkXuFb3c" target="_blank" rel="noopener noreferrer">YouTube'da izle</a></div></article>
-          <article class="video-card" data-video-group="ebeveyn"><div class="video-frame portrait"><video controls preload="none" poster="media/ebeveynler-ludo-poster.png" playsinline aria-label="Okul adına gelen acil ödeme mesajı videosu"><source src="media/ebeveynler-ludo-9x16.mp4" type="video/mp4"><track kind="captions" src="media/ebeveynler-ludo-tr.vtt" srclang="tr" label="Türkçe">Tarayıcınız video oynatmayı desteklemiyor.</video></div><div class="video-copy"><span class="video-kicker">EBEVEYNLER · SAHTE ÖDEME</span><h2>Okul adına ödeme mesajı</h2><p>Yeni hesap ve acil ödeme isteğinde okula bildiğin kanaldan ulaş.</p><a href="https://youtube.com/shorts/zN1km9-Y7xU" target="_blank" rel="noopener noreferrer">YouTube'da izle</a></div></article>
-          <article class="video-card" data-video-group="ileri-yas"><div class="video-frame portrait"><video controls preload="none" poster="media/ileri-yas-ludo-poster.png" playsinline aria-label="Tanıdık sesle gelen para isteğini doğrulama videosu"><source src="media/ileri-yas-ludo-9x16.mp4" type="video/mp4"><track kind="captions" src="media/ileri-yas-ludo-tr.vtt" srclang="tr" label="Türkçe">Tarayıcınız video oynatmayı desteklemiyor.</video></div><div class="video-copy"><span class="video-kicker">İLERİ YAŞ · SES TAKLİDİ</span><h2>Tanıdık sesle para isteği</h2><p>Sese güvenerek para gönderme; yakınını kayıtlı numarasından kendin ara.</p><a href="https://youtube.com/shorts/hA3_0N9jPok" target="_blank" rel="noopener noreferrer">YouTube'da izle</a></div></article>
+          <article class="video-card video-featured" id="video-tanitim" data-video-group="genel"><div class="video-frame widescreen"><video controls preload="metadata" poster="media/poster-wide.svg?v=17" playsinline aria-label="Güvenli Dijital Toplum tanıtım videosu"><source src="media/tanitim.mp4?v=17" type="video/mp4"><track kind="captions" src="media/tanitim.vtt?v=17" srclang="tr" label="Türkçe"><track kind="subtitles" src="media/tanitim-en.vtt" srclang="en" label="English"><track kind="subtitles" src="media/tanitim-zh-Hans.vtt" srclang="zh-Hans" label="简体中文"><track kind="subtitles" src="media/tanitim-hi.vtt" srclang="hi" label="हिन्दी"><track kind="subtitles" src="media/tanitim-es.vtt" srclang="es" label="Español"><track kind="subtitles" src="media/tanitim-ar.vtt" srclang="ar" label="العربية">Tarayıcınız video oynatmayı desteklemiyor.</video></div><div class="video-copy"><span class="video-kicker">GENEL · TANITIM</span><h2>Güvenli dijital toplum</h2><p>Günlük karşılaşılan tuzakları ve güvenli davranışın temel adımlarını tanıyın.</p><a href="#karar-simulatoru">Karar provası yapın</a><details class="video-transcript"><summary>Türkçe metin dökümü</summary><p>Telefonunuza “Kargonuz teslim edilemedi” diye bir mesaj geldi.</p><p>İçinde bir bağlantı var. Açmalı mısınız? Ya da</p><p>birisi arayıp “Bankadan arıyorum, telefonunuza gelen kodu söyleyin”</p><p>dedi. Böyle bir durumda ne yapardınız?</p><p>Dijital dünyada güvenli kalmak için uzman olmanız gerekmiyor.</p><p>Karşınıza çıkabilecek tuzakları tanımak ve birkaç temel alışkanlığı</p><p>uygulamak büyük fark yaratabilir.</p><p>İlk konumuz, oltalama. Bu, bir dolandırıcının güvenilir bir</p><p>kurum ya da kişi gibi davranarak şifrenizi, kart</p><p>bilginizi veya giriş kodunuzu almaya çalışmasıdır. Sahte kargo</p><p>mesajı, taklit banka sitesi ya da acil işlem</p><p>isteyen bir telefon araması buna örnek olabilir.</p><p>Bu kanalda şüpheli mesajları nasıl fark edeceğinizi, hesaplarınızı</p><p>nasıl koruyacağınızı ve kişisel bilgilerinizi paylaşmadan önce nelere</p><p>dikkat edeceğinizi kurgusal örneklerle göstereceğiz. Eğitimlerin sonunda kısa</p><p>testlerle öğrendiklerinizi deneyebileceksiniz.</p><p>Şimdilik üç adımı aklınızda tutun: Beklenmedik bir mesaj</p><p>gelirse durun. Mesajdaki bağlantı yerine kurumun uygulamasını kendiniz</p><p>açıp durumu doğrulayın. Şifrenizi ve tek kullanımlık giriş</p><p>kodunuzu kimseyle paylaşmayın.</p><p>Birlikte daha güvenli dijital alışkanlıklar geliştirelim. İlk eğitimimizde</p><p>oltalamanın nasıl işlediğini ve sahte bir kargo mesajıyla</p><p>karşılaştığınızda ne yapabileceğinizi anlatıyoruz. İzlemeye oradan başlayabilirsiniz.</p></details></div></article>
+          <article class="video-card" id="video-oltalama" data-video-group="genel genc"><div class="video-frame portrait"><video controls preload="none" poster="media/poster-portrait.svg" playsinline aria-label="Oltalama nedir eğitim videosu"><source src="media/oltalama.mp4" type="video/mp4"><track kind="captions" src="media/oltalama.vtt" srclang="tr" label="Türkçe"><track kind="subtitles" src="media/oltalama-en.vtt" srclang="en" label="English"><track kind="subtitles" src="media/oltalama-zh-Hans.vtt" srclang="zh-Hans" label="简体中文"><track kind="subtitles" src="media/oltalama-hi.vtt" srclang="hi" label="हिन्दी"><track kind="subtitles" src="media/oltalama-es.vtt" srclang="es" label="Español"><track kind="subtitles" src="media/oltalama-ar.vtt" srclang="ar" label="العربية">Tarayıcınız video oynatmayı desteklemiyor.</video></div><div class="video-copy"><span class="video-kicker">GENÇLER · TEMEL KONU</span><h2>Oltalama nedir?</h2><p>Oltalama, sahte mesaj veya sayfayla bilgi ele geçirme girişimidir. Örneği ve korunma yolunu izle.</p><details class="video-transcript"><summary>Türkçe metin dökümü</summary><p>Avrupa Birliği Siber Güvenlik</p><p>Ajansı'nın 2025 raporunda, incelenen olaylarda</p><p>saldırganların ilk giriş yöntemi olarak</p><p>oltalama yaklaşık yüzde 60'lık paya</p><p>sahipti. Peki oltalama ne demek? Bir</p><p>dolandırıcının, güvendiğiniz bir kurum ya</p><p>da kişi gibi davranıp şifrenizi,</p><p>kart bilginizi veya giriş kodunuzu almaya</p><p>çalışması. Örneğin, “Kargonuz teslim edilemedi,</p><p>adresinizi güncelleyin” diye bir mesaj</p><p>geliyor. Mesajdaki bağlantı sizi</p><p>gerçek kargo sitesine benzeyen sahte</p><p>bir sayfaya götürebilir. Oraya yazdığınız</p><p>bilgiler dolandırıcının eline geçebilir.</p><p>Bazen de “Bankadan arıyoruz” diyerek</p><p>telefonunuza gelen tek kullanımlık</p><p>giriş kodunu isterler. Böyle bir durumda ne</p><p>yapmalısınız? Önce durun. Mesajdaki</p><p>bağlantıyı açmayın. Kargo veya bankanın</p><p>uygulamasını kendiniz açıp durumu kontrol</p><p>edin. Şifrenizi ve giriş kodunuzu kimseye</p><p>söylemeyin. Hesaplarınızı korumak için</p><p>her hesapta farklı ve uzun bir şifre</p><p>kullanın. İki aşamalı doğrulamayı açın. Bu,</p><p>şifreden sonra telefonunuzda bir onay gibi</p><p>ikinci bir kontrol yapılması demektir.</p><p>Telefonunuzu ve uygulamalarınızı da güncel</p><p>tutun. Kısacası: Durun, kendi</p><p>kanalınızdan doğrulayın, bilgilerinizi</p><p>koruyun.</p></details></div></article>
+          <article class="video-card" id="video-teknik-destek" data-video-group="genel genc"><div class="video-frame portrait"><video controls preload="none" poster="media/poster-portrait.svg" playsinline aria-label="Sahte teknik destek eğitim videosu"><source src="media/teknik-destek.mp4" type="video/mp4"><track kind="captions" src="media/teknik-destek.vtt" srclang="tr" label="Türkçe"><track kind="subtitles" src="media/teknik-destek-en.vtt" srclang="en" label="English"><track kind="subtitles" src="media/teknik-destek-zh-Hans.vtt" srclang="zh-Hans" label="简体中文"><track kind="subtitles" src="media/teknik-destek-hi.vtt" srclang="hi" label="हिन्दी"><track kind="subtitles" src="media/teknik-destek-es.vtt" srclang="es" label="Español"><track kind="subtitles" src="media/teknik-destek-ar.vtt" srclang="ar" label="العربية">Tarayıcınız video oynatmayı desteklemiyor.</video></div><div class="video-copy"><span class="video-kicker">GENEL · YÖNTEMLER</span><h2>Sahte teknik destek</h2><p>Korkutucu bir uyarı ve uzaktan erişim isteğiyle karşılaşırsan nasıl durup doğrulayacağını öğren.</p><details class="video-transcript"><summary>Türkçe metin dökümü</summary><p>Bilgisayarında bir uyarı çıktı.</p><p>‘Cihazınızda virüs var, hemen arayın.’</p><p>Aradığında kendini teknik destek olarak tanıtıyor.</p><p>Sorunu çözmek için program kurmanı istiyor.</p><p>Buna uzaktan erişim denir.</p><p>Başka biri cihazını görebilir, hatta kontrol edebilir.</p><p>Ekrandaki uyarıyı gerçek destek sanma.</p><p>Görüşmeyi bitir. Programı kurma.</p><p>Resmî destek sayfasını kendin aç.</p><p>Cihazını ve ekranını kimseye teslim etme.</p><p>Dur • Doğrula • Koru</p></details></div></article>
+          <article class="video-card" id="video-sahte-video" data-video-group="ileri-yas genel"><div class="video-frame portrait"><video controls preload="none" poster="media/poster-portrait.svg" playsinline aria-label="Yapay zeka ile üretilmiş sahte video eğitimi"><source src="media/sahte-video.mp4" type="video/mp4"><track kind="captions" src="media/sahte-video.vtt" srclang="tr" label="Türkçe"><track kind="subtitles" src="media/sahte-video-en.vtt" srclang="en" label="English"><track kind="subtitles" src="media/sahte-video-zh-Hans.vtt" srclang="zh-Hans" label="简体中文"><track kind="subtitles" src="media/sahte-video-hi.vtt" srclang="hi" label="हिन्दी"><track kind="subtitles" src="media/sahte-video-es.vtt" srclang="es" label="Español"><track kind="subtitles" src="media/sahte-video-ar.vtt" srclang="ar" label="العربية">Tarayıcınız video oynatmayı desteklemiyor.</video></div><div class="video-copy"><span class="video-kicker">60 YAŞ VE ÜZERİ · YAPAY ZEKA</span><h2>Gördüğün video gerçek mi?</h2><p>İkna edici görünen bir videodaki iddiayı resmî kaynaklardan bağımsız doğrulama adımları.</p><details class="video-transcript"><summary>Türkçe metin dökümü</summary><p>Yapay zekâ çağında gördüğünüz bir yüz,</p><p>duyduğunuz bir ses, hatta ekrandaki sözler</p><p>bile taklit edilebilir.</p><p>Bir video çok gerçekçi görünse de,</p><p>o kişi söylediklerini hiç söylememiş olabilir.</p><p>Buna yapay zekâyla üretilmiş sahte video</p><p>denir.</p><p>Örneğin tanınmış biri, bir videoda sizden</p><p>para yatırmanızı isteyebilir. Ya da yakınınızın</p><p>sesine benzeyen bir arama, “Acil para</p><p>gönder” diyebilir.</p><p>Böyle bir durumda hemen inanmayın. Videoyu</p><p>paylaşmayın, para göndermeyin, bağlantıya dokunmayın.</p><p>Konu bir kurumsa, mesajdaki bağlantıyı kullanmadan</p><p>o kurumun resmî sitesini veya uygulamasını</p><p>kendiniz açın.</p><p>Konu yakınınızsa, onu telefon rehberinizde kayıtlı</p><p>olan numaradan siz arayın.</p><p>Gerçekliğini bağımsız bir kaynaktan doğrulayın. Doğrulayana</p><p>kadar beklemek sizi korur. Durun. Doğrulayın.</p><p>Korunun.</p></details></div></article>
+          <article class="video-card" id="video-tanidik-ses" data-video-group="ileri-yas genel"><div class="video-frame portrait"><video controls preload="none" poster="media/poster-portrait.svg" playsinline aria-label="Tanıdık sesle sahte arama eğitimi"><source src="media/tanidik-ses.mp4" type="video/mp4"><track kind="captions" src="media/tanidik-ses.vtt" srclang="tr" label="Türkçe"><track kind="subtitles" src="media/tanidik-ses-en.vtt" srclang="en" label="English"><track kind="subtitles" src="media/tanidik-ses-zh-Hans.vtt" srclang="zh-Hans" label="简体中文"><track kind="subtitles" src="media/tanidik-ses-hi.vtt" srclang="hi" label="हिन्दी"><track kind="subtitles" src="media/tanidik-ses-es.vtt" srclang="es" label="Español"><track kind="subtitles" src="media/tanidik-ses-ar.vtt" srclang="ar" label="العربية">Tarayıcınız video oynatmayı desteklemiyor.</video></div><div class="video-copy"><span class="video-kicker">60 YAŞ VE ÜZERİ · YAPAY SES</span><h2>Tanıdık ses, şüpheli istek</h2><p>Ses tanıdık gelse bile para isteğini önceden bildiğin numaradan geri arayarak doğrula.</p><details class="video-transcript"><summary>Türkçe metin dökümü</summary><p>Telefonunuz çalıyor. Ses, torununuz ya da</p><p>bir yakınınız gibi geliyor. “Acil durumdayım,</p><p>hemen para gönder” diyor.</p><p>Ama tanıdık bir ses, arayan kişinin</p><p>kimliğini kanıtlamaz. Yapay zekâ, kısa bir</p><p>ses kaydından ona benzeyen yeni konuşmalar</p><p>üretebilir. Buna ses taklidi denir.</p><p>Böyle bir arama alırsanız panikle işlem</p><p>yapmayın. Telefonu kapatın.</p><p>Yakınınızı, rehberinizde kayıtlı olan numaradan kendiniz</p><p>arayın. Ulaşamazsanız başka bir aile üyesine</p><p>sorun.</p><p>Arayanın verdiği yeni numarayı kullanmayın. Para,</p><p>doğrulama kodu veya banka bilgisi paylaşmayın.</p><p>Gerçek bir acil durumda bile önce</p><p>doğrulamak güvenli bir adımdır.</p><p>Durun. Doğrulayın. Korunun.</p></details></div></article>
+          <article class="video-card" id="video-dogrulama-kodu" data-video-group="genel"><div class="video-frame portrait"><video controls preload="none" poster="media/poster-portrait.svg" playsinline aria-label="Doğrulama kodu güvenliği videosu"><source src="media/dogrulama-kodu.mp4" type="video/mp4"><track kind="captions" src="media/dogrulama-kodu.vtt" srclang="tr" label="Türkçe"><track kind="subtitles" src="media/dogrulama-kodu-en.vtt" srclang="en" label="English"><track kind="subtitles" src="media/dogrulama-kodu-zh-Hans.vtt" srclang="zh-Hans" label="简体中文"><track kind="subtitles" src="media/dogrulama-kodu-hi.vtt" srclang="hi" label="हिन्दी"><track kind="subtitles" src="media/dogrulama-kodu-es.vtt" srclang="es" label="Español"><track kind="subtitles" src="media/dogrulama-kodu-ar.vtt" srclang="ar" label="العربية">Tarayıcınız video oynatmayı desteklemiyor.</video></div><div class="video-copy"><span class="video-kicker">GENEL · HESAP GÜVENLİĞİ</span><h2>Doğrulama kodunu paylaşma</h2><p>Tek kullanımlık giriş kodunu isteyen birine karşı hangi adımı atman gerektiğini gör.</p><details class="video-transcript"><summary>Türkçe metin dökümü</summary><p>Telefonunuza beklemediğiniz bir giriş kodu mu geldi? Siz giriş yapmaya çalışmadıysanız bunu ciddiye alın.</p><p>Birisi bankadan aradığını söyleyip kodu isteyebilir. Güven verici konuşsa bile bu kodu paylaşmayın.</p><p>Tek kullanımlık kodunuzu kimseye söylemeyin. Beklemediğiniz giriş onayını da reddedin.</p><p>Görüşmeyi sonlandırın. Kurumun resmi uygulamasını kendiniz açıp hesabınızı kontrol edin.</p><p>Kodunuz size özeldir. Önemli hesaplarınızda çok faktörlü doğrulamayı açık tutun.</p></details></div></article>
+          <article class="video-card" id="video-kargo-mesaji" data-video-group="genel"><div class="video-frame portrait"><video controls preload="none" poster="media/poster-portrait.svg" playsinline aria-label="Sahte kargo mesajı eğitim videosu"><source src="media/kargo-mesaji.mp4" type="video/mp4"><track kind="captions" src="media/kargo-mesaji.vtt" srclang="tr" label="Türkçe"><track kind="subtitles" src="media/kargo-mesaji-en.vtt" srclang="en" label="English"><track kind="subtitles" src="media/kargo-mesaji-zh-Hans.vtt" srclang="zh-Hans" label="简体中文"><track kind="subtitles" src="media/kargo-mesaji-hi.vtt" srclang="hi" label="हिन्दी"><track kind="subtitles" src="media/kargo-mesaji-es.vtt" srclang="es" label="Español"><track kind="subtitles" src="media/kargo-mesaji-ar.vtt" srclang="ar" label="العربية">Tarayıcınız video oynatmayı desteklemiyor.</video></div><div class="video-copy"><span class="video-kicker">GENEL · SAHTE MESAJ</span><h2>Kargo mesajına dikkat</h2><p>Teslimat veya ödeme isteğini mesajdaki bağlantıdan değil, bildiğin uygulamadan kontrol et.</p><details class="video-transcript"><summary>Türkçe metin dökümü</summary><p>Paketiniz teslim edilemedi diye bir mesaj mı geldi? Beklenmeyen bir mesaj, sizi hızlı karar vermeye zorlayabilir.</p><p>Önce durun. Mesajdaki bağlantıya dokunmayın. Acil ödeme veya adres güncelleme baskısına kapılmayın.</p><p>Kargo şirketinin uygulamasını kendiniz açın. Mesajın içindeki adresi kullanmadan gönderinizi kontrol edin.</p><p>Emin değilseniz, kurumun resmi destek kanalına kendiniz ulaşın. Gönderen adı tek başına güven kanıtı değildir.</p><p>Aklınızda kalsın: durun, bağımsız doğrulayın, güvende kalın.</p></details></div></article>
+          <article class="video-card" id="video-gencler-ludo" data-video-group="genc"><div class="video-frame portrait"><video controls preload="none" poster="media/gencler-ludo-poster.png" playsinline aria-label="Arkadaşın kod isteği ve hesap güvenliği videosu"><source src="media/gencler-ludo-9x16.mp4" type="video/mp4"><track kind="captions" src="media/gencler-ludo-tr.vtt" srclang="tr" label="Türkçe"><track kind="subtitles" src="media/gencler-ludo-en.vtt" srclang="en" label="English"><track kind="subtitles" src="media/gencler-ludo-zh-Hans.vtt" srclang="zh-Hans" label="简体中文"><track kind="subtitles" src="media/gencler-ludo-hi.vtt" srclang="hi" label="हिन्दी"><track kind="subtitles" src="media/gencler-ludo-es.vtt" srclang="es" label="Español"><track kind="subtitles" src="media/gencler-ludo-ar.vtt" srclang="ar" label="العربية">Tarayıcınız video oynatmayı desteklemiyor.</video></div><div class="video-copy"><span class="video-kicker">GENÇLER · HESAP GÜVENLİĞİ</span><h2>Arkadaşın kod isterse</h2><p>Tanıdık bir hesaptan gelen giriş kodu isteğini ayrı kanaldan doğrula.</p><a href="https://youtube.com/shorts/IQLLkXuFb3c" target="_blank" rel="noopener noreferrer">YouTube'da izle</a><details class="video-transcript"><summary>Türkçe metin dökümü</summary><p>Tanıdık bir hesaptan mesaj geldi: Sana gelen altı haneli kodu bana at.</p><p>Bu mesajı gerçekten arkadaşın göndermiş olabilir mi? Hesabı ele geçirilmiş de olabilir.</p><p>Tek kullanımlık doğrulama kodu, hesabına giriş yapmak için kullanılabilir.</p><p>Bu yüzden kodu arkadaşına, destek görevlisine veya bir bağlantıdaki forma yazma.</p><p>Mesajlaşmayı durdur. Arkadaşını önceden bildiğin numaradan ara ya da yüz yüze sor.</p><p>Böylece isteği ayrı bir kanaldan doğrulamış olursun. Tıklamadan Önce Düşün.</p></details></div></article>
+          <article class="video-card" id="video-ebeveynler-ludo" data-video-group="ebeveyn"><div class="video-frame portrait"><video controls preload="none" poster="media/ebeveynler-ludo-poster.png" playsinline aria-label="Okul adına gelen acil ödeme mesajı videosu"><source src="media/ebeveynler-ludo-9x16.mp4" type="video/mp4"><track kind="captions" src="media/ebeveynler-ludo-tr.vtt" srclang="tr" label="Türkçe"><track kind="subtitles" src="media/ebeveynler-ludo-en.vtt" srclang="en" label="English"><track kind="subtitles" src="media/ebeveynler-ludo-zh-Hans.vtt" srclang="zh-Hans" label="简体中文"><track kind="subtitles" src="media/ebeveynler-ludo-hi.vtt" srclang="hi" label="हिन्दी"><track kind="subtitles" src="media/ebeveynler-ludo-es.vtt" srclang="es" label="Español"><track kind="subtitles" src="media/ebeveynler-ludo-ar.vtt" srclang="ar" label="العربية">Tarayıcınız video oynatmayı desteklemiyor.</video></div><div class="video-copy"><span class="video-kicker">EBEVEYNLER · SAHTE ÖDEME</span><h2>Okul adına ödeme mesajı</h2><p>Yeni hesap ve acil ödeme isteğinde okula bildiğin kanaldan ulaş.</p><a href="https://youtube.com/shorts/zN1km9-Y7xU" target="_blank" rel="noopener noreferrer">YouTube'da izle</a><details class="video-transcript"><summary>Türkçe metin dökümü</summary><p>Telefonunuza bir mesaj geldi: Servis kaydı askıya alındı, bugün yeni hesaba ödeme yapın.</p><p>Çocuğunuzun okuluyla ilgili olduğu için gerçek gibi görünebilir.</p><p>Ancak mesajın düzgün yazılması veya okul adını içermesi, gönderenin okul olduğunu kanıtlamaz.</p><p>Özellikle hesap numarası değiştiyse işlemi durdurun.</p><p>Mesajdaki numarayı aramak yerine okulun daha önce kullandığınız resmî iletişim kanalından bilgi alın.</p><p>Ödemeyi ancak doğruladıktan sonra yapın. Tıklamadan Önce Düşün.</p></details></div></article>
+          <article class="video-card" id="video-ileri-yas-ludo" data-video-group="ileri-yas"><div class="video-frame portrait"><video controls preload="none" poster="media/ileri-yas-ludo-poster.png" playsinline aria-label="Tanıdık sesle gelen para isteğini doğrulama videosu"><source src="media/ileri-yas-ludo-9x16.mp4" type="video/mp4"><track kind="captions" src="media/ileri-yas-ludo-tr.vtt" srclang="tr" label="Türkçe"><track kind="subtitles" src="media/ileri-yas-ludo-en.vtt" srclang="en" label="English"><track kind="subtitles" src="media/ileri-yas-ludo-zh-Hans.vtt" srclang="zh-Hans" label="简体中文"><track kind="subtitles" src="media/ileri-yas-ludo-hi.vtt" srclang="hi" label="हिन्दी"><track kind="subtitles" src="media/ileri-yas-ludo-es.vtt" srclang="es" label="Español"><track kind="subtitles" src="media/ileri-yas-ludo-ar.vtt" srclang="ar" label="العربية">Tarayıcınız video oynatmayı desteklemiyor.</video></div><div class="video-copy"><span class="video-kicker">60 YAŞ VE ÜZERİ · SES TAKLİDİ</span><h2>Tanıdık sesle para isteği</h2><p>Sese güvenerek para gönderme; yakınını kayıtlı numarasından kendin ara.</p><a href="https://youtube.com/shorts/hA3_0N9jPok" target="_blank" rel="noopener noreferrer">YouTube'da izle</a><details class="video-transcript"><summary>Türkçe metin dökümü</summary><p>Bir yakınınızın sesine benzeyen arama geldi: Telefonum değişti, acilen para gönder.</p><p>Günümüzde ses ve görüntü yapay zekâyla taklit edilebilir.</p><p>Bu nedenle yalnızca sese güvenerek karar vermeyin.</p><p>Önce konuşmayı durdurun. Arayanın verdiği numara yerine yakınınızın telefonunuzda kayıtlı numarasını siz arayın.</p><p>Ulaşamazsanız başka bir aile üyesine danışın.</p><p>Olay doğrulanmadan para veya kişisel bilgi göndermeyin. Tıklamadan Önce Düşün.</p></details></div></article>
+          <article class="video-card" id="video-park-qr" data-video-group="genel">
+            <div class="video-frame portrait"><video controls preload="none" poster="media/park-qr-ludo-poster.png" playsinline aria-label="Otoparktaki QR kod"><source src="media/park-qr-ludo-9x16.mp4" type="video/mp4"><track kind="captions" src="media/park-qr-ludo-tr.vtt" srclang="tr" label="Türkçe"><track kind="subtitles" src="media/park-qr-ludo-en.vtt" srclang="en" label="English"><track kind="subtitles" src="media/park-qr-ludo-zh-Hans.vtt" srclang="zh-Hans" label="简体中文"><track kind="subtitles" src="media/park-qr-ludo-hi.vtt" srclang="hi" label="हिन्दी"><track kind="subtitles" src="media/park-qr-ludo-es.vtt" srclang="es" label="Español"><track kind="subtitles" src="media/park-qr-ludo-ar.vtt" srclang="ar" label="العربية"></video></div>
+            <div class="video-copy"><span class="video-kicker">BAĞLANTI VE QR</span><h2>Otoparktaki QR kod güvenli mi?</h2><p>Ödeme için QR kod okutmanız istenirse adresi açmadan doğrulayın.</p><details class="video-transcript"><summary>Türkçe metin dökümü</summary><p>Otoparkta ödeme için bir kare kod gördünüz. Hemen okutmalı mısınız?</p><p>Kare kod, sizi bir internet adresine götürebilir. Etiket sonradan eklenmiş olabilir.</p><p>Telefon adresi gösterdiğinde, açmadan önce okuyun.</p><p>Emin değilseniz işlemi iptal edin. Belediyenin ya da işletmenin resmî uygulamasını kendiniz açın.</p><p>Kart bilgisi girmeden önce doğru yerde olduğunuzu doğrulayın.</p></details></div>
+          </article>
+          <article class="video-card" id="video-oyun-parasi" data-video-group="genc">
+            <div class="video-frame portrait"><video controls preload="none" poster="media/oyun-parasi-ludo-poster.png" playsinline aria-label="Oyun parası teklifi"><source src="media/oyun-parasi-ludo-9x16.mp4" type="video/mp4"><track kind="captions" src="media/oyun-parasi-ludo-tr.vtt" srclang="tr" label="Türkçe"><track kind="subtitles" src="media/oyun-parasi-ludo-en.vtt" srclang="en" label="English"><track kind="subtitles" src="media/oyun-parasi-ludo-zh-Hans.vtt" srclang="zh-Hans" label="简体中文"><track kind="subtitles" src="media/oyun-parasi-ludo-hi.vtt" srclang="hi" label="हिन्दी"><track kind="subtitles" src="media/oyun-parasi-ludo-es.vtt" srclang="es" label="Español"><track kind="subtitles" src="media/oyun-parasi-ludo-ar.vtt" srclang="ar" label="العربية"></video></div>
+            <div class="video-copy"><span class="video-kicker">GENÇLER</span><h2>Bedava oyun parası vaadi geldiyse</h2><p>Ücretsiz oyun parası veya eşya teklifini oyunun kendi duyurularından doğrulayın.</p><details class="video-transcript"><summary>Türkçe metin dökümü</summary><p>Oyun sohbetinde biri ücretsiz oyun parası teklif etti. Bunun için bir sayfadan giriş yapmanı istiyor.</p><p>Sayfa oyunun ekranına benzeyebilir. Yine de göndereni ve teklifi doğrula.</p><p>Şifreni, giriş kodunu veya kurtarma kodunu paylaşma.</p><p>Duyuruyu görmek için oyunun kendi uygulamasını aç.</p><p>Teklifi doğrulayamazsan işlemi bırak. Şüpheli mesajı oyunun bildirme aracından bildir.</p></details></div>
+          </article>
+          <article class="video-card" id="video-sahte-magaza" data-video-group="genel ebeveyn">
+            <div class="video-frame portrait"><video controls preload="none" poster="media/sahte-magaza-ludo-poster.png" playsinline aria-label="Sahte mağaza ve indirim"><source src="media/sahte-magaza-ludo-9x16.mp4" type="video/mp4"><track kind="captions" src="media/sahte-magaza-ludo-tr.vtt" srclang="tr" label="Türkçe"><track kind="subtitles" src="media/sahte-magaza-ludo-en.vtt" srclang="en" label="English"><track kind="subtitles" src="media/sahte-magaza-ludo-zh-Hans.vtt" srclang="zh-Hans" label="简体中文"><track kind="subtitles" src="media/sahte-magaza-ludo-hi.vtt" srclang="hi" label="हिन्दी"><track kind="subtitles" src="media/sahte-magaza-ludo-es.vtt" srclang="es" label="Español"><track kind="subtitles" src="media/sahte-magaza-ludo-ar.vtt" srclang="ar" label="العربية"></video></div>
+            <div class="video-copy"><span class="video-kicker">GÜVENLİ ALIŞVERİŞ</span><h2>Bir indirim gerçek olamayacak kadar iyiyse</h2><p>İndirim ve süre baskısı varsa önce fiyatı, mağazayı ve ödeme koşullarını kontrol edin.</p><details class="video-transcript"><summary>Türkçe metin dökümü</summary><p>Karşınıza çok büyük bir indirim çıktı. Site, fırsatın birkaç dakika içinde biteceğini söylüyor.</p><p>Ödemeyi durdurup aynı ürünün fiyatını başka mağazalarda karşılaştırın.</p><p>Satıcıyı mağaza sayfası dışındaki kaynaklardan araştırın. İade ve iletişim bilgilerine bakın.</p><p>Kişisel hesaba hemen havale isteniyorsa acele etmeyin.</p><p>Alışverişi, kendi açtığınız ve doğruladığınız mağaza adresinden yapın.</p></details></div>
+          </article>
+          <article class="video-card" id="video-banka-arama" data-video-group="ileri-yas genel">
+            <div class="video-frame portrait"><video controls preload="none" poster="media/banka-arama-ludo-poster.png" playsinline aria-label="Banka adına gelen arama"><source src="media/banka-arama-ludo-9x16.mp4" type="video/mp4"><track kind="captions" src="media/banka-arama-ludo-tr.vtt" srclang="tr" label="Türkçe"><track kind="subtitles" src="media/banka-arama-ludo-en.vtt" srclang="en" label="English"><track kind="subtitles" src="media/banka-arama-ludo-zh-Hans.vtt" srclang="zh-Hans" label="简体中文"><track kind="subtitles" src="media/banka-arama-ludo-hi.vtt" srclang="hi" label="हिन्दी"><track kind="subtitles" src="media/banka-arama-ludo-es.vtt" srclang="es" label="Español"><track kind="subtitles" src="media/banka-arama-ludo-ar.vtt" srclang="ar" label="العربية"></video></div>
+            <div class="video-copy"><span class="video-kicker">BANKA GÜVENLİĞİ</span><h2>Banka adına arayıp kod istedilerse</h2><p>Görüşmeyi kapatıp bankaya kendi uygulamasından veya kartınızdaki numaradan ulaşın.</p><details class="video-transcript"><summary>Türkçe metin dökümü</summary><p>Banka adına arayan biri hesabınızda şüpheli işlem olduğunu söylüyor. Ardından sizden telefonunuza gelen kodu istiyor.</p><p>Giriş kodunuzu ve şifrenizi paylaşmayın.</p><p>Telefonu kapatın. Arayanın verdiği numarayı geri aramayın.</p><p>Bankanızın uygulamasını kendiniz açın ya da kartınızın arkasındaki numarayı arayın.</p><p>Bir kod paylaştıysanız bankanıza hemen kendi resmî kanalı üzerinden haber verin.</p></details></div>
+          </article>
+          <article class="video-card" id="video-cocuk-bilgisi" data-video-group="ebeveyn">
+            <div class="video-frame portrait"><video controls preload="none" poster="media/cocuk-bilgisi-ludo-poster.png" playsinline aria-label="Çocukların fotoğraflarını paylaşma"><source src="media/cocuk-bilgisi-ludo-9x16.mp4" type="video/mp4"><track kind="captions" src="media/cocuk-bilgisi-ludo-tr.vtt" srclang="tr" label="Türkçe"><track kind="subtitles" src="media/cocuk-bilgisi-ludo-en.vtt" srclang="en" label="English"><track kind="subtitles" src="media/cocuk-bilgisi-ludo-zh-Hans.vtt" srclang="zh-Hans" label="简体中文"><track kind="subtitles" src="media/cocuk-bilgisi-ludo-hi.vtt" srclang="hi" label="हिन्दी"><track kind="subtitles" src="media/cocuk-bilgisi-ludo-es.vtt" srclang="es" label="Español"><track kind="subtitles" src="media/cocuk-bilgisi-ludo-ar.vtt" srclang="ar" label="العربية"></video></div>
+            <div class="video-copy"><span class="video-kicker">EBEVEYNLER</span><h2>Çocuğunuzun fotoğrafını paylaşmadan önce</h2><p>Bir fotoğraf paylaşırken okul, konum ve günlük rutin gibi ayrıntıları gözden geçirin.</p><details class="video-transcript"><summary>Türkçe metin dökümü</summary><p>Çocuğunuzun bir fotoğrafını paylaşacaksınız. Önce fotoğrafta başka ne göründüğüne bakın.</p><p>Okul rozeti, arka plandaki tabela ve konum etiketi, günlük hayatı hakkında bilgi verebilir.</p><p>Gerekmeyen ayrıntıları kırpın ve canlı konum etiketini kaldırın.</p><p>Paylaşımı kimlerin göreceğini uygulamanın ayarlarından kontrol edin.</p><p>Çocuğunuza da fotoğrafın paylaşılmasını isteyip istemediğini sorun.</p></details></div>
+          </article>
         </div><p class="video-note">Tanıtım videosunun oynatma bilgisi önceden alınabilir; diğer videolar oynatıldığında yüklenir. İnternetin olmadığı bir saha oturumu için video dosyalarını önceden cihazına kaydedebilirsin.</p>
       </div>
     </main>
     <main id="assessment-screen" class="module-screen" aria-labelledby="assessment-title" tabindex="-1" hidden>
-      <div class="wrap module-wrap"><div class="module-heading"><p class="eyebrow">ÖĞRENMEYİ DEĞERLENDİR</p><h1 id="assessment-title" tabindex="-1">Dijital farkındalık değerlendirmesi</h1><p>Aynı beş kazanımı eğitimden önce ve sonra kısa sorularla ölç. Oyun puanı bu sonuçlara katılmaz.</p></div><div class="assessment-overview" aria-label="Değerlendirme özellikleri"><div><span>01</span><strong>Önce ve sonra</strong><p>Beş soruluk iki testle bu eğitimdeki değişimi karşılaştır.</p></div><div><span>02</span><strong>Üyeliksiz katılım</strong><p>İsim, e-posta veya telefon numarası paylaşman gerekmez.</p></div><div><span>03</span><strong>Açık sonuç</strong><p>Sonucu yalnızca bu oturum için yorumla; genel yeterlilik puanı değildir.</p></div></div>
-        <div class="assessment-layout"><section class="assessment-card" aria-labelledby="assessment-flow-title"><h2 id="assessment-flow-title">Katılımcı akışı</h2><p>İsim, e-posta, telefon veya yaş bilgisi istenmez. Test yalnızca bu tarayıcıda çalışır.</p><div class="assessment-steps" aria-label="Ölçme adımları"><span>1 · Ön test</span><span>2 · Eğitim</span><span>3 · Son test</span></div><button type="button" class="start-button" id="assessment-start">Ön teste başla</button><div id="assessment-quiz" hidden><p id="assessment-progress" class="decision-step"></p><h3 id="assessment-question" tabindex="-1"></h3><div id="assessment-options" class="decision-choices" role="group" aria-label="Test seçenekleri"></div><p id="assessment-error" role="alert"></p><button type="button" class="start-button" id="assessment-next" disabled>Sonraki soru</button></div><div id="assessment-between" hidden><h3 tabindex="-1">Ön test tamamlandı</h3><p>Şimdi oyun, simülasyon veya videolarla çalış. Hazır olduğunda son teste geç.</p><div class="assessment-links"><a href="#karar-simulatoru">Karar simülatörü</a><a href="#egitim-videolari">Eğitim videoları</a><a href="#kategoriler">Soru oyunları</a></div><button type="button" class="start-button" id="assessment-post-start">Son teste başla</button></div><div id="assessment-finished" hidden><h3 tabindex="-1">Bu oturumun sonucu</h3><p id="assessment-personal-result"></p><p>Bu kısa test genel siber güvenlik yeterliliğini göstermez.</p><fieldset class="assessment-feedback"><legend>Bu eğitim sana yararlı oldu mu? (İsteğe bağlı)</legend><label><input type="radio" name="helpful" value="yes"> Evet</label><label><input type="radio" name="helpful" value="no"> Hayır</label></fieldset><button type="button" class="start-button" id="assessment-save">Sonucu toplama ekle</button><p id="assessment-save-status" role="status"></p><button type="button" class="outline-button" id="assessment-new">Yeni katılımcı oturumu</button></div></section>
-        <section class="assessment-card assessment-report" aria-labelledby="report-title"><h2 id="report-title">Bu cihazdaki toplu sonuç</h2><p>Yalnızca tamamlanan ön/son testlerin toplamları tutulur. Bireysel yanıtlar, kimlik bilgisi veya bağlantı adresleri kaydedilmez.</p><div class="report-grid"><div><span>Katılımcı</span><strong id="report-count">0</strong></div><div><span>Ön test ortalaması</span><strong id="report-pre">—</strong></div><div><span>Son test ortalaması</span><strong id="report-post">—</strong></div><div><span>Değişim</span><strong id="report-change">—</strong></div><div><span>Olumlu geri bildirim</span><strong id="report-positive">—</strong><small id="report-feedback-count"></small></div></div><div class="report-topics" id="report-topics"></div><p class="report-note">Ölçüm hedefleri: en az 30 katılımcı, ortalamada en az 20 yüzde puan artışı, en az %80 olumlu geri bildirim. Bunlar hedeflerdir; elde edilen sonuçlar yukarıda ayrıca gösterilir.</p><div class="report-actions"><button type="button" class="outline-button" id="report-export">Toplu CSV indir</button><button type="button" class="plain-button" id="report-clear">Bu cihazdaki toplu sonucu temizle</button></div><p id="report-status" role="status"></p></section></div>
+      <div class="wrap module-wrap">
+        <div class="module-heading">
+          <h1 id="assessment-title" tabindex="-1">Çevrimiçi değerlendirme</h1>
+          <p>Ön testi gönderin, eğitimleri tamamlayın, ardından son testi ve geri bildirim formunu gönderin.</p>
+        </div>
+        <section class="assessment-card" id="fieldwork" aria-labelledby="fieldwork-title">
+          <h2 id="fieldwork-title">Saha değerlendirmesi</h2>
+          <p>Katılım gönüllüdür. Formu açtığınızda oturum kodunuz ve ölçüm sürümü Google Forms’a iletilir. Formu gönderdiğinizde yanıtlar ve gönderim zamanı eğitimi değerlendirmek üzere sınırlı erişimli Google Sheets tablosuna kaydedilir. Formlarda ad, e-posta ve telefon istenmez.</p>
+          <p><a href="gizlilik.html#olcum">Saha değerlendirmesinde veri kullanımı</a> sayfasında pilot gözlemlerini ve haklarınızı okuyabilirsiniz. Eğitime formları doldurmadan devam edebilir, çekilmek isterseniz <a href="hakkinda.html#olcum-iletisim">saha sorumlusuna özel olarak ulaşabilirsiniz</a>.</p>
+          <p id="fieldwork-cohort" hidden></p>
+          <div id="fieldwork-start" class="public-actions">
+            <button class="start-button" id="fieldwork-begin" type="button" disabled>Ön testi başlat</button>
+          </div>
+          <div id="fieldwork-session" hidden>
+            <h3>Oturum kodunuz <strong id="fieldwork-code"></strong></h3>
+            <p>Başka cihazdan devam etmek için kodunuzu saklayın.</p>
+            <div class="public-actions">
+              <button class="outline-button" id="fieldwork-copy" type="button">Kodu kopyala</button>
+              <button class="outline-button" id="fieldwork-share" type="button" hidden>Kodumu kendime gönder</button>
+            </div>
+            <div id="fieldwork-forms" hidden>
+              <nav class="public-actions" aria-label="Değerlendirme adımları">
+                <button class="outline-button" type="button" data-fieldwork-step="pre" aria-pressed="false" aria-controls="fieldwork-pre">1. Ön test</button>
+                <a class="outline-button" href="#ders-ortak-oltalama">2. Ortak eğitim</a>
+                <button class="outline-button" type="button" data-fieldwork-step="post" aria-pressed="false" aria-controls="fieldwork-post">3. Son test</button>
+                <button class="outline-button" type="button" data-fieldwork-step="feedback" aria-pressed="false" aria-controls="fieldwork-feedback">4. Geri bildirim</button>
+              </nav>
+              <section id="fieldwork-pre" class="fieldwork-stage" aria-labelledby="fieldwork-pre-title" hidden>
+                <h3 id="fieldwork-pre-title" tabindex="-1">Eğitimden önce</h3>
+                <p><span id="count-pre">Beş</span> soruyu yanıtlayın. Formun altındaki <strong>Gönder</strong> düğmesine basıp Google Forms’un onay ekranını bekleyin.</p>
+                <p><a data-fieldwork-external target="_blank" rel="noopener noreferrer">Ön testi ayrı sekmede aç</a></p>
+                <div data-fieldwork-frame></div>
+                <div class="public-actions">
+                  <a class="outline-button" href="#ders-ortak-oltalama">Ön testi gönderdim, derslere geç</a>
+                  <a class="outline-button" href="#egitim-videolari">Eğitim videolarına git</a>
+                </div>
+              </section>
+              <section id="fieldwork-post" class="fieldwork-stage" aria-labelledby="fieldwork-post-title" hidden>
+                <h3 id="fieldwork-post-title" tabindex="-1">Eğitimden sonra</h3>
+                <p>Eğitimi tamamladıktan sonra <span id="count-post">beş</span> soruyu yanıtlayın. <strong>Gönder</strong> düğmesine basıp Google Forms’un onay ekranını bekleyin.</p>
+                <p><a data-fieldwork-external target="_blank" rel="noopener noreferrer">Son testi ayrı sekmede aç</a></p>
+                <div data-fieldwork-frame></div>
+                <div class="public-actions"><button class="outline-button" type="button" data-fieldwork-step="feedback">Son testi gönderdim, geri bildirime geç</button></div>
+              </section>
+              <section id="fieldwork-feedback" class="fieldwork-stage" aria-labelledby="fieldwork-feedback-title" hidden>
+                <h3 id="fieldwork-feedback-title" tabindex="-1">Geri bildirim</h3>
+                <p><span id="count-feedback">Üç</span> kısa soruyu yanıtlayın ve <strong>Gönder</strong> düğmesine basın. Google Forms’un onay ekranı göründüğünde geri bildiriminiz kaydedilmiştir.</p>
+                <p><a data-fieldwork-external target="_blank" rel="noopener noreferrer">Geri bildirim formunu ayrı sekmede aç</a></p>
+                <div data-fieldwork-frame></div>
+              </section>
+            </div>
+          </div>
+          <p id="fieldwork-status" role="status">Çevrimiçi formlar hazırlanıyor…</p>
+          <button class="outline-button" id="fieldwork-retry" type="button" hidden>Formları tekrar yükle</button>
+          <details>
+            <summary>Oturum değiştir veya yeni katılımcı başlat</summary>
+            <p>Aynı çalışmaya devam etmek için önceki kodu kullanın. Ortak cihazda sıradaki katılımcı için yeni kod başlatın.</p>
+            <form id="fieldwork-restore">
+              <label for="fieldwork-input">Oturum kodu</label>
+              <div class="public-actions">
+                <input id="fieldwork-input" size="14" maxlength="18" autocomplete="off" spellcheck="false" required>
+                <button id="fieldwork-use-code" type="submit" class="outline-button" disabled>Kodu kullan</button>
+              </div>
+            </form>
+            <button class="outline-button" id="fieldwork-new" type="button" disabled>Yeni katılımcı</button>
+          </details>
+          <noscript><p>Oturum kodunu oluşturmak ve çevrimiçi formları açmak için JavaScript gereklidir.</p></noscript>
+        </section>
+        <p class="assessment-note"><a href="gizlilik.html#olcum">Ölçümde kullanılan bilgiler</a> · <a href="hakkinda.html#saha-etkisi">Yayımlanan saha sonuçları</a><span id="legacy-report-link" hidden> · <a href="#saha-raporu">Önceki yerel raporlar</a></span></p>
       </div>
     </main>
     <main id="media-screen" class="module-screen" aria-labelledby="media-title" tabindex="-1" hidden>
-      <div class="wrap module-wrap"><div class="module-heading"><p class="eyebrow">GÖRDÜĞÜNÜ DOĞRULA</p><h1 id="media-title" tabindex="-1">Medya doğrulama laboratuvarı</h1><p>Gerçekçi bir görüntü veya tanıdık ses, anlatılan olayın doğru olduğunu kanıtlamaz. Üç kurgusal örnekte doğru doğrulama adımını seç.</p></div>
+      <div class="wrap module-wrap"><div class="module-heading"><p class="eyebrow">GÖRDÜĞÜNÜZÜ DOĞRULAYIN</p><h1 id="media-title" tabindex="-1">Video ve ses doğrulama</h1><p>Gerçekçi bir görüntü veya tanıdık ses, anlatılan olayın doğru olduğunu kanıtlamaz. Üç kurgusal örnekte bilgiyi nasıl doğrulayacağınızı seçin.</p></div>
         <div class="media-layout"><section class="assessment-card"><p class="decision-step" id="media-progress"></p><h2 id="media-case-title" tabindex="-1"></h2><div class="media-frame" aria-label="Kurgusal medya paylaşımı"><span id="media-channel"></span><div class="media-play" aria-hidden="true">▷</div><p id="media-claim"></p><small id="media-source"></small></div><p class="media-clue"><strong>Elindeki bilgi:</strong> <span id="media-clue"></span></p></section>
         <section class="assessment-card"><h2>Bu iddiayı nasıl doğrularsın?</h2><div id="media-choices" class="decision-choices" role="group" aria-label="Doğrulama seçenekleri"></div><div id="media-feedback" class="decision-feedback" role="status" tabindex="-1" hidden><h3 id="media-feedback-title"></h3><p id="media-feedback-text"></p><button type="button" class="start-button" id="media-next">Sonraki örnek</button></div></section></div>
         <section class="assessment-card media-notes"><h2>Gerçek bir içerikte dört soru</h2><ol><li>İlk kaynak kim? Hesabın adı kimliği kanıtlıyor mu?</li><li>Görüntü hangi tarihte ve hangi bağlamda yayımlandı?</li><li>İddia bağımsız bir resmî kaynakta da var mı?</li><li>Para, şifre veya hemen paylaşma baskısı var mı?</li></ol><h3>Content Credentials ne söyler?</h3><p>Bir dosyada doğrulanabilir köken bilgisi bulunabilir. Bu bilgi içeriğin doğru olduğunu tek başına kanıtlamaz; bulunmaması da sahte olduğunu göstermez. Bu laboratuvar dosya imzasını doğrulamaz. <a href="https://spec.c2pa.org/specifications/specifications/2.3/explainer/Explainer.html" target="_blank" rel="noopener noreferrer" lang="en">C2PA açıklamasını oku</a>.</p></section>
       </div>
     </main>    <main id="reports-screen" class="module-screen" aria-labelledby="reports-title" tabindex="-1" hidden>
-      <div class="wrap module-wrap"><div class="module-heading"><p class="eyebrow">SAHA SONUÇLARI</p><h1 id="reports-title" tabindex="-1">Anonim raporları birleştir</h1><p>Ölçme bölümünden indirilmiş toplu CSV dosyalarını seç. Dosyalar yalnızca bu tarayıcıda okunur; sunucuya yüklenmez ve sayfa kapandığında listeden silinir.</p></div>
-        <div class="report-merge-layout"><section class="assessment-card"><h2>Dosya seçimi</h2><p>Her cihazdan güncel biçimde dışa aktarılmış bir toplu CSV ekle. Aynı içeriğe sahip dosya iki kez sayılmaz. Bireysel cevap dosyası veya kişisel bilgi ekleme.</p><label for="merge-files">Toplu CSV dosyaları</label><input id="merge-files" type="file" accept=".csv,text/csv" multiple><p id="merge-status" role="status"></p><ul id="merge-file-list" class="merge-file-list"></ul><button type="button" id="merge-export" class="outline-button" disabled>Birleşik toplu CSV indir</button></section>
+      <div class="wrap module-wrap"><div class="module-heading"><h1 id="reports-title" tabindex="-1">Önceki yerel raporlar</h1><p>Daha önce cihazlara kaydedilen toplu sonuçları inceleyin. <a href="hakkinda.html#saha-etkisi">Yayımlanan çevrimiçi saha sonuçlarını görün.</a></p></div>
+        <div class="report-merge-layout"><section class="assessment-card"><h2>Toplu CSV dosyaları</h2><p>Önceden dışa aktardığınız dosyaları ekleyin. Dosyalar bu tarayıcıda okunur. Aynı içerik bir kez sayılır.</p><p id="legacy-report" hidden><button type="button" class="outline-button" id="legacy-report-export">Bu cihazdaki önceki raporu indir</button></p><label for="merge-files">Toplu CSV dosyaları</label><input id="merge-files" type="file" accept=".csv,text/csv" multiple><p id="merge-status" role="status"></p><ul id="merge-file-list" class="merge-file-list"></ul><button type="button" id="merge-export" class="outline-button" disabled>Birleşik toplu CSV indir</button></section>
         <section id="merge-summary" class="assessment-card" aria-labelledby="merge-summary-title" hidden><h2 id="merge-summary-title">Birleşik sonuç</h2><div class="report-grid"><div><span>Oturum</span><strong id="merge-count"></strong></div><div><span>Ön test</span><strong id="merge-pre"></strong></div><div><span>Son test</span><strong id="merge-post"></strong></div><div><span>Değişim</span><strong id="merge-change"></strong></div></div><p><strong>Olumlu geri bildirim:</strong> <span id="merge-feedback"></span></p><h3>Son testte tekrar gerektiren konular</h3><ul id="merge-topics"></ul><p>Bu sonuçlar yalnızca eklenen dosyaların toplu özetidir; katılımcılar eşleştirilmez. Dosyalar aynı saha oturumlarını içeriyorsa toplam iki kez sayılabilir.</p></section></div></div>
-    </main>    <footer class="site-footer"><div class="wrap footer-grid"><div class="footer-project"><p><strong>Tıklamadan Önce Düşün</strong><br>Sitedeki kişi, kurum, mesaj ve olaylar eğitim amacıyla hazırlanmış kurgudur. Oyun puanı yalnızca ilgili turdaki cevapları gösterir.</p><p>Oyun puanları, tekrar planı, metin tercihi, öğrenme işaretleri ve testlerin yalnızca toplu özeti bu tarayıcıda saklanır. OCR görselleri ve sohbet kaydedilmez. Canlı bağlantı sorgusu ayrıca onaylanmadıkça kullanıcı girdileri gönderilmez.</p><button type="button" class="clear-data-button" id="clear-local-data">Bu cihazdaki oyun kayıtlarını temizle</button><p id="clear-local-status" role="status" aria-live="polite"></p></div><div><span>Bilgi kaynakları</span><a href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener noreferrer">CISA · Güvenli internet</a><a href="https://consumer.ftc.gov/articles/how-avoid-scholarship-and-financial-aid-scams" target="_blank" rel="noopener noreferrer">FTC · Sahte burslar</a><a href="https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money" target="_blank" rel="noopener noreferrer">FTC · Sahte acil durumlar</a><a href="https://www.w3.org/WAI/older-users/" target="_blank" rel="noopener noreferrer">W3C · İleri yaş erişilebilirliği</a><a href="https://tuketici.btk.gov.tr/guvenli-internet" target="_blank" rel="noopener noreferrer">BTK · Güvenli İnternet</a><a href="https://www.egm.gov.tr/sikca-sorulan-sorular" target="_blank" rel="noopener noreferrer">Emniyet Genel Müdürlüğü</a></div></div></footer>
+    </main>
+    <!-- public-footer:start -->
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div class="footer-project"><h2>Bu site kimin, ne için?</h2><p>Tıklamadan Önce Düşün, Topluma Hizmet Uygulamaları dersi proje ekibinin hazırladığı ücretsiz bir eğitim çalışmasıdır. Gençlerin, ebeveynlerin ve yetişkinlerin sahte mesajları ve dolandırıcılık girişimlerini tanımasına yardımcı olur.</p><p><a href="hakkinda.html">Proje hakkında</a></p><p><a href="https://www.instagram.com/sibertoplum.1/" target="_blank" rel="noopener noreferrer" aria-label="Instagram · @sibertoplum.1 (yeni sekmede açılır)">Instagram · @sibertoplum.1</a></p></div>
+        <div><h2>Proje bilgileri</h2><a href="hakkinda.html#iletisim">İletişim / Hata bildir</a><p>Son güncelleme: <time data-release-date datetime="2026-12-13">13 Aralık 2026</time></p><a href="gizlilik.html">Gizlilik ve veri kullanımı</a></div>
+        <div class="footer-sources"><h2>Bilgi kaynakları</h2><ul><li><a href="https://www.turkiye.gov.tr/siberguvenlik-internet-ihbar-basvurusu">Siber Güvenlik Başkanlığı · Zararlı bağlantı bildirimi</a></li><li><a href="https://www.usom.gov.tr/zararli-baglantilar/x.html">USOM · Zararlı bağlantı bildirimi hakkında duyuru</a></li><li><a href="https://www.turkiye.gov.tr/">e-Devlet Kapısı</a></li><li><a href="https://www.turkiye.gov.tr/emniyet-genel-mudurlugu">Emniyet Genel Müdürlüğü · e-Devlet hizmetleri</a></li><li><a href="https://www.isbank.com.tr/blog/telefon-dolandiriciligi-nasil-anlasilir">İş Bankası · Telefon dolandırıcılığı</a></li><li><a href="https://www.garantibbva.com.tr/dijital-bankacilik/guvenlik">Garanti BBVA · Dijital bankacılık güvenliği</a></li><li><a href="https://www.guvenliweb.org.tr/">BTK · Güvenli Web</a></li><li><a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" hreflang="en">CISA · Sahte mesajları tanıma (İngilizce)</a></li><li><a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams" hreflang="en">FTC · Sahte mesajları tanıma ve bildirme (İngilizce)</a></li><li><a href="https://www.w3.org/WAI/older-users/">W3C · Yaşa bağlı erişilebilirlik ihtiyaçları</a></li></ul><a href="hakkinda.html#kaynaklar">Tüm kaynakları görün</a></div>
+      </div>
+    </footer>
+    <!-- public-footer:end -->
   </div>
-  <main id="game-screen" class="game-screen" hidden><div class="game-wrap"><header class="game-header"><div class="game-brand"><span class="brand-mark" aria-hidden="true">✦</span><span>Tıklamadan Önce Düşün</span></div><button type="button" class="plain-button" id="leave-game">Kategori Seçimine Dön</button></header><div class="game-meta"><div><p id="game-category" class="eyebrow"></p><p id="progress-text" class="progress-text"></p></div><div class="score-counter">Puan <strong id="live-score">0</strong> / 100</div></div><div class="progress-track" role="progressbar" aria-label="Oyun ilerlemesi" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"><div id="progress-fill"></div></div><section class="question-layout" aria-labelledby="question-title"><div class="question-main"><p class="fiction-label">KURGUSAL EĞİTİM SENARYOSU</p><h1 id="question-title" tabindex="-1"></h1><div id="scenario-frame" class="scenario-frame" aria-label="Örnek ileti"></div></div><div class="answer-panel"><h2>Bu durumda ne yaparsın?</h2><div id="choices" class="choices" role="group" aria-label="Cevap seçenekleri"></div><div id="feedback" class="feedback" tabindex="-1" role="status" aria-live="polite" hidden><div class="feedback-heading"><span id="feedback-icon" class="feedback-icon" aria-hidden="true"></span><h3 id="feedback-title"></h3></div><p id="feedback-explanation"></p><div class="feedback-details"><strong>Dikkat edilecek noktalar</strong><ul id="clue-list"></ul><strong>Günlük öneri</strong><p id="tip-text"></p></div><button type="button" class="next-button" id="next-button">Sonraki Soru</button></div></div></section><p class="game-footnote">Bu örnekler gerçek kişi veya kurumları temsil etmez. Bağlantılar tıklanabilir değildir.</p></div></main>
-  <main id="result-screen" class="result-screen" hidden><div class="result-wrap"><div class="result-brand"><span class="brand-mark" aria-hidden="true">✦</span><span>Tıklamadan Önce Düşün</span></div><p class="eyebrow">OYUN TAMAMLANDI</p><h1 id="result-title" tabindex="-1">Kararlarının sonucu</h1><p id="result-category" class="result-category"></p><div class="result-grid"><div class="score-card"><span>Bu oyundaki puanın</span><strong id="final-score">0 / 100</strong><p id="correct-count"></p></div><div class="result-message"><h2>Önemli olan doğru adımı hatırlamak</h2><p>Bu puan genel siber güvenlik yeterliliğini ölçmez; yalnızca bu turdaki kurgusal senaryolardaki cevaplarını gösterir.</p></div></div><section class="review-card" aria-labelledby="review-screen-title"><h2 id="review-title">Kısa tekrar önerileri</h2><div id="review-content"></div></section><div class="result-actions"><button type="button" class="start-button" id="replay-button">Tekrar Oyna</button><button type="button" class="outline-button" id="return-button">Kategori Seçimine Dön</button></div></div></main>
+  <main id="game-screen" class="game-screen" hidden><div class="game-wrap"><header class="game-header"><div class="game-brand"><span class="brand-mark brand-shield" aria-hidden="true"></span><span>Tıklamadan Önce Düşün</span></div><div class="game-header-actions"><a class="nav-emergency" href="acil-yardim.html" aria-label="Acil yardım: Bir şey yaptım, ne olacak?"><span aria-hidden="true">!</span>Acil yardım</a><button type="button" class="plain-button" id="leave-game">Kategori Seçimine Dön</button></div></header><div class="game-meta"><div><p id="game-category" class="eyebrow"></p><p id="progress-text" class="progress-text"></p></div><div class="score-counter">Puan <strong id="live-score">0</strong> / 100</div></div><div class="progress-track" role="progressbar" aria-label="Oyun ilerlemesi" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"><div id="progress-fill"></div></div><section class="question-layout" aria-labelledby="question-title"><div class="question-main"><p class="fiction-label">KURGUSAL EĞİTİM SENARYOSU</p><h1 id="question-title" tabindex="-1"></h1><div id="scenario-frame" class="scenario-frame" aria-label="Örnek ileti"></div></div><div class="answer-panel"><h2>Bu durumda ne yaparsınız?</h2><div id="choices" class="choices" role="group" aria-label="Cevap seçenekleri"></div><div id="feedback" class="feedback" tabindex="-1" role="status" aria-live="polite" hidden><div class="feedback-heading"><span id="feedback-icon" class="feedback-icon" aria-hidden="true"></span><h3 id="feedback-title"></h3></div><p id="feedback-explanation"></p><div class="feedback-details"><strong>Dikkat edilecek noktalar</strong><ul id="clue-list"></ul><strong>Günlük öneri</strong><p id="tip-text"></p></div><button type="button" class="next-button" id="next-button">Sonraki Soru</button></div></div></section><p class="game-footnote">Bu örnekler gerçek kişi veya kurumları temsil etmez. Bağlantılar tıklanabilir değildir.</p></div></main>
+  <main id="result-screen" class="result-screen" hidden><div class="result-wrap"><header class="result-header"><div class="result-brand"><span class="brand-mark brand-shield" aria-hidden="true"></span><span>Tıklamadan Önce Düşün</span></div><a class="nav-emergency" href="acil-yardim.html" aria-label="Acil yardım: Bir şey yaptım, ne olacak?"><span aria-hidden="true">!</span>Acil yardım</a></header><p class="eyebrow">OYUN TAMAMLANDI</p><h1 id="result-title" tabindex="-1">Kararlarınızın sonucu</h1><p id="result-category" class="result-category"></p><div class="result-grid"><div class="score-card"><span>Bu oyundaki puanınız</span><strong id="final-score">0 / 100</strong><p id="correct-count"></p></div><div class="result-message"><h2>Önemli olan doğru adımı hatırlamak</h2><p>Bu puan genel siber güvenlik yeterliliğini ölçmez; yalnızca bu turdaki kurgusal senaryolardaki cevaplarınızı gösterir.</p></div></div><section class="review-card" aria-labelledby="review-title"><h2 id="review-title">Kısa tekrar önerileri</h2><div id="review-content"></div></section><section class="round-summary" aria-labelledby="round-summary-title"><h2 id="round-summary-title">Tur özeti ve güvenli adımlar</h2><p id="round-summary-score"></p><ul><li>Beklenmedik ödeme veya bilgi isteğinde işlemi durdurun.</li><li>Kurumun kendi sitesinden veya önceden bildiğiniz numaradan doğrulayın.</li><li>Şifrenizi ve tek kullanımlık kodunuzu paylaşmayın.</li></ul><div class="public-actions"><button type="button" class="outline-button" data-print-summary>Özeti yazdır veya PDF kaydet</button><a class="outline-button" data-family-share href="https://wa.me/?text=T%C4%B1klamadan%20%C3%96nce%20D%C3%BC%C5%9F%C3%BCn%20https%3A%2F%2Fsibertoplum.omeratici.com%2F" target="_blank" rel="noopener noreferrer">WhatsApp’ta ailenize gönderin</a></div><p class="share-note">Paylaşımda yalnızca eğitim bağlantısı yer alır.</p></section><div class="result-actions"><button type="button" class="start-button" id="replay-button">Tekrar Oyna</button><button type="button" class="outline-button" id="return-button">Kategori Seçimine Dön</button></div></div></main>
 </body>
 </html>

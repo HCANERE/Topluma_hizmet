@@ -1,68 +1,359 @@
 (function () {
   'use strict';
-  const lessons = window.TOD_LESSONS;
-  const list = document.getElementById('lesson-list');
-  const count = document.getElementById('lesson-count');
-  const filters = [...document.querySelectorAll('[data-lesson-filter]')];
-  const groupNames = { common: 'Herkes için', youth: 'Gençler', parents: 'Ebeveynler', seniors: 'İleri yaş' };
 
-  function element(tag, className, value) {
+  const lessons = window.TOD_LESSONS;
+  const tasks = new Map([...Object.values(window.TOD_DATA).flatMap(g => g.questions), ...window.TOD_EXAMPLES].map(q => [q.id, q]));
+  const common = ['oltalama', 'baglanti-qr', 'hesap-koruma', 'iban-kiralama'];
+  const groups = { common:'Herkes için', youth:'Gençler', parents:'Ebeveynler', seniors:'60 yaş ve üzeri' };
+  const byId = id => document.getElementById(id);
+  const catalog = byId('lesson-catalog');
+  const list = byId('lesson-list');
+  const panel = byId('lesson-work');
+  const search = byId('lesson-search');
+  const filters = [...document.querySelectorAll('[data-lesson-filter]')];
+  const attempts = new Map();
+  const storageKey = 'tod-lesson-session-v47';
+  let activeFilter = 'all';
+
+  function el(tag, style, value) {
     const node = document.createElement(tag);
-    if (className) node.className = className;
+    if (style) node.className = style;
     if (value !== undefined) node.textContent = value;
     return node;
   }
-
-  function render(filter) {
-    const visible = lessons.filter((lesson) => filter === 'all' || lesson.group === filter);
-    const fragment = document.createDocumentFragment();
-    visible.forEach((lesson, index) => {
-      const card = element('article', 'lesson-card' + (lesson.group === 'seniors' ? ' lesson-senior' : ''));
-      const heading = element('div', 'lesson-card-heading');
-      heading.append(element('span', 'lesson-index', String(index + 1).padStart(2, '0')));
-      const title = element('div');
-      title.append(element('p', 'lesson-audience', groupNames[lesson.group]));
-      title.append(element('h2', '', lesson.title));
-      heading.append(title);
-      card.append(heading);
-      card.append(element('p', 'lesson-intro', lesson.intro));
-
-      const example = element('div', 'lesson-example');
-      example.append(element('strong', '', 'Kurgusal örnek'));
-      example.append(element('p', '', lesson.example));
-      card.append(example);
-
-      const details = element('details', 'lesson-details');
-      details.append(element('summary', '', 'İşaretleri ve güvenli adımları oku'));
-      const body = element('div', 'lesson-details-body');
-      body.append(element('h3', '', 'Neden dikkat gerektiriyor?'));
-      body.append(element('p', '', lesson.signals));
-      body.append(element('h3', '', 'Ne yapabilirim?'));
-      const steps = element('ol');
-      lesson.actions.forEach((action) => steps.append(element('li', '', action)));
-      body.append(steps);
-      const takeaway = element('p', 'lesson-takeaway');
-      takeaway.append(element('strong', '', 'Hatırla: '), document.createTextNode(lesson.takeaway));
-      body.append(takeaway);
-      const links = element('div', 'lesson-links');
-      const practice = element('a', '', lesson.practiceLabel + ' →');
-      practice.href = lesson.practice;
-      links.append(practice);
-      const source = element('a', '', 'Kaynak: ' + lesson.source);
-      source.href = lesson.sourceUrl;
-      source.target = '_blank';
-      source.rel = 'noopener noreferrer';
-      links.append(source);
-      body.append(links);
-      details.append(body);
-      card.append(details);
-      fragment.append(card);
-    });
-    list.replaceChildren(fragment);
-    count.textContent = `${visible.length} kısa ders gösteriliyor.`;
-    filters.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.lessonFilter === filter)));
+  function link(href, label, style = 'lesson-link') {
+    const a = el('a', style, label);
+    a.href = href;
+    if (href.startsWith('https://')) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+    return a;
+  }
+  function button(label, action, style = 'study-next') {
+    const node = el('button', style, label);
+    node.type = 'button';
+    node.addEventListener('click', action);
+    return node;
+  }
+  function image(id) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const use = document.createElementNS(svg.namespaceURI, 'use');
+    svg.setAttribute('viewBox', '0 0 400 158');
+    svg.setAttribute('aria-hidden', 'true');
+    use.setAttribute('href', 'media/lesson-art.svg#' + id);
+    svg.append(use);
+    return svg;
+  }
+  function shuffled(ids) {
+    const copy = [...ids];
+    for (let i = copy.length - 1; i; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
   }
 
-  filters.forEach((button) => button.addEventListener('click', () => render(button.dataset.lessonFilter)));
+  // Only store lesson progress within the active tab. Fieldwork codes and forms are separate.
+  function save() {
+    try {
+      const entries = [...attempts].map(([key,{phase,answers,clue,assisted}])=>[key,{phase,answers,clue,assisted}]);
+      sessionStorage.setItem(storageKey, JSON.stringify(entries));
+    } catch (_) {}
+  }
+  const savedKeys = new Set([...lessons.map(l=>l.id),...common.map(id=>'ortak-'+id)]);
+  try {
+    for (const [key, s] of JSON.parse(sessionStorage.getItem(storageKey) || '[]')) {
+      if (!savedKeys.has(key) || !s || !Array.isArray(s.answers) || s.answers.length > 3 ||
+          !s.answers.every(i => [0,1,2].includes(i)) || ![0,1,2].includes(s.clue) ||
+          ![null,0,1,2].includes(s.assisted)) continue;
+      const required = {read:key.startsWith('ortak-')?1:0,first:0,review:1, transfer:1, reason:2, result:3, retry:3};
+      if (s.answers.length === required[s.phase] && (s.phase === 'result' || s.assisted === null)) {
+        attempts.set(key, {...s, layouts:{}});
+      }
+    }
+  } catch (_) {}
+
+  function normalize(value) {
+    return value.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i');
+  }
+  const topics = lessons.map(l => normalize([l.title, l.guide.goal, l.intro, l.example, l.id.replaceAll('-',' '),
+    l.guide.from, l.guide.context, ...l.guide.clues.map(c => c.quote)].join(' ')));
+  function matching() {
+    const terms = normalize(search.value || '').trim().split(/\s+/);
+    return lessons.filter((l, i) => (activeFilter === 'all' || l.group === activeFilter) &&
+      terms.every(term => topics[i].includes(term)));
+  }
+  function courseHeader() {
+    const remaining = common.filter(id => attempts.get('ortak-' + id)?.phase !== 'result');
+    const a = byId('course-start');
+    const n = common.length - remaining.length;
+    const started = common.some(id => attempts.has('ortak-' + id));
+    byId('course-status').textContent = started ? n + ' / 4 DERS TAMAMLANDI' : '4 DERS';
+    a.href = remaining.length ? '#ders-ortak-' + remaining[0] : '#olcme';
+    a.textContent = !remaining.length ? 'Değerlendirmeye geç →' : started ? 'Eğitime devam et →' : 'Ortak eğitime başla →';
+  }
+  function render(filter) {
+    activeFilter = filter;
+    byId('lessons-screen').setAttribute('aria-labelledby','lessons-title');
+    panel.hidden = true;
+    catalog.hidden = false;
+    const visible = matching();
+    courseHeader();
+    filters.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.lessonFilter === filter)));
+    list.replaceChildren();
+    let finished = 0;
+    for (const lesson of visible) {
+      const state = attempts.get(lesson.id);
+      const done = state?.phase === 'result';
+      if (done) finished++;
+      const card = link('#ders-' + lesson.id, undefined, 'lesson-card');
+      card.dataset.topic = lesson.id;
+      card.dataset.group = lesson.group;
+      const cover = el('div','lesson-cover');
+      cover.append(image(lesson.id));
+      if (state) cover.append(el('span','lesson-badge',done ? '✓ Tamamlandı' : 'Devam ediyor'));
+      const body = el('div','lesson-body');
+      const meta = el('div','lesson-byline');
+      meta.append(el('span','',groups[lesson.group]),el('span','lesson-time','3–5 dk'));
+      const action = el('span','lesson-cta',done ? 'Sonucu gör' : state ? 'Devam et' : 'Derse başla');
+      action.append(el('span','','→'));
+      body.append(meta,el('h2','',lesson.title),el('p','',lesson.guide.goal),action);
+      card.append(cover,body);
+      list.append(card);
+    }
+    byId('lesson-count').textContent = visible.length + ' ders' + (finished ? ' · ' + finished + ' tamamlandı' : '');
+    if (!visible.length) {
+      const empty = el('div','lesson-empty');
+      empty.append(el('h2','','Eşleşen ders bulunamadı'),el('p','','Daha kısa bir sözcük deneyin veya grubu değiştirin.'),
+        button('Tüm dersleri göster',()=>{search.value='';render('all');search.focus();}));
+      list.append(empty);
+    }
+  }
+
+  function open(hash) {
+    const core = hash.startsWith('ders-ortak-');
+    const key = hash.slice(5);
+    const id = core ? key.slice(6) : key;
+    const lesson = lessons.find(l => l.id === id);
+    if (!lesson || (core && !common.includes(id))) { render('all'); return null; }
+    const {task,guide} = lesson;
+    const first = tasks.get(task.first);
+    const transfer = tasks.get(task.transfer);
+    const retry = tasks.get(task.retry);
+    const reason = {choices:[task.why, ...task.alternatives],choiceIds:['basis','other','unrelated'],correct:0};
+    // Keep the independent first response for the four shared fieldwork lessons.
+    const order = core ? ['first','review','read','transfer','result'] : ['read','first','review','transfer','result'];
+    const labels = {read:'İncele',first:'Karar ver',review:'Çözüm',transfer:'Yeni durum',result:'Sonuç'};
+    const state = attempts.get(key) || {phase:order[0],layouts:{},answers:[],assisted:null,clue:0};
+    attempts.set(key,state);
+    catalog.hidden = true;
+    panel.hidden = false;
+    byId('lessons-screen').setAttribute('aria-labelledby','active-lesson-title');
+    panel.dataset.group = lesson.group;
+    panel.dataset.topic = id;
+    const title = el('h1','',lesson.title);
+    title.id = 'active-lesson-title';
+    title.tabIndex = -1;
+    const top = el('div','study-top');
+    top.append(link('#kisa-dersler','← Derslere dön'),el('span','',core ? 'Ortak eğitim · Ders ' + (common.indexOf(id)+1) + ' / 4' : groups[lesson.group]));
+    const content = el('div','study-stage');
+    const heading = el('div','study-heading');
+    heading.append(title,image(id));
+    panel.replaceChildren(top,heading,content);
+
+    function move(phase) {
+      state.phase = phase;
+      draw();
+      const target = content.querySelector('h2');
+      target.tabIndex = -1;
+      target.focus({preventScroll:true});
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+    function progress() {
+      const track = el('ol','study-progress');
+      const current = state.phase === 'reason' ? 'transfer' : state.phase === 'retry' ? 'result' : state.phase;
+      const pos = order.indexOf(current);
+      track.setAttribute('aria-label','Ders adımları');
+      order.forEach((phase,i) => {
+        const item = el('li',i<pos ? 'complete' : '');
+        if (i === pos) item.setAttribute('aria-current','step');
+        item.append(el('span','',i<pos?'✓':String(i+1)),el('span','',labels[phase]));
+        track.append(item);
+      });
+      return track;
+    }
+
+    function explore(revisit = false) {
+      const example = el('div','clue-layout');
+      const scene = el('section','clue-scene');
+      const bubble = el('div','clue-message');
+      bubble.append(el('p','clue-channel',guide.channel + ' · Kurgu'),el('h3','',guide.from));
+      const detail = el('div','clue-detail');
+      const counter = el('p','study-label');
+      const heading = el('h3');
+      const note = el('p');
+      const change = el('div','clue-controls');
+      const prev = button('← Önceki',()=>select(state.clue-1,true),'study-alt');
+      const next = button('Sonraki ipucu →',()=>select(state.clue+1,true),'study-alt');
+      const explanation = el('div','clue-explanation');
+      explanation.setAttribute('aria-live','polite');
+      explanation.setAttribute('aria-atomic','true');
+      explanation.append(counter,heading,note);
+      const clues = guide.clues.map(({quote},i)=>{
+        const b = button(undefined,()=>select(i,true),'clue-quote');
+        b.append(el('span','clue-no',String(i+1)),el('span','',quote));
+        return b;
+      });
+      function select(index, reveal = false) {
+        if (!clues[index]) return;
+        state.clue = index;
+        clues.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+        counter.textContent = 'İpucu ' + (index+1) + ' / ' + clues.length;
+        heading.textContent = guide.clues[index].heading;
+        note.textContent = guide.clues[index].note;
+        prev.disabled = !index;
+        next.disabled = index === clues.length-1;
+        if (reveal && window.matchMedia?.('(max-width:800px)').matches) {
+          detail.scrollIntoView({block:'nearest',behavior:'instant'});
+        }
+        save();
+      }
+      bubble.append(...clues);
+      scene.append(bubble);
+      change.append(prev,next);
+      detail.append(explanation,change);
+      example.append(scene,detail);
+      select(state.clue);
+      const take = el('aside','study-tip');
+      take.append(el('strong','','Nasıl kontrol edersiniz?'),el('p','',guide.check));
+      const help = el('details','study-help');
+      help.append(el('summary','','Bunu yaşadıysanız'),el('p','',guide.help),link('acil-yardim.html','Acil yardım rehberi →'));
+      content.append(el('h2','','İpuçlarını keşfedin'),el('p','study-context',guide.context+' Açıklama için bir satır seçin.'),example,take,help);
+      const controls = el('div','study-controls');
+      const proceed = revisit ? button('Çalışmaya dön →',()=>move(state.phase))
+        : button(core?'Yeni duruma geç →':'İlk kararı ver →',()=>move(core?'transfer':'first'));
+      controls.append(link(lesson.sourceUrl,lesson.source+' ↗'),proceed);
+      content.append(controls);
+    }
+    function question(q, heading, next) {
+      const phase = state.phase;
+      const layout = state.layouts[phase] ||= shuffled(q.choiceIds);
+      const card = el('aside','decision-story');
+      const types = {call:'Telefon görüşmesi',sms:'SMS',social:'Mesaj',email:'E-posta'};
+      const medium = types[q.kind] || 'Örnek olay';
+      card.append(el('p','study-label',medium + ' · Kurgu'));
+      if (q.from) card.append(el('h3','',q.from));
+      card.append(el('p','',q.message));
+      if (phase === 'reason') card.append(el('p','study-choice','Seçiminiz · ' + transfer.choices[state.answers[1]]));
+      const options = el('div','study-options');
+      options.setAttribute('role','group');
+      options.setAttribute('aria-label',heading);
+      layout.forEach((choice,i) => {
+        const index = q.choiceIds.indexOf(choice);
+        const b = button(undefined,()=>{
+          if (state.phase !== phase || !options.isConnected) return;
+          next(index);
+        },'study-option');
+        b.dataset.answerId = choice;
+        b.append(el('span','option-key','ABC'[i]),el('span','',q.choices[index]));
+        options.append(b);
+      });
+      const grid = el('div','choice-grid');
+      grid.append(card,options);
+      content.append(el('h2','',heading),grid);
+    }
+
+    function feedback(q,index) {
+      const correct = index === q.correct;
+      const box = el('div','answer-review ' + (correct?'positive':'rethink'));
+      box.append(el('strong','',correct ? '✓ Doğru seçim' : '↺ Bir daha düşünün'),
+        el('p','','Seçiminiz · ' + q.choices[index]));
+      if (!correct) box.append(el('p','',q.feedback[index]), el('p','study-choice','Güvenli seçim · ' + q.choices[q.correct]));
+      box.append(el('p','',q.explanation));
+      return box;
+    }
+    function actionPlan() {
+      const plan = el('ol','study-steps');
+      lesson.actions.forEach(action=>plan.append(el('li','',action)));
+      return plan;
+    }
+    function review() {
+      const pair = el('div','answer-pair');
+      const compare = el('div','answer-context');
+      compare.append(el('h3','','Aradaki fark'),el('p','',lesson.intro),el('p','',task.contrast));
+      pair.append(feedback(first,state.answers[0]),compare);
+      content.append(el('h2','','Kararınızı karşılaştırın'),pair,el('h3','','Günlük hayatta üç adım'),actionPlan(),
+        button(core?'İpuçlarını incele →':'Yeni duruma geç →',()=>move(core?'read':'transfer')));
+    }
+    function summary() {
+      const passed = state.answers[1] === transfer.correct && state.answers[2] === 0;
+      const pair = el('div','answer-pair');
+      const why = el('div','answer-context');
+      why.append(el('h3','',state.answers[2]===0?'✓ Doğru gerekçe':'↺ Gerekçeyi inceleyin'));
+      if (state.answers[2]!==0) why.append(el('p','','Seçtiğiniz gerekçe · '+reason.choices[state.answers[2]]),
+        el('p','',task.corrections[state.answers[2]-1]));
+      why.append(el('p','',task.why),el('strong','',lesson.takeaway));
+      pair.append(feedback(transfer,state.answers[1]),why);
+      content.append(el('h2','',passed?'Karar ve gerekçe doğru':'Güvenli adımı gözden geçirin'),pair);
+      if (state.assisted!==null) {
+        content.append(el('h3','','Açıklamadan sonraki deneme'),feedback(retry,state.assisted));
+      } else if (!passed || state.answers[0]!==first.correct) {
+        content.append(button('Başka bir durumda deneyin',()=>move('retry'),'study-alt'));
+      }
+      const recovery = el('section','study-tip');
+      recovery.append(el('strong','','Olay yaşandıysa'),el('p','',guide.help),link('acil-yardim.html','Acil yardım rehberi →'));
+      content.append(recovery);
+      const resources = el('div','lesson-links');
+      resources.append(link(lesson.sourceUrl,lesson.source+' ↗'));
+      if (lesson.video) resources.append(link(lesson.video,'İki öğrenci, tek havale · YouTube ↗'));
+      if (guide.watch) resources.append(link(guide.watch,'İlgili videoyu izle'));
+      resources.append(link(lesson.practice,lesson.practiceLabel));
+      const actions = el('div','study-controls');
+      const restart = button('Baştan dene',()=>{attempts.delete(key);open(hash).focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});},'study-alt');
+      actions.append(restart,link('#kisa-dersler','Tüm dersler'));
+      if (core) {
+        const next = common.find(other=>attempts.get('ortak-'+other)?.phase!=='result');
+        if (!next) content.append(el('p','study-context','Dört ortak dersi tamamladınız. Ön testi gönderdiyseniz aynı kodla “3. Son test” adımını seçin.'));
+        actions.append(link(next?'#ders-ortak-'+next:'#olcme',next?'Sıradaki ortak ders →':'Değerlendirmeye dön →','study-next'));
+      } else {
+        const visible = matching();
+        const next = visible[visible.indexOf(lesson)+1];
+        if (next && visible.includes(lesson)) actions.append(link('#ders-'+next.id,'Sonraki ders →','study-next'));
+      }
+      content.append(el('h3','','Pekiştirme ve kaynaklar'),resources,actions);
+    }
+    function draw() {
+      content.replaceChildren(progress());
+      switch(state.phase) {
+        case 'read': explore(); break;
+        case 'first': question(first,'İlk kararınız ne olur?',i=>{state.answers[0]=i;move('review');}); break;
+        case 'review': review(); break;
+        case 'transfer': question(transfer,id==='baglanti-qr'?'Adresi inceleyin':'Şimdi ne yaparsınız?',i=>{state.answers[1]=i;move('reason');}); break;
+        case 'reason': question({...reason,message:transfer.message},'Kararınızın en güçlü dayanağı hangisi?',i=>{state.answers[2]=i;move('result');}); break;
+        case 'retry': question(retry,'Başka bir durumda deneyin',i=>{state.assisted=i;move('result');}); break;
+        case 'result': summary(); break;
+      }
+      if (state.phase!=='read' && (!core || !['first','review'].includes(state.phase))) {
+        content.append(button('Örneği tekrar incele',()=>{
+          content.replaceChildren();
+          explore(true);
+          content.querySelector('h2').tabIndex=-1;
+          content.querySelector('h2').focus();
+          window.scrollTo({top:0,behavior:'instant'});
+        },'lesson-revisit'));
+      }
+      save();
+    }
+    draw();
+    return title;
+  }
+
+  filters.forEach(btn=>btn.addEventListener('click',()=>render(btn.dataset.lessonFilter)));
+  search.addEventListener('input',()=>render(activeFilter));
   render('all');
+  window.TOD_LESSON_NAV = {
+    open, catalog:()=>render(activeFilter),
+    resetCore:()=>{common.forEach(id=>attempts.delete('ortak-'+id));save();courseHeader();}
+  };
 })();

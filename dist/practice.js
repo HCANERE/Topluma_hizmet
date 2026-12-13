@@ -88,8 +88,38 @@
     const feedback = variant[decision];
     const verified = [...inspected].some((check) => check.verifies);
     byId('lab-outcome-title').textContent = feedback.title;
-    byId('lab-outcome-text').textContent = verified && feedback.afterCheck ? feedback.afterCheck : feedback.text;
+    byId('lab-outcome-text').textContent = (verified && feedback.afterCheck ? feedback.afterCheck : feedback.text) + (feedback.recovery ? ' ' + feedback.recovery : '');
     byId('lab-backstage').textContent = variant.backstage;
+    const recovery = byId('lab-recovery');
+    recovery.replaceChildren();
+    recovery.hidden = decision !== 'accept' || !currentScenario.followUp;
+    if (!recovery.hidden) {
+      const {prompt, good, wrong, note, lesson} = currentScenario.followUp;
+      const question = document.createElement('p');
+      question.textContent = prompt + ' İlk adımınız ne olur?';
+      const result = document.createElement('p');
+      result.setAttribute('role', 'status');
+      const link = document.createElement('a');
+      link.href = '#ders-' + lesson;
+      link.textContent = 'İlgili dersi aç →';
+      link.hidden = true;
+      const controls = (Math.random() < 0.5 ? [good, wrong] : [wrong, good]).map(text => {
+        const answer = document.createElement('button');
+        answer.type = 'button';
+        answer.className = 'study-option';
+        answer.textContent = text;
+        answer.addEventListener('click', () => {
+          if (answer.disabled) return;
+          controls.forEach(button => { button.disabled = true; });
+          result.textContent = (text === good ? '✓ Doğru adım. ' : '↺ Tekrar düşünün. ' + good + '. ') + note;
+          link.hidden = false;
+          result.tabIndex = -1;
+          result.focus();
+        });
+        return answer;
+      });
+      recovery.append(question, ...controls, result, link);
+    }
     tacticList.replaceChildren(...currentScenario.tactics.map((key) => {
       const item = document.createElement('li');
       const link = document.createElement('a');

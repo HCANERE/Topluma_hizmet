@@ -4,6 +4,15 @@
   // This local list is the Mozilla Public Suffix List, stored with its MPL 2.0 notice.
   let suffixRules = null;
   let suffixLoading = null;
+  const officialDomains = new Map([
+    ['turkiye.gov.tr', 'e-Devlet Kapısı'],
+    ['ptt.gov.tr', 'PTT'],
+    ['mhrs.gov.tr', 'Merkezi Hekim Randevu Sistemi'],
+    ['egm.gov.tr', 'Emniyet Genel Müdürlüğü'],
+    ['btk.gov.tr', 'Bilgi Teknolojileri ve İletişim Kurumu']
+  ]);
+  const shorteners = new Set(['bit.ly', 't.co', 'tinyurl.com', 'cutt.ly', 'rebrand.ly']);
+  const contextualSuffixes = new Set(['xyz', 'top', 'click', 'tk']);
   function parseSuffixRules(source) {
     const rules = { exact: new Set(), wildcard: new Set(), exception: new Set() };
     for (const line of source.split(/\r?\n/)) {
@@ -46,8 +55,7 @@
     return suffixLoading;
   }
 
-  // Bu araç yalnızca adresin yapısını açıklar; girilen adrese istek göndermez.
-  function analyzeAddress(value) {
+  function parseAddress(value) {
     const input = String(value || '').trim();
     if (!input) return { error: 'Önce bir web adresi girin.' };
     if (input.length > 2048 || /\s/.test(input)) return { error: 'Tek bir web adresi girin; boşluk veya satır sonu kullanmayın.' };
@@ -64,7 +72,25 @@
     if (!['http:', 'https:'].includes(url.protocol) || !url.hostname || (!url.hostname.includes('.') && !url.hostname.startsWith('['))) {
       return { error: 'Geçerli bir web alan adı girin. Örnek: https://ornek.example.com' };
     }
+    return { url };
+  }
 
+  function prepareReputationAddress(value) {
+    const { url } = parseAddress(value);
+    if (!url || url.username || url.password) return null;
+    const hostname = url.hostname.replace(/\.$/, '');
+    if (!hostname.includes('.') || hostname.startsWith('[') || /^\d+(?:\.\d+){3}$/.test(hostname) ||
+        /\.(localhost|local|internal)$/.test(hostname)) return null;
+    url.hostname = hostname;
+    url.search = '';
+    url.hash = '';
+    return url.href.length <= 2048 ? url.href : null;
+  }
+
+  // Bu araç yalnızca adresin yapısını açıklar; girilen adrese istek göndermez.
+  function analyzeAddress(value) {
+    const { url, error } = parseAddress(value);
+    if (error) return { error };
     const findings = [];
     if (url.username || url.password) {
       findings.push('Adreste @ işaretiyle ayrılan bir bölüm var. @ işaretinden önceki ad, gerçek alan adı değildir; bağlantı sağda gösterilen alan adına gider.');
@@ -91,6 +117,25 @@
     }
 
     const registered = registeredDomain(url.hostname);
+    if (registered && officialDomains.has(registered)) {
+      findings.push(`Ana alan adı, rehberdeki resmî ${officialDomains.get(registered)} alanıyla eşleşiyor. Bu eşleşme sayfadaki içeriği veya mesajın gönderenini doğrulamaz.`);
+    }
+    const hostname = url.hostname.replace(/\.$/, '');
+    const mainHost = registered || hostname;
+    const brand = [...officialDomains.keys()].find((domain) => hostname.includes(domain.split('.')[0]) && domain !== registered);
+    if (brand && registered) {
+      const label = brand.split('.')[0];
+      if (hostname.split(/[.-]/).includes(label)) findings.push('Adreste tanınan bir kurum adı geçiyor, ancak ana alanı o kurumun rehberdeki resmî alanıyla eşleşmiyor.');
+    }
+    if (shorteners.has(mainHost)) findings.push('Adres bilinen bir bağlantı kısaltıcı kullanıyor. Görünen metin son hedefi göstermez.');
+    if (contextualSuffixes.has(hostname.split('.').at(-1))) {
+      findings.push('Alan adı uzantısı bu isteği gönderen kurumu doğrulamaz. Uzantıya bakarak tek başına karar vermeyin.');
+    }
+    let path = url.pathname;
+    try { path = decodeURIComponent(path); } catch (_) { /* Use the encoded path when it cannot be decoded. */ }
+    if (/(?:^|[\/._-])(?:login|verify|giris|odeme|ödeme|hesap-dogrula|hesap-doğrula)(?:[\/._-]|$)/i.test(path)) {
+      findings.push('Yolda giriş, ödeme veya doğrulama ile ilgili ifade var. Böyle bir işlem isteniyorsa sayfayı mesajdan bağımsız olarak açın.');
+    }
     if (registered && registered !== url.hostname) {
       findings.push(`Bağlantı, ${registered} alan adının altındaki bir adrese gidiyor. Soldaki tanıdık kelimeler ayrı bir kurumun sitesi olduğunu kanıtlamaz.`);
     }
@@ -112,7 +157,18 @@
     };
   }
 
-  window.TOD_URL_INSPECTOR = { analyzeAddress, parseSuffixRules, registeredDomain };
+  function exampleParts(value) {
+    const url = new URL(value);
+    const info = analyzeAddress(value);
+    return [
+      ['Ana alan adı', info.registered || 'Belirlenemedi'],
+      ['Alt alan adı', info.subdomain],
+      ['Yol', url.pathname],
+      ['Parametre', url.search.slice(1)],
+      ['Protokol', url.protocol.slice(0, -1).toUpperCase()]
+    ];
+  }
+  window.TOD_URL_INSPECTOR = { analyzeAddress, parseSuffixRules, registeredDomain, loadSuffixRules, exampleParts, prepareReputationAddress };
   const form = document.getElementById('inspector-form');
   if (!form) return;
   const input = document.getElementById('inspector-input');
@@ -127,51 +183,167 @@
   const liveConsent = document.getElementById('live-consent');
   const liveStatus = document.getElementById('live-status');
   const liveAttribution = document.getElementById('live-google-attribution');
+  const livePreview = document.getElementById('live-address-preview');
+  const liveAddress = document.getElementById('live-address');
   let liveAvailable = false;
+  let liveRequest = null;
   let lastAnalyzed = null;
+  let syncVirusTotal = () => {};
 
-  function updateLiveButton() {
-    if (liveButton) liveButton.disabled = !liveAvailable || !liveConsent.checked || lastAnalyzed !== input.value.trim();
+  function updateLiveControls() {
+    if (!liveButton) return;
+    const address = lastAnalyzed === input.value.trim() ? prepareReputationAddress(lastAnalyzed) : null;
+    liveAddress.textContent = address || '';
+    livePreview.hidden = !address;
+    liveConsent.disabled = !liveAvailable || !address || Boolean(liveRequest);
+    liveButton.disabled = liveConsent.disabled || !liveConsent.checked;
   }
+
+  function resetLive() {
+    if (!liveButton) return;
+    liveRequest = null;
+    liveConsent.checked = false;
+    liveAttribution.hidden = true;
+    liveStatus.textContent = !liveAvailable
+      ? 'Canlı sorgu şu anda kullanılamıyor. Yerel incelemeyi kullanabilirsiniz.'
+      : !lastAnalyzed ? 'Önce adresi cihazınızda inceleyin.'
+        : prepareReputationAddress(lastAnalyzed) ? 'Gösterilen adresi kontrol edin ve göndermek istiyorsanız onay verin.'
+          : 'Bu adres yalnızca cihazınızda incelenebilir.';
+    updateLiveControls();
+  }
+
+  input.addEventListener('input', () => {
+    lastAnalyzed = null;
+    resetLive();
+  });
+
   if (liveButton && typeof fetch === 'function') {
     fetch('api/reputation.php?action=status', { cache: 'no-store' })
       .then((response) => response.ok ? response.json() : null)
-      .then((data) => {
-        liveAvailable = data?.available === true;
-        liveStatus.textContent = liveAvailable
-          ? 'Canlı sorgu hazır. Önce adresi yerel olarak incele; ardından istersen ayrı onayla sorgula.'
-          : 'Canlı sorgu yapılandırılmadı; yerel inceleme kullanılabilir.';
-        updateLiveButton();
-      }).catch(() => { /* Static hosting intentionally has no live service. */ });
-    liveConsent.addEventListener('change', updateLiveButton);
-    input.addEventListener('input', () => { lastAnalyzed = null; updateLiveButton(); });
+      .catch(() => null)
+      .then((data) => { liveAvailable = data?.available === true; resetLive(); });
+    liveConsent.addEventListener('change', updateLiveControls);
     liveButton.addEventListener('click', async () => {
-      if (!liveAvailable || !liveConsent.checked || lastAnalyzed !== input.value.trim()) return;
-      liveButton.disabled = true;
+      if (!liveAvailable || liveRequest || !liveConsent.checked || lastAnalyzed !== input.value.trim()) return;
+      const address = prepareReputationAddress(lastAnalyzed);
+      if (!address || liveAddress.textContent !== address) return;
+      const request = { address, input: lastAnalyzed };
+      const isCurrent = () => liveRequest === request && input.value.trim() === request.input;
+      liveRequest = request;
+      liveConsent.checked = false;
+      updateLiveControls();
       liveAttribution.hidden = true;
-      liveStatus.textContent = 'Bilinen tehdit listesi sorgulanıyor…';
+      liveStatus.textContent = 'Google Safe Browsing listesi sorgulanıyor…';
       try {
         const response = await fetch('api/reputation.php?action=check', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ address: lastAnalyzed })
+          referrerPolicy: 'no-referrer', body: JSON.stringify({ address: request.address })
         });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.message || 'Sorgu tamamlanamadı.');
-        if (data.status === 'flagged') {
-          liveStatus.textContent = 'Google Safe Browsing listelerinde olası bir tehdit eşleşmesi bulundu. Bağlantıyı açma; kurumu bağımsız kanaldan doğrula.';
-          liveAttribution.hidden = false;
-        } else {
-          liveStatus.textContent = 'Google Safe Browsing listelerinde eşleşme bulunmadı. Bu, adresin güvenli olduğu anlamına gelmez.';
+        if (!isCurrent()) return;
+        if (response.status === 429) {
+          liveStatus.textContent = 'Sorgu sınırına ulaşıldı. Bir süre sonra tekrar deneyebilir veya yerel bulguları kullanabilirsiniz.';
+          return;
         }
+        if (!response.ok) throw new Error('Safe Browsing sorgusu tamamlanamadı');
+        const data = await response.json();
+        if (!isCurrent()) return;
+        if (data.status === 'flagged') {
+          liveStatus.textContent = 'Google Safe Browsing listelerinde olası bir tehdit eşleşmesi bulundu. Bağlantıyı açmadan kurumu bağımsız kanaldan doğrulayın.';
+          liveAttribution.hidden = false;
+        } else if (data.status === 'no-match') {
+          liveStatus.textContent = 'Gösterilen adres için Google Safe Browsing listelerinde eşleşme bulunmadı. İsteği bağımsız kanaldan doğrulayın.';
+        } else throw new Error('Beklenmeyen sorgu sonucu');
       } catch (_) {
-        liveStatus.textContent = 'Canlı sorgu şu anda tamamlanamadı. Yerel bulgulara bak ve adresi bağımsız doğrula.';
+        if (isCurrent()) liveStatus.textContent = 'Canlı sorgu tamamlanamadı. Yerel bulgulara bakabilir ve isteği bağımsız kanaldan doğrulayabilirsiniz.';
+      } finally {
+        if (liveRequest === request) {
+          liveRequest = null;
+          updateLiveControls();
+        }
       }
-      updateLiveButton();
     });
+  }
+
+  const vtPanel = document.getElementById('vt-panel');
+  if (vtPanel && typeof fetch === 'function') {
+    fetch('itibar-sorgu.json?v=1', { cache: 'no-store' }).then((response) => response.ok ? response.json() : {}).then((config) => {
+      if (!config.virusTotal) return;
+      const endpoint = new URL(config.virusTotal);
+      if (endpoint.protocol !== 'https:' || endpoint.pathname !== '/lookup' ||
+          endpoint.username || endpoint.password || endpoint.search || endpoint.hash) return;
+      const consent = document.getElementById('vt-consent');
+      const submit = document.getElementById('vt-check');
+      const report = document.getElementById('vt-status');
+      const preview = document.getElementById('vt-address-preview');
+      const previewAddress = document.getElementById('vt-address');
+      const dateFormat = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium', timeStyle: 'short' });
+      let active = null;
+      function update() {
+        const address = lastAnalyzed === input.value.trim() ? prepareReputationAddress(lastAnalyzed) : null;
+        vtPanel.hidden = !lastAnalyzed;
+        preview.hidden = !address;
+        previewAddress.textContent = address || '';
+        consent.disabled = !address || Boolean(active);
+        submit.disabled = consent.disabled || !consent.checked;
+      }
+      syncVirusTotal = () => {
+        active = null;
+        consent.checked = false;
+        report.textContent = lastAnalyzed && !prepareReputationAddress(lastAnalyzed)
+          ? 'Bu adres yalnızca cihazınızda incelenebilir.' : '';
+        update();
+      };
+      consent.addEventListener('change', update);
+      input.addEventListener('input', syncVirusTotal);
+      submit.addEventListener('click', async () => {
+        if (submit.disabled || !lastAnalyzed) return;
+        const previous = lastAnalyzed;
+        const address = prepareReputationAddress(previous);
+        if (!address || previewAddress.textContent !== address) return;
+        const request = {};
+        const isCurrent = () => active === request && input.value.trim() === previous;
+        active = request;
+        consent.checked = false;
+        update();
+        report.textContent = 'Mevcut VirusTotal raporu sorgulanıyor…';
+        try {
+          const response = await fetch(endpoint.href, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            credentials: 'omit', referrerPolicy: 'no-referrer', body: JSON.stringify({ address, consent: true }) });
+          if (!isCurrent()) return;
+          if (response.status === 429) {
+            report.textContent = 'VirusTotal sorgu sınırına ulaşıldı. Yerel bulgularla devam edebilirsiniz.';
+            return;
+          }
+          if (!response.ok) throw new Error('Rapor sorgusu tamamlanamadı');
+          const payload = await response.json();
+          if (!isCurrent()) return;
+          if (payload.status === 'unknown') {
+            report.textContent = 'Bu adres için yorumlanabilir bir rapor bulunamadı. İsteği bağımsız bir kanaldan doğrulayın.';
+            return;
+          }
+          if (!['flagged', 'no-flags'].includes(payload.status)) throw new Error('Beklenmeyen rapor sonucu');
+          const analyzedAt = Date.parse(payload.analyzedAt);
+          const date = Number.isFinite(analyzedAt) ? ' Raporun analiz tarihi ' + dateFormat.format(analyzedAt) + '.' : '';
+          const verdict = payload.status === 'flagged'
+            ? 'VirusTotal raporunda en az bir tarayıcı adresi zararlı veya şüpheli olarak işaretledi.'
+            : 'VirusTotal raporunda zararlı veya şüpheli işareti görünmüyor.';
+          report.textContent = verdict + date + ' İsteği bağımsız bir kanaldan doğrulayın.';
+        } catch (_) {
+          if (isCurrent()) report.textContent = 'VirusTotal raporuna şu anda ulaşılamıyor. Yerel bulgularla devam edebilirsiniz.';
+        } finally {
+          if (active === request) {
+            active = null;
+            update();
+          }
+        }
+      });
+      syncVirusTotal();
+    }).catch(() => {});
   }
 
   async function showAnalysis(value) {
     await loadSuffixRules();
+    if (value !== input.value) return;
     const analysis = analyzeAddress(value);
     summary.textContent = analysis.error || analysis.summary;
     host.textContent = analysis.host || '';
@@ -201,13 +373,9 @@
       return item;
     }));
     result.hidden = false;
-    lastAnalyzed = analysis.error ? null : input.value.trim();
-    if (liveConsent) liveConsent.checked = false;
-    if (liveAttribution) liveAttribution.hidden = true;
-    if (liveStatus) liveStatus.textContent = liveAvailable
-      ? 'Yerel inceleme tamamlandı. Canlı sorgu için aşağıdaki seçeneği ayrıca onayla.'
-      : 'Canlı sorgu yapılandırılmadı; yerel inceleme kullanılabilir.';
-    updateLiveButton();
+    lastAnalyzed = analysis.error ? null : value.trim();
+    syncVirusTotal();
+    resetLive();
     document.getElementById('inspector-result-title').focus();
   }
 

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1f2d">
+  <title>Bağlantı veya QR kodu incele | Tıklamadan Önce Düşün</title>
+  <meta name="description" content="Bir adresi açmadan alan adını, QR kodun içerdiği bağlantıyı ve dikkat edilecek işaretleri inceleyin.">
+  <link rel="canonical" href="https://sibertoplum.omeratici.com/baglanti-inceleme.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Bağlantı veya QR kodu incele | Tıklamadan Önce Düşün">
+  <meta property="og:description" content="Bir adresi açmadan alan adını, QR kodun içerdiği bağlantıyı ve dikkat edilecek işaretleri inceleyin.">
+  <meta property="og:url" content="https://sibertoplum.omeratici.com/baglanti-inceleme.html">
+  <meta property="og:image" content="https://sibertoplum.omeratici.com/media/paylasim-kapagi.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tıklamadan Önce Düşün · Türkçe dijital güvenlik eğitim platformu">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="practice.css">
+  <link rel="stylesheet" href="portal.css?v=17">
+  <link rel="stylesheet" href="stitch-theme.css?v=1">
+  <link rel="stylesheet" href="public-pages.css?v=5">
+  <link rel="stylesheet" href="site-theme.css?v=8">
+  <script src="url-inspector.js?v=4" defer></script>
+  <script src="public-actions.js?v=2" defer></script>
+</head>
+<body class="public-page">
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <header class="public-header">
+    <div class="wrap">
+      <a class="brand" href="index.html#icerikler"><span class="brand-mark brand-shield" aria-hidden="true"></span>Tıklamadan Önce Düşün</a>
+      <nav aria-label="Ana gezinme"><a href="index.html#ogrenme-yolu">Öğren</a><a href="index.html#kategoriler">Uygula</a><a href="index.html#inceleme-araclari">İncele</a><a href="index.html#olcme">Değerlendir</a></nav>
+      <nav class="header-nav" aria-label="Görünüm ayarları ve yardım">
+        <button type="button" class="text-size-button" data-public-text-size aria-pressed="false" aria-label="Büyük metni aç"><span class="text-size-icon" aria-hidden="true">Aa</span><span>Büyük metin</span></button>
+        <a class="nav-emergency" href="acil-yardim.html" aria-label="Acil yardım: Bir şey yaptım, ne olacak?"><span aria-hidden="true">!</span>Acil yardım</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap module-wrap" tabindex="-1"><section class="practice-block inspector-block" id="baglanti-incele" aria-labelledby="inspector-title" data-practice-view>
+          <div class="practice-intro">
+            <h1 id="inspector-title" tabindex="-1">Bağlantı veya QR kodu incele</h1>
+            <p>Web adresini yapıştırın veya bir QR görseli seçin. Bağlantıyı açmadan alan adını ve dikkat gerektiren işaretleri görün.</p>
+          </div>
+          <div class="inspector-notice"><strong>İnceleme sınırları.</strong> Araç, adresin yapısını açıklar ve isteğe bağlı olarak bilinen tehdit listesine bakar. Bir virüs taraması yapmaz ve adresin güvenli olduğunu garanti etmez.</div>
+          <p><a href="ogrenme/baglanti-kontrolu.html#alti-adim">Bir adresi altı adımda okumayı öğrenin.</a></p>
+          <form id="inspector-form" novalidate>
+            <label for="inspector-input">İncelemek istediğiniz web adresi</label>
+            <div class="inspector-controls"><input id="inspector-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="2048" placeholder="https://ornek.example.com" aria-describedby="inspector-help"><button type="submit" class="start-button">Adresi İncele</button></div>
+            <p id="inspector-help">Kişisel bilgi veya giriş kodu içeren adresleri girmeyin. Yerel incelemede adres cihazınızda kalır; canlı sorgu ancak aşağıda ayrıca onaylanırsa yapılır.</p>
+          </form>
+          <div class="inspector-upload"><label for="inspector-qr">QR kod görseli seçin (isteğe bağlı)</label><input id="inspector-qr" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="inspector-qr-help"><p id="inspector-qr-help">Görsel yalnızca cihazınızda okunur. Okunamazsa QR kodun gösterdiği adresi yukarıya elle yazabilirsiniz.</p><p id="inspector-qr-status" role="status" aria-live="polite"></p></div>
+          <section id="inspector-result" class="inspector-result" aria-labelledby="inspector-result-title" hidden><h3 id="inspector-result-title" tabindex="-1">Adres incelemesi</h3><p id="inspector-summary"></p><p class="inspector-host-label">Bağlantının gittiği tam adres adı</p><p id="inspector-host" class="inspector-host"></p><p id="inspector-registered" class="inspector-registered"></p><div id="inspector-domain-parts" class="inspector-domain-parts" aria-label="Adresin parçaları"></div><ul id="inspector-findings"></ul><p class="inspector-next"><strong>Güvenli adım:</strong> Kuruma ulaşmak için mesajdaki adresi veya numarayı kullanmadan, bildiğin resmî siteyi ya da uygulamayı kendin aç ve işlemi oradan doğrula.</p></section>
+          <section class="inspector-guidance" aria-labelledby="inspector-guidance-title"><p class="home-kicker">ADIM ADIM DOĞRULAMA</p><h2 id="inspector-guidance-title">Tıklamadan önce dört kontrol</h2><div class="inspector-guidance-grid"><article><span>01</span><h3>Adresi bütünüyle okuyun</h3><p>Bağlantı metni ile açılacak gerçek adres farklı olabilir. Şüpheli içeriği açmadan adresin tamamını inceleyin.</p></article><article><span>02</span><h3>Alan adını ayırın</h3><p>Kuruma benzer kelimeler, gerçek kurumun alan adı olduğu anlamına gelmez. Alt alan adı ve uzantıyı birlikte oku.</p></article><article><span>03</span><h3>Acele ettiren isteği durdurun</h3><p>Ödeme, şifre veya giriş kodu isteyen beklenmedik bir mesajda hemen işlem yapma.</p></article><article><span>04</span><h3>Bağımsız kanaldan doğrulayın</h3><p>Mesajdaki numara veya bağlantı yerine, kendin açtığın resmî uygulama ya da siteyi kullan.</p></article></div></section>
+          <section class="inspector-live" aria-labelledby="live-title">
+            <h3 id="live-title">İsteğe bağlı bilinen tehdit sorgusu</h3>
+            <p>Onay verirseniz aşağıda gösterilen adres <a href="https://safebrowsing.google.com/" target="_blank" rel="noopener noreferrer">Google Safe Browsing</a> listesinde sorgulanır. Tarayıcı, göndermeden önce <strong>?</strong> ve <strong>#</strong> ile başlayan bölümleri çıkarır. Eşleşme bulunmaması adresin güvenli olduğunu göstermez.</p>
+            <div id="live-address-preview" class="live-address-preview" hidden>
+              <p><strong>Google’a gönderilecek adres</strong></p>
+              <code id="live-address"></code>
+            </div>
+            <p id="live-privacy-note">Adresin yolu kişiye özel bilgi içerebilir. Davet, şifre sıfırlama veya giriş bağlantılarını cihazınızda inceleyin.</p>
+            <label class="live-consent"><input id="live-consent" type="checkbox" aria-describedby="live-address-preview live-privacy-note" disabled> Gösterilen adresi kontrol ettim ve Google’a gönderilmesini onaylıyorum.</label>
+            <button id="live-check" type="button" class="outline-button" disabled>Bilinen tehdit listesinde sorgula</button>
+            <p id="live-status" role="status">Önce adresi cihazınızda inceleyin.</p>
+            <p id="live-google-attribution" hidden>Bilgi kaynağı <a href="https://safebrowsing.google.com/" target="_blank" rel="noopener noreferrer">Google Safe Browsing</a>. Kurumu bağımsız kanaldan doğrulayın.</p>
+          </section>
+          <section id="vt-panel" class="inspector-live" aria-labelledby="vt-title" hidden>
+            <h3 id="vt-title">VirusTotal raporuna bakın</h3>
+            <p>Bu sorgu daha önce kaydedilmiş bir raporu arar. Sonuç, adresin bugün nasıl davrandığını tek başına göstermez.</p>
+            <div id="vt-address-preview" class="live-address-preview" hidden>
+              <p><strong>VirusTotal’e gönderilecek adres</strong></p>
+              <code id="vt-address"></code>
+            </div>
+            <p id="vt-privacy-note">Şifre sıfırlama, özel davet ve giriş bağlantılarını cihazınızda inceleyin. Adresin yolu kişiye özel bilgi içerebilir.</p>
+            <label class="live-consent"><input id="vt-consent" type="checkbox" aria-describedby="vt-address-preview vt-privacy-note" disabled> Gösterilen adresin VirusTotal’e gönderilmesini onaylıyorum.</label>
+            <button id="vt-check" type="button" class="outline-button" disabled>VirusTotal raporunu sorgula</button>
+            <p id="vt-status" role="status"></p>
+            <p><a href="ogrenme/baglanti-kontrolu.html#rapor-okuma">Sorgu sonuçları nasıl yorumlanır?</a></p>
+          </section>
+          <p class="practice-sources"><a href="https://consumer.ftc.gov/articles/online-shopping" target="_blank" rel="noopener noreferrer" hreflang="en">FTC · HTTPS ve alışveriş sitesi güvenilirliği (İngilizce)</a> <a href="https://www.cisa.gov/sites/default/files/2024-09/Secure-Our-World-4-Easy-Ways-Stay-Safe-Online-Tip-Sheet.pdf" target="_blank" rel="noopener noreferrer" hreflang="en">CISA · Oltalama mesajlarını tanıma (İngilizce)</a></p>
+        </section></main>
+  <footer class="public-footer"><div class="wrap"><a href="hakkinda.html">Hakkında</a><a href="hakkinda.html#iletisim">İletişim ve hata bildirimi</a><a href="gizlilik.html">Gizlilik ve veri kullanımı</a></div></footer>
+</body>
+</html>

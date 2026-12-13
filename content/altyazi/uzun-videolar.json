@@ -1,0 +1,258 @@
+{
+  "tanitim": {
+    "ends": [
+      1,
+      4,
+      7,
+      10,
+      12,
+      16,
+      17,
+      19,
+      20,
+      23
+    ],
+    "text": {
+      "en": [
+        "Your phone says: “Your parcel couldn’t be delivered.”",
+        "Should you open the link? What if a caller claiming to be from your bank asks for your code?",
+        "Anyone can stay safer online by recognizing traps and practicing a few basic habits.",
+        "First: phishing. A scammer poses as someone you trust to get a password, card details or sign-in code.",
+        "It might be a fake delivery message, a look-alike bank site or an urgent call.",
+        "Fictional examples show how to spot suspicious messages, protect accounts and handle personal information. Try a short quiz afterward.",
+        "For now, remember three steps.",
+        "Pause at an unexpected message. Open the organization’s app yourself to check.",
+        "Keep passwords and one-time codes private.",
+        "Let’s build safer digital habits. Start with our lesson on phishing and fake parcel messages."
+      ],
+      "zh-Hans": [
+        "手机收到消息：“您的包裹未能送达。”",
+        "该点链接吗？如果有人自称银行人员打电话索要验证码，你会怎么做？",
+        "只要认清常见陷阱，养成几个基本习惯，每个人都能更安全地上网。",
+        "先说网络钓鱼：骗子冒充可信的人或机构，骗取密码、银行卡信息或登录验证码。",
+        "它可能是假快递消息、仿冒银行网站，或催你立即处理的电话。",
+        "我们通过虚构案例教你识别可疑消息、保护账户和个人信息。学完后可以做个小测验。",
+        "先记住三个步骤。",
+        "收到意外消息，先停一下。自己打开机构的应用核实。",
+        "不要分享密码或一次性验证码。",
+        "一起养成更安全的上网习惯。先来看网络钓鱼和假快递消息的课程。"
+      ],
+      "hi": [
+        "फ़ोन पर संदेश आया: “आपका पार्सल पहुँचाया नहीं जा सका।”",
+        "क्या लिंक खोलेंगे? अगर कोई बैंक से होने का दावा करके आपका कोड माँगे, तो क्या करेंगे?",
+        "ऑनलाइन सुरक्षित रहने के लिए विशेषज्ञ होना ज़रूरी नहीं। जाल पहचानें और कुछ बुनियादी आदतें अपनाएं।",
+        "पहला विषय है फ़िशिंग। इसमें ठग भरोसेमंद व्यक्ति या संस्था बनकर पासवर्ड, कार्ड की जानकारी या लॉगिन कोड माँगता है।",
+        "उदाहरण हैं नकली डिलीवरी संदेश, बैंक जैसी दिखने वाली साइट या तुरंत कार्रवाई माँगने वाला फ़ोन।",
+        "काल्पनिक उदाहरणों से संदिग्ध संदेश पहचानना, खाते बचाना और निजी जानकारी सँभालना सीखें। अंत में छोटा टेस्ट दें।",
+        "फ़िलहाल तीन कदम याद रखें।",
+        "अनचाहा संदेश आए तो रुकें। संस्था का ऐप खुद खोलकर पुष्टि करें।",
+        "पासवर्ड और एक बार इस्तेमाल होने वाले कोड निजी रखें।",
+        "आइए सुरक्षित डिजिटल आदतें बनाएं। शुरुआत फ़िशिंग और नकली पार्सल संदेश वाले पाठ से करें।"
+      ],
+      "es": [
+        "Te llega un mensaje: «No se pudo entregar tu paquete».",
+        "¿Abrirías el enlace? ¿Y si alguien dice llamar de tu banco y te pide tu código?",
+        "Cualquiera puede protegerse en internet si reconoce las trampas y adopta unos hábitos básicos.",
+        "Empezamos con el phishing: alguien se hace pasar por una entidad de confianza para conseguir tu contraseña, datos de tarjeta o código.",
+        "Puede ser un falso aviso de entrega, una web que imita a tu banco o una llamada urgente.",
+        "Con ejemplos ficticios aprenderás a identificar mensajes sospechosos y a proteger tus cuentas y tus datos. Al final tendrás un breve test.",
+        "Por ahora, recuerda tres pasos.",
+        "Ante un mensaje inesperado, detente y abre tú la app de la entidad para verificarlo.",
+        "Mantén tus contraseñas y códigos de un solo uso en privado.",
+        "Adoptemos hábitos más seguros. Empieza con la lección sobre el phishing y los mensajes falsos de entrega."
+      ],
+      "ar": [
+        "تصلك رسالة على هاتفك: «تعذّر تسليم طردك».",
+        "هل تفتح الرابط؟ وماذا لو اتصل شخص يدّعي أنه من البنك وطلب رمزك؟",
+        "يمكن لأي شخص تعزيز أمانه على الإنترنت بالتعرّف على الحيل واتباع عادات بسيطة.",
+        "نبدأ بالتصيّد: ينتحل المحتال هوية شخص أو جهة موثوقة للحصول على كلمة مرورك أو بيانات بطاقتك أو رمز دخولك.",
+        "قد يكون إشعار توصيل مزيفًا، أو موقعًا يقلّد موقع البنك، أو مكالمة تدفعك إلى الاستعجال.",
+        "نتعلّم بأمثلة خيالية كيف نميّز الرسائل المشبوهة ونحمي الحسابات والبيانات الشخصية. وفي النهاية يمكنك تجربة اختبار قصير.",
+        "تذكّر الآن ثلاث خطوات.",
+        "توقّف عند وصول رسالة غير متوقّعة وافتح تطبيق الجهة بنفسك للتحقّق.",
+        "احتفظ بكلمات المرور والرموز المؤقتة لنفسك.",
+        "لنبنِ عادات رقمية أكثر أمانًا. ابدأ بدرس التصيّد ورسائل الطرود المزيفة."
+      ]
+    }
+  },
+  "oltalama": {
+    "ends": [
+      5,
+      9,
+      11,
+      14,
+      17,
+      21,
+      24,
+      26,
+      30
+    ],
+    "text": {
+      "en": [
+        "In the EU cybersecurity agency’s 2025 report, about 60% of the incidents examined began with phishing.",
+        "What is phishing? A scammer impersonates someone you trust to get a password, card details or sign-in code.",
+        "A message might say: “We couldn’t deliver your parcel. Update your address.”",
+        "The link can open a fake delivery site. Anything you enter there may reach the scammer.",
+        "Someone might also claim to be your bank and ask for a one-time code sent to your phone.",
+        "Pause. Leave the link alone and check by opening the official courier or bank app yourself.",
+        "Never share passwords or codes. Use a different long password for each account.",
+        "Enable two-step verification, such as confirming a sign-in on your phone after entering a password.",
+        "Update your phone and apps. Pause, verify independently and protect your information."
+      ],
+      "zh-Hans": [
+        "欧盟网络安全局2025年报告显示，在调查的事件中，约60%以网络钓鱼为最初入口。",
+        "什么是网络钓鱼？骗子冒充你信任的人或机构，骗取密码、银行卡信息或登录验证码。",
+        "比如收到一条消息：“包裹未能送达，请更新地址。”",
+        "链接可能打开仿冒快递网站，你输入的信息可能落到骗子手里。",
+        "也可能有人自称银行工作人员，索要发到你手机的一次性验证码。",
+        "先停一下，别开链接。自己打开快递或银行的官方应用核实。",
+        "别分享密码或验证码。每个账户使用不同的长密码。",
+        "开启两步验证，例如输入密码后再用手机确认登录。",
+        "更新手机系统和应用。先停一下，独立核实，保护个人信息。"
+      ],
+      "hi": [
+        "यूरोपीय संघ की साइबर सुरक्षा एजेंसी की 2025 रिपोर्ट में जाँची गई घटनाओं में लगभग 60% की शुरुआत फ़िशिंग से हुई।",
+        "फ़िशिंग क्या है? ठग किसी भरोसेमंद व्यक्ति या संस्था का रूप लेकर पासवर्ड, कार्ड विवरण या लॉगिन कोड पाने की कोशिश करता है।",
+        "मिसाल के तौर पर संदेश आता है: “पार्सल नहीं पहुँचा। अपना पता अपडेट करें।”",
+        "लिंक नकली कूरियर साइट खोल सकता है। वहाँ दी गई जानकारी ठग तक पहुँच सकती है।",
+        "कोई खुद को बैंक से बताकर आपके फ़ोन पर आया एक बार इस्तेमाल होने वाला कोड भी माँग सकता है।",
+        "रुकें। लिंक न खोलें। कूरियर या बैंक का आधिकारिक ऐप खुद खोलकर जाँचें।",
+        "पासवर्ड या कोड साझा न करें। हर खाते के लिए अलग और लंबा पासवर्ड रखें।",
+        "दो-चरणीय सत्यापन चालू करें, जैसे पासवर्ड डालने के बाद फ़ोन पर लॉगिन की पुष्टि करना।",
+        "फ़ोन और ऐप अपडेट रखें। रुकें, अलग माध्यम से पुष्टि करें और अपनी जानकारी बचाएं।"
+      ],
+      "es": [
+        "En el informe de 2025 de la agencia europea de ciberseguridad, cerca del 60 % de los incidentes analizados comenzó con phishing.",
+        "¿Qué es el phishing? Alguien suplanta a una persona o entidad de confianza para conseguir tu contraseña, datos de tarjeta o código.",
+        "Un mensaje podría decir: «No pudimos entregar tu paquete. Actualiza tu dirección».",
+        "El enlace puede abrir una web falsa de mensajería. Los datos que introduzcas pueden llegar al estafador.",
+        "También pueden hacerse pasar por tu banco y pedirte el código de un solo uso que llegó a tu teléfono.",
+        "Detente. No abras el enlace. Abre tú la app oficial de la mensajería o del banco para comprobarlo.",
+        "No compartas contraseñas ni códigos. Usa una contraseña larga y distinta para cada cuenta.",
+        "Activa la verificación en dos pasos, por ejemplo confirmando el acceso en tu teléfono después de escribir la contraseña.",
+        "Actualiza tu teléfono y tus apps. Detente, verifica por tu cuenta y protege tus datos."
+      ],
+      "ar": [
+        "وفق تقرير وكالة الأمن السيبراني للاتحاد الأوروبي لعام 2025، بدأ نحو 60٪ من الحوادث التي دُرست بالتصيّد.",
+        "ما التصيّد؟ يتظاهر المحتال بأنه شخص أو جهة تثق بها ليحصل على كلمة مرورك أو بيانات بطاقتك أو رمز دخولك.",
+        "قد تصلك رسالة تقول: «تعذّر تسليم طردك. حدّث عنوانك».",
+        "قد يفتح الرابط موقع توصيل مزيفًا، وقد تصل البيانات التي تدخلها إلى المحتال.",
+        "قد يتظاهر شخص بأنه من البنك ويطلب الرمز المؤقت الذي وصلك على هاتفك.",
+        "توقّف. لا تفتح الرابط، وتحقّق بنفسك من تطبيق شركة التوصيل أو البنك الرسمي.",
+        "لا تشارك كلمات المرور أو الرموز. استخدم كلمة مرور طويلة ومختلفة لكل حساب.",
+        "فعّل التحقّق بخطوتين، مثل تأكيد تسجيل الدخول على هاتفك بعد إدخال كلمة المرور.",
+        "حدّث هاتفك وتطبيقاتك. توقّف، وتحقّق من مصدر مستقل، واحمِ معلوماتك."
+      ]
+    }
+  },
+  "sahte-video": {
+    "ends": [
+      3,
+      7,
+      11,
+      13,
+      16,
+      18,
+      21
+    ],
+    "text": {
+      "en": [
+        "AI can imitate a face, a voice and even the words you see on screen.",
+        "An AI-generated fake video can make it look as if someone said things they never said.",
+        "A celebrity might appear to ask for an investment, or a voice like your relative’s may demand money now.",
+        "Pause. Don’t share the video, send money or open the link.",
+        "For claims about an organization, open its official website or app yourself.",
+        "If it concerns a loved one, call them on the number saved in your contacts.",
+        "Wait until you can confirm the claim through an independent source."
+      ],
+      "zh-Hans": [
+        "人工智能可以模仿人脸、声音，甚至伪造屏幕上的文字。",
+        "AI 伪造的视频可能让某人看起来说过实际没说过的话。",
+        "名人看似在劝你投资，或酷似亲友的声音催你立即转钱。",
+        "停一下。别转发视频、转钱或打开链接。",
+        "如果涉及某个机构，自己打开它的官方网站或应用。",
+        "如果涉及亲友，拨打通讯录里原本保存的号码。",
+        "先等待，通过独立渠道核实消息再行动。"
+      ],
+      "hi": [
+        "एआई चेहरा, आवाज़ और स्क्रीन पर दिख रहे शब्दों की भी नकल कर सकता है।",
+        "एआई का बनाया नकली वीडियो ऐसा दिखा सकता है मानो किसी ने ऐसी बातें कहीं हों जो उसने कभी नहीं कहीं।",
+        "कोई मशहूर व्यक्ति निवेश माँगता दिख सकता है, या किसी अपने जैसी आवाज़ तुरंत पैसे माँग सकती है।",
+        "रुकें। वीडियो साझा न करें, पैसे न भेजें और लिंक न खोलें।",
+        "मामला किसी संस्था का हो तो उसकी आधिकारिक वेबसाइट या ऐप खुद खोलें।",
+        "मामला किसी अपने का हो तो संपर्क सूची में पहले से सेव नंबर पर कॉल करें।",
+        "किसी स्वतंत्र स्रोत से पुष्टि होने तक इंतज़ार करें।"
+      ],
+      "es": [
+        "La IA puede imitar un rostro, una voz e incluso las palabras de la pantalla.",
+        "Un vídeo falso creado con IA puede hacer que alguien parezca decir cosas que nunca dijo.",
+        "Una celebridad puede parecer pedirte una inversión, o una voz familiar puede exigirte dinero ya.",
+        "Detente. No compartas el vídeo, no envíes dinero ni abras el enlace.",
+        "Si el mensaje habla de una entidad, abre tú su sitio web o aplicación oficial.",
+        "Si se trata de un familiar, llama al número que ya tienes guardado.",
+        "Espera a poder verificar lo ocurrido por una fuente independiente."
+      ],
+      "ar": [
+        "يستطيع الذكاء الاصطناعي تقليد الوجه والصوت وحتى الكلمات الظاهرة على الشاشة.",
+        "قد يُظهر فيديو مزيف تولّده أدوات الذكاء الاصطناعي شخصًا وكأنه قال كلامًا لم يقله.",
+        "قد يبدو أن شخصًا مشهورًا يطلب منك الاستثمار، أو أن قريبًا لك يطلب المال فورًا.",
+        "توقّف. لا تشارك الفيديو ولا ترسل المال ولا تفتح الرابط.",
+        "إذا تعلّق الأمر بجهة ما، فافتح موقعها أو تطبيقها الرسمي بنفسك.",
+        "إذا كان الأمر يخصّ قريبًا لك، فاتصل به على رقمه المحفوظ في جهات اتصالك.",
+        "انتظر حتى تتمكّن من التحقّق من الخبر عبر مصدر مستقل."
+      ]
+    }
+  },
+  "tanidik-ses": {
+    "ends": [
+      3,
+      7,
+      9,
+      12,
+      14,
+      17
+    ],
+    "text": {
+      "en": [
+        "Your phone rings. It sounds like a relative: “It’s an emergency. Send money now.”",
+        "A familiar voice doesn’t prove who is calling. AI can imitate a voice using a short recording.",
+        "Stay calm and hang up before doing anything.",
+        "Call the relative on the number you already have. If you can’t reach them, ask another family member.",
+        "Ignore the new number. Keep your money, verification codes and bank details to yourself.",
+        "Even in a real emergency, checking first is safer. Pause, verify and protect yourself."
+      ],
+      "zh-Hans": [
+        "电话响了，声音像亲友：“我遇到急事，马上给我转钱。”",
+        "熟悉的声音不能证明来电者身份。AI 可以用一小段录音来模仿声音。",
+        "保持冷静，先挂断电话。",
+        "用通讯录里原有的号码联系亲友。联系不上就向其他家人核实。",
+        "别拨打新号码。不要转钱或分享验证码及银行信息。",
+        "即使真有急事，先核实也更安全。停一下，核实，保护自己。"
+      ],
+      "hi": [
+        "फ़ोन बजा। आवाज़ किसी अपने जैसी है: “आपात स्थिति है, तुरंत पैसे भेजो।”",
+        "पहचानी आवाज़ से कॉल करने वाले की पहचान साबित नहीं होती। एआई छोटी रिकॉर्डिंग से आवाज़ की नकल कर सकता है।",
+        "शांत रहें और कोई कदम उठाने से पहले फ़ोन काट दें।",
+        "पहले से सेव नंबर पर अपने करीबी को कॉल करें। संपर्क न हो तो परिवार के किसी और सदस्य से पूछें।",
+        "नया नंबर इस्तेमाल न करें। पैसे, सत्यापन कोड या बैंक की जानकारी न दें।",
+        "सच में आपात स्थिति हो, तब भी पहले जाँच करना सुरक्षित है। रुकें, पुष्टि करें और खुद को बचाएं।"
+      ],
+      "es": [
+        "Suena el teléfono. Parece un familiar: «Es una urgencia. Envíame dinero ya».",
+        "Una voz familiar no demuestra quién llama. La IA puede imitar una voz a partir de una grabación breve.",
+        "Mantén la calma y cuelga antes de actuar.",
+        "Llama a tu familiar al número guardado. Si no logras contactar, pregunta a otro familiar.",
+        "No uses el número nuevo ni compartas dinero, códigos de verificación o datos bancarios.",
+        "Incluso ante una urgencia real, verificar primero es más seguro. Detente, comprueba y protégete."
+      ],
+      "ar": [
+        "يرنّ الهاتف. يبدو الصوت كصوت قريب لك: «هذه حالة طارئة. أرسل المال الآن».",
+        "الصوت المألوف لا يثبت هوية المتّصل. يمكن للذكاء الاصطناعي تقليد الصوت من تسجيل قصير.",
+        "حافظ على هدوئك وأنهِ المكالمة قبل اتّخاذ أي إجراء.",
+        "اتصل بقريبك على رقمه المحفوظ لديك. إن تعذّر الوصول إليه، فاسأل فردًا آخر من العائلة.",
+        "لا تستخدم الرقم الجديد، ولا ترسل المال أو رموز التحقّق أو البيانات المصرفية.",
+        "حتى في الطوارئ الحقيقية، التحقّق أولًا أكثر أمانًا. توقّف، وتحقّق، واحمِ نفسك."
+      ]
+    }
+  }
+}
