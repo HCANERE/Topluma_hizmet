@@ -27,8 +27,19 @@ function stamp(){return date('Y-m-d\TH:i:s');}
 function dbOpen($dir){
     global $db,$lock,$local;
     $dsn=getenv('TOD_DSN');
+    $user=getenv('TOD_DB_USER')?:null;
+    $password=getenv('TOD_DB_PASSWORD')?:null;
+    $config=$dir.'/olcum-mariadb.txt';
+    if(!$dsn && is_file($config)){
+        // Only the local database is allowed in file-based hosting configuration.
+        $lines=@file($config,FILE_IGNORE_NEW_LINES);
+        check(is_array($lines)&&count($lines)===3&&preg_match('/^[a-zA-Z0-9_]{1,64}$/D',$lines[0])&&
+            preg_match('/^[a-zA-Z0-9_]{1,64}$/D',$lines[1])&&$lines[2]!=='','Ölçüm ayarları geçersiz.',503);
+        [$name,$user,$password]=$lines;
+        $dsn="mysql:host=localhost;port=3306;dbname=$name;charset=utf8mb4";
+    }
     check($local||$dsn||getenv('TOD_SQLITE')==='1'||is_file($dir.'/olcum-sqlite.enabled'),'Ölçüm veritabanı yapılandırılmadı.',503);
-    $db=new PDO($dsn?:"sqlite:$dir/olcum.sqlite",getenv('TOD_DB_USER')?:null,getenv('TOD_DB_PASSWORD')?:null,
+    $db=new PDO($dsn?:"sqlite:$dir/olcum.sqlite",$user,$password,
         [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
     $mysql=$db->getAttribute(PDO::ATTR_DRIVER_NAME)==='mysql';
     $lock=$mysql?' FOR UPDATE':'';

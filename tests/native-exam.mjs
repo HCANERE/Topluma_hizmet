@@ -1,5 +1,5 @@
 import {spawn,execFileSync} from 'node:child_process';
-import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {readFileSync,mkdtempSync,rmSync,writeFileSync,existsSync,unlinkSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {createServer} from 'node:net';
 import {once} from 'node:events';
@@ -31,6 +31,13 @@ try{
   const admin=payload=>send(payload,200,true);
   const start={action:'start',consent:true,group:'TEST'};
   const answer=(phase,n,value=1,status=200)=>send({action:'answer',phase,n,value,seconds:8},status);
+  if(!env.TOD_DSN){
+    const config=join(dir,'olcum-mariadb.txt');
+    writeFileSync(config,'invalid;host=remote\nexample\nexample\n');
+    await send({action:'read'},503,true);
+    assert(!existsSync(join(dir,'olcum.sqlite')));
+    unlinkSync(config);
+  }
   await send({action:'read'},403);
   await send({...start,consent:false},422);
   await send(start,403,false,'https://example.org');
