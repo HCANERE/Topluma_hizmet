@@ -164,6 +164,7 @@
   function finish() {
     $('lens-round').hidden = true;
     $('lens-summary').hidden = false;
+    window.TOD_DEVICE?.record('photo','photo',level,results.filter(r=>r.safe).length,results.length);
     levels.rate($('lens-rating'),'photo',level,'atölye');
     $('photo-title').textContent = 'Atölyeyi tamamladınız';
     $('lens-step').textContent = `${results.length} tur tamamlandı`;

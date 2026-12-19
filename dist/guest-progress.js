@@ -63,13 +63,13 @@
   });
   document.getElementById('guest-clear').addEventListener('click', (event) => {
     if (event.currentTarget.dataset.confirm !== 'true') {
-      event.currentTarget.dataset.confirm = 'true'; event.currentTarget.textContent = 'Misafir ilerlemesini silmek için tekrar bas';
-      status.textContent = 'Oyun puanları, tekrar planı, öğrenme adımları ve metin tercihi bu cihazdan silinecek. Toplu test sonuçları kalacak.';
+      event.currentTarget.dataset.confirm = 'true'; event.currentTarget.textContent = 'Yedek kapsamındaki kayıtları silmek için tekrar bas';
+      status.textContent = 'Oyun puanları, tekrar planı, öğrenme adımları ve metin tercihi bu cihazdan silinecek. Profil geçmişi, yarım turlar, ders ilerlemesi ve toplu test sonuçları korunacak.';
       return;
     }
     try {
       for (const key of Object.values(keys)) localStorage.removeItem(key);
-      try { sessionStorage.setItem('tod-guest-notice', 'Bu cihazdaki misafir ilerlemesi temizlendi.'); } catch (_) {}
+      try { sessionStorage.setItem('tod-guest-notice', 'Yedek kapsamındaki dört kayıt türü bu tarayıcıdan silindi.'); } catch (_) {}
       location.reload();
     } catch (_) { status.textContent = 'Tarayıcı depolamasına erişilemedi; ilerleme temizlenemedi.'; }
   });

@@ -1,0 +1,22 @@
+# Site içi ölçüm ve ekip paneli
+
+## Yerel deneme
+
+Node.js 18+ ile PHP 8+, PDO ve pdo_sqlite kurulu olmalı. `npm start` web kökü olarak yalnızca `dist` dizinini kullanır. İlk çalıştırmada özel soru dosyasından, o yoksa örnek sorulardan bir başlangıç bankası oluşturur. Mevcut veritabanının üzerine yazmaz.
+
+- [Deneme oturumunu açın](http://127.0.0.1:8811/index.html?oturum=test#olcme). Saha bağlantısında `oturum=test` parametresini kaldırın. Pilot için `oturum=pilot` kullanın.
+- [Ölçüm paneline](http://127.0.0.1:8811/panel.php) `outputs/panel/Panel-Erisim.txt` ile girin. Bu dosyayı paylaşmayın veya siteye yüklemeyin. Bu adres eski yerel Sheets okuyucusundan ayrıdır.
+- **Canlı takip** ekranında Teknik deneme, Pilot veya Saha grubunu seçin. Liste açıkken 15 saniyede bir yenilenir. Bağlantı kesilirse son okuma zamanını kontrol edin. Başlayan kişi sayısı yerine oturum sayılır. Kayıt kodu katılımcının oturum açma anahtarı değildir.
+- **Sınıf oluştur** ile kişisel bilgi içermeyen bir etiket girin. Bağlantı ve QR seçili grubu, sınıfı ve soru sürümünü korur. Bilgisayardaki 127.0.0.1 bağlantısı yalnız o bilgisayarda çalışır. Öğrencilere sunucudaki panelde üretilen bağlantıyı verin.
+- **Genel bakış** ve **Detaylı analiz** tamamlanmış ön testleri kullanır. Puan değişimi için son testin de bitmesi gerekir. İsteğe bağlı geri bildirimi eksik olanlar eşleşmiş puanlara dahildir. CSV çıktısı Excel ile açılır.
+- **Soru kalitesi** yaklaşık aktif yanıt sürelerini ve son kayıtları gösterir. Süreler katılımcı tarayıcısından gelir. Açık sekmeler, yenileme ve bağlantı kesintisi ölçümü etkileyebilir. Bekleme oranı kesin terk oranı değildir.
+- **Soru bankası** her konu için ikişer sorudan oluşan A ve B setlerini korur. Bir soru değiştirildiğinde yeni sürüm oluşur. Aynı konumdaki sorunun konusunu ve öğrenme hedefini koruyun. Önceki sürümler ve açık oturumlar etkilenmez. Yeni sınıfları güncel sürümde açın.
+
+## Kurulum ve geçiş
+
+1. `npm run build:release` ve `npm run olcum:setup` çalıştırın. Saha için gerçek banka kullanıldığını kontrol edin. Kurulum sırasında `deployment/saha-v43.gs` yalnızca yerel soru kaynağı olarak okunur. Çalışma sırasında Google hesabı, uygulama betiği veya tablo bağlantısı gerekmez.
+2. Web köküne `dist` içeriğini yükleyin. Web kökünün kardeşi `sibertoplum-private` dizinine yalnızca `bank.json` ve `olcum-site.bin` dosyalarını ayrı aktarın. `TOD_PRIVATE_DIR` ile web kökü dışında başka bir yol tanımlanabilir. Yerel veritabanını, anahtarı veya önceki panel çıktısını dağıtmayın. Panel değişikliğinde şifreli paketi yeniden oluşturup eşzamanlı güncelleyin.
+3. Sunucuda veritabanına özel `TOD_DSN` (örneğin `mysql:host=localhost;dbname=tod;charset=utf8mb4`), `TOD_DB_USER` ve `TOD_DB_PASSWORD` ortam değişkenlerini ayarlayın. İlk kurulumda tablo oluşturma yetkisi gerekir. SQLite tercih edilirse yazılabilir özel dizin ve `TOD_SQLITE=1` gerekir. Ortam değişkeni tanımlanamayan Plesk kurulumlarında aynı ayarı özel dizinde `olcum-sqlite.enabled` dosyasıyla etkinleştirebilirsiniz. Üretimde yapılandırma yoksa API kayıt yapılmış gibi davranmaz. HTTPS ve aynı kaynak gereklidir. Kayıt endpoint'i için barındırma katmanında istek sınırı belirleyin.
+4. `npm test` ve `npm run test:olcum` çalıştırın. İkinci komut geçici bir SQLite veritabanı kullanır. MySQL denemesini yalnız ayrı, boş bir test şemasında `TOD_TEST_DSN` ile çalıştırın. Üretim bağlantısı kullanmayın.
+5. Yayına geçerken önce özel dosyaları ve API'yi hazırlayın. Teknik deneme grubunda bir oturumu yarıda bırakın, diğerini 10 ön soru, dört ders, 10 son soru ve dört geri bildirimle bitirin. Panelde aynı kodun yalnız bir kez sayıldığını, 24 yanıtı, puanları ve saha grubundan ayrımı kontrol edin. Tarayıcı kapalıyken gönderim yapılmaz. Bekleyen kaydın iletilmesi için aynı tarayıcıda aynı bağlantıyı tekrar açın.
+6. Eski Forms ve Sheets verileri yeni ölçüme karışmaz. Önceki paylaşımlardaki doğrudan Forms adreslerini ve veri saklama süresini proje sorumlusuyla ayrıca gözden geçirin. Veritabanı yedekleriyle yerel profil birbirinden bağımsızdır. Tarayıcıyı temizlemek veya yeni katılımcı seçmek sunucu kayıtlarını silmez.

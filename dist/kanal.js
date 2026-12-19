@@ -124,6 +124,10 @@
     // Set the same URL directly after the visitor asks to play, preserving the tracks.
     if (!video.hasAttribute('src')) video.src = video.querySelector('source').src;
     else if (retry || video.error) video.load();
+    if (at === undefined && !video.currentTime) {
+      const saved = window.TOD_DEVICE?.read('tod-device-videos-v1',{})?.[item.route.slice(1)]?.sec;
+      if (Number.isSafeInteger(saved) && saved > 0 && (!video.duration || saved < video.duration)) at = saved;
+    }
     if (at !== undefined) video.currentTime = at;
     clearTimeout(loadingTimer);
     loadingTimer = setTimeout(()=>{
@@ -277,8 +281,12 @@
       button.addEventListener('click',()=>startLocal(seconds));
       cue.replaceChildren(button,element('span','',cue.textContent));
     }
-    let last;
+    let last, lastSaved=0;
     video.addEventListener('timeupdate',()=>{
+      if (selected?.video===video && view.dataset.playing==='local' && !video.ended && Math.abs(video.currentTime-lastSaved)>=4) {
+        lastSaved=video.currentTime;
+        window.TOD_DEVICE?.video(selected.route.slice(1), lastSaved);
+      }
       const active = cues.findLast(cue=>Number(cue.dataset.start)<=video.currentTime);
       if (last !== active) {
         last?.removeAttribute('aria-current');
@@ -287,7 +295,12 @@
       }
     });
     video.addEventListener('ended',()=>{
-      if (selected?.video === video && view.dataset.playing === 'local') get('review').open = true;
+      if (selected?.video === video && view.dataset.playing === 'local') {
+        lastSaved=0;
+        window.TOD_DEVICE?.video(selected.route.slice(1),0);
+        window.TOD_DEVICE?.record('video',selected.route.slice(1));
+        get('review').open = true;
+      }
     });
   }
 

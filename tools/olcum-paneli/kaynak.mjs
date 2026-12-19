@@ -71,9 +71,9 @@ export function html(mode, snapshot = null) {
     })
     .join('');
   return get('./index.html')
-    .replace('/* STYLES */', () => fonts + get('./panel.css') + '\n' + get('./analiz.css'))
+    .replace('/* STYLES */', () => fonts + get('./panel.css') + '\n' + get('./analiz.css')+(mode==='native'?get('./native.css'):''))
     .replace('/* INIT */', () => 'const MODE=' + safe(mode) + ', INITIAL=' + safe(snapshot) + ';')
-    .replace('/* LOGIC */', () => get('./analiz.js') + '\n' + get('./panel.js'));
+    .replace('/* LOGIC */', () => get('./analiz.js') + '\n' + get('./panel.js')+(mode==='native'?'\n'+get('./qr.js')+'\n'+get('./native.js'):''));
 }
 export function persist(value) {
   fs.mkdirSync(dir, { recursive: true });

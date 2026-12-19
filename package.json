@@ -8,12 +8,17 @@
   "scripts": {
     "build:pages": "node scripts/build-public-pages.mjs",
     "build:release": "node scripts/build-public-pages.mjs --release",
-    "start": "node scripts/serve.mjs",
-    "panel": "node tools/olcum-paneli/server.mjs",
-    "panel:release": "node tools/olcum-paneli/yayin.mjs",
+    "start": "node tools/olcum/kur.mjs && php -S 127.0.0.1:8811 -t dist",
+    "olcum:setup": "node tools/olcum/kur.mjs",
+    "start:static": "node scripts/serve.mjs",
+    "panel": "npm start",
+    "panel:archive": "node tools/olcum-paneli/server.mjs",
+    "panel:release": "node tools/olcum/kur.mjs",
+    "panel:archive:release": "node tools/olcum-paneli/yayin.mjs",
     "preview:v43": "node scripts/preview-v43.mjs",
     "start:reputation": "node scripts/reputation-service.mjs",
+    "test:olcum": "node tests/native-exam.mjs",
     "test:panel": "node tools/olcum-paneli/test.mjs",
-    "test": "node checks.mjs && node tests/game-flow.mjs && node tests/learning-content.mjs && node tests/new-modules.mjs && node tests/chatbot.mjs && node tests/expansion.mjs && node tests/training-games.mjs && node tests/fieldwork-measurement.mjs && node tests/v43.mjs && node tests/virustotal.mjs && node tools/olcum-paneli/test.mjs"
+    "test": "node checks.mjs && node tests/device-profile.mjs && node tests/game-flow.mjs && node tests/learning-content.mjs && node tests/new-modules.mjs && node tests/chatbot.mjs && node tests/expansion.mjs && node tests/training-games.mjs && node tests/fieldwork-measurement.mjs && node tests/v43.mjs && node tests/virustotal.mjs && node tools/olcum-paneli/test.mjs"
   }
 }

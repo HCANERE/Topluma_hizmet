@@ -191,7 +191,7 @@ const about = article(`
   <p>Yeni videolarımızı ${youtubeLink('YouTube kanalımızdan')} ve ${instagramLink('Instagram hesabımızdan')} takip edebilirsiniz.</p>
   <p>Son içerik güncellemesi ${updated}.</p>
   <h2 id="saha-etkisi">Saha etki raporu</h2>
-  <p>Oyun puanlarınız ve tekrar planınız bu tarayıcıda kalır. Ön test, son test ve geri bildirim yanıtlarınız, formu gönderdiğinizde oturum koduyla birlikte proje ekibinin sınırlı erişimli Google Sheets tablosuna kaydedilir.</p>
+  <p>Oyun puanlarınız ve tekrar planınız bu tarayıcıda kalır. Gönüllü değerlendirmede her yanıt, rastgele bir oturum koduyla proje sunucusuna ayrı ayrı kaydedilir. Sonuçları yalnızca yetkili proje ekibi inceleyebilir.</p>
   <p id="fieldwork-no-results">Saha sonuçları hazır olduğunda bu bölümde yayımlanır.</p>
   <ul id="fieldwork-aggregate" hidden>
     <li>Tamamlanan ön test ve son test çifti <strong id="fieldwork-matched"></strong></li>
@@ -203,7 +203,7 @@ const about = article(`
   <h2 id="iletisim">İletişim ve hata bildirimi</h2>
   <p>Hatalı bir bağlantı, erişilebilirlik sorunu veya içerik düzeltmesi için <a href="${project}/issues/new">proje ekibine GitHub üzerinden bildirim bırakın</a>. GitHub bildirimleri herkese açık olabilir. Sayfanın adını ve gördüğünüz sorunu yazmanız yeterlidir. Mesaj metni, telefon, dekont, kart bilgisi veya ekran görüntüsü paylaşmayın.</p>
   <h3 id="olcum-iletisim">Saha katılımından çekilme ve veri talepleri</h3>
-  <p>Pilottan ayrılmak veya form yanıtlarınız hakkında bilgi, düzeltme ya da silme talep etmek için oturum kodunuzu saha sorumlusuna özel olarak iletin. Saha sorumlusuna ulaşamıyorsanız yukarıdaki iletişim bağlantısından proje ekibine özel görüşme isteğinizi bildirebilirsiniz. Oturum kodunuzu yalnızca özel kanaldan paylaşın.</p>
+  <p>Pilottan ayrılmak veya test yanıtlarınız hakkında bilgi, düzeltme ya da silme talep etmek için oturum kodunuzu saha sorumlusuna özel olarak iletin. Saha sorumlusuna ulaşamıyorsanız yukarıdaki iletişim bağlantısından proje ekibine özel görüşme isteğinizi bildirebilirsiniz. Oturum kodunuzu yalnızca özel kanaldan paylaşın.</p>
   <p>Gerçek bir dolandırıcılık durumunda <a href="acil-yardim.html">acil yardım rehberindeki resmî kanalları</a> kullanın.</p>
   <h2 id="kaynaklar">Kaynaklar</h2>
   ${sourceList(allSources)}
@@ -213,16 +213,17 @@ const privacy = article(`
   <h1>Gizlilik ve veri kullanımı</h1>
   <h2>Tarayıcınızda çalışan özellikler</h2>
   <p>Site için hesap gerekmez. Mesaj metni, ekran görüntüsü, QR görseli ve rehber sohbetine yazdıklarınız tarayıcıda işlenir. Yerel bağlantı incelemesi de tarayıcıda yapılır. Şifre, doğrulama kodu, kart bilgisi veya kimlik numarası girmeyin.</p>
-  <p>Oyun puanları, tekrar listesi, metin büyüklüğü, seviye tercihiniz ve öğrenme işaretleri bu tarayıcıda tutulabilir. İsteğe bağlı zorluk yanıtlarınız etkinlik ve seviye başına bu tarayıcıda saklanır. Yanıtlar puanınızı değiştirmez ve Google Forms’a gönderilmez. Etkileşimli derslerdeki seçimleriniz ve ilerlemeniz bu sekmede geçici olarak saklanır. Bu seçimler saha testine gönderilmez. Açılış yanıtlarınız bu tarayıcı sekmesinde öneriler için kullanılır. “Bu cihazda hatırla” seçeneğinde konu ve içerik biçimi tercihleri saklanır. Ana sayfadaki <a href="index.html#yerel-kayitlar">Bu cihazdaki kayıtlarımı sil</a> düğmesi, oturum kodunu ve önceki sürümde cihazda saklanan toplu sonuçları kaldırır. Gönderilmiş çevrimiçi yanıtlar için <a href="hakkinda.html#iletisim">proje ekibiyle iletişime geçebilirsiniz</a>.</p>
+  <p>Oyun puanları, tekrar listesi, metin büyüklüğü, seviye tercihiniz ve öğrenme işaretleri bu tarayıcıda tutulabilir. İsteğe bağlı zorluk yanıtlarınız etkinlik ve seviye başına bu tarayıcıda saklanır. Yanıtlar puanınızı değiştirmez ve değerlendirme sunucusuna gönderilmez. <a href="index.html#profilim">Profilim</a> bölümünde simgeniz, derslerdeki seçimleriniz, yarım turlarınız, site oynatıcısında kaldığınız yer ve son 500 tamamlanan etkinliğin tarih ve sonuç bilgileri bu tarayıcıda saklanır. Bu profil saha testine gönderilmez. Aynı tarayıcı profilini kullanan kişiler ilerlemenizi görebilir. Başka bir cihaza otomatik aktarım yapılmaz. Açılış yanıtlarınız bu tarayıcı sekmesinde öneriler için kullanılır. “Bu cihazda hatırla” seçeneğinde konu ve içerik biçimi tercihleri saklanır. Ana sayfadaki <a href="index.html#yerel-kayitlar">Bu cihazdaki kayıtlarımı sil</a> düğmesi, profilinizi, ilerleme kayıtlarınızı, oturum kodunu ve önceki sürümde cihazda saklanan toplu sonuçları kaldırır. Gönderilmiş çevrimiçi yanıtlar için <a href="hakkinda.html#iletisim">proje ekibiyle iletişime geçebilirsiniz</a>.</p>
   <h2 id="youtube">YouTube videoları</h2>
   <p>Video listesini ve kapakları sunucumuz getirir. Kanalımızdaki bir videoyu oynattığınızda tarayıcınız YouTube’a bağlanır. YouTube, IP adresiniz ve tarayıcı bilgileriniz gibi verileri işleyebilir. Oynatıcıyı <a href="https://support.google.com/youtube/answer/171780?hl=tr">gizlilik etkin modda</a> kullanıyoruz. YouTube’a bağlanmak istemiyorsanız <a href="index.html#video-arsiv">site arşivini</a> kullanabilirsiniz.</p>
   <h2 id="olcum">Saha değerlendirmesinde veri kullanımı</h2>
-  <p>Oyun puanlarınız ve tekrar planınız bu tarayıcıda kalır. Ön test, son test ve geri bildirim yanıtlarınız, formu gönderdiğinizde oturum koduyla birlikte proje ekibinin sınırlı erişimli Google Sheets tablosuna kaydedilir.</p>
-  <p><a href="index.html#olcme">Çevrimiçi değerlendirmeye</a> katılım gönüllüdür. Formu açtığınızda oturum kodu ve yapılandırılmışsa ölçüm sürümü formun adresiyle Google Forms’a aktarılır. Gönderim zamanı ve ön testte isterseniz belirttiğiniz yaş grubu ve cihaz türü de değerlendirme için saklanır. Ad, e-posta ve telefon istenmez. Yanıtları eşleştirmek için oturum kodu kullanılır. Sitede yalnızca gerçek saha oturumlarının toplu sonuçları yayımlanır.</p>
+  <p>Oyun puanlarınız ve tekrar planınız bu tarayıcıda kalır. Gönüllü değerlendirmede her yanıt, rastgele bir oturum koduyla proje sunucusuna ayrı ayrı kaydedilir. Sonuçları yalnızca yetkili proje ekibi inceleyebilir.</p>
+  <p><a href="index.html#olcme">Çevrimiçi değerlendirmeye</a> katılım gönüllüdür. Proje ekibi eğitimin etkisini ölçmek ve soruları iyileştirmek için katılım onayı zamanını, ölçüm sürümünü, ön ve son test ile isteğe bağlı geri bildirim yanıtlarınızı, yanıt sürelerini, ortak derslerin tamamlandığı bilgisini ve işlem zamanlarını işler. Sınıf bağlantısı kullandıysanız sınıf kodu, belirtmeyi seçtiyseniz yaş grubu ve cihaz türü de kaydedilir. Ad, telefon veya e-posta istenmez. Sitede yalnız toplu sonuçlar yayımlanır.</p>
+  <p>Testi tamamlamasanız da kaydedilen yanıtlar ekip panelinde kalır. Aynı tarayıcıda devam edebilmeniz için oturum erişim bilgisi, bekleyen yanıtlar ve puanlarınız cihazda tutulur. Paylaşımlı bir cihazda sonraki kişi bunları görebilir. Yerel kayıtları temizlemek sunucudaki yanıtlarınızı silmez. Yeni değerlendirme yanıtları Google Forms veya Sheets’e aktarılmaz.</p>
   <h3>Pilot gözlem notları</h3>
-  <p>Moderatör, görevleri tamamlayıp tamamlamadığınızı, güvenli adımı nasıl açıkladığınızı, aldığınız yardımı ve takıldığınız adımı bir gözlem numarasıyla sınırlı erişimli ekip tablosuna yazabilir. Bu notların amacı eğitimi ve siteyi iyileştirmektir. Gözlem notlarına ad, form oturum kodu veya gerçek mesaj içeriği yazılmaz.</p>
+  <p>Moderatör, görevleri tamamlayıp tamamlamadığınızı, güvenli adımı nasıl açıkladığınızı, aldığınız yardımı ve takıldığınız adımı bir gözlem numarasıyla sınırlı erişimli ekip tablosuna yazabilir. Bu notların amacı eğitimi ve siteyi iyileştirmektir. Gözlem notlarına ad, oturum kodu veya gerçek mesaj içeriği yazılmaz.</p>
   <h3>Çekilme ve veri talepleri</h3>
-  <p>Çekilmek veya form yanıtlarınız hakkında bilgi, düzeltme ya da silme talep etmek için <a href="hakkinda.html#olcum-iletisim">oturum kodunuzu saha sorumlusuna özel olarak iletin</a>. Kodu kendinize göndermek için cihazınızın paylaşım menüsünü kullanabilirsiniz.</p>
+  <p>Çekilmek veya test yanıtlarınız hakkında bilgi, düzeltme ya da silme talep etmek için <a href="hakkinda.html#olcum-iletisim">oturum kodunuzu saha sorumlusuna özel olarak iletin</a>. Oturum kodunuzu herkese açık bildirimlere eklemeyin.</p>
   <p>Verilerinizin kullanım amacı, kimlerle paylaşılabileceği ve Kanunun 11. maddesindeki diğer haklarınız hakkında <a href="https://www.kvkk.gov.tr/Icerik/2036/Ilgili-Kisinin-Haklari">KVKK Kurumunun ilgili kişi hakları sayfasından</a> bilgi alabilirsiniz.</p>
   <p>Önceki sürümlerde dışa aktarılan toplu CSV dosyaları, birleştirme için seçildiğinde tarayıcıda okunur.</p>
   <h2>İsteğe bağlı canlı bağlantı sorgusu</h2>
@@ -236,7 +237,7 @@ const privacy = article(`
 
 const pages = [
   { name: 'egitim-oyunlari', title: 'Eğitim oyunları', description: 'Etkileşimli oyunlarla şüpheli mesajları, bağlantıları, aramaları ve haberleri inceleyin.', content: training,
-    styles: ['egitim-oyunlari.css?v=2','zorluk.css?v=51'], scripts: ['url-inspector.js?v=4','zorluk.js?v=51','egitim-oyunlari.js?v=51'] },
+    styles: ['egitim-oyunlari.css?v=2','zorluk.css?v=51'], scripts: ['url-inspector.js?v=4','zorluk.js?v=51','cihaz.js?v=60','egitim-oyunlari.js?v=60'] },
   { name: 'mesaj-inceleme', title: 'Mesajı incele', description: 'Sahte SMS, e-posta ve sosyal medya mesajlarındaki acele, ödeme ve doğrulama kodu taleplerini tarayıcınızda inceleyin.',
     content: tool(entry, 'main', 'message-screen'), mainId: 'message-screen',
     scripts: ['message-analyzer.js?v=2', 'image-ocr.js'] },
@@ -244,7 +245,7 @@ const pages = [
     content: `<main id="main" class="wrap module-wrap" tabindex="-1">${tool(entry, 'section', 'baglanti-incele')}</main>`,
     scripts: ['url-inspector.js?v=4'] },
   { name: 'acil-yardim', title: 'Bir şey yaptım, ne olacak?', description: 'Şüpheli bağlantıya tıkladıysanız, kod verdiyseniz, para gönderdiyseniz veya uygulama yüklediyseniz ilk adımları ve resmî başvuru kanallarını görün.', content: help },
-  { name: 'hakkinda', title: 'Proje hakkında ve iletişim', description: 'Tıklamadan Önce Düşün eğitim platformunun amacı, kaynakları ve proje ekibine hata bildirimi.', content: about, scripts: ['saha-oturumu.js?v=46'] },
+  { name: 'hakkinda', title: 'Proje hakkında ve iletişim', description: 'Tıklamadan Önce Düşün eğitim platformunun amacı, kaynakları ve proje ekibine hata bildirimi.', content: about, scripts: ['saha-oturumu.js?v=61'] },
   { name: 'gizlilik', title: 'Gizlilik ve veri kullanımı', description: 'Tıklamadan Önce Düşün’de tarayıcıda yürütülen işlemler, oturum koduyla eşleştirilen ölçüm ve isteğe bağlı canlı bağlantı sorgusu.', content: privacy },
   ...lessonPages.map(({ name, title, description, content, workshop }) => ({
     styles: ['lessons.css?v=55','zorluk.css?v=51'], scripts: ['zorluk.js?v=51'],
@@ -282,7 +283,7 @@ function page({ name, title, description, content, scripts = [], styles = [], ma
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Tıklamadan Önce Düşün · Türkçe dijital güvenlik eğitim platformu">
   <link rel="icon" href="${prefix}favicon.svg" type="image/svg+xml">
-  ${[...css, ...styles, 'navigation.css?v=52'].map((href) => `<link rel="stylesheet" href="${prefix}${href}">`).join('\n  ')}
+  ${[...css, ...styles, 'navigation.css?v=60'].map((href) => `<link rel="stylesheet" href="${prefix}${href}">`).join('\n  ')}
   ${[...scripts, 'public-actions.js?v=2', 'navigation.js?v=52'].map((src) => `<script src="${prefix}${src}" defer></script>`).join('\n  ')}
 </head>
 <body class="public-page">
@@ -302,12 +303,12 @@ await writeFile(new URL('saha-oturumu.html', dist), `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Saha formları | Tıklamadan Önce Düşün</title>
+  <title>Saha değerlendirmesi | Tıklamadan Önce Düşün</title>
   <meta http-equiv="refresh" content="0; url=index.html#olcme">
 </head>
 <body>
   <main>
-    <h1>Saha formları</h1>
+    <h1>Saha değerlendirmesi</h1>
     <p><a href="index.html#olcme">Değerlendir bölümünü açın</a>.</p>
   </main>
 </body>

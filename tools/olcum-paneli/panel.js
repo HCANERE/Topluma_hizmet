@@ -55,7 +55,7 @@ const change = (n) => (n == null ? '—' : (n > 0 ? '+' : '') + num(n));
 const sum = (list) => list.reduce((a, b) => a + b, 0);
 const avg = (rows, p) => (rows.length ? sum(rows.map((r) => r[p].score)) / rows.length : null);
 const date = (v, short = false) =>
-  new Date(v.length === 16 ? v + ':00Z' : v).toLocaleString('tr-TR', {
+  new Date(v.length === 16 ? v + ':00Z' : (MODE==='native' && v.length===19 ? v+'Z':v)).toLocaleString('tr-TR', {
     day: 'numeric',
     month: 'short',
     year: short ? undefined : 'numeric',
@@ -101,7 +101,7 @@ function init(snapshot, refresh = false) {
   render();
 }
 function render() {
-  allRows = book.data[group].sessions;
+  allRows = book.data[group].sessions.filter(r=>MODE!=='native'||!classCode||(r.room||'none')===classCode);
   filtered = Object.values(period).some(Boolean);
   rows = allRows.filter(
     (r) =>
@@ -127,8 +127,8 @@ function render() {
         ),
       )
       .join('')}</nav>
-    <div class="source"><div>${icon('sheet')} Google Sheets</div><p>${MODE === 'sheets' ? 'Son okuma' : 'Tablo kopyası'}<br>${date(book.at || dataset.at)}</p>
-    ${btn('sources', 'Veri kaynakları ' + icon('next'))}</div>
+    <div class="source"><div>${icon('sheet')} ${MODE==='native'?'Site veritabanı':'Google Sheets'}</div><p>${MODE === 'native'?'Son okuma':MODE === 'sheets' ? 'Son okuma' : 'Tablo kopyası'}<br>${date(book.at || dataset.at)}</p>
+    ${btn('sources', (MODE==='native'?'Yenile ':'Veri kaynakları ') + icon('next'))}</div>
     <div class="private">${icon('lock')} Yalnızca proje ekibi</div>`;
   const notes = {
     SAHA: 'Saha oturumları',
@@ -147,7 +147,7 @@ function render() {
   const header = `<div class="heading"><div><h1>${pages[page]}</h1><div class="subtitle">${page === 'analytics' ? 'Öğrenme, katılım ve grup sonuçları' : 'Eğitim sonuçları ve katılım'}</div></div>
       <div class="actions">${page === 'db' ? btn('sources', icon('sheet') + 'Veri kaynakları') : btn('filters', icon('filters') + (filtered ? 'Filtreler açık' : 'Filtrele'), filtered ? 'active' : '')}
       ${btn('export', icon('download') + 'Raporu indir', 'primary')}</div></div>
-    <div class="toolbar">${switcher('group', Object.fromEntries(Object.entries(cohorts).map(([k, l]) => [k, l + `<b>${book.data[k].sessions.length}</b>`])), group)}
+    <div class="toolbar">${switcher('group', Object.fromEntries(Object.entries(cohorts).map(([k, l]) => [k, l + `<b>${MODE==='native'?book.data[k].runs.filter(r=>!classCode||(r.room||'none')===classCode).length:book.data[k].sessions.length}</b>`])), group)}
       <label class="select"><select aria-label="Ölçüm sürümü" id="version">${options(
         dataset.books.map((b) => [
           b.version,
@@ -168,10 +168,12 @@ function render() {
       users: people,
       chat: opinions,
       db: control,
+      live:()=>livePage(),bank:()=>bankPage(),
     }[page]() +
-    `<footer>${icon('clock')} ${book.count} soru · ${cohorts[group]} · ${MODE === 'sheets' ? 'Son okuma' : 'Veri kopyası'} ${date(book.at || dataset.at)} ${btn('sources', 'Kaynakları aç', 'link')}</footer>`;
+    `<footer>${icon('clock')} ${book.count} soru · ${cohorts[group]} · ${MODE==='native'?'Son okuma':MODE === 'sheets' ? 'Son okuma' : 'Veri kopyası'} ${date(book.at || dataset.at)} ${btn('sources', MODE==='native'?'Yenile':'Kaynakları aç', 'link')}</footer>`;
   if (MODE === 'local' && location.hash !== (page === 'analytics' ? '#analiz' : ''))
     history.replaceState(null, '', location.pathname + (page === 'analytics' ? '#analiz' : ''));
+  if(MODE==='native')nativeToolbar();
   document.title = pages[page] + ' · Ölçüm paneli';
   const nav = $('nav'),
     item = $('nav [aria-current]');
@@ -185,7 +187,7 @@ function overview() {
     b = avg(pairs, 'post'),
     positive = feedback.filter((r) => r.feedback.answers[0] < 2).length;
   return `<div class="kpis">
-    ${kpi('users', 'Oturum sayısı', num(rows.length), num(rows.length + pairs.length + feedback.length) + ' geçerli form yanıtı', 'blue')}
+    ${kpi('users', MODE==='native'?'Ön testi bitiren':'Oturum sayısı', num(rows.length), num(rows.length + pairs.length + feedback.length) + (MODE==='native'?' tamamlanan bölüm':' geçerli form yanıtı'), 'blue')}
     ${kpi('check', 'Test tamamlama', pct(pairs.length, rows.length), pairs.length + ' / ' + rows.length + ' son test', 'green')}
     ${kpi('up', 'Puan değişimi', pairs.length ? change(b - a) + '<em> puan</em>' : '—', pairs.length ? num(a) + ' → ' + num(b) + ' ortalama puan' : 'Eşleşmiş test yok', 'purple')}
     ${kpi('chat', 'Olumlu görüş', pct(positive, feedback.length), feedback.length ? positive + ' / ' + feedback.length + ' açıklayıcı buldu' : 'Geri bildirim yok', 'gold')}
@@ -302,7 +304,7 @@ function sliceTable() {
 function sessions() {
   return section(
     'Oturum kayıtları',
-    'Sıra numarası ve kodun yalnızca son dört karakteri gösterilir.',
+    MODE==='native'?'Ön testi tamamlayanlar gösterilir. Yarım testler için Canlı takip ekranını açın.':'Sıra numarası ve kodun yalnızca son dört karakteri gösterilir.',
     `<div class="queries"><input type="search" id="search" placeholder="Oturum ara" aria-label="Oturum ara" value="${esc(search)}"><select id="stage" aria-label="Aşama">${options([['', 'Tüm aşamalar'], ...Object.entries(statuses)], stage)}</select></div><div id="records">${sliceTable()}</div>`,
     '',
     'tablebox',
@@ -434,6 +436,7 @@ function opinions() {
     .join('')}</div>`;
 }
 function control() {
+  if(MODE==='native')return nativeQuality();
   const { raw, issues: excluded, sessions: s, unpaired } = book.data[group];
   const unpairedBlock = unpaired?.count
     ? section(
@@ -619,7 +622,8 @@ function csv() {
   const fields = [
     'Sürüm',
     'Tür',
-    'Oturum (maskeli)',
+    MODE==='native'?'Oturum':'Oturum (maskeli)',
+    ...(MODE==='native'?['Sınıf kodu','Sınıf',...book.items.map(q=>q.id+' sn')]:[]),
     'Yaş',
     'Cihaz',
     'Sıra',
@@ -637,6 +641,7 @@ function csv() {
     book.version,
     cohorts[group],
     r.id,
+    ...(MODE==='native'?[r.room,classNameFor(r.room),...book.items.map(q=>r.timings[q.id])]:[]),
     r.age,
     r.device,
     r.order,
@@ -698,6 +703,7 @@ document.addEventListener('change', (e) => {
     return;
   }
   if (e.target.id === 'version') {
+    if(MODE==='native'){classCode='';return getNative({action:'read',rev:Number(e.target.value)})}
     changeScope(e.target.value, group);
     render();
     $('#version').focus();
@@ -824,6 +830,7 @@ document.addEventListener('click', (e) => {
       dialog.close();
       return window.print();
     case 'sources':
+      if(MODE==='native')return getNative({action:'read',rev:currentRev()});
       return manage();
     case 'upload':
       return upload();
@@ -841,4 +848,4 @@ window.addEventListener('hashchange', () => {
   }
 });
 if (MODE === 'sheets') sheetRead();
-else init(INITIAL);
+else if(MODE!=='native')init(INITIAL);

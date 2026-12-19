@@ -24,9 +24,9 @@
     message: ['oltalama', 'Bir SMS, paketinizin yeniden teslimi için 14 TL istiyor. Örneği açıp “İşaretleri incele”ye basın.', 'Örneği aç'],
     video: ['okul-kargo', '“Kargo mesajına dikkat” anlatımında mesajdaki bağlantıyı kullanmadan gönderiyi nasıl kontrol edeceğinizi bulun.', 'Videoya git'],
     decision: ['baglanti-qr', 'Ödemeyi yapmadan önce neyi doğrularsınız? Üç seçim yapın ve en sonda kararlarınızın sonuçlarını inceleyin.', 'Provayı aç'],
-    pre: ['library', 'Katılmak isterseniz “Ön testi başlat”ı seçin. Kodunuz varsa aynı oturumla devam edin.', 'Değerlendirmeye git'],
-    course: ['hesap-koruma', 'Her derste önce karar verin, ardından gerekçenizi seçin. Dört dersi aynı sekmede tamamlayın.', 'Ortak eğitime başla'],
-    post: ['kanit-saklama', 'Ön testte kullandığınız kodu kontrol edin. “3. Son test”i açın ve Gönder düğmesine bastıktan sonra onay ekranını bekleyin.', 'Son teste geç'],
+    pre: ['library', 'Katılmak isterseniz “Ön testi başlat”ı seçin. Yarım kalan testiniz bu tarayıcıda açılır.', 'Değerlendirmeye git'],
+    course: ['hesap-koruma', 'Her derste önce karar verin, ardından gerekçenizi seçin. Dört dersi aynı tarayıcıda tamamlayın.', 'Ortak eğitime başla'],
+    post: ['kanit-saklama', 'Ortak derslerden sonra son testi tamamlayın ve kayıt onayını bekleyin.', 'Son teste geç'],
     feedback: ['library', 'Son testi gönderdikten sonra isterseniz eğitimi değerlendirin. Bu adımı atlayabilirsiniz.', 'Geri bildirime geç']
   };
 
@@ -61,15 +61,16 @@
   function render() {
     closeReset();
     const field = mode === 'field';
+    reset.hidden=field;
     const course = window.TOD_LESSON_NAV.coreProgress();
     const active = steps.filter(a => a.closest('ol').dataset.pathList === mode);
-    const done = id => id === 'course' ? course.remaining.length === 0 : marked.has(id);
+    const done = id => ['pre','post','feedback'].includes(id) ? !!window.TOD_EXAM?.done(id) : id === 'course' ? course.remaining.length === 0 : marked.has(id);
     const next = active.find(a => !done(a.dataset.step));
     const n = active.filter(a => done(a.dataset.step)).length;
 
     for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.pathMode === mode));
     for (const list of lists) list.hidden = list.dataset.pathList !== mode;
-    for (const input of boxes) input.checked = marked.has(input.dataset.pathStep);
+    for (const input of boxes) input.checked = done(input.dataset.pathStep);
     for (const link of active) {
       const row = link.closest('li');
       row.classList.toggle('done', done(link.dataset.step));
@@ -78,22 +79,22 @@
       if (link.dataset.step === 'course') link.href = '#ders-ortak-' + (course.remaining[0] || 'oltalama');
     }
     get('path-intro').textContent = field
-      ? 'Ön test, dört ortak ders, son test ve isteğe bağlı geri bildirim. Formlar için internet gerekir.'
+      ? 'Ön test, dört ortak ders, son test ve isteğe bağlı geri bildirim. Her yanıt için kayıt onayı alınır.'
       : 'Kurgusal bir kargo SMS’ini üç adımda değerlendirin.';
     get('path-count').textContent = n + ' / ' + active.length + ' adım';
     get('path-progress').max = active.length;
     get('path-progress').value = n;
-    get('path-course-progress').textContent = 'Bu sekmede ' + course.finished + ' / ' + course.total + ' ders tamamlandı.';
+    get('path-course-progress').textContent = 'Bu tarayıcıda ' + course.finished + ' / ' + course.total + ' ders tamamlandı.';
     get('path-guide').textContent = field
-      ? 'Ön ve son test kutularını yalnızca form onayını gördüğünüzde işaretleyin. Bu liste yanıt göndermez ve yanıtların proje tablosuna ulaştığını doğrulayamaz.'
+      ? 'Test ve geri bildirim adımları, kayıt sunucu tarafından onaylandığında otomatik işaretlenir.'
       : 'Çalışmayı bitirince buraya dönüp ilgili kutuyu işaretleyin. Tekrar etmek için istediğiniz adımı yeniden açabilirsiniz.';
     get('path-storage').textContent = local
-      ? 'İşaretleriniz bu tarayıcıda kalır. ' + (field ? 'Ortak derslerin ilerlemesi yalnızca açık sekmede tutulur.' : 'Sıradaki öneri, işaretlemediğiniz ilk adımdır.')
+      ? 'İşaretleriniz bu tarayıcıda kalır. ' + (field ? 'Ortak derslere bu tarayıcıda devam edebilirsiniz.' : 'Sıradaki öneri, işaretlemediğiniz ilk adımdır.')
       : 'Tarayıcı kayıtlarına erişilemiyor. İşaretleriniz sayfa yenilenince kaybolabilir.';
     reset.disabled = !manualSteps(mode).some(box => box.checked);
     const id = next?.dataset.step;
     const [art, goal, label] = next ? guide[id] : field
-      ? ['library', 'Dört ortak dersi tamamladınız ve saha çalışmanızın son adımını işaretlediniz.', 'Değerlendirmeye dön']
+      ? ['library', 'Dört ortak ders ve geri bildirim dahil tüm adımları tamamladınız.', 'Değerlendirmeye dön']
       : ['library', 'Şimdi yeni bir mesajı yardım almadan değerlendirmeyi deneyin. Gelen Kutusu Simülatörü’nde farklı örnekler sizi bekliyor.', 'Gelen kutusunu dene'];
     get('path-art').setAttribute('href', 'media/lesson-art.svg#' + art);
     get('path-position').textContent = next ? 'Sıradaki adım · ' + (active.indexOf(next) + 1) : field ? 'Dört adım da tamam' : 'Üç adım da tamam';
@@ -132,7 +133,7 @@
     reset.setAttribute('aria-expanded', 'true');
     status.textContent = '';
     get('path-warning').textContent = mode === 'field'
-      ? 'Saha oturumundaki test ve geri bildirim işaretleriniz silinsin mi? Dersler, oturum kodu ve gönderilen formlar değişmez.'
+      ? 'Saha kayıtlarınızı Değerlendir bölümünden yönetebilirsiniz.'
       : 'Yalnızca bireysel çalışmadaki işaretleriniz silinsin mi? Saha işaretleri, oyun puanları ve dersler değişmez.';
     get('path-cancel').focus();
   });
@@ -222,6 +223,7 @@
     if (match) mode = match.dataset.pathMode;
   } catch (_) {}
   marked = readMarks();
+  document.addEventListener('tod:exam',render);
   window.TOD_LEARNING_PATH = { clearFieldMarks: () => clearMarks('field') };
   render();
 })();

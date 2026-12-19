@@ -108,6 +108,7 @@
     const scenario = state.scenario;
     const correct = state.choices.filter((answer) => answer.correct).length;
     const lastSafe = state.choices.at(-1).correct;
+    window.TOD_DEVICE?.record('decision', scenario.id, state.level, correct, scenario.stages.length);
     byId('decision-activity').hidden = true;
     byId('decision-summary').hidden = false;
     byId('decision-summary-title').textContent = `${scenario.title}: ${correct} / ${scenario.stages.length} güvenli adım`;

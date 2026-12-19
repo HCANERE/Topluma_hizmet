@@ -24,7 +24,7 @@
 
   const routeGroups = {
     'ana-sayfa': 'home', baslangic: 'home', oneriler: 'home', icerikler: 'home', ozellikler: 'home', 'nasil-calisir': 'home', main: 'home',
-    kategoriler: 'games', 'tekrar-turu': 'review', pratik: 'practice', laboratuvar: 'practice',
+    profilim: 'profile', kategoriler: 'games', 'tekrar-turu': 'review', pratik: 'practice', laboratuvar: 'practice',
     'karar-simulatoru': 'decision', 'baglanti-incele': 'inspector',
     'inceleme-araclari': 'tools', 'mesaj-incele': 'message', 'rehber-asistani': 'chat', 'ogrenme-yolu': 'path', 'kisa-dersler': 'lessons',
     'egitim-videolari': 'videos', 'dijital-oyun-secimi': 'gameguide', 'ses-atolyesi': 'listen', 'hangisi-yapay-zeka': 'photos', 'medya-laboratuvari': 'media', olcme: 'assessment', 'saha-raporu': 'reports',

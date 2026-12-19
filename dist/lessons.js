@@ -56,26 +56,45 @@
     return copy;
   }
 
-  // Only store lesson progress within the active tab. Fieldwork codes and forms are separate.
+  // Tutorial exercises only. Device storage keeps personal and field lessons separate.
   function save() {
     try {
-      const entries = [...attempts].map(([key,{phase,answers,clue,assisted,level}])=>[key,{phase,answers,clue,assisted,level}]);
-      sessionStorage.setItem(storageKey, JSON.stringify(entries));
+      const entries = [...attempts].map(([key,{phase,answers,clue,assisted,level,updated}])=>[key,{phase,answers,clue,assisted,level,updated}]);
+      if (window.TOD_DEVICE) { window.TOD_DEVICE.saveLessons(entries); canSave=window.TOD_DEVICE.available(); }
+      else sessionStorage.setItem(storageKey, JSON.stringify(entries));
     } catch (_) {canSave = false;}
   }
   const savedKeys = new Set([...lessons.map(l=>l.id),...common.map(id=>'ortak-'+id)]);
-  try {
-    for (const [key, s] of JSON.parse(sessionStorage.getItem(storageKey) || '[]')) {
-      if (!savedKeys.has(key) || !s || !Array.isArray(s.answers) || s.answers.length > 3 ||
-          !s.answers.every(i => [0,1,2].includes(i)) || ![0,1,2].includes(s.clue) ||
-          ![null,0,1,2].includes(s.assisted)) continue;
-      const level = [1,2,3].includes(s.level) ? s.level : 2;
-      const required = {read:key.startsWith('ortak-') || level===3 ? 1:0,first:0,review:1, transfer:1, reason:2, result:3, retry:3};
-      if (s.answers.length === required[s.phase] && (s.phase === 'result' || s.assisted === null)) {
-        attempts.set(key, {...s, level:key.startsWith('ortak-') ? 0 : level, layouts:{}});
+  function restore() {
+    attempts.clear();
+    try {
+      for (const [key, s] of window.TOD_DEVICE?.loadLessons() ?? JSON.parse(sessionStorage.getItem(storageKey) || '[]')) {
+        if (!savedKeys.has(key) || !s || !Array.isArray(s.answers) || s.answers.length > 3 ||
+            !s.answers.every(i => [0,1,2].includes(i)) || ![0,1,2].includes(s.clue) ||
+            ![null,0,1,2].includes(s.assisted)) continue;
+        const level = [1,2,3].includes(s.level) ? s.level : 2;
+        const required = {read:key.startsWith('ortak-') || level===3 ? 1:0,first:0,review:1, transfer:1, reason:2, result:3, retry:3};
+        if (s.answers.length === required[s.phase] && (s.phase === 'result' || s.assisted === null)) {
+          attempts.set(key, {...s, level:key.startsWith('ortak-') ? 0 : level, layouts:{}});
+        }
       }
+    } catch (_) {canSave = false;}
+  }
+  restore();
+  if (window.TOD_DEVICE) window.addEventListener('storage',event=>{
+    if (!event.key || /^tod-device-(lessons|course)-/.test(event.key)) {
+      if (location.hash.startsWith('#ders-')) {
+        // Discard an open copy after another tab removed its saved record.
+        const current = location.hash.slice(6);
+        const wasOpen = attempts.has(current);
+        const live = attempts.get(current);
+        restore();
+        if (wasOpen && !attempts.has(current)) {location.replace('#kisa-dersler');return;}
+        if (live && live.updated >= attempts.get(current)?.updated) attempts.set(current,live);
+      } else restore();
+      if (location.hash==='#kisa-dersler') render(activeFilter);
     }
-  } catch (_) {canSave = false;}
+  });
 
   function normalize(value) {
     return value.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i');
@@ -132,7 +151,7 @@
       byId('resume-title').textContent = lessons.find(l => l.id === last).title;
     }
     byId('lesson-scope').textContent = canSave
-      ? 'Bu sekmedeki bireysel dersler' : 'İlerleme sayfa yenilenince silinebilir.';
+      ? 'Bu tarayıcıdaki bireysel dersler' : 'İlerleme sayfa yenilenince silinebilir.';
   }
 
   function courseHeader() {
@@ -221,6 +240,7 @@
     const order = decideFirst ? ['first','review','read','transfer','result'] : ['read','first','review','transfer','result'];
     const labels = {read:'İncele',first:'Karar ver',review:'Çözüm',transfer:'Yeni durum',result:'Sonuç'};
     const state = saved && saved.level === level ? saved : {phase:order[0],layouts:{},answers:[],assisted:null,clue:0,level};
+    state.updated=Date.now();
     attempts.delete(key);
     attempts.set(key,state);
     switchSection(core ? 'browse-course' : 'browse-lessons');
@@ -248,6 +268,12 @@
     }
 
     function move(phase) {
+      if (phase==='result' && state.phase==='reason') {
+        const correct = [first.correct,transfer.correct,0].filter((v,i)=>v===state.answers[i]).length;
+        if(core) window.TOD_EXAM?.complete(id);
+        window.TOD_DEVICE?.record(core?'course':'lesson',id,level,correct,3);
+      }
+      state.updated=Date.now();
       state.phase = phase;
       draw();
       const target = content.querySelector('h2');
@@ -468,7 +494,7 @@
   search.addEventListener('input',()=>render(activeFilter));
   render('all');
   window.TOD_LESSON_NAV = {
-    open, coreProgress, catalog:()=>render(activeFilter),
+    open, coreProgress, progress:()=>[...attempts].map(([key,s])=>({key,phase:s.phase,updated:s.updated||0,level:s.level})), catalog:()=>render(activeFilter),
     resetCore:()=>{common.forEach(id=>attempts.delete('ortak-'+id));save();courseHeader();}
   };
 })();

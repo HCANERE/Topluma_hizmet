@@ -1,0 +1,76 @@
+import {spawn,execFileSync} from 'node:child_process';
+import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {createServer} from 'node:net';
+import {once} from 'node:events';
+import {join} from 'node:path';
+import {createHash,randomBytes} from 'node:crypto';
+import assert from 'node:assert/strict';
+
+const dir=mkdtempSync(join(tmpdir(),'tod-exam-'));
+const env={...process.env,TOD_PRIVATE_DIR:dir,TOD_DSN:process.env.TOD_TEST_DSN||''};
+const probe=createServer();probe.listen(0,'127.0.0.1');await once(probe,'listening');
+const host='127.0.0.1:'+probe.address().port;probe.close();
+const origin='http://'+host;
+let php;
+try{
+  execFileSync(process.execPath,['tools/olcum/kur.mjs'],{env,windowsHide:true});
+  php=spawn('php',['-S',host,'-t','dist'],{env,windowsHide:true,stdio:['ignore','ignore','pipe']});
+  await once(php.stderr,'data');php.stderr.resume();
+  const bytes=Buffer.from(readFileSync(join(dir,'Panel-Erisim.txt'),'utf8').trim(),'base64url');
+  const proof=createHash('sha256').update('tod-panel-v1:').update(bytes).digest('hex');
+  const token=randomBytes(32).toString('hex');
+  const send=async(payload,status=200,admin=false,source=origin)=>{
+    const r=await fetch(origin+'/api/olcum.php',{method:'POST',headers:{origin:source,'content-type':'application/json','X-TOD':'site',
+      ...(admin?{'X-TOD-Proof':proof}:{})},body:JSON.stringify({...payload,token})});
+    assert.equal(r.status,status,payload.action);
+    const v=await r.json();
+    if(!admin)assert.doesNotMatch(JSON.stringify(v),/"(correct|reason|answers|token|answerId)":/);
+    return v;
+  };
+  const admin=payload=>send(payload,200,true);
+  const start={action:'start',consent:true,group:'TEST'};
+  const answer=(phase,n,value=1,status=200)=>send({action:'answer',phase,n,value,seconds:8},status);
+  await send({action:'read'},403);
+  await send({...start,consent:false},422);
+  await send(start,403,false,'https://example.org');
+  const {books:[book]}=await admin({action:'room',label:'Deneme',rev:1});
+  start.room=book.rooms[0].code;
+  const initial=await send(start);
+  assert.equal((await send(start)).code,initial.code);
+  await answer('post',0,1,409);await answer('pre',1,2,409);await answer('pre',0,7,422);
+  await send({action:'lesson',id:'oltalama'},409);
+  await answer('pre',0);await answer('pre',0);
+  await answer('pre',0,2,409);
+  const partial=(await admin({action:'read'})).books[0].data.TEST;
+  assert.equal(partial.runs.length,1);assert.equal(partial.sessions.length,0);
+  assert.equal(partial.runs[0].waiting,1);
+  const item=book.items[0];
+  const edited=await admin({action:'edit',rev:1,index:0,edit:{...item,title:'Yeni sürüm denemesi',media:book.mediaOptions[0],description:'Kurgusal video',choices:item.choices.slice(0,3)}});
+  assert.equal(edited.books[0].version,'site-2');
+  assert.equal(edited.books[0].items[0].media,book.mediaOptions[0]);
+  assert.equal((await send({action:'state'})).rev,1);
+  for(let n=1;n<10;n++)await answer('pre',n);
+  await answer('post',0,2,409);
+  for(const id of ['oltalama','oltalama','baglanti-qr','hesap-koruma','iban-kiralama'])await send({action:'lesson',id});
+  for(let n=0;n<10;n++)await answer('post',n,2);
+  for(let n=0;n<4;n++)await answer('feedback',n);
+  const result=await send({action:'state'});
+  assert.equal(result.phase,'done');
+  const {data}= (await admin({action:'read',rev:1})).books[0];
+  assert.equal(data.SAHA.sessions.length+data.PILOT.sessions.length,0);
+  const row=data.TEST.sessions[0];
+  assert.equal(row.id,result.code);assert.equal(row.room,start.room);
+  for(const [p,i,v] of [['pre',0,1],['post',1,2]]){
+    const score=10*book.items.filter(q=>q.id[0]===row.order[i]&&q.correct===v).length;
+    assert.equal(row[p].score,score);assert.equal(result[p].score,score);
+    assert.equal(row[p].seconds.length,10);
+  }
+  assert.equal(row.feedback.answers.length,4);
+  assert.equal(Object.keys(row.timings).length,24);
+  assert.equal(Object.keys(row.responses).length,24);
+  console.log('Site ölçümü · izin, rol, yalıtım, tekrar, sıra, sürüm, süre, puanlama ve panel eşleşmesi geçti.');
+}finally{
+  if(php?.pid&&php.exitCode===null){php.kill();await once(php,'exit')}
+  rmSync(dir,{recursive:true,force:true,maxRetries:3});
+}

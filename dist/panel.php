@@ -5,7 +5,7 @@ header('Referrer-Policy: no-referrer');
 header('X-Robots-Tag: noindex, nofollow, noarchive');
 header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
-header("Content-Security-Policy: default-src 'none'; base-uri 'none'; frame-ancestors 'none'; frame-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data:; connect-src 'self'; form-action 'none'; object-src 'none'");
+header("Content-Security-Policy: default-src 'none'; base-uri 'none'; frame-ancestors 'none'; frame-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'none'; object-src 'none'");
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if ($method === 'POST') {
     $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
@@ -17,7 +17,7 @@ if ($method === 'POST') {
         http_response_code(403);
         exit;
     }
-    $file = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'sibertoplum-private' . DIRECTORY_SEPARATOR . 'olcum-v1.bin';
+    $file = (getenv('TOD_PRIVATE_DIR') ?: dirname(__DIR__) . '/sibertoplum-private') . '/olcum-site.bin';
     $stream = @fopen($file, 'rb');
     if (!$stream) {http_response_code(503); exit;}
     $expected = fread($stream, 32);
@@ -78,14 +78,26 @@ iframe{display:block;width:100%;height:calc(100dvh - 49px);border:none}
 <small>Anahtar yalnızca bu tarayıcıda kullanılır. Panel 30 dakika sonra veya sayfa yenilendiğinde kilitlenir.</small>
 </form></main>
 <section id="report" hidden><header>Ölçüm paneli<button id="lock">Paneli kilitle</button></header>
-<iframe id="view" title="Eğitim sonuçları ve analizler" sandbox="allow-scripts allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe>
+<iframe id="view" title="Eğitim sonuçları ve analizler" sandbox="allow-scripts allow-forms allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe>
 </section>
 <script>
 'use strict';
 const el=id=>document.getElementById(id);
-let timeout;
+let timeout,accessProof,epoch=0;
+window.addEventListener('message',async event=>{
+  if(!accessProof||event.source!==el('view').contentWindow||event.data?.type!=='native-request')return;
+  const current=epoch;
+  let value;
+  try{
+    const res=await fetch('api/olcum.php',{method:'POST',cache:'no-store',redirect:'error',headers:{
+      'Content-Type':'application/json','X-TOD':'site','X-TOD-Proof':accessProof
+    },body:JSON.stringify(event.data.input)});
+    value=await res.json();
+  }catch{value={error:'Sunucuya ulaşılamadı.'}}
+  if(current===epoch&&accessProof)event.source.postMessage({type:'native-result',value,base:new URL('index.html',location.href).href},'*');
+});
 function lock(){
-  clearTimeout(timeout);
+  clearTimeout(timeout);epoch++;accessProof=null;
   el('view').removeAttribute('srcdoc');
   el('report').hidden=true;
   el('gate').hidden=false;
@@ -111,10 +123,11 @@ el('access').onsubmit=async e=>{
     const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
     const proof=await crypto.subtle.digest('SHA-256',new Uint8Array([...new TextEncoder().encode('tod-panel-v1:'),...bytes]));
     const res=await fetch('panel.php',{method:'POST',headers:{'X-TOD-Panel':'v1'},cache:'no-store',credentials:'omit',redirect:'error',body:proof});
-    if(res.status===503){el('notice').textContent='Veri kopyası şu anda kullanılamıyor.';return}
+    if(res.status===503){el('notice').textContent='Panel yapılandırması henüz hazır değil.';return}
     if(!res.ok)throw Error();
     const buf=await res.arrayBuffer();
     const page=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
+    accessProof=Array.from(new Uint8Array(proof),b=>b.toString(16).padStart(2,'0')).join('');
     el('view').srcdoc=new TextDecoder().decode(page);
     el('gate').hidden=true;
     el('report').hidden=false;

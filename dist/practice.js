@@ -154,6 +154,7 @@
 
   function finishLab(decision) {
     if (!outcome.hidden) return;
+    window.TOD_DEVICE?.record('lab',scenarios.indexOf(currentScenario),labLevel);
     // İki karar da aynı olayı ve karar anındaki aynı bilgileri kullanır.
     const variant = currentScenario.variants[variantIndex];
     const verified = [...inspected].some(check => check.verifies);
@@ -331,6 +332,7 @@
         if (completed.size === incident.steps.length) {
           completion.hidden = false;
           completion.textContent = incident.done;
+          window.TOD_DEVICE?.record('recovery',key,level);
           levels?.rate(byId('recovery-rating'),'recovery-'+key,level,'alıştırma');
         }
       });

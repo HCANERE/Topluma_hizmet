@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import {fieldworkSource} from '../scripts/fieldwork-source.mjs';
 const read = path=>fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const src=name=>read('dist/'+name);
-const run=(name,ctx)=>vm.runInContext(src(name+'.js'),ctx);
+const run=(name,ctx)=>vm.runInContext(name==='saha-oturumu'?read('tests/legacy-forms.js'):src(name+'.js'),ctx);
 const env=(search='')=>vm.createContext({window:{location:{search}},URL,URLSearchParams,document:{getElementById:()=>null}});
 const context=env('?olcum=v43&oturum=test');
 for(const f of ['data','extra-scenarios','decision-data','egitim-oyunlari','saha-oturumu']) run(f,context);
@@ -156,29 +156,29 @@ check('A/B',tests.map(q=>({choices:q.choices.slice(0,3),correct:'abc'.indexOf(q.
 const cache=vm.runInNewContext(src('service-worker.js')+'\n({CORE,CACHE})',{self:{addEventListener(){}}});
 for(const asset of cache.CORE) if(asset!=='./')assert.ok(src(asset.split('?')[0]).length,asset);
 for(const mode of Object.keys(games.modes))assert.ok(cache.CORE.includes('oyun-'+mode+'.json?v=46'));
-assert.equal(cache.CACHE,'tod-training-v59');
+assert.equal(cache.CACHE,'tod-training-v61');
 for (const asset of ['onboarding-data.js','onboarding.js','onboarding.css','site-theme.css']) {
   const path = asset + '?v=53';
   assert.ok(cache.CORE.includes(path) && src('index.html').includes('"' + path + '"'), path);
 }
 for (const name of ['video-data.js','kanal.js','kanal.css']) {
-  const path = name + '?v=56';
+  const path = name + (name==='kanal.js'?'?v=60':'?v=56');
   assert.ok(cache.CORE.includes(path) && src('index.html').includes('"' + path + '"'), path);
 }
 for (const name of ['lab-scenarios.js','practice.js','laboratuvar.css','portal.js']) {
-  const path = name + '?v=57';
+  const path = name + (['practice.js','portal.js'].includes(name)?'?v=60':'?v=57');
   assert.ok(cache.CORE.includes(path) && src('index.html').includes('"' + path + '"'), path);
 }
 for (const name of ['lessons.js','lessons.css']) {
-  const path = name + '?v=55';
+  const path = name + (name==='lessons.js'?'?v=61':'?v=55');
   assert.ok(cache.CORE.includes(path) && src('index.html').includes('"' + path + '"'), path);
 }
-for (const file of ['app.js','learning-path.js','guest-progress.js','saha-oturumu.js','saha-oturumu.css']) {
-  const path=file+(file==='app.js'?'?v=59':'?v=58');
+for (const file of ['app.js','learning-path.js','guest-progress.js','olcum.js','olcum.css']) {
+  const path=file+(file==='guest-progress.js'?'?v=60':'?v=61');
   assert.ok(cache.CORE.includes(path) && src('index.html').includes('"'+path+'"'),path);
 }
 for (const asset of ['decision.js','learning-path.css']) {
-  const path = asset + '?v=54';
+  const path = asset + (asset==='decision.js'?'?v=60':'?v=54');
   assert.ok(cache.CORE.includes(path) && src('index.html').includes('"' + path + '"'), path);
 }
 for (const asset of ['zorluk.js?v=51','zorluk.css?v=51']) assert.ok(cache.CORE.includes(asset));
@@ -266,7 +266,7 @@ const request={method:'GET',url:'https://example.com/data.js?v=47',headers:{has:
 handlers.fetch({request,respondWith:p=>{done=p;}});
 assert.equal(await done,'new');
 assert.deepEqual(matched,[cache.CACHE]);
-for(const path of ['saha-v43.json','saha-formlari.json?v=1','api/kanal.php','api/kanal.php?kapak=rXSOrJGp-Wk']){
+for(const path of ['api/olcum.php','saha-v43.json','saha-formlari.json?v=1','api/kanal.php','api/kanal.php?kapak=rXSOrJGp-Wk']){
   handlers.fetch({request:{...request,url:'https://example.com/'+path},respondWith:()=>assert.fail('Live configuration and channel requests must bypass the service worker cache')});
 }
 console.log('Old cache retired, unrelated cache retained, fieldwork config bypasses cache.');

@@ -32,6 +32,7 @@ const groups = [
 ];
 
 const paths = {
+  user: 'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-1q0-6 8-6t8 6v1',
   book: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
   path: 'M7 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0h10a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10m5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
   video: 'M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM10 9l5 3-5 3Z',
@@ -84,6 +85,7 @@ export function navigation(name = 'index', prefix = '') {
       </nav>
       <div class="tn-shade" aria-hidden="true"></div>
       <div class="tn-actions">
+        <a href="${home}#profilim" class="tn-profile" aria-label="Profilim" title="Profilim">${icon('user')}<span>Profilim</span></a>
         <button class="text-size-button" ${app ? 'id="text-size"' : 'data-public-text-size'} type="button" aria-pressed="false" aria-label="Büyük metni aç"><span class="text-size-icon" aria-hidden="true">Aa</span><span>Büyük metin</span></button>
         <a class="nav-emergency" href="${name === 'acil-yardim' ? '#help-choice-title' : prefix + 'acil-yardim.html'}" aria-label="Acil yardım: Bir şey yaptım, ne olacak?"><span aria-hidden="true">!</span>Acil yardım</a>
       </div>

@@ -250,3 +250,34 @@
   .tn-links small {display:none}
 }
 @media print {.tn-header {display:none}}
+
+.tn-actions .tn-profile {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:7px 11px;
+  min-width:44px;
+  min-height:44px;
+  color:#fff;
+  background:#1c3645;
+  border-radius:9px;
+  font-size:.9rem;
+  font-weight:750;
+  text-decoration:none;
+}
+.tn-actions .tn-profile:is(:hover,:focus-visible),body:has(#profile-screen:not([hidden])) .tn-actions .tn-profile {
+  color:var(--nav-bg);
+  background:var(--nav-accent);
+}
+@media(max-width:1210px) and (min-width:901px),(max-width:658px) {
+  .tn-actions .tn-profile span {display:none}
+  .tn-actions .tn-profile {padding:6px}
+}
+@media(min-width:901px) {
+  .large-text .tn-actions .tn-profile span {display:none}
+}
+@media(max-width:365px) {
+  .tn-actions .nav-emergency span {display:none}
+  .tn-actions .tn-profile,.tn-actions .text-size-button {min-width:38px}
+}

@@ -1,10 +1,14 @@
-# Ölçüm paneli
+# Site ölçüm paneli
+
+[Yeni veritabanı, çalıştırma ve panel kılavuzu](../../docs/site-olcum.md)
+
+## Önceki Sheets sürümünün arşivi
 
 Bu ekran, proje ekibinin iki sınırlı erişimli yanıt tablosunu aynı arayüzde incelemesi içindir. Analiz verileri sitenin web dizini dışında şifreli saklanır. Canlı erişim için yalnızca giriş sayfası herkese açıktır.
 
 ## Kullanım
 
-- Proje kökünde `npm run panel` çalıştırıp terminaldeki yerel bağlantıya gidin. Yerel sunucu yalnızca 127.0.0.1 üzerinde 8798 numaralı bağlantı noktasını kullanır. Bağlantıyı paylaşmayın.
+- Proje kökünde `npm run panel:archive` çalıştırıp terminaldeki yerel bağlantıya gidin. Yerel sunucu yalnızca 127.0.0.1 üzerinde 8798 numaralı bağlantı noktasını kullanır. Bağlantıyı paylaşmayın.
 - Sunucu olmadan son kopyayı açmak için `outputs/panel/Olcum-Paneli.html` dosyasını kullanın. Bu dosyayı açabilen herkes maskelenmiş verileri ve cevap anahtarını okuyabilir.
 - **Veri kaynakları** içinde tabloyu açın. Google Sheets’te **Dosya → İndir → Microsoft Excel (.xlsx)** yoluyla aldığınız tam dosyayı seçip **Kopyayı güncelle** düğmesine basın. Dosyanın ait olduğu sürüm yeniden hesaplanır. Diğer sürüm ve Google tabloları değişmez. Dosya aktarımı otomatik eşitleme sağlamaz.
 - **Saha**, **Pilot** ve **Teknik deneme** ayrı izlenir. Güncel sürümde saha verisi yoksa önce pilot, o da yoksa teknik deneme görüntülenir. Ana ekrandaki arşiv bağlantısı önceki saha kayıtlarını açar.
@@ -35,7 +39,7 @@ Sol menüdeki **Detaylı analiz** bölümü, seçilen ölçüm sürümünü, otu
 
 Node.js 18+, Python 3 ve openpyxl gerekir. Python yolu gerekirse `PANEL_PYTHON` ile seçilebilir. Özel proje kopyasında `deployment/saha-v43.gs`, `deployment/saha-formlari.gs` ve `outputs/panel/links.json` bulunmalıdır. Bağlantı dosyası `v43` ve `v42` alanlarında ilgili tam Google Sheets düzenleme adreslerini içerir. Bu dosyaları ve panel çıktılarını Git’e, yayın paketine veya ortak klasöre eklemeyin.
 
-İlk veri yüklemesi veya kopyaları yeniden oluşturmak için proje kökünde `node tools/olcum-paneli/import.mjs "guncel.xlsx" "arsiv.xlsx"` çalıştırın. Ardından `npm run panel` komutuyla açın. Testler `npm run test:panel` ile, örnek soru bankaları ve yapay kayıtlar kullanılarak çalışır.
+İlk veri yüklemesi veya kopyaları yeniden oluşturmak için proje kökünde `node tools/olcum-paneli/import.mjs "guncel.xlsx" "arsiv.xlsx"` çalıştırın. Ardından `npm run panel:archive` komutuyla açın. Testler `npm run test:panel` ile, örnek soru bankaları ve yapay kayıtlar kullanılarak çalışır.
 
 ## İsteğe bağlı Google Sheets menüsü
 
@@ -45,7 +49,7 @@ Kurulum sonrasında tabloyu yeniden açıp **Ölçüm paneli → Paneli aç** ko
 
 ## Plesk yayını
 
-1. İki tabloyu yerelde yeniledikten sonra `npm run panel:release` çalıştırın. Bu işlem sunucuya dosya yüklemez.
+1. İki tabloyu yerelde yeniledikten sonra `npm run panel:archive:release` çalıştırın. Bu işlem sunucuya dosya yüklemez.
 2. Yalnızca `dist/panel.php` giriş sayfasını web dizinine, `outputs/panel/olcum-v1.bin` dosyasını web dizininin **kardeşi** olan `sibertoplum-private` dizinine aktarın. Diğer panel çıktılarını veya anahtarı yüklemeyin. Özel dosyada erişim kanıtının özeti, her yayında yenilenen başlangıç değeri ve AES-256-GCM ile şifrelenmiş rapor bulunur.
 3. HTTPS üzerinden `/panel.php` sayfasını açın ve yereldeki `outputs/panel/Panel-Erisim.txt` dosyasını seçin. Anahtar tarayıcıda kalır. Sunucuya yalnızca anahtardan türetilen erişim kanıtı gönderilir. Oturum sayfa yenilendiğinde veya 30 dakika sonra kilitlenir.
 4. Bu sürüm son aktarılan tablo kopyasını gösterir. Yeni sonuçlar için kopyayı yenileyin, tekrar paketleyin ve özel dosyayı değiştirin. Anahtarı kaybederseniz veya değiştirmeniz gerekirse yeni bir anahtar ve paket üretip sunucudaki paketi yenileyin. Eski şifreli kopyalar eski anahtarla açılabilir. Giriş anahtarını, kanıtı ve raporları paylaşmayın.

@@ -8,7 +8,7 @@ import { lessonPages } from '../content/lesson-pages.mjs';
 
 const dist = new URL('../dist/', import.meta.url);
 const context = vm.createContext({ window: {location:{search:"?olcum=v42"}}, document: { getElementById: () => null }, URL, URLSearchParams });
-for (const file of ['egitim-oyunlari.js', 'url-inspector.js', 'saha-oturumu.js']) {
+for (const file of ['egitim-oyunlari.js', 'url-inspector.js', '../tests/legacy-forms.js']) {
   vm.runInContext(await readFile(new URL(file, dist), 'utf8'), context);
 }
 const { modes, selectRound, scoreAnswer, validSnapshot, options } = context.window.TOD_TRAINING_GAMES;
@@ -125,22 +125,15 @@ try {
     assert.ok((await (await fetch(`${base}/${path}`)).text()).includes(releaseTag));
   }
   const assessment = home.match(/<main id="assessment-screen"[\s\S]*?<\/main>/)?.[0];
-  assert.ok(assessment?.includes('id="fieldwork"'), 'The forms are mounted directly inside Değerlendir');
-  for (const phase of ['pre', 'post', 'feedback']) {
-    assert.ok(assessment.includes('data-fieldwork-step="' + phase + '"'));
-    assert.ok(assessment.includes('id="fieldwork-' + phase + '"'));
-  }
+  assert.ok(assessment?.includes('id="fieldwork"'));
   const tracker = assessment.match(/<nav id="fieldwork-progress"[\s\S]*?<\/nav>/)?.[0];
   assert.ok(tracker && assessment.indexOf(tracker) < assessment.indexOf('id="fieldwork-start"'));
   assert.deepEqual([...tracker.matchAll(/data-fieldwork-step="([^"]+)"/g)].map(m=>m[1]), ['pre','course','post','feedback']);
   assert.equal((tracker.match(/aria-current="step"/g) || []).length, 1);
-  assert.ok(!assessment.includes('<iframe'), 'Forms must be loaded only on explicit navigation');
-  assert.equal((assessment.match(/data-fieldwork-frame/g) || []).length, 3);
-  assert.ok(!assessment.includes('id="assessment-start"'));
-  assert.ok(!home.includes('<script src="assessment.js"'));
-  assert.ok(home.includes('<script src="saha-oturumu.js?v=58" defer></script>'));
+  assert.doesNotMatch(assessment, /<iframe|docs\.google|data-fieldwork-frame/);
+  assert.ok(assessment.includes('id="nt-accept"') && assessment.includes('id="fieldwork-begin" disabled'));
+  assert.ok(home.includes('<script src="olcum.js?v=61" defer></script>'));
   assert.ok(assessment.includes('id="legacy-report-link" hidden'));
-  assert.ok(assessment.includes('id="fieldwork-share" type="button" hidden'));
   assert.ok(assessment.includes('href="hakkinda.html#olcum-iletisim"'));
   assert.ok(assessment.indexOf('href="gizlilik.html#olcum"') < assessment.indexOf('id="fieldwork-begin"'));
   assert.ok(!home.includes('href="saha-oturumu.html"'));

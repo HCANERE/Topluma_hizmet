@@ -1,0 +1,217 @@
+// A pending answer is persisted before transmission. Only the server advances the step.
+(function(){
+'use strict';
+const get=id=>document.getElementById(id);
+const screen=get('native-test');
+if(!screen)return;
+const params=new URLSearchParams(location.search);
+const group=params.get('oturum')==='test'?'TEST':params.get('oturum')==='pilot'?'PILOT':'SAHA';
+const room=(params.get('sinif')||'').toUpperCase();
+const scope=group+':'+room;
+const storeKey='tod-exam-v1';
+const lessons=['oltalama','baglanti-qr','hesap-koruma','iban-kiralama'];
+const guides=['oltalama','baglanti-qr','hesap-koruma','iban-kiralama','yapay-ses'];
+const titles=['Mesajı değerlendirin','Bağımsız doğrulayın','Hesabınızı koruyun','Para taleplerini inceleyin'];
+const steps={pre:'Ön test',course:'Ortak eğitim',post:'Son test',feedback:'Geri bildirim'};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const status=get('nt-status'),stage=get('nt-stage'),retry=get('nt-retry'),start=get('fieldwork-begin');
+function read(){try{return JSON.parse(localStorage.getItem(storeKey))||{}}catch{return {}}}
+const previous=read();
+let state=previous[scope]||null,busy=false,timer,failures=0,showFeedback=false,shown=0,elapsed=0;
+const last=()=>state?.view;
+const active=()=>location.hash==='#olcme';
+function persist(){
+  try{
+    const all=read();
+    if(state)all[scope]=state;else delete all[scope];
+    localStorage.setItem(storeKey,JSON.stringify(all));
+    return true;
+  }catch{return false}
+}
+function done(p,v=last()){
+  return !!(v&&(p==='course'?v.course.length===4:p==='feedback'?v.phase==='done':v[p]));
+}
+function report(v){
+  const delta=v.post.score-v.pre.score;
+  return `<div class="nt-scores"><div>Ön test<strong>${v.pre.score} / 100</strong></div><div>Son test<strong>${v.post.score} / 100</strong></div><div>Değişim<strong>${delta>0?'+':''}${delta} puan</strong></div></div>
+    <p>Her konuda iki soru var. Aşağıda önceki ve son doğru sayılarınızı görebilirsiniz. Bu karşılaştırma yalnızca bu iki test içindir.</p>
+    ${v.skills.map((name,i)=>`<a class="nt-topic" href="#ders-${guides[i]}"><span>${esc(name)}</span><b>${v.pre.topics[i]} → ${v.post.topics[i]} / 2</b><small>${v.post.topics[i]<2?'Tekrar et':'Derse git'} →</small></a>`).join('')}`;
+}
+function summary(){
+  const v=last();
+  const others=Object.entries(read()).filter(([id,s])=>id!==scope&&/^(SAHA|TEST|PILOT):([A-F0-9]{10})?$/.test(id)&&s?.view).map(([id,s])=>{
+    const [g,r]=id.split(':');
+    const path='?oturum='+g.toLowerCase()+(r?'&sinif='+r:'')+'#olcme';
+    const label=({SAHA:'Saha',PILOT:'Pilot',TEST:'Teknik deneme'})[g]+(r?' · Sınıf '+r:'');
+    const result=s.view.post?s.view.pre.score+' → '+s.view.post.score+' puan':steps[s.view.phase]||'';
+    return '<a class="nt-topic" href="'+esc(path)+'"><span>'+esc(label)+'</span><b>'+esc(result)+' →</b></a>';
+  }).join('');
+  if(!v)return others||'<p>İlerlemenizi karşılaştırmak için ön testle başlayabilirsiniz.</p>';
+  return `<div class="pf-steps">${Object.entries(steps).map(([key,label],i)=>`<div class="${done(key,v)?'is-done':v.phase===key?'here':''}"><b>${i+1}</b><span>${label}<small>${done(key,v)?'Kaydedildi':key==='course'?v.course.length+' / 4 ders':v.phase===key?(v.question.n+' yanıt'):'Bekliyor'}</small></span></div>`).join('')}</div>
+    ${v.post?report(v):'<p>Son testten sonra konu bazlı karşılaştırmanız burada görünecek.</p>'}${others}`;
+}
+function stopClock(){
+  if(shown)elapsed+=performance.now()-shown;
+  shown=0;
+}
+function clock(){
+  stopClock();
+  if(active()&&!document.hidden&&stage.querySelector('#nt-question'))shown=performance.now();
+}
+function illustration(q){
+  if(!q.media||!/^[a-z0-9-]+\.(jpg|mp4|mp3)$/.test(q.media))return '';
+  const path='media/'+q.media;
+  if(path.endsWith('.jpg'))return `<img src="${path}" alt="${esc(q.description)}">`;
+  const caption=path.replace(/-9x16\.mp4$/,'-tr.vtt').replace(/\.mp4$/,'.vtt');
+  const player=path.endsWith('.mp3')?`<audio controls preload="none" src="${path}"></audio>`:
+    `<video playsinline controls preload="metadata" src="${path}"><track kind="captions" src="${caption}" label="Türkçe" srclang="tr" default></video>`;
+  return player+'<details><summary>Metin karşılığını oku</summary>'+esc(q.description)+'</details>';
+}
+function question(v){
+  const q=v.question,n=q.n,feedback=v.phase==='feedback',count=feedback?4:10;
+  const type=feedback?'Görüşünüz':(['Mesaj kutusu','İşlem kontrolü','Hesap bildirimi','Ödeme talebi','Gelen arama'][q.kind]||'Örnek olay')+' · Kurgu';
+  return `<div class="nt-count"><strong>${steps[v.phase]} · Soru ${n+1} / ${count}</strong><span>${count-n-1} soru daha</span></div>
+    <progress value="${n}" max="${count}" aria-label="Kaydedilen yanıtlar"></progress>
+    <form id="nt-question"><fieldset><legend><span class="nt-type">${type}</span>${esc(q.title)}</legend>${illustration(q)}
+    ${q.choices.map((c,i)=>`<label><input type="radio" name="choice" value="${i}" required><span>${esc(c)}</span></label>`).join('')}</fieldset>
+    <div class="nt-actions"><button disabled type="submit">${n+1===count?'Kaydet ve bitir':'Kaydet ve devam et →'}</button><small>Kaydedilen yanıt değiştirilemez.</small></div></form>`;
+}
+function course(v){
+  const priority=[0,1,2,3].sort((a,b)=>v.pre.topics[a]-v.pre.topics[b]);
+  return `<h2>Ön testiniz kaydedildi</h2>
+    <p>Dört ortak dersi ön testte en çok zorlandığınız konudan başlayarak sıraladık. Derslerde verdiğiniz yanıtlar puanınızı etkilemez.</p>
+    ${priority.map(i=>`<a class="nt-topic" href="#ders-ortak-${lessons[i]}"><span>${titles[i]}</span><b>${v.course.includes(lessons[i])?'✓ Tamamlandı':'Derse git →'}</b></a>`).join('')}
+    ${v.pre.topics[4]<2?'<p>Ek öneri · <a href="#ders-yapay-ses">Ses taklidini nasıl doğrularsınız?</a></p>':''}`;
+}
+function draw(focus=false){
+  const v=last();
+  const step=v?.phase==='done'?'feedback':v?.phase||'pre';
+  get('fieldwork-start').hidden=!!state;
+  get('fieldwork-forms').hidden=!v;
+  get('nt-new').hidden=!state;
+  get('nt-id').textContent=[group==='TEST'?'Teknik deneme':group==='PILOT'?'Pilot':'',room?'Sınıf '+room:'',v?'Oturum '+v.code:''].filter(Boolean).join(' · ');
+  start.disabled=!get('nt-accept').checked||busy;
+  screen.querySelectorAll('[data-fieldwork-step]').forEach(b=>{
+    const k=b.dataset.fieldworkStep;
+    b.disabled=k!==step||busy;
+    if(k===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+    b.classList.toggle('nt-saved',done(k));
+  });
+  if(!v){stage.replaceChildren();return;}
+  elapsed=0;
+  stage.innerHTML=v.post&&(!showFeedback||v.phase==='done')?
+    `<h2>${v.phase==='done'?'Geri bildiriminiz kaydedildi':'Son testiniz kaydedildi'}</h2>
+    ${v.phase==='feedback'?'<div class="nt-actions"><button id="nt-opinion">Geri bildirim ver · İsteğe bağlı</button><a href="#profilim">Profilime git</a></div>':'<p>Teşekkürler. Sonuçlarınız <a href="#profilim">Profilim</a> bölümünde de yer alıyor.</p>'}
+    ${report(v)}`:step==='course'?course(v):question(v);
+  const form=get('nt-question');
+  if(form){
+    form.onchange=()=>form.querySelector('button').disabled=busy||!!state.queue.length;
+    form.onsubmit=e=>{
+      e.preventDefault();
+      if(busy||state.queue.length)return;
+      stopClock();
+      enqueue({action:'answer',phase:step,n:v.question.n,value:Number(form.elements.choice.value),seconds:Math.min(86400,Math.round(elapsed/1000))});
+    };
+    clock();
+  }
+  if(get('nt-opinion'))get('nt-opinion').onclick=()=>{showFeedback=true;draw(true)};
+  if(focus&&active()){
+    stage.tabIndex=-1;stage.focus({preventScroll:true});screen.scrollIntoView({block:'start'});
+  }
+}
+function enqueue(command){
+  state.queue.push(command);
+  persist();
+  sync();
+}
+async function sync(){
+  if(!state||busy)return;
+  clearTimeout(timer);
+  const run=state;
+  busy=true;retry.hidden=true;
+  const writing=run.queue.length>0;
+  status.textContent=writing?'Kayıt onayı bekleniyor…':'Oturum kontrol ediliyor…';
+  stage.querySelectorAll('input,button').forEach(el=>el.disabled=true);
+  try{
+    do{
+      const command=run.queue[0]||{action:'state'};
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),12000);
+      let res,view;
+      try{
+        res=await fetch('api/olcum.php',{method:'POST',cache:'no-store',redirect:'error',
+          headers:{'Content-Type':'application/json','X-TOD':'site'},signal:controller.signal,
+          body:JSON.stringify({...command,token:run.token})});
+        view=await res.json();
+      }finally{clearTimeout(timeout)}
+      if(state!==run)return;
+      if(res.status===409){run.queue.shift();persist();busy=false;return sync()}
+      if(!res.ok||!view.code||!steps[view.phase]&&view.phase!=='done'){
+        if(res.status===404||res.status===422)throw new Error(view.error);
+        throw new Error();
+      }
+      run.view=view;
+      if(command.action==='start'){
+        window.TOD_LESSON_NAV.resetCore();
+        window.TOD_LEARNING_PATH?.clearFieldMarks();
+        window.TOD_LEVEL?.resetFieldwork();
+      }
+      if(command.action==='answer'&&command.phase==='feedback')showFeedback=true;
+      run.queue.shift();
+      status.textContent=persist()?(writing?'Kaydedildi.':'Oturum güncel.'):'Bu tarayıcı oturumu saklayamıyor. Sayfayı kapatmayın.';
+    }while(run.queue.length);
+    failures=0;
+    busy=false;draw(writing);document.dispatchEvent(new Event('tod:exam'));
+  }catch(err){
+    if(state!==run)return;
+    busy=false;retry.hidden=false;
+    const permanent=err.message&&/^(Oturum bulunamadı|Sınıf kodunu|Geçersiz|Gönüllü)/.test(err.message);
+    status.textContent=permanent?err.message+' Yeni katılımcı seçeneğiyle baştan başlayabilirsiniz.':
+      (writing?'Henüz kaydedilmedi. ':'Bağlantı kurulamadı. ')+'Bağlantı geri geldiğinde tekrar denenecek.';
+    if(!permanent)timer=setTimeout(sync,Math.min(60000,3000*2**failures++));
+  }
+}
+function visit(){
+  clock();
+  if(active()){
+    draw();
+    if(state&&!busy)sync();
+  }
+}
+get('nt-accept').onchange=()=>start.disabled=!get('nt-accept').checked;
+start.onclick=()=>{
+  if(!get('nt-accept').checked||busy||state)return;
+  const token=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
+  state={token,queue:[]};
+  if(!persist()){state=null;status.textContent='Devam edebilmek için tarayıcıda site verilerini saklamaya izin verin.';return}
+  draw();
+  enqueue({action:'start',group,room,consent:true,age:get('nt-age').value,device:get('nt-device').value});
+};
+retry.onclick=sync;
+get('nt-new').onclick=()=>{
+  if(busy||!confirm('Bu tarayıcıdaki mevcut test oturumuna erişim ve gönderilmemiş yanıtlar silinecek. Sunucu kayıtları kalır. Yeni katılımcıya geçilsin mi?'))return;
+  clearTimeout(timer);state=null;persist();showFeedback=false;retry.hidden=true;
+  get('nt-age').value=get('nt-device').value='';get('nt-accept').checked=false;
+  window.TOD_LESSON_NAV.resetCore();window.TOD_LEARNING_PATH?.clearFieldMarks();
+  status.textContent='';draw();document.dispatchEvent(new Event('tod:exam'));
+};
+get('fieldwork-progress').onclick=e=>{
+  if(!e.target.closest('button:enabled')||busy)return;
+  if(last()?.phase==='feedback')showFeedback=true;
+  if(state?.queue.length)sync();else draw(true);
+};
+window.TOD_EXAM={summary,done,clear:()=>{clearTimeout(timer);state=null;localStorage.removeItem(storeKey)},
+  complete(id){
+    if(last()?.phase==='course'&&!last().course.includes(id)&&!state.queue.some(c=>c.id===id))enqueue({action:'lesson',id});
+  }};
+addEventListener('storage',e=>{
+  if(e.key===storeKey&&!busy){state=read()[scope]||null;draw();document.dispatchEvent(new Event('tod:exam'))}
+});
+document.addEventListener('visibilitychange',clock);
+addEventListener('online',()=>{if(state?.queue.length||!retry.hidden)sync()});
+addEventListener('hashchange',visit);
+document.addEventListener('DOMContentLoaded',()=>{
+  if(active())visit();else if(state?.queue.length)sync();
+  if(location.hash==='#profilim')document.dispatchEvent(new Event('tod:exam'));
+});
+})();

@@ -5,6 +5,7 @@
   const difficulty = window.TOD_LEVEL;
   const screens = {
     home: document.querySelector('#home-screen'),
+    profile: document.querySelector('#profile-screen'),
     onboarding: document.querySelector('#onboarding-screen'),
     recommendations: document.querySelector('#recommendations-screen'),
     practice: document.querySelector('#practice-screen'),
@@ -24,7 +25,7 @@
     game: document.querySelector('#game-screen'),
     result: document.querySelector('#result-screen')
   };
-  const screenHeadings = { home: '#home-title', onboarding: '#onboarding-question', recommendations: '#recommendation-title', practice: '#practice-title', message: '#message-title', chat: '#chat-title', review: '#review-screen-title', reports: '#reports-title', listen: '#listen-title', photos: '#photo-title', media: '#media-title', path: '#path-title', lessons: '#lessons-title', decision: '#decision-title', gameguide: '#gameguide-title', videos: '#videos-title', assessment: '#assessment-title', game: '#question-title', result: '#result-title' };
+  const screenHeadings = { profile: '#profile-title', home: '#home-title', onboarding: '#onboarding-question', recommendations: '#recommendation-title', practice: '#practice-title', message: '#message-title', chat: '#chat-title', review: '#review-screen-title', reports: '#reports-title', listen: '#listen-title', photos: '#photo-title', media: '#media-title', path: '#path-title', lessons: '#lessons-title', decision: '#decision-title', gameguide: '#gameguide-title', videos: '#videos-title', assessment: '#assessment-title', game: '#question-title', result: '#result-title' };
   const siteShell = document.querySelector('#site-shell');
   const skipLink = document.querySelector('#skip-link');
   const practiceViews = new Map(Array.from(document.querySelectorAll('[data-practice-view]'), (view) => [view.id, view]));
@@ -32,7 +33,7 @@
   const tacticCards = new Map(Array.from(document.querySelectorAll('.tactic-card'), (card) => [card.id, card]));
   const labels = { sms: 'SMS konuşması', email: 'E-posta', social: 'Sosyal medya mesajı', call: 'Telefon görüşmesi' };
   const questionsPerRound = 5;
-  const state = { category: null, mode: 'normal', index: 0, correct: 0, answered: false, missed: [], questions: [] };
+  const state = { category: null, mode: 'normal', index: 0, correct: 0, answered: false, missed: [], questions: [], picks: [], finished: false };
   const reviewKey = 'tod-review-v1';
   const allQuestions = Object.values(bank).flatMap((category) => category.questions);
   const questionsById = new Map(allQuestions.map((question) => [question.id, question]));
@@ -77,6 +78,22 @@
   } catch (_) { /* The game also works when browser storage is unavailable. */ }
 
   function updateProgress() {
+    if (window.TOD_DEVICE) {
+      const drafts = window.TOD_DEVICE.drafts();
+      for (const resume of document.querySelectorAll('[data-round-resume]')) {
+        const category = resume.dataset.roundResume;
+        const startButton = resume.previousElementSibling;
+        const draft = drafts[category];
+        resume.hidden = !draft;
+        if (!startButton.dataset.original) startButton.dataset.original = startButton.textContent;
+        if (draft) {
+          resume.textContent = 'Kaldığım yerden devam et · ' + draft.picks.length + ' / 5 yanıt';
+          resume.setAttribute('aria-label',bank[category].title+' · '+resume.textContent);
+        }
+        startButton.textContent = draft ? 'Yeni tur başlat' : startButton.dataset.original;
+        startButton.setAttribute('aria-label',startButton.textContent+' · '+bank[category].title);
+      }
+    }
     document.querySelectorAll('[data-progress]').forEach((node) => {
       const score = progress[node.dataset.progress];
       node.textContent = Number.isInteger(score) && score >= 0 && score <= 100
@@ -107,8 +124,10 @@
   } catch (_) { /* A status message from the previous page load is optional. */ }
 
   document.querySelector('#clear-local-data').addEventListener('click', () => {
-    if (!window.confirm('Oyun puanları, yarım turlar, ders ilerlemesi, oturum kodu, tekrar planı, tercihler ve bu cihazdaki toplu test sonuçları silinecek. Devam etmek istiyor musunuz?')) return;
+    if (!window.confirm('Cihaz profiliniz, etkinlik geçmişiniz, oyun puanları, yarım turlar, ders ilerlemesi, oturum kodu, tekrar planı, tercihler ve bu cihazdaki toplu test sonuçları silinecek. Devam etmek istiyor musunuz?')) return;
     try {
+      window.TOD_EXAM?.clear();
+      window.TOD_DEVICE?.wipe();
       for (const key of [storageKey, reviewKey, 'tod-difficulty-v1', 'tod-large-text', 'tod-learning-path-v1', 'tod-content-preferences-v1', 'tod-assessment-aggregate-v1', 'tod-training-rounds-v1', 'tod-fieldwork-code-v1', 'tod-fieldwork-code-v1-test', 'tod-fieldwork-code-v1-pilot', 'tod-fieldwork-code-v43', 'tod-fieldwork-code-v43-pilot', 'tod-fieldwork-code-v43-test']) {
         localStorage.removeItem(key);
         if (key.startsWith('tod-fieldwork-code-')) sessionStorage.removeItem(key + '-position');
@@ -142,7 +161,7 @@
     document.body.classList.toggle('playing', playing);
     if (!playing) document.body.classList.remove('senior-mode');
     skipLink.setAttribute('href', {
-      onboarding: '#onboarding-screen', recommendations: '#recommendations-screen', practice: '#practice-screen', message: '#message-screen', chat: '#chat-screen', review: '#review-screen', reports: '#reports-screen', listen: '#listen-screen', photos: '#photo-screen', media: '#media-screen', path: '#path-screen', lessons: '#lessons-screen', decision: '#decision-screen', gameguide: '#gameguide-screen', videos: '#videos-screen', assessment: '#assessment-screen',
+      profile: '#profile-screen', onboarding: '#onboarding-screen', recommendations: '#recommendations-screen', practice: '#practice-screen', message: '#message-screen', chat: '#chat-screen', review: '#review-screen', reports: '#reports-screen', listen: '#listen-screen', photos: '#photo-screen', media: '#media-screen', path: '#path-screen', lessons: '#lessons-screen', decision: '#decision-screen', gameguide: '#gameguide-screen', videos: '#videos-screen', assessment: '#assessment-screen',
       game: '#question-title', result: '#result-title'
     }[name] || '#main');
     if (scrollToTop) window.scrollTo(0, 0);
@@ -158,6 +177,11 @@
       if (screen === 'onboarding') window.TOD_ONBOARDING.begin();
       else window.TOD_ONBOARDING.renderRecommendations();
       showScreen(screen);
+      return;
+    }
+    if (id === 'profilim' && window.TOD_PROFILE) {
+      window.TOD_PROFILE.open();
+      showScreen('profile');
       return;
     }
     if (id.startsWith('ders-')) {
@@ -193,6 +217,7 @@
 
     const anchors = new Map([['kategoriler', 'category-title'], ['pratik', 'practice-home-title'], ['nasil-calisir', 'how-title'], ['ozellikler', 'features-title'], ['inceleme-araclari', 'tools-title'], ['yerel-kayitlar', 'home-privacy-title'], ['main', 'main']]);
     const target = document.getElementById(anchors.get(id));
+    if (window.TOD_DEVICE) updateProgress();
     showScreen('home', target ?? undefined);
     if (target) target.scrollIntoView({ block: 'start' });
   }
@@ -312,7 +337,7 @@
     document.querySelector('#feedback').hidden = true;
   }
 
-  function answer(id) {
+  function answer(id, restoring = false) {
     if (state.answered) return;
     const question = state.questions[state.index];
     const choiceIndex = question.choiceIds.indexOf(id);
@@ -322,7 +347,13 @@
     const isCorrect = choiceIndex === question.correct;
     if (isCorrect) state.correct += 1;
     else state.missed.push({ lesson: question.lesson || lessonFor[question.skill], topic: question.topic, review: question.review });
-    scheduleReview(state.originals?.[state.index] || question, isCorrect);
+    if (!restoring) {
+      scheduleReview(state.originals?.[state.index] || question, isCorrect);
+      if (state.mode === 'normal') {
+        state.picks.push(id);
+        saveRound();
+      }
+    }
     document.querySelector('#live-score').textContent = String(score());
 
     document.querySelectorAll('.choice-button').forEach((button) => {
@@ -351,6 +382,16 @@
   }
 
   function showResults() {
+    if (state.finished) return;
+    state.finished = true;
+    const skills = {};
+    if (state.mode === 'normal') state.questions.forEach((q,i)=>{
+      const tally = skills[q.skill] ||= [0,0];
+      if(q.choiceIds[q.correct] === state.picks[i]) tally[0]++;
+      tally[1]++;
+    });
+    window.TOD_DEVICE?.record(state.mode === 'review' ? 'review' : 'round', state.category || 'review', state.level, state.correct, state.questions.length, skills);
+    if (state.mode === 'normal') window.TOD_DEVICE?.saveRound(state.category, null);
     if (state.mode !== 'review') {
       const previous = progress[state.category];
       progress[state.category] = Math.max(Number.isInteger(previous) && previous >= 0 && previous <= 100 ? previous : 0, score());
@@ -386,24 +427,53 @@
     showScreen('result');
   }
 
-  function start(category) {
+  function saveRound() {
+    window.TOD_DEVICE?.saveRound(state.category, {
+      level: state.level, ids: state.questions.map(q => q.id), picks: [...state.picks],
+      layout: state.layouts[state.index], next: !state.answered
+    });
+  }
+  function start(category, draft = null) {
     if (!bank || !bank[category] || bank[category].questions.length === 0) return;
     state.mode = 'normal';
+    state.finished = false;
+    state.picks = draft ? [...draft.picks] : [];
     state.category = category;
     state.originals = null; state.layouts = [];
-    state.level = difficulty?.get() || 2;
-    state.questions = selectRound(category);
+    state.level = draft?.level || difficulty?.get() || 2;
+    state.questions = draft ? draft.ids.map(id => questionsById.get(id)) : selectRound(category);
     state.index = 0;
     state.correct = 0;
     state.answered = false;
     state.missed = [];
     document.body.classList.toggle('senior-mode', category === 'seniors');
     document.querySelector('#leave-game').textContent = 'Kategori Seçimine Dön';
+    // A resumed answer renders its feedback without rescheduling the review.
+    const feedbackOpen = draft && state.picks.length && (!draft.next || state.picks.length === state.questions.length);
+    const prior = state.picks.length - (feedbackOpen ? 1 : 0);
+    for (let i=0; i<prior; i++) {
+      const q=state.questions[i];
+      if (q.choiceIds[q.correct]===state.picks[i]) state.correct++;
+      else state.missed.push({lesson:q.lesson || lessonFor[q.skill],topic:q.topic,review:q.review});
+    }
+    state.index=prior;
+    const choices = state.questions[prior].choiceIds;
+    if (Array.isArray(draft?.layout) && draft.layout.length === choices.length &&
+        choices.every(id => draft.layout.includes(id))) state.layouts[prior]=draft.layout;
     renderQuestion();
+    if(feedbackOpen) answer(state.picks[prior],true);
+    saveRound();
     showScreen('game');
   }
 
+  window.TOD_RESUME_ROUND = category => {
+    const draft = window.TOD_DEVICE?.drafts()[category];
+    if (draft) start(category,draft);
+    else window.location.hash='kategoriler';
+  };
+
   function startReview() {
+    state.finished = false;
     const due = dueQuestions().slice(0, questionsPerRound);
     if (!due.length) { document.querySelector('#review-status').textContent = 'Şu anda tekrar için hazır soru yok.'; return; }
     state.level = difficulty?.get() || 2;
@@ -432,13 +502,22 @@
   }
 
   document.querySelectorAll('[data-category]').forEach((button) => {
-    button.addEventListener('click', () => start(button.dataset.category));
+    button.addEventListener('click', () => {
+      const category = button.dataset.category;
+      if (window.TOD_DEVICE?.drafts()[category]?.picks.length &&
+          !window.confirm('Yeni tur başlatırsanız bu gruptaki yarım turunuz silinecek. Devam etmek istiyor musunuz?')) return;
+      start(category);
+    });
+  });
+  if (window.TOD_DEVICE) document.querySelectorAll('[data-round-resume]').forEach(button=>{
+    button.addEventListener('click',()=>window.TOD_RESUME_ROUND(button.dataset.roundResume));
   });
   document.querySelector('#next-button').addEventListener('click', () => {
     if (!state.answered) return;
     if (state.index === state.questions.length - 1) return showResults();
     state.index += 1;
     renderQuestion();
+    if (state.mode === 'normal') saveRound();
     showScreen('game');
   });
   document.querySelector('#leave-game').addEventListener('click', returnHome);
@@ -448,6 +527,10 @@
   skipLink.addEventListener('click', (event) => {
     event.preventDefault();
     document.querySelector(skipLink.getAttribute('href')).focus();
+  });
+  document.querySelector('#view-profile')?.addEventListener('click', () => {
+    if (window.location.hash === '#profilim') syncLocation();
+    else window.location.hash = 'profilim';
   });
   window.addEventListener('hashchange', syncLocation);
   if (window.location.hash || window.TOD_ONBOARDING) syncLocation();

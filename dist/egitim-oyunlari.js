@@ -128,6 +128,7 @@
     return { version: 1, rounds: {}, history: {} };
   }
   function save() {
+    if (current?.entry && stored.rounds[current.mode]===current.entry) current.entry.updated=Date.now();
     try { localStorage.setItem(key, JSON.stringify(stored)); }
     catch (_) { status.textContent = 'Tarayıcı kayda izin vermiyor. Tur bu sayfa açıkken devam eder.'; }
   }
@@ -400,6 +401,7 @@
     const { mode, entry, cases } = current;
     const cards = entry.ids.map((id) => cases.find((item) => item.id === id));
     const missed = cards.filter((item, i) => !scoreAnswer(mode, item, entry.answers[i]));
+    window.TOD_DEVICE?.record('training', mode, entry.level || 2, entry.ids.length-missed.length, entry.ids.length);
     delete stored.rounds[mode];
     save();
     const total = entry.ids.length;

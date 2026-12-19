@@ -1,0 +1,49 @@
+/* Değerlendirme */
+#native-test {width:min(100%,850px);margin:22px auto;color:#132e40;scroll-margin-top:94px;line-height:1.55}
+#native-test #fieldwork-progress {position:static;margin:0 0 18px;padding:0;background:none;border:0}
+#native-test #fieldwork-progress ol {display:grid;grid-template-columns:repeat(4,1fr);list-style:none;gap:6px;margin:0;padding:0}
+#native-test button,#native-test select {font:inherit;font-weight:700;padding:12px 16px;border-radius:10px;border:0;line-height:1.4;background:#076458;color:#fff;cursor:pointer}
+#native-test button:disabled {opacity:.62;cursor:default}
+#native-test #fieldwork-progress button {width:100%;height:100%;color:#455f70;background:#e6edef;opacity:1;font-size:.95rem;border-bottom:4px solid #cbd9de}
+#native-test #fieldwork-progress .nt-saved {background:#daf1e8;color:#085648;border-color:#11806b}
+#native-test #fieldwork-progress [aria-current] {background:#102d41;color:white;border-color:#ffc663}
+#native-test #fieldwork {background:white;border-radius:20px;border:1px solid #d5e2e6;box-shadow:0 6px 26px #0a293b09;padding:clamp(17px,4vw,38px);margin:0}
+#native-test p,#native-test .nt-info {margin:12px 0;font-size:1rem}
+#native-test h2 {font-size:1.6rem;line-height:1.3;margin:0 0 16px}
+#native-test a {color:#075f55;font-weight:700}
+#native-test :focus-visible {outline:3px solid #0a6795;outline-offset:3px}
+#native-test #nt-stage:focus {outline:none}
+.nt-info {background:#eff7f5;border-left:4px solid #07746a;padding:16px;border-radius:5px}
+.nt-actions,.nt-count,.nt-foot {display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:20px}
+.nt-count,.nt-foot {justify-content:space-between;color:#34566c;margin-top:8px}
+#native-test #nt-new {background:transparent;color:#295069;text-decoration:underline;font-size:.9rem}
+.nt-meta,.nt-scores {display:grid;gap:14px;grid-template-columns:1fr 1fr;margin:22px 0}
+#native-test select {display:block;background:white;margin-top:8px;color:#132e40;border:1px solid #95abbb;font-weight:500;width:100%}
+#native-test label {font-weight:650}
+.nt-consent,#nt-question label {display:flex;align-items:flex-start;gap:14px;cursor:pointer}
+#native-test input {min-width:22px;width:22px;height:22px;margin:3px 0 0;accent-color:#076458}
+#native-test progress {accent-color:#0a7464;width:100%;height:12px;display:block;margin:12px 0 18px}
+#nt-question fieldset {border:0;min-inline-size:0;padding:0;margin:0}
+#nt-question legend {display:block;width:100%;border-radius:2px 20px 20px 20px;background:#112e43;color:#fff;padding:20px 24px;font-size:1.25rem;font-weight:700;line-height:1.5;margin-bottom:14px}
+.nt-type {display:block;font-size:.9rem;color:#ffcf7c;margin-bottom:8px}
+#nt-question label {padding:16px;border-radius:13px;border:1px solid #bfcfd6;margin:8px 0;font-size:1.13rem;line-height:1.45;color:#102d41}
+#nt-question label:hover,#nt-question label:has(:checked) {background:#ebf8f3;border-color:#067568;box-shadow:inset 0 0 0 1px #067568}
+#native-test #nt-status {font-size:.94rem;font-weight:650;color:#355a71;margin-bottom:0}
+.nt-scores {grid-template-columns:repeat(3,1fr)}
+.nt-scores div {background:#e9f5f3;padding:16px;border-radius:12px;color:#07554c}
+.nt-scores strong {display:block;font-size:1.4rem}
+a.nt-topic {display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:14px 0;border-top:1px solid #d8e2e7;text-decoration:none;color:#0d6459;font-weight:700}
+.nt-topic span {flex:1;min-width:145px}
+.nt-topic:hover {text-decoration:underline}
+@media(max-width:650px){
+ #native-test #fieldwork-progress ol {grid-template-columns:1fr 1fr}
+ #native-test #fieldwork-progress button {font-size:.9rem;padding:9px 4px}
+ #nt-question legend {font-size:1.12rem;padding:15px}
+ #nt-question label {font-size:1.05rem;padding:13px}
+ .nt-meta,.nt-scores {grid-template-columns:1fr;gap:8px}
+ .nt-scores div {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 14px}
+ .nt-actions button {width:100%}
+}
+
+#nt-question :is(video,audio,img){display:block;max-width:100%;max-height:340px;margin:16px auto;border-radius:10px}
+#nt-question details{padding:12px 0}

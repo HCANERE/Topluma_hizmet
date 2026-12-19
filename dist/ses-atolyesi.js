@@ -244,6 +244,7 @@
   function finish() {
     get('round').hidden = true;
     get('end').hidden = false;
+    window.TOD_DEVICE?.record('sound','sound',level,trials.filter(t=>t.safe).length,trials.length);
     levels.rate(get('rating'),'sound',level,'atölye');
     get('step').textContent = 'Tur tamamlandı';
     get('title').textContent = 'Dinleme sonuçlarınız';
