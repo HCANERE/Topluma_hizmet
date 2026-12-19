@@ -25,8 +25,7 @@
     video: ['okul-kargo', '“Kargo mesajına dikkat” anlatımında mesajdaki bağlantıyı kullanmadan gönderiyi nasıl kontrol edeceğinizi bulun.', 'Videoya git'],
     decision: ['baglanti-qr', 'Ödemeyi yapmadan önce neyi doğrularsınız? Üç seçim yapın ve en sonda kararlarınızın sonuçlarını inceleyin.', 'Provayı aç'],
     pre: ['library', 'Katılmak isterseniz “Ön testi başlat”ı seçin. Yarım kalan testiniz bu tarayıcıda açılır.', 'Değerlendirmeye git'],
-    course: ['hesap-koruma', 'Her derste önce karar verin, ardından gerekçenizi seçin. Dört dersi aynı tarayıcıda tamamlayın.', 'Ortak eğitime başla'],
-    post: ['kanit-saklama', 'Ortak derslerden sonra son testi tamamlayın ve kayıt onayını bekleyin.', 'Son teste geç'],
+    post: ['kanit-saklama', 'Son teste hemen başlayabilir veya önce istediğiniz dersleri inceleyebilirsiniz.', 'Son teste geç'],
     feedback: ['library', 'Son testi gönderdikten sonra isterseniz eğitimi değerlendirin. Bu adımı atlayabilirsiniz.', 'Geri bildirime geç']
   };
 
@@ -65,8 +64,9 @@
     const course = window.TOD_LESSON_NAV.coreProgress();
     const active = steps.filter(a => a.closest('ol').dataset.pathList === mode);
     const done = id => ['pre','post','feedback'].includes(id) ? !!window.TOD_EXAM?.done(id) : id === 'course' ? course.remaining.length === 0 : marked.has(id);
-    const next = active.find(a => !done(a.dataset.step));
-    const n = active.filter(a => done(a.dataset.step)).length;
+    const required = field ? active.filter(a => ['pre','post'].includes(a.dataset.step)) : active;
+    const next = required.find(a => !done(a.dataset.step));
+    const n = required.filter(a => done(a.dataset.step)).length;
 
     for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.pathMode === mode));
     for (const list of lists) list.hidden = list.dataset.pathList !== mode;
@@ -79,10 +79,10 @@
       if (link.dataset.step === 'course') link.href = '#ders-ortak-' + (course.remaining[0] || 'oltalama');
     }
     get('path-intro').textContent = field
-      ? 'Ön test, dört ortak ders, son test ve isteğe bağlı geri bildirim. Her yanıt için kayıt onayı alınır.'
+      ? 'Ön testten sonra doğrudan son teste geçebilirsiniz. Dersler ve geri bildirim isteğe bağlıdır.'
       : 'Kurgusal bir kargo SMS’ini üç adımda değerlendirin.';
-    get('path-count').textContent = n + ' / ' + active.length + ' adım';
-    get('path-progress').max = active.length;
+    get('path-count').textContent = n + ' / ' + required.length + (field ? ' test' : ' adım');
+    get('path-progress').max = required.length;
     get('path-progress').value = n;
     get('path-course-progress').textContent = 'Bu tarayıcıda ' + course.finished + ' / ' + course.total + ' ders tamamlandı.';
     get('path-guide').textContent = field
@@ -94,13 +94,13 @@
     reset.disabled = !manualSteps(mode).some(box => box.checked);
     const id = next?.dataset.step;
     const [art, goal, label] = next ? guide[id] : field
-      ? ['library', 'Dört ortak ders ve geri bildirim dahil tüm adımları tamamladınız.', 'Değerlendirmeye dön']
+      ? ['library', 'İki testi de tamamladınız. Sonuçlarınızı inceleyebilir veya isterseniz geri bildirim verebilirsiniz.', 'Değerlendirmeye dön']
       : ['library', 'Şimdi yeni bir mesajı yardım almadan değerlendirmeyi deneyin. Gelen Kutusu Simülatörü’nde farklı örnekler sizi bekliyor.', 'Gelen kutusunu dene'];
     get('path-art').setAttribute('href', 'media/lesson-art.svg#' + art);
-    get('path-position').textContent = next ? 'Sıradaki adım · ' + (active.indexOf(next) + 1) : field ? 'Dört adım da tamam' : 'Üç adım da tamam';
+    get('path-position').textContent = next ? (field ? 'Sıradaki test · ' : 'Sıradaki adım · ') + (required.indexOf(next) + 1) : field ? 'İki test de tamam' : 'Üç adım da tamam';
     get('path-next').textContent = next?.textContent || (field ? 'Listeniz tamamlandı' : 'Kargo çalışmasını bitirdiniz');
     get('path-goal').textContent = goal;
-    action.firstElementChild.textContent = id === 'course' && course.started ? 'Dersten devam et' : label;
+    action.firstElementChild.textContent = label;
     action.href = next?.hash || (field ? '#olcme' : 'egitim-oyunlari.html#inbox');
     action.dataset.step = id || (field ? 'feedback' : '');
     get('path-status').textContent = get('path-count').textContent + '. ' + get('path-position').textContent + '. ' + get('path-next').textContent;
@@ -207,6 +207,7 @@
   for (const link of [action, ...steps]) {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !link.dataset.step) return;
+      if (link.dataset.step === 'post') window.TOD_EXAM?.beginPost();
       selectedStep = { id: link.dataset.step, hash: link.hash };
     });
   }

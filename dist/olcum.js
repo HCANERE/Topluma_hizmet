@@ -12,7 +12,7 @@ const storeKey='tod-exam-v1';
 const lessons=['oltalama','baglanti-qr','hesap-koruma','iban-kiralama'];
 const guides=['oltalama','baglanti-qr','hesap-koruma','iban-kiralama','yapay-ses'];
 const titles=['Mesajı değerlendirin','Bağımsız doğrulayın','Hesabınızı koruyun','Para taleplerini inceleyin'];
-const steps={pre:'Ön test',course:'Ortak eğitim',post:'Son test',feedback:'Geri bildirim'};
+const steps={pre:'Ön test',course:'Eğitim (isteğe bağlı)',post:'Son test',feedback:'Geri bildirim'};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const status=get('nt-status'),stage=get('nt-stage'),retry=get('nt-retry'),start=get('fieldwork-begin');
 function read(){try{return JSON.parse(localStorage.getItem(storeKey))||{}}catch{return {}}}
@@ -79,7 +79,10 @@ function question(v){
 function course(v){
   const priority=[0,1,2,3].sort((a,b)=>v.pre.topics[a]-v.pre.topics[b]);
   return `<h2>Ön testiniz kaydedildi</h2>
-    <p>Dört ortak dersi ön testte en çok zorlandığınız konudan başlayarak sıraladık. Derslerde verdiğiniz yanıtlar puanınızı etkilemez.</p>
+    <p>İsterseniz hemen son teste geçin. Dersleri daha sonra da inceleyebilirsiniz.</p>
+    <div class="nt-actions"><button type="button" id="nt-post">Son teste geç →</button></div>
+    <h3>Önerilen dersler · İsteğe bağlı</h3>
+    <p>En çok zorlandığınız konuları önce gösteriyoruz. Derslerdeki yanıtlarınız test puanınızı etkilemez.</p>
     ${priority.map(i=>`<a class="nt-topic" href="#ders-ortak-${lessons[i]}"><span>${titles[i]}</span><b>${v.course.includes(lessons[i])?'✓ Tamamlandı':'Derse git →'}</b></a>`).join('')}
     ${v.pre.topics[4]<2?'<p>Ek öneri · <a href="#ders-yapay-ses">Ses taklidini nasıl doğrularsınız?</a></p>':''}`;
 }
@@ -93,7 +96,7 @@ function draw(focus=false){
   start.disabled=!get('nt-accept').checked||busy;
   screen.querySelectorAll('[data-fieldwork-step]').forEach(b=>{
     const k=b.dataset.fieldworkStep;
-    b.disabled=k!==step||busy;
+    b.disabled=busy||(k!==step && !(k==='post' && step==='course'));
     if(k===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
     b.classList.toggle('nt-saved',done(k));
   });
@@ -103,6 +106,7 @@ function draw(focus=false){
     `<h2>${v.phase==='done'?'Geri bildiriminiz kaydedildi':'Son testiniz kaydedildi'}</h2>
     ${v.phase==='feedback'?'<div class="nt-actions"><button id="nt-opinion">Geri bildirim ver · İsteğe bağlı</button><a href="#profilim">Profilime git</a></div>':'<p>Teşekkürler. Sonuçlarınız <a href="#profilim">Profilim</a> bölümünde de yer alıyor.</p>'}
     ${report(v)}`:step==='course'?course(v):question(v);
+  if(get('nt-post'))get('nt-post').onclick=beginPost;
   const form=get('nt-question');
   if(form){
     form.onchange=()=>form.querySelector('button').disabled=busy||!!state.queue.length;
@@ -195,12 +199,18 @@ get('nt-new').onclick=()=>{
   window.TOD_LESSON_NAV.resetCore();window.TOD_LEARNING_PATH?.clearFieldMarks();
   status.textContent='';draw();document.dispatchEvent(new Event('tod:exam'));
 };
+function beginPost(){
+  if(last()?.phase!=='course'||state.queue.some(c=>c.action==='beginPost'))return;
+  enqueue({action:'beginPost'});
+}
 get('fieldwork-progress').onclick=e=>{
-  if(!e.target.closest('button:enabled')||busy)return;
+  const button=e.target.closest('button:enabled');
+  if(!button||busy)return;
+  if(button.dataset.fieldworkStep==='post'&&last()?.phase==='course')return beginPost();
   if(last()?.phase==='feedback')showFeedback=true;
   if(state?.queue.length)sync();else draw(true);
 };
-window.TOD_EXAM={summary,done,clear:()=>{clearTimeout(timer);state=null;localStorage.removeItem(storeKey)},
+window.TOD_EXAM={summary,done,beginPost,clear:()=>{clearTimeout(timer);state=null;localStorage.removeItem(storeKey)},
   complete(id){
     if(last()?.phase==='course'&&!last().course.includes(id)&&!state.queue.some(c=>c.id===id))enqueue({action:'lesson',id});
   }};

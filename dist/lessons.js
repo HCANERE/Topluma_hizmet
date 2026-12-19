@@ -168,7 +168,7 @@
       const current = id === remaining[0];
       const title = lessons.find(l=>l.id===id).title;
       const label = done ? 'Tamamlandı' : current ? 'Sırada' : '';
-      const row = done || current ? link('#ders-ortak-' + id,undefined,'course-row') : el('div','course-row');
+      const row = link('#ders-ortak-' + id,undefined,'course-row');
       if (current) row.setAttribute('aria-current','step');
       row.append(el('span','course-number',done ? '✓' : String(i+1)),el('span','',title));
       if (label) row.append(el('small','',label));
@@ -254,6 +254,13 @@
     title.tabIndex = -1;
     const top = el('div','study-top');
     top.append(link('#kisa-dersler','← Derslere dön'),el('span','',core ? 'Ortak eğitim · Ders ' + (common.indexOf(id)+1) + ' / 4' : groups[lesson.group]));
+    if (core && window.TOD_EXAM?.done('pre') && !window.TOD_EXAM.done('post')) {
+      const post = link('#olcme','Son teste geç →');
+      post.addEventListener('click',e=>{
+        if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)window.TOD_EXAM.beginPost();
+      });
+      top.append(post);
+    }
     const content = el('div','study-stage');
     const heading = el('div','study-heading');
     const intro = el('div','study-intro');
@@ -431,7 +438,7 @@
       actions.append(restart,link('#kisa-dersler','Tüm dersler'));
       if (core) {
         const next = common.find(other=>attempts.get('ortak-'+other)?.phase!=='result');
-        if (!next) content.append(el('p','study-context','Dört ortak dersi tamamladınız. Ön testi gönderdiyseniz aynı kodla “3. Son test” adımını seçin.'));
+        if (!next) content.append(el('p','study-context','Dört ortak dersi tamamladınız. Değerlendirme bölümünde testlerinize dönebilirsiniz.'));
         actions.append(link(next?'#ders-ortak-'+next:'#olcme',next?'Sıradaki ortak ders →':'Değerlendirmeye dön →','study-next'));
       } else {
         const visible = matching();
@@ -446,7 +453,7 @@
     function draw() {
       content.replaceChildren(progress());
       if (control) {
-        const text = core ? 'Ortak eğitim · Herkes aynı sırayla ilerler.' : 'Bu dersin seviyesi · ' + levels.label(level);
+        const text = core ? 'Ortak eğitim · Dersler isteğe bağlıdır.' : 'Bu dersin seviyesi · ' + levels.label(level);
         const selector = !core && !state.answers.length;
         if (selector) {
           const picker = levels.picker('lesson',()=>{

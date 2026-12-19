@@ -22,7 +22,7 @@ try{
   const token=randomBytes(32).toString('hex');
   const send=async(payload,status=200,admin=false,source=origin)=>{
     const r=await fetch(origin+'/api/olcum.php',{method:'POST',headers:{origin:source,'content-type':'application/json','X-TOD':'site',
-      ...(admin?{'X-TOD-Proof':proof}:{})},body:JSON.stringify({...payload,token})});
+      ...(admin?{'X-TOD-Proof':proof}:{})},body:JSON.stringify({token,...payload})});
     assert.equal(r.status,status,payload.action);
     const v=await r.json();
     if(!admin)assert.doesNotMatch(JSON.stringify(v),/"(correct|reason|answers|token|answerId)":/);
@@ -45,6 +45,7 @@ try{
   start.room=book.rooms[0].code;
   const initial=await send(start);
   assert.equal((await send(start)).code,initial.code);
+  await send({action:'beginPost'},409);
   await answer('post',0,1,409);await answer('pre',1,2,409);await answer('pre',0,7,422);
   await send({action:'lesson',id:'oltalama'},409);
   await answer('pre',0);await answer('pre',0);
@@ -58,7 +59,7 @@ try{
   assert.equal(edited.books[0].items[0].media,book.mediaOptions[0]);
   assert.equal((await send({action:'state'})).rev,1);
   for(let n=1;n<10;n++)await answer('pre',n);
-  await answer('post',0,2,409);
+  assert.equal((await send({action:'state'})).phase,'course');
   for(const id of ['oltalama','oltalama','baglanti-qr','hesap-koruma','iban-kiralama'])await send({action:'lesson',id});
   for(let n=0;n<10;n++)await answer('post',n,2);
   for(let n=0;n<4;n++)await answer('feedback',n);
@@ -76,6 +77,33 @@ try{
   assert.equal(row.feedback.answers.length,4);
   assert.equal(Object.keys(row.timings).length,24);
   assert.equal(Object.keys(row.responses).length,24);
+  assert.equal(row.progress,4);
+  for(const scenario of ['skip','partial','direct']){
+    const testToken=randomBytes(32).toString('hex');
+    const run=payload=>send({...payload,token:testToken});
+    await run(start);
+    const respond=(phase,n)=>run({action:'answer',phase,n,value:3,seconds:4});
+    for(let n=0;n<10;n++)await respond('pre',n);
+    const before=await run({action:'state'});
+    assert.equal(before.pre.score,0);
+    if(scenario==='partial')await run({action:'lesson',id:'oltalama'});
+    if(scenario!=='direct'){
+      await run({action:'beginPost'});
+      await run({action:'beginPost'});
+      const resumed=await run({action:'state'});
+      assert.equal(resumed.phase,'post');
+      assert.equal(resumed.question.n,0);
+    }
+    for(let n=0;n<10;n++)await respond('post',n);
+    const result=await run({action:'beginPost'});
+    assert.equal(result.phase,'feedback');
+    assert.equal(result.post.score,0);
+    const panel=(await admin({action:'read',rev:1})).books[0].data.TEST;
+    const session=panel.sessions.find(s=>s.id===result.code);
+    assert.equal(session.progress,scenario==='partial'?1:0);
+    assert.equal(Object.keys(session.responses).length,20);
+  }
+  console.log('İsteğe bağlı eğitim · 0 puan, ders atlama, kısmi katılım, devam ve panel doğrulandı.');
   console.log('Site ölçümü · izin, rol, yalıtım, tekrar, sıra, sürüm, süre, puanlama ve panel eşleşmesi geçti.');
 }finally{
   if(php?.pid&&php.exitCode===null){php.kill();await once(php,'exit')}

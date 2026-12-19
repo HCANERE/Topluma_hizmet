@@ -156,7 +156,7 @@ check('A/B',tests.map(q=>({choices:q.choices.slice(0,3),correct:'abc'.indexOf(q.
 const cache=vm.runInNewContext(src('service-worker.js')+'\n({CORE,CACHE})',{self:{addEventListener(){}}});
 for(const asset of cache.CORE) if(asset!=='./')assert.ok(src(asset.split('?')[0]).length,asset);
 for(const mode of Object.keys(games.modes))assert.ok(cache.CORE.includes('oyun-'+mode+'.json?v=46'));
-assert.equal(cache.CACHE,'tod-training-v61');
+assert.equal(cache.CACHE,'tod-training-v62');
 for (const asset of ['onboarding-data.js','onboarding.js','onboarding.css','site-theme.css']) {
   const path = asset + '?v=53';
   assert.ok(cache.CORE.includes(path) && src('index.html').includes('"' + path + '"'), path);
@@ -170,11 +170,11 @@ for (const name of ['lab-scenarios.js','practice.js','laboratuvar.css','portal.j
   assert.ok(cache.CORE.includes(path) && src('index.html').includes('"' + path + '"'), path);
 }
 for (const name of ['lessons.js','lessons.css']) {
-  const path = name + (name==='lessons.js'?'?v=61':'?v=55');
+  const path = name + (name==='lessons.js'?'?v=62':'?v=55');
   assert.ok(cache.CORE.includes(path) && src('index.html').includes('"' + path + '"'), path);
 }
 for (const file of ['app.js','learning-path.js','guest-progress.js','olcum.js','olcum.css']) {
-  const path=file+(file==='guest-progress.js'?'?v=60':'?v=61');
+  const path=file+(file==='guest-progress.js'?'?v=60':['learning-path.js','olcum.js'].includes(file)?'?v=62':'?v=61');
   assert.ok(cache.CORE.includes(path) && src('index.html').includes('"'+path+'"'),path);
 }
 for (const asset of ['decision.js','learning-path.css']) {

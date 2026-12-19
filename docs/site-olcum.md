@@ -1,5 +1,7 @@
 # Site içi ölçüm ve ekip paneli
 
+Ön testin 10 yanıtı kaydedilince **Son teste geç** düğmesi açılır. Puan barajı yoktur. Dört ortak ders isteğe bağlıdır. Paneldeki ders sayısı yalnızca son teste geçmeden önce sunucuya kaydedilen dersleri gösterir. İki test arasındaki fark tek başına eğitim etkisini göstermez.
+
 ## Yerel deneme
 
 Node.js 18+ ile PHP 8+, PDO ve pdo_sqlite kurulu olmalı. `npm start` web kökü olarak yalnızca `dist` dizinini kullanır. İlk çalıştırmada özel soru dosyasından, o yoksa örnek sorulardan bir başlangıç bankası oluşturur. Mevcut veritabanının üzerine yazmaz.

@@ -73,7 +73,7 @@ function orderFor($s,$phase){
 }
 function phaseOf($s){
     if(!isset($s['pre']['at']))return 'pre';
-    if(count($s['course'])<4)return 'course';
+    if(empty($s['postStarted']) && empty($s['post']) && count($s['course'])<4)return 'course';
     if(!isset($s['post']['at']))return 'post';
     return isset($s['feedback']['at'])?'done':'feedback';
 }
@@ -196,7 +196,7 @@ try{
         check($verifier&&preg_match('/^[a-f0-9]{64}$/D',$proof)&&hash_equals($verifier,hash('sha256',hex2bin($proof),true)),'Panel erişimi gerekli.',403);
         dbOpen($dir);admin($in);
     }
-    check(in_array($action,['start','state','answer','lesson'],true));
+    check(in_array($action,['start','state','answer','lesson','beginPost'],true));
     $token=$in['token']??null;
     check(is_string($token)&&preg_match('/^[a-f0-9]{64}$/D',$token),'Oturum gerekli.',403);
     $hash=hash('sha256',$token);
@@ -218,6 +218,12 @@ try{
     }else $s=decode($raw);
     $b=bank($s['rev']);
     $phase=phaseOf($s);
+    // Record the transition separately. A skipped lesson never counts as completed.
+    if($action==='beginPost'){
+        check(isset($s['pre']['at']),'Önce ön testi tamamlayın.',409);
+        if($phase!=='course')reply(publicView($s,$b));
+        $s['postStarted']=stamp();
+    }
     if($action==='answer'){
         $p=$in['phase']??null;$n=$in['n']??null;$v=$in['value']??null;$t=$in['seconds']??null;
         check(in_array($p,['pre','post','feedback'],true)&&is_int($n)&&is_int($v)&&is_int($t)&&$t>=0&&$t<=86400);
@@ -227,7 +233,7 @@ try{
             check($s[$p]['answers'][$ix]===$v,'Bu soru daha önce yanıtlandı.',409);
             reply(publicView($s,$b));
         }
-        check($phase===$p && count($s[$p]['answers']??[])===$n,'Adım sırası değişti.',409);
+        check(($phase===$p || ($phase==='course' && $p==='post')) && count($s[$p]['answers']??[])===$n,'Adım sırası değişti.',409);
         $s[$p]['answers'][$ix]=$v;$s[$p]['seconds'][$ix]=$t;
         if(count($s[$p]['answers'])===count(orderFor($s,$p)))$s[$p]['at']=stamp();
     }
@@ -237,7 +243,7 @@ try{
         check($phase==='course'||in_array($id,$s['course'],true),'Önce ön testi tamamlayın.',409);
         if(!in_array($id,$s['course'],true))$s['course'][]=$id;
     }
-    if(in_array($action,['answer','lesson'],true)){
+    if(in_array($action,['answer','lesson','beginPost'],true)){
         $s['updated']=stamp();
         query('UPDATE tod_runs SET doc=? WHERE token=?',[encode($s),$hash]);
     }
