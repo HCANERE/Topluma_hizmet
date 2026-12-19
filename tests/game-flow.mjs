@@ -201,6 +201,64 @@ finish(launch({'tod-progress-v1': '{invalid'}), 'parents');
 finish(launch({'tod-progress-v1': 'null'}), 'youth');
 console.log('Game flows passed: 3 categories, scoring, duplicate answers, review, replay, local progress, text size, unavailable and invalid storage.');
 
+// Every pair must compare decisions against one story, even when no checks were used.
+{
+  const lab = launch({}, true, '#laboratuvar');
+  const get = id => lab.ids.get('lab-' + id);
+  const cases = lab.window.TOD_LAB_SCENARIOS;
+  assert.equal(cases.length, 6);
+  const art = fs.readFileSync(new URL('../dist/media/lesson-art.svg', import.meta.url), 'utf8');
+  for (const [i, scene] of cases.entries()) {
+    assert.equal(scene.variants.length, 2);
+    assert.equal(scene.checks.filter(c => c.verifies).length, 1);
+    assert.ok(art.includes('id="' + scene.art + '"'));
+    assert.equal(get('sender').textContent, scene.sender);
+    const check = () => get('checks').children[scene.checks.findIndex(c => c.verifies)].click();
+    const seen = new Set();
+    for (let run = 0; run < 2; run++) {
+      for (const verified of [true, false]) {
+        for (const decision of ['accept','hold']) {
+          if (!get('outcome').hidden) get('rewind').click();
+          assert.equal(get('evidence').children.length, 0);
+          assert.equal(get('message').textContent, scene.message);
+          if (verified) check();
+          get(decision).click();
+          const other = decision === 'accept' ? 'hold' : 'accept';
+          const key = get('finding').textContent;
+          const variant = scene.variants.find(v => v.evidence === key);
+          assert.ok(variant);
+          seen.add(key);
+          assert.equal(seen.size, run + 1);
+          assert.equal(get('count').textContent, (i+1) + ' / 6');
+          assert.equal(get('chosen').textContent, scene[decision + 'Label']);
+          assert.equal(get('alternative').textContent, scene[other + 'Label']);
+          assert.equal(get('alt-title').textContent, variant[other].title);
+          for (const [id, type] of [['outcome-text',decision],['alt-text',other]]) {
+            const copy = variant[type];
+            assert.equal(get(id).textContent, (verified && copy.afterCheck) || copy.text);
+          }
+          get(other).click();
+          assert.equal(get('chosen').textContent, scene[decision + 'Label']);
+        }
+      }
+      if (!run) get('variant').click();
+    }
+    get('next').click();
+  }
+  assert.equal(get('count').textContent, '0 / 6');
+  assert.equal(get('outcome').hidden, true);
+  assert.equal(get('sender').textContent, cases[0].sender);
+  get('scenarios').children[4].click();
+  get('hold').click();
+  get('next').click();
+  assert.equal(get('sender').textContent, cases[5].sender);
+  get('accept').click();
+  get('next').click();
+  assert.equal(get('sender').textContent, cases[0].sender);
+  assert.equal(get('count').textContent, '2 / 6');
+  console.log('6 lab scenarios passed with both stories, both actions, with and without verification, replay and restart.');
+}
+
 const practice = launch({}, false, '#laboratuvar');
 const { ids, views, practiceLinks, window: practiceWindow } = practice;
 assert.equal(ids.get('home-screen').hidden, true);

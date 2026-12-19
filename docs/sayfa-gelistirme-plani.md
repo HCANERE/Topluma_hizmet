@@ -12,7 +12,7 @@ Her turda tek bir kullanıcı işine odaklanıyoruz. Önce mevcut ekranı ve gir
 
 - [x] [Öğrenme yolu](../dist/index.html#ogrenme-yolu) — Bireysel kargo çalışması ve gönüllü saha oturumu ayrıldı. Sıradaki adım, ders ilerlemesi ve dönüş bağlantıları eklendi. Kişisel işaretler form teslimini doğrulamaz.
 - [x] [Kısa dersler](../dist/index.html#kisa-dersler) — Dersler, atölyeler ve ortak eğitim ayrı sekmelerde. Seviye seçimi, kaldığı yerden devam, ilk kararın açıklaması ve farklı bir örnekte yeniden deneme eklendi. Ortak eğitim sırası korundu.
-- [ ] [Eğitim videoları](../dist/index.html#egitim-videolari) — Kullanıcı konudan videoya, metin dökümüne ve ilgili uygulamaya geçebilsin. Oynatma hatasında alternatif yol bulsun.
+- [x] [Eğitim videoları](../dist/index.html#egitim-videolari) — Kanal ve arşiv ortak listede. Arama, izleyici ve kaynak filtreleri, zamanlı metin, ilgili çalışma ve seviye destekli karar provası eklendi. Oynatma hatasında metin, tekrar deneme ve alternatif bağlantılar kullanılabilir.
 - [ ] [Dolandırıcılık yöntemleri](../dist/index.html#taktik-rehberi) — Aynı yöntemi farklı kanallarda karşılaştırabilsin ve uygun alıştırmayı açabilsin.
 - [ ] [Çocuğunuzun oyunları](../dist/index.html#dijital-oyun-secimi) — Bir oyun örneğinde yaş işareti ile içerik uyarısını birlikte yorumlayabilsin.
 
@@ -21,7 +21,7 @@ Her turda tek bir kullanıcı işine odaklanıyoruz. Önce mevcut ekranı ve gir
 - [ ] [Başlangıç turu](../dist/index.html#kategoriler) — Örnek grubu, zorluk, tur, sonuç ve tekrar ekranlarını birlikte dene.
 - [ ] [Eğitim oyunları](../dist/egitim-oyunlari.html) — Gelen kutusu, bağlantı, arama, hızlı karar, profil, sıralama ve haber oyunlarını ayrı ayrı değerlendir. Yarıda bırakma ve yeniden başlatmayı dene.
 - [ ] [Karar provası](../dist/index.html#karar-simulatoru) — İlk işaretten gerekçeye ve güvenli adıma geçiş anlaşılır olsun.
-- [ ] [Yanlış kararın sonucu](../dist/index.html#laboratuvar) — İki kararın sonuçları aynı örnekte karşılaştırılabilsin.
+- [x] [Yanlış kararın sonucu](../dist/index.html#laboratuvar) — Altı senaryoda iki karar aynı koşullarda karşılaştırılıyor. Koşulları değiştirme, tekrar deneme, zorluk seçimi, tur ilerlemesi ve olay sonrası alıştırma ayrı ayrı sınandı.
 - [ ] [Olay sonrası alıştırmaları](../dist/index.html#zarar-kontrolu) — Alıştırmayı gerçek yardım akışından ayır. Acil yardım her an erişilebilir olsun.
 
 ## İncele

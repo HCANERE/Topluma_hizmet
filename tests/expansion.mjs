@@ -167,7 +167,7 @@ for (const file of ['app.js', 'portal.js', 'kanal.js', 'extra-scenarios.js', 'im
 }
 assert.equal([...html.matchAll(/class="video-transcript"/g)].length, [...html.matchAll(/<video\b/g)].length);
 for (const slug of pages) assert.ok(worker.includes(`'${slug}.html'`), slug);
-assert.ok(worker.includes("'kanal.css?v=48'"));
+assert.ok(worker.includes("'kanal.css?v=56'"));
 assert.ok(!html.includes('<iframe src="https://www.youtube'));
 for (const file of ['index.html', 'hakkinda.html', 'gizlilik.html', 'ogrenme/sahte-mesaj.html']) {
   const page = fs.readFileSync(new URL(file,root),'utf8');

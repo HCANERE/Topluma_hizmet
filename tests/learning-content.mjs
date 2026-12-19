@@ -121,12 +121,39 @@ for (const file of [...sources, ...captions]) assert.ok(fs.existsSync(new URL(fi
 for (const file of captions) assert.ok(fs.readFileSync(new URL(file, root), 'utf8').startsWith('WEBVTT'), file);
 const subtitleLanguages = ['en', 'zh-Hans', 'hi', 'es', 'ar'];
 const cueTime = /^(\d{2}:\d{2}:\d{2}\.\d{3}) --> (\d{2}:\d{2}:\d{2}\.\d{3})/gm;
+// Validate the shared catalog against the shipped captions, exercises and lesson links.
+for (const file of ['data.js','extra-scenarios.js','video-data.js']) {
+  vm.runInContext(fs.readFileSync(new URL(file,root),'utf8'),context);
+}
+const {fallback, topics, workshops} = context.window.TOD_VIDEO_DATA;
+const questionIds = new Set(Object.values(context.window.TOD_DATA).flatMap(g=>g.questions.map(q=>q.id)));
+const localIds = [...html.matchAll(/<article class="video-card[^"]*" id="video-([^"]+)"/g)].map(m=>m[1]);
+const clipKeys = new Set(localIds);
+const remoteIds = new Set();
+for (const entry of fallback) {
+  assert.match(entry.id,/^[\w-]{11}$/);
+  assert.ok(!remoteIds.has(entry.id) && entry.title);
+  remoteIds.add(entry.id);
+  if (entry.local) assert.ok(localIds.includes(entry.local),entry.id);
+  else clipKeys.add(entry.id);
+}
+for (const key of clipKeys) {
+  const item = topics[key];
+  assert.ok(item?.label && item.question && questionIds.has(item.caseId),key);
+  assert.ok(lessons.some(l=>l.id===item.topic) || workshops[key],key);
+  if (localIds.includes(key)) assert.ok(item.seconds>0,key);
+}
+const transcripts = [...html.matchAll(/<details class="video-transcript">([\s\S]+?)<\/details>/g)];
+assert.equal(transcripts.length,localIds.length);
 const videos = [...html.matchAll(/<video\b[\s\S]*?<\/video>/g)].map(([video]) => video);
 assert.equal(videos.length, sources.length);
 videos.forEach((video, index) => {
   const tracks = [...video.matchAll(/<track kind="subtitles" src="(media\/[^"]+)" srclang="([^"]+)"/g)];
   assert.deepEqual(tracks.map((track) => track[2]), subtitleLanguages);
   const originalTimes = [...fs.readFileSync(new URL(captions[index], root), 'utf8').matchAll(cueTime)];
+  const cueStarts = [...transcripts[index][1].matchAll(/<p data-start="([\d.]+)">/g)].map(m=>Number(m[1]));
+  assert.deepEqual(cueStarts,originalTimes.map(m=>m[1].split(':').reduce((t,n)=>t*60+Number(n),0)));
+  assert.ok(cueStarts.length && cueStarts.at(-1)<topics[localIds[index]].seconds,localIds[index]);
   for (const [, file] of tracks) {
     const translated = fs.readFileSync(new URL(file, root), 'utf8');
     assert.ok(translated.startsWith('WEBVTT\n\n'), file);
@@ -139,4 +166,4 @@ videos.forEach((video, index) => {
     });
   }
 });
-console.log('Learning content passed: 12 branched scenarios, paired test topics, domain rules, 15 local videos and captions.');
+console.log('Learning content passed: 12 branched scenarios, paired test topics, domain rules, 15 local videos, timed transcripts and matched practice questions.');

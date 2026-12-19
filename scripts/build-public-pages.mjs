@@ -314,30 +314,61 @@ await writeFile(new URL('saha-oturumu.html', dist), `<!doctype html>
 </html>
 `);
 
-const channelPanel = `        <div class="channel-heading">
-          <div><p class="eyebrow">GÜVENLİ DİJİTAL TOPLUM</p><h1 id="videos-title" tabindex="-1">Eğitim videoları</h1></div>
+const channelPanel = `        <div class="cinema-heading">
+          <div><h1 id="videos-title" tabindex="-1">Eğitim videoları</h1>
+            <p>Bir video seçin, uyarı işaretlerini bulun ve öğrendiklerinizi deneyin.</p>
+          </div>
           <div class="channel-social">${youtubeLink('YouTube')} ${instagramLink('Instagram')}</div>
         </div>
-        <section class="channel" aria-label="YouTube kanalındaki videolar">
-          <div class="channel-view">
-            <div class="channel-stage" id="channel-stage"></div>
-            <div class="channel-info">
-              <h2 id="channel-title" aria-live="polite">Güvenli Dijital Toplum</h2>
-              <div><a id="channel-watch" href="${youtube}" target="_blank" rel="noopener noreferrer">YouTube’da aç ↗</a>
-              <a id="channel-local" hidden>Altyazılı site kopyası ↓</a></div>
+        <div class="cinema-tools">
+          <label class="cinema-search">
+            <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+            <input id="channel-search" type="search" maxlength="80" placeholder="Video ara" aria-label="Video başlığında, konuda ve metinde ara" autocomplete="off">
+          </label>
+          <div class="cinema-groups" role="group" aria-label="İzleyici grubu">
+            ${Object.entries({all:'Tümü',genel:'Herkes için',genc:'Gençler',ebeveyn:'Ebeveynler','ileri-yas':'60 yaş ve üzeri'}).map(([key,label])=>`<button type="button" data-video-filter="${key}" aria-pressed="${key === 'all'}">${label}</button>`).join('\n            ')}
+          </div>
+          <select id="channel-source" aria-label="Video türü">
+            <option value="all">Tüm türler</option>
+            <option value="local">Metinli</option>
+            <option value="youtube">YouTube</option>
+          </select>
+        </div>
+        <div class="cinema-status">
+          <button id="channel-jump" type="button">Video listesi ↓</button>
+          <button id="channel-clear" type="button" hidden>Filtreleri temizle</button>
+        </div>
+        <p id="channel-error" class="cinema-error" role="status" hidden></p>
+        <div id="channel-empty" hidden>
+          <h2>Bu seçimle eşleşen video bulunamadı.</h2>
+          <p>Başka bir sözcük deneyin veya tüm videolara dönün.</p>
+          <button type="button" id="channel-reset">Tüm videoları göster</button>
+        </div>
+        <section class="channel" aria-label="Video oynatıcı ve izleme listesi">
+          <div class="channel-view" id="channel-view" tabindex="-1" aria-labelledby="channel-title">
+            <div id="channel-stage"></div>
+            <h2 id="channel-title" tabindex="-1"></h2>
+            <div class="channel-links">
+              <p id="channel-policy">Oynattığınızda <a href="gizlilik.html#youtube">YouTube’a bağlanırsınız</a>.</p>
+              <button id="channel-alt" type="button" hidden>YouTube ile oynat</button>
+              <button id="channel-stop" type="button" hidden>Oynatıcıyı kapat</button>
+              <a id="channel-watch" href="${youtube}" target="_blank" rel="noopener noreferrer">YouTube’da aç ↗</a>
             </div>
+            <div class="channel-hint">
+              <div><h3>İzlerken düşünün</h3><p id="channel-question"></p></div>
+              <a id="channel-practice" href="#kisa-dersler">İlgili ders →</a>
+            </div>
+            <details class="cinema-check" id="channel-review">
+              <summary>İzledikten sonra kendinizi deneyin</summary>
+              <div id="channel-activity"></div>
+            </details>
           </div>
           <div class="channel-side">
-            <div class="channel-label"><h2 id="channel-list-title">Kanaldan videolar</h2><span id="channel-count"></span></div>
+            <div class="channel-label"><h2 id="channel-list-title" tabindex="-1">Video listesi</h2><span id="channel-count" role="status"></span></div>
             <ol id="channel-list" aria-labelledby="channel-list-title"></ol>
-            <a class="channel-more" href="${youtube}" target="_blank" rel="noopener noreferrer">Tüm kanalı gör ↗</a>
+            <a href="#video-arsiv" id="channel-archive">Altyazılı ve metinli videolar →</a>
           </div>
-        </section>
-        <p class="channel-note">Oynattığınızda <a href="gizlilik.html#youtube">YouTube’a bağlanırsınız</a>. <a href="#video-arsiv">Site arşivine geçin ↓</a></p>
-        <div id="channel-activity"></div>
-        <div class="channel-archive" id="video-arsiv" tabindex="-1"><h2>Altyazılı video arşivi</h2>
-          <p>Bu videoları YouTube’a bağlanmadan izleyebilirsiniz. Oynatıcıda altı dilde altyazı, her videonun altında Türkçe metin var.</p>
-        </div>`;
+        </section>`;
 
 let withTranscripts = entry
   .replace(/<!-- navigation:start -->[\s\S]*?<!-- navigation:end -->/,
@@ -357,9 +388,13 @@ for (const [card] of entry.matchAll(/<article class="video-card[\s\S]*?<\/articl
   const paragraphs = file.trim().split(/\r?\n\s*\r?\n/)
     .map((cue) => cue.split(/\r?\n/))
     .filter((lines) => lines.some((line) => line.includes(' --> ')))
-    .map((lines) => lines.slice(lines.findIndex((line) => line.includes(' --> ')) + 1).join(' ').trim())
-    .filter(Boolean)
-    .map((text) => `<p>${escape(text)}</p>`);
+    .map((lines) => {
+      const marker = lines.findIndex(line => line.includes(' --> '));
+      const text = lines.slice(marker + 1).join(' ').trim();
+      const start = lines[marker].split(' --> ')[0].split(':').reduce((sum,part)=>sum*60+Number(part),0);
+      if (!Number.isFinite(start) || start < 0) throw new Error('Invalid caption time in ' + filename);
+      return text ? `<p data-start="${start}">${escape(text)}</p>` : '';
+    }).filter(Boolean);
   if (!paragraphs.length) throw new Error(`Empty transcript: ${filename}`);
   const clean = card.replace(/<details class="video-transcript">[\s\S]*?<\/details>/, '');
   const end = clean.lastIndexOf('</div>');

@@ -1,0 +1,143 @@
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import { logic, safe, html } from './kaynak.mjs';
+
+// Deliberately use the public sample banks only. No private workbook is required.
+const ctx = vm.createContext({});
+const { forms, make, old, review, consent, scale } = vm.runInContext(
+  logic(true) +
+    '\n({forms:ROLES43,make:bank43,old:sahaSorular,review:FEEDBACK,consent:AGREEMENT,scale:sahaGeriBildirim})',
+  ctx,
+);
+const prefix = ['Zaman damgası', 'Oturum kodu', 'Gönüllü katılım', 'Ölçüm sürümü'];
+const keys = {};
+const sheets = {};
+for (const [i, role] of forms.entries()) {
+  const q =
+    role === 'feedback' ? review.map(([title, choices]) => ({ title, choices })) : make(role.at(-1));
+  const title = 'Form Yanıtları ' + (i + 1);
+  const pre = role.startsWith('pre');
+  sheets[title] = [
+    [
+      ...prefix,
+      ...q.map((v, j) => (role === 'feedback' ? v.title : j + 1 + ' / 10 · ' + v.title)),
+      ...(pre ? ['Yaş grubu', 'Cihaz türü'] : []),
+    ],
+  ];
+  keys[role] = (code, t, options = {}) =>
+    sheets[title].push([
+      '2026-12-17T12:00:' + String(t).padStart(2, '0'),
+      code,
+      options.consent ?? consent,
+      options.version || 'v43',
+      ...q.map((v) =>
+        v.answerId ? v.choices[options.unsure ? 3 : 'abc'.indexOf(v.answerId)] : v.choices[0],
+      ),
+      ...(pre ? ['15–25', 'Test dışı'] : []),
+    ]);
+}
+const sample = 'ABCDEFGHIJKL',
+  pilot = 'PILOT-BBBBBBBBBBBB',
+  trial = 'TEST-ABCDEFGHIJKL';
+keys.postB(sample, 0);
+keys.preA(sample, 1, { unsure: true });
+keys.preA(sample, 2);
+keys.postA(sample, 3);
+keys.postB(sample, 4);
+keys.feedback(sample, 5);
+keys.preB(pilot, 6);
+keys.feedback(pilot, 7);
+keys.preA(trial, 8);
+keys.preA('GEÇERSİZ', 9);
+keys.preA('CCCCCCCCCCCC', 10, { consent: '' });
+keys.preA(sample, 11, { version: 'v42' });
+const out = ctx.panelModel_(sheets, '');
+assert.equal(out.invalid, 1);
+assert.equal(out.data.SAHA.sessions.length, 1);
+const row = out.data.SAHA.sessions[0];
+assert.equal(row.pre.score, 0);
+assert.equal(row.post.score, 100);
+assert.equal(row.device, 'Belirtilmedi');
+assert.equal(row.feedback.answers.length, review.length);
+assert.deepEqual(
+  { ...out.data.SAHA.issues },
+  { version: 1, early: 1, duplicate: 1, incomplete: 1, route: 1 },
+);
+assert.equal(out.data.PILOT.sessions[0].order, 'BA');
+assert.equal(out.data.PILOT.sessions[0].post, null);
+assert.equal(out.data.PILOT.unpaired.count, 1);
+assert.equal(out.data.TEST.sessions.length, 1);
+assert.ok(!safe(out).includes(sample) && !safe(out).includes(pilot));
+assert.ok(!safe({ x: '<script>' }).includes('<'));
+assert.throws(() => ctx.panelModel_({}, ''));
+const legacy = {};
+for (const [i, k] of ['on-test', 'son-test', 'geri-bildirim'].entries()) {
+  const qs = i === 2 ? scale : old;
+  const head = [...prefix, ...qs.map((q) => q[0])];
+  const values = qs.map(([, choices, right]) => choices[right ?? 0]);
+  legacy[k] = [
+    head,
+    [
+      '2026-12-17T12:0' + i + ':00',
+      sample,
+      'Açıklamayı okudum ve gönüllü olarak katılmayı kabul ediyorum.',
+      'v42',
+      ...values,
+    ],
+  ];
+}
+const prior = ctx.panelModel_(legacy, '');
+assert.equal(prior.data.SAHA.sessions[0].post.score, 100);
+assert.equal(prior.data.SAHA.sessions[0].feedback.answers.length, scale.length);
+const offline = html('offline', { at: new Date().toISOString(), books: [out, prior] });
+assert(!offline.includes(sample));
+assert(!offline.includes('/* LOGIC */'));
+new vm.Script(offline.split('<script>')[1].split('</script>')[0]);
+console.log('Panel · iki sürüm, onay, sıra, eşleşme, kapsam, dışlama, güvenli HTML ve maskeleme geçti.');
+
+// Run the compiled panel with inert DOM nodes. All values below are synthetic.
+const stub = {
+  addEventListener() {},
+  querySelector() {
+    return {};
+  },
+  getElementById() {
+    return {};
+  },
+};
+const panel = vm.createContext({ document: stub, window: stub, location: { hash: '#analiz' } });
+vm.runInContext(offline.split('<script>')[1].split('</script>')[0], panel);
+const cohort = out.data.SAHA.sessions;
+const a = panel.summariseGroup([...cohort, ...out.data.PILOT.sessions]);
+assert.equal(a.total, 2);
+assert.equal(a.n, 1);
+assert.equal(a.mean, 100);
+assert.equal(a.median, 100);
+const mixed = [-30, -10, 0, 40].map((d) => ({ pre: { score: 50 }, post: { score: 50 + d } }));
+const m = panel.summariseGroup(mixed);
+assert.equal(m.mean, 0);
+assert.equal(m.median, -5);
+assert.deepEqual([...m.movement], [1, 1, 2]);
+assert.equal(panel.summariseGroup([]).mean, null);
+assert.equal(panel.summariseGroup(out.data.PILOT.sessions).median, null);
+assert.equal(panel.periodKey('2027-01-03', 'week'), '2026-12-28');
+assert.equal(panel.periodKey('2027-01-04', 'week'), '2027-01-04');
+assert.equal(panel.periodKey('2027-01-04', 'month'), '2027-01');
+const matrix = panel.transitionMatrix(cohort, out.items, 'all');
+assert.equal(matrix[2][0].n, 10);
+assert.equal(panel.transitionMatrix(cohort, out.items, '0')[2][0].n, 2);
+assert.equal(panel.transitionMatrix(prior.data.SAHA.sessions, prior.items, 'all').length, 2);
+const skills = panel.topicScores(cohort, out.items, out.skills);
+assert.ok(skills.every((x) => x.n === 2 && x.post === 2 && x.pre === 0));
+const ranks = panel.rankItems(cohort, out.items, 'pre', 'unsure');
+assert.equal(ranks.length, 10);
+assert.ok(ranks.every((x) => x.rate === 1));
+assert.ok(panel.rankItems(cohort, out.items, 'post', 'miss').every((x) => x.rate === 0));
+const bins = panel.scoreBins([...cohort, ...out.data.PILOT.sessions], true);
+assert.equal(bins[4].post.length, 1);
+assert.equal(bins[0].pre.length, 1);
+assert.equal(bins.flatMap((b) => b.pre).length, 1);
+assert.equal(panel.scoreBins(out.data.PILOT.sessions, false).flatMap((b) => b.pre).length, 1);
+console.log(
+  'Analiz · gruplar, dönem sınırları, ortanca fark, puan aralıkları, yanıt geçişleri, konu haritası ve soru sıralaması geçti.',
+);

@@ -11,14 +11,14 @@ Selçuk Üniversitesi Topluma Hizmet Uygulamaları dersi için geliştirilen, T�
 - **Eğitim oyunları** 77 kurgusal vakayı yedi oyuna dağıtır. Gelen kutusu, bağlantı, arama, hızlı karar, profil, adım sıralama ve haber inceleme alıştırmaları içerir.
 - **Kısa tekrar:** Yanlış cevaplanan senaryoları bu cihazda yeniden sunar; doğru tekrarları 1, 3 ve 7 gün arayla önerir. Tekrar puanı ön/son teste katılmaz.
 - **Karar provası** 12 olayda şüpheli işareti bulmayı, bağımsız doğrulamayı ve güvenli bir adım seçmeyi öğretir.
-- **Tuzak Laboratuvarı ve Taktik Rehberi:** Aynı görünen mesajların farklı sonuçlarını karşılaştırma ve sık kullanılan dolandırıcılık yöntemlerini öğrenme.
+- **[Yanlış kararın sonucu](https://sibertoplum.omeratici.com/index.html#laboratuvar)** altı kurgusal senaryoda, aynı bilgilerle iki farklı kararın sonucunu karşılaştırır. “Tekrar dene” aynı koşulları korur. “Koşulları değiştir” mesajı değiştirmeden başka bir doğrulama sonucu sunar. Tamamlanma sayısı yalnızca açık sayfada tutulur.
 - **Bağlantı ve QR inceleme:** Girilen adresi açmadan ana alan adını, alt alan adını ve dikkat gerektiren yapısal işaretleri açıklama. QR görseli cihazda okunur. Varsayılan akışta canlı sorgu yapılmaz; isteğe bağlı yardımcı servis bilinen tehdit listesi sorgusu ekler. Hiçbir sonuç güvenlik garantisi vermez.
 - **Şüpheli mesaj ve ekran görüntüsü inceleme:** SMS veya e-postadaki acele, ödeme, kod ve bağlantı gibi işaretleri açıklayan cihaz içi kural motoru. Seçilen ekran görüntüsünden Türkçe yazı yerel OCR ile alana aktarılabilir; kullanıcı metni gözden geçirip incelemeyi kendisi başlatır. Metin ve görsel gönderilmez veya saklanmaz; sonuç dolandırıcılık hükmü değildir.
 - **Dijital Güvenlik Rehberi:** Türkçe soruları küratörlü konu bankasıyla eşleştiren, ilgili site içeriğini kaynak gösteren yerel chatbot. Konu bulunamazsa bunu söyler. Üretken yapay zekâ veya canlı virüs tarayıcısı değildir.
 - **Öğrenme yolu** bireysel çalışmada bir kargo SMS’ini inceleme, kısa video veya metin dökümü ve karar provası sunar. Saha oturumunda ön test, dört ortak ders ve son testin ardından isteğe bağlı geri bildirime yönlendirir. Test işaretleri kişisel hatırlatmadır, form teslimini doğrulamaz. Ortak derslerin ilerlemesi açık sekmede izlenir.
 - **[Kısa dersler](dist/index.html#kisa-dersler)** bölümünde herkes için 6, gençler, ebeveynler ve 60 yaş üzeri için dörder olmak üzere 18 ders bulunur. Konu arayabilir, hedef kitleye göre süzebilir, seviyeyi seçebilir ve yarım bıraktığınız derse dönebilirsiniz. Görsel ve ses atölyeleri ile ortak eğitime ayrı sekmelerden ulaşırsınız. Her derste üç ipucunu inceleyip iki durumda karar verir, gerekçenizi seçer ve gerekirse yeni bir örnekle tekrar edersiniz. Dört ortak derste ilk karar ipuçlarından önce alınır. İlerleme yalnızca açık sekmede tutulur ve saha ölçümüne gönderilmez.
 - **Kişisel başlangıç:** “Bana eğitim öner” ile başlayan dört isteğe bağlı soru konuya, kullanım alanına, yaş grubuna ve içerik biçimine göre ders, video ve uygulama önerir. İsteğe bağlı kalıcı kayıt yalnızca konu ve içerik biçimi tercihini içerir.
-- **Eğitim videoları:** Tanıtım filmi ve 14 kısa eğitim videosu. Türkçe seslendirmeye Türkçe, İngilizce, basitleştirilmiş Çince, Hintçe, İspanyolca ve Modern Standart Arapça altyazı eşlik eder. Konu filtresi, dikey video oynatıcısı ve açılabilir Türkçe metin dökümleri vardır.
+- **Eğitim videoları** kanal ve site arşivini tek listede birleştirir. Başlık, konu ve Türkçe metinde arama yapılabilir. Site kopyalarında Türkçe, İngilizce, basitleştirilmiş Çince, Hintçe, İspanyolca ve Modern Standart Arapça altyazı vardır. Türkçe metinde bir zaman düğmesi seçildiğinde oynatma o saniyeden başlar.
 - **Medya doğrulama laboratuvarı:** Üç kurgusal video/ses iddiasında kaynak, tarih ve bağımsız kanıtı sorgulatır. Content Credentials kavramını açıklar; dosya imzası doğrulaması veya kesin sahte içerik tespiti yapmaz.
 - **Çevrimiçi değerlendirme:** Ön test, son test ve geri bildirim için sayfa içinde Google Forms formları. Her gönderim aynı oturum koduyla ekip erişimli Google Sheets dosyasına ulaşır. Oyun puanları bu ölçüme katılmaz.
 - **Önceki yerel raporlar:** Önceki sürümde cihazda kalmış toplu sonuçlar CSV olarak indirilebilir. Uyumlu CSV dosyaları tarayıcıda birleştirilebilir.
@@ -57,12 +57,13 @@ VirusTotal raporları, kullanıcı onayıyla ayrı bir [Cloudflare Worker](deplo
 
 ### YouTube videoları
 
-[Eğitim videoları](https://sibertoplum.omeratici.com/index.html#egitim-videolari) sayfasında kanalın herkese açık son 15 yayını listelenir. Videoyu YouTube’da herkese açık yayımlayın ve yerleştirmeye izin verin. Sitede yeni bir MP4, API anahtarı veya elle güncelleme gerekmez. YouTube akışı güncellendikten sonra ilk ziyaretçi, 15 dakikalık sunucu önbelleği dolduğunda yeni listeyi alır. Sayfa açık kalmışsa yenileyin.
+[Eğitim videoları](https://sibertoplum.omeratici.com/index.html#egitim-videolari) sayfasında kanalın herkese açık son 15 yayını site arşiviyle birlikte listelenir. Aynı kaydın iki sürümü varsa tek satırda gösterilir ve site kopyasına öncelik verilir. Videoyu YouTube’da herkese açık yayımlayın ve yerleştirmeye izin verin. Sitede yeni bir MP4, API anahtarı veya elle güncelleme gerekmez. YouTube akışı güncellendikten sonra ilk ziyaretçi, 15 dakikalık sunucu önbelleği dolduğunda yeni listeyi alır. Sayfa açık kalmışsa yenileyin.
 
 - `dist/api/kanal.php` yalnızca tanımlı kanaldan liste ve kapak alır. PHP, cURL, SimpleXML ve yazılabilir geçici dosya dizini kullanır. Ağ hatasında son başarılı listeyi bir güne kadar korur.
 - `dist/kanal.js` oynatma düğmesine basılınca gizlilik etkin YouTube oynatıcısını açar. Yerleştirme engellenirse “YouTube’da aç” bağlantısı kullanılabilir.
-- Statik önizleme ve kanal erişim hataları için `kanal.js` içinde bir yedek seçki bulunur. `npm start` bu seçkiyi gösterir. Gerçek akışı yerelde sınamak için `php -S 127.0.0.1:8863 -t dist` çalıştırın.
-- Altı dilde altyazı ve metin dökümleri olan yerel arşiv ayrı kalır. Yeni YouTube yayınları bu arşive otomatik kopyalanmaz.
+- Statik önizleme ve kanal erişim hataları için `video-data.js` içinde bir yedek seçki bulunur. `npm start` bu seçkiyi gösterir. Gerçek akışı yerelde sınamak için `php -S 127.0.0.1:8863 -t dist` çalıştırın.
+- Yeni YouTube yayınları yerel arşive otomatik kopyalanmaz. `#video-arsiv` yalnızca metinli videoları açar. Doğrudan bağlantılar yerel videolar için `#video-<ad>`, kanal videoları için `#video-yt-<kimlik>` biçimindedir.
+- `dist/video-data.js` içinde konu, kapak çizimi ve karar provası eşleşmeleri bulunur. `caseId` mevcut soru bankasından bir örnek seçer. Yeni ve henüz eşleştirilmemiş yayınlarda genel düşünme sorusu gösterilir. Cevaplar saha puanına eklenmez. İsteğe bağlı zorluk değerlendirmesi tarayıcıda kalır.
 
 ### Saha ölçümünü yerelde deneme
 
@@ -96,7 +97,7 @@ Google’a yanıt göndermeden denemek için `npm run preview:v43` komutunu çal
 | `content/uretim/2026-12/` | Üç Shorts videosu, Ludo ses dosyaları, altyazılar ve kaydırmalı gönderi görselleri |
 | `dist/media-lab.js` | Kurgusal medya doğrulama örnekleri |
 | `dist/chatbot-data.js`, `dist/chatbot.js` | Türkçe rehberin düzenlenebilir yanıt bankası ve yerel soru eşleştirmesi |
-| `dist/lab-scenarios.js`, `dist/practice.js`, `dist/practice.css` | Laboratuvar, taktik rehberi ve eylem önerileri |
+| `dist/lab-scenarios.js`, `dist/practice.js`, `dist/laboratuvar.css`, `dist/practice.css` | Laboratuvar, taktik rehberi ve eylem önerileri |
 | `dist/url-inspector.js` | Adres ayrıştırma ve cihaz içinde QR okuma |
 | `dist/service-worker.js`, `dist/manifest.webmanifest` | Temel çevrimdışı kullanım |
 | `dist/media/` | Yerel MP4 videolar, WebVTT altyazılar ve posterler |
@@ -104,3 +105,7 @@ Google’a yanıt göndermeden denemek için `npm run preview:v43` komutunu çal
 | `scripts/reputation-service.mjs` | Anahtar varsa, yerelde isteğe bağlı Safe Browsing sorgusu |
 
 İçerikteki kişi ve kurumlar kurgusaldır; örnek adresler tıklanabilir değildir. Harici yazılım olarak [jsQR 1.4.0](https://github.com/cozmo/jsQR) (Apache-2.0), [Mozilla Public Suffix List](https://publicsuffix.org/list/) (MPL 2.0), [Tesseract.js 7.0.0](https://github.com/naptha/tesseract.js) ve core (Apache-2.0) ile Türkçe dil verisi kullanılır. Dil paketinin bildirilen lisansı MIT, kaynak modelin lisansı Apache-2.0'dır. OCR lisans metinleri `dist/vendor/ocr/` içindedir. İçerikte yararlanılan kurumsal kaynaklar sitenin alt bölümünde bağlantılıdır. Eğitim videoları bu proje kapsamında daha önce üretilen yerel dosyalardır. Saha uygulaması için [pilot kontrol planı](docs/saha-pilotu.md) hazırdır.
+
+## Ölçüm paneli
+
+[Panelin kurulumu, veri kapsamı ve güncellenmesi](tools/olcum-paneli/README.md) özel ekip çalışması içindir. Canlı panel yalnızca erişim dosyasıyla açılır. Katılımcı kayıtlarını ve panel çıktılarını web dizinine veya Git deposuna eklemeyin.

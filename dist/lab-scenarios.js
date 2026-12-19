@@ -3,24 +3,24 @@ window.TOD_LAB_SCENARIOS = [
     "title": "Deniz’den mesaj",
     "sender": "Deniz",
     "avatar": "D",
-    "channel": "Kurgusal mesaj kutusu",
+    "channel": "Kurgusal sohbet",
     "message": "Selam, bugün bana para gönderebilir misin? Şimdi lazım, akşam konuşuruz.",
     "checks": [
       {
         "label": "Eski mesajları aç",
-        "note": "Dünkü sohbetiniz tanıdık görünüyor. Eski yazışmalar, bugünkü mesajı kimin yazdığını göstermez."
+        "note": "Dünkü konuşma tanıdık. Ancak aynı hesabı bugün başka biri kullanıyor olabilir."
       },
       {
         "label": "Profile bak",
-        "note": "Fotoğraf ve kullanıcı adı aynı. Bu bilgiler, şu anda hesabı kimin kullandığını göstermez."
+        "note": "Fotoğraf ve kullanıcı adı değişmemiş. Bunlar mesajı kimin yazdığını göstermez."
       },
       {
         "label": "Rehberden ara",
         "verifies": true
       }
     ],
-    "acceptLabel": "İsteği kabul et",
-    "holdLabel": "Ödemeyi beklet",
+    "acceptLabel": "Para gönderirim",
+    "holdLabel": "Ödemeyi bekletirim",
     "tactics": [
       "tanidik",
       "acele",
@@ -28,31 +28,30 @@ window.TOD_LAB_SCENARIOS = [
     ],
     "variants": [
       {
-        "evidence": "Deniz kayıtlı numaradan açtı ve isteği kendisinin gönderdiğini söyledi. İsteğin nedenini de konuşarak doğruladın.",
-        "backstage": "Bu kurguda mesajı Deniz yazdı. Acele etmesi tek başına dolandırıcılık kanıtı değildi. Kayıtlı numarasından arayarak mesajın kime ait olduğunu doğrulayabilirsin.",
+        "evidence": "Deniz, kayıtlı numarasından konuştuğunuzda parayı kendisinin istediğini doğruladı.",
+        "backstage": "Mesajdaki acele gerçek bir ihtiyaçtan kaynaklanıyordu. İsteğin kime ait olduğunu anlamanızı sağlayan şey Deniz’le yaptığınız ayrı görüşmeydi.",
         "accept": {
           "title": "İstek Deniz’e aitti",
-          "text": "Bu kez istek gerçekten Deniz’den geldi. Ödeme kararı vermeden önce kayıtlı numaradan konuşarak isteğin kime ait olduğunu kontrol edebilirsin.",
-          "afterCheck": "İsteğin Deniz’e ait olduğunu kayıtlı numarasından konuşarak doğruladıktan sonra karar verdin."
+          "text": "Bu kez para doğru kişiye gitti. Ancak sohbetten yola çıkarak bunu önceden bilemezdiniz.",
+          "afterCheck": "Ödemeden önce isteği Deniz’le konuştunuz. Para göndermek yine sizin kararınız."
         },
         "hold": {
-          "title": "Karar vermek için zaman kazandın",
-          "text": "İstek gerçekten Deniz’e aitti. Beklemek, para göndermeden önce durumu kontrol etmen için zaman kazandırdı."
+          "title": "Konuşmak için zaman kazandınız",
+          "text": "Deniz’le nedeni ve tutarı konuşup ardından karar verebilirsiniz."
         }
       },
       {
-        "evidence": "Deniz kayıtlı numaradan açtı ve para istemediğini söyledi. Mesaj hesabına erişemediğini de belirtti.",
-        "backstage": "Bu kurguda hesaba başkası erişti. Tanıdık isim ve eski sohbetler yüzünden gelen mesaj Deniz’denmiş gibi göründü.",
+        "evidence": "Deniz, kayıtlı numarasından aradığınızda para istemediğini ve hesabına giremediğini söyledi.",
+        "backstage": "Başka biri Deniz’in hesabından yazdı. Eski konuşmalar ve profil fotoğrafı aynı kaldığı için mesaj tanıdık görünüyordu.",
         "accept": {
-          "title": "Para yanlış kişiye gidebilirdi",
-          "text": "Deniz’in hesabını o sırada başka biri kullanıyordu. Mesajın içeriğine güvenerek ilerlemek yanlış kişiye ödeme yapmana yol açabilirdi.",
-          "afterCheck": "Deniz telefonda isteğin kendisine ait olmadığını söyledi. Bu durumda para göndermeden durmak daha güvenliydi.",
-          "recovery": "Ödeme yaptıysanız bankanıza hemen bildirin ve dekontunuzu saklayın."
+          "title": "Para başka birine gidebilirdi",
+          "text": "Hesabı başka biri kullanıyordu. Sohbetteki talimata göre ödeme yapmak riskliydi.",
+          "afterCheck": "Deniz talebi reddetti. Buna rağmen ödeme yapmak parayı başka birine gönderebilirdi."
         },
         "hold": {
-          "title": "Ödemeyi durdurdun",
-          "text": "Hesap başkasının elindeydi. Ödemeyi beklettin ve bağımsız bir kanaldan kontrol etme fırsatını korudun.",
-          "afterCheck": "Deniz isteği telefonda reddetti. Ödemeyi durdurarak yanlış kişiye para gitmesini önledin."
+          "title": "Paranız sizde kaldı",
+          "text": "Ödemeyi durdurdunuz. Deniz’e daha önceden bildiğiniz numarasından ulaşabilirsiniz.",
+          "afterCheck": "Deniz’in yanıtıyla mesajın çeliştiğini gördünüz ve ödeme yapmadınız."
         }
       }
     ],
@@ -60,10 +59,11 @@ window.TOD_LAB_SCENARIOS = [
     "followUp": {
       "prompt": "Sohbetteki hesaba ödeme yaptığınızı varsayın. Deniz isteği reddediyor.",
       "good": "Bankama hemen bildiririm",
-      "wrong": "Mesajın silinmesini beklerim",
+      "wrong": "Önce sohbetten yanıt beklerim",
       "note": "İşlem saatini ve dekontu saklayın. Bildirimi geciktirmeyin.",
-      "lesson": "beklenmeyen-havale"
-    }
+      "lesson": "arkadas-kodu"
+    },
+    "art": "arkadas-kodu"
   },
   {
     "title": "Kargo bildirimi",
@@ -74,50 +74,48 @@ window.TOD_LAB_SCENARIOS = [
     "checks": [
       {
         "label": "Sipariş geçmişine bak",
-        "note": "Gerçekten yolda olan bir siparişin var. Bir paket bekliyor olman, gelen her mesajı doğrulamaz."
+        "note": "Yolda bir paketiniz var. Paket bekliyor olmanız bu mesajın taşıyıcıdan geldiğini göstermez."
       },
       {
         "label": "Mesajı incele",
-        "note": "Mesaj bir teslimat değişikliğinden söz ediyor. Güncel saat ve sipariş bilgisi için bağımsız bir kaynağa bakabilirsin."
+        "note": "SMS’te yeni teslim saati ve sipariş numarası yok. Hangi paketin kastedildiği belirsiz."
       },
       {
         "label": "Kargo uygulamasını aç",
         "verifies": true
       }
     ],
-    "acceptLabel": "Bildirime güven",
-    "holdLabel": "Kararı ertele",
+    "acceptLabel": "Planımı SMS’e göre değiştiririm",
+    "holdLabel": "Teslimat bilgisini beklerim",
     "tactics": [
       "tanidik",
       "baglanti"
     ],
     "variants": [
       {
-        "evidence": "Kargo uygulamasını kendin açtın. Beklediğin siparişte teslimatın bugünden yarına alındığını gördün.",
-        "backstage": "Bu kurguda taşıyıcı teslimatı gerçekten erteledi. Doğru teslim saatini uygulamada kendi siparişinden gördün.",
+        "evidence": "Kargo uygulamasında siparişinizin teslim tarihi yarına alınmış.",
+        "backstage": "Mesaj ve sipariş kaydı aynı değişikliği gösteriyor. Kendi açtığınız uygulamadaki kayıt doğrudan sizin paketinize ait.",
         "accept": {
-          "title": "Teslimat gerçekten değişmişti",
-          "text": "Bildirimin anlattığı değişiklik gerçekti. Güncel saati doğrudan kargo uygulamasından takip edebilirsin.",
-          "afterCheck": "Beklediğin siparişin yeni teslim saatini kargo uygulamasından doğruladın."
+          "title": "Teslimat gerçekten değişti",
+          "text": "Bu kez tahmininiz tuttu. Yine de hangi siparişin değiştiğini kontrol etmeden plan yaptınız.",
+          "afterCheck": "Sipariş kaydını kontrol ettiğiniz için planınızı yeni tarihe göre yapabilirsiniz."
         },
         "hold": {
-          "title": "Paketini kontrol etmek için bekledin",
-          "text": "Teslimat gerçekten ertelenmişti. Uygulamadaki güncel bilgiye bakıp planını ona göre yapabilirsin."
+          "title": "Yeni saati öğrenebilirsiniz",
+          "text": "Taşıyıcının kendi uygulamasından tarih ve saati kontrol ederek plan yapabilirsiniz."
         }
       },
       {
-        "evidence": "Kargo uygulamasını kendin açtın. Beklediğin sipariş bugün dağıtımda ve herhangi bir saat değişikliği yok.",
-        "backstage": "Bu kurguda mesaj taşıyıcıdan gelmedi. Gerçekten paket bekliyor olman bildirimi inandırıcı gösterdi.",
+        "evidence": "Kendi açtığınız uygulamada paket bugün dağıtımda. Teslim saati değişmemiş.",
+        "backstage": "Bu mesajı taşıyıcı göndermedi. Paket beklemek mesajı inandırıcı kıldı, ancak sipariş kaydı değişikliği desteklemiyordu.",
         "accept": {
-          "title": "Bildirime erken güvendin",
-          "text": "Teslimat saatinin değiştiği iddiası, siparişindeki güncel bilgiyle uyuşmuyordu. Bir sonraki adımı uygulamadaki bilgiye göre seçebilirsin.",
-          "afterCheck": "Uygulamada teslim saati değişmemişti. Bu uyuşmazlık, mesaja göre işlem yapmadan durmak için yeterliydi.",
-          "recovery": "Kart bilgisi verdiyseniz kartın arkasındaki numaradan bankayla görüşün."
+          "title": "Paketi kaçırabilirsiniz",
+          "text": "SMS’e göre evden ayrılırsanız bugün gelen paketi alamayabilirsiniz.",
+          "afterCheck": "Uygulama bugünü gösterirken SMS’e göre plan yapmak teslimatı kaçırmanıza yol açabilir."
         },
         "hold": {
-          "title": "Siparişini doğrulamak için durdun",
-          "text": "Mesajdaki iddiaya göre işlem yapmadın. Kargo durumunu uygulamadaki siparişinden takip edebilirsin.",
-          "afterCheck": "Mesajın kargo uygulamasındaki bilgilerle uyuşmadığını gördün ve kararını buna göre verdin."
+          "title": "Teslimatı takip edebilirsiniz",
+          "text": "Planınızı korudunuz. Güncel saati sipariş kaydından takip edebilirsiniz."
         }
       }
     ],
@@ -128,30 +126,31 @@ window.TOD_LAB_SCENARIOS = [
       "wrong": "Önce satıcının cevabını beklerim",
       "note": "Kart işlemini değerlendirecek olan bankanızdır.",
       "lesson": "sahte-alisveris"
-    }
+    },
+    "art": "okul-kargo"
   },
   {
     "title": "Hesaba giriş uyarısı",
     "sender": "Ada Hesap",
     "avatar": "H",
-    "channel": "Kurgusal güvenlik bildirimi",
-    "message": "Hesabınızda yeni bir oturum bildirildi. Ayrıntıları güvenlik bölümünden kontrol edin.",
+    "channel": "Kurgusal bildirim",
+    "message": "Hesabınıza yeni bir giriş yapıldı. Bu oturum size mi ait?",
     "checks": [
       {
-        "label": "Son girişini düşün",
-        "note": "Bugün dizüstü bilgisayarından hesabına giriş yaptın. Cihaz ve saat bilgisi, uyarının hangi oturuma ait olduğunu anlamana yardımcı olabilir."
+        "label": "Son girişi hatırla",
+        "note": "Bugün dizüstü bilgisayarınızdan giriş yaptınız. Mesajda hangi cihazdan söz edildiği yazmıyor."
       },
       {
-        "label": "Gönderen bilgisini incele",
-        "note": "Görünen ad kullandığın hizmetin adıyla aynı. Böyle bir uyarının kaynağını uygulamadaki güvenlik bölümünden kontrol edebilirsin."
+        "label": "Göndereni incele",
+        "note": "Görünen ad hizmetin adıyla aynı. Bu adı başka bir gönderen de kullanabilir."
       },
       {
         "label": "Uygulamada oturumları aç",
         "verifies": true
       }
     ],
-    "acceptLabel": "Uyarıya güven",
-    "holdLabel": "Mesajı beklet",
+    "acceptLabel": "Girişi kendime ait sayarım",
+    "holdLabel": "Kararımı ertelerim",
     "tactics": [
       "tanidik",
       "baglanti",
@@ -159,31 +158,29 @@ window.TOD_LAB_SCENARIOS = [
     ],
     "variants": [
       {
-        "evidence": "Bildiğin uygulamayı kendin açtın. Güvenlik ekranındaki cihaz ve saat, bugün yaptığın girişle eşleşiyor.",
-        "backstage": "Uyarıyı bu kurguda uygulama üretti. Oturumun sana ait olduğunu cihaz ve saati inceleyerek anladın.",
+        "evidence": "Uygulamadaki güvenlik kaydında cihaz ve saat, bugün yaptığınız girişle eşleşiyor.",
+        "backstage": "Bildirimi hizmet gönderdi. Cihazın ve saatin birlikte eşleşmesi bu oturumu diğerlerinden ayırdı.",
         "accept": {
-          "title": "Bildirim kendi girişine aitti",
-          "text": "Bu turdaki bildirim gerçekti. Güvenlik ekranındaki cihazı ve saati kontrol ederek uyarının hangi oturumla ilgili olduğunu anlayabilirsin.",
-          "afterCheck": "Cihazı ve giriş saatini kendi uygulamanda doğruladın. Bu oturum sana aitti."
+          "title": "Giriş size aitti",
+          "text": "Bu kez kendi girişinizdi. Yalnızca gönderen adına bakarak cihazı tanıyamazdınız.",
+          "afterCheck": "Kayıttaki cihaz ve saatle kendi girişinizi doğruladınız."
         },
         "hold": {
-          "title": "Uyarıyı incelemek için zaman ayırdın",
-          "text": "Kendi uygulamandaki güvenlik ekranı bu bildirimi doğruluyor. Cihaz ve saati inceleyerek karar verebilirsin."
+          "title": "Oturumu inceleyebilirsiniz",
+          "text": "Güvenlik bölümündeki cihazı ve saati kontrol etmek için zaman ayırdınız."
         }
       },
       {
-        "evidence": "Bildiğin uygulamayı kendin açtın. Güvenlik ekranında mesajla eşleşen bir uyarı görünmüyor. Dizüstü bilgisayarındaki önceki oturum kayıtlı.",
-        "backstage": "Bu kurguda mesaj hizmetten gelmedi. Güvenlik uyarısı gibi görünmesi, kaynağını kontrol etmeni zorlaştırabilecek bir ayrıntıydı.",
+        "evidence": "Kendi açtığınız uygulamada bu uyarıyla eşleşen yeni bir oturum yok.",
+        "backstage": "Bu kurguda uyarı hizmetten gelmedi. Hesaba gerçekten giriş yapmış olmanız aynı gün gelen başka bir mesajı da inandırıcı kılabilir.",
         "accept": {
-          "title": "Uyarının kaynağı doğrulanmadı",
-          "text": "Bu turda mesaj sahteydi. Hesabınla ilgili işlemleri açtığın resmî uygulamanın güvenlik bölümünden yönetebilirsin.",
-          "afterCheck": "Uygulamada mesajla eşleşen bir uyarı bulamadın. Bu durumda mesajdaki iddiaya göre işlem yapmadan beklemek daha güvenliydi.",
-          "recovery": "Hesap bilgisi verdiyseniz güvenilir cihazdan şifrenizi değiştirip açık oturumları kontrol edin."
+          "title": "Uyarıyı erken kabul ettiniz",
+          "text": "Bu mesaj uygulamadaki girişle eşleşmiyor. Hesap hareketlerinizi kendi açtığınız uygulamadan inceleyin."
         },
         "hold": {
-          "title": "Güvenli kanaldan kontrol etmeyi seçtin",
-          "text": "Bu kurguda mesaj sahteydi. Hesap durumunu öğrenmek için uygulamadaki güvenlik ekranını kullanabilirsin.",
-          "afterCheck": "Uygulamada eşleşen uyarı olmadığını inceledin ve şüpheli mesaj üzerinden işlem yapmadın."
+          "title": "İşlemi durdurdunuz",
+          "text": "Uyarıyı size ait saymadan önce hesap kaydına bakabilirsiniz.",
+          "afterCheck": "Cihaz kayıtlarındaki uyumsuzluğu dikkate aldınız. Mesaj üzerinden işlem yapmadınız."
         }
       }
     ],
@@ -194,28 +191,29 @@ window.TOD_LAB_SCENARIOS = [
       "wrong": "Uyarıyı silip bildirimleri kapatırım",
       "note": "Şifrenizi güvenilir bir cihazdan değiştirin ve açık oturumları inceleyin.",
       "lesson": "bagli-cihazlar"
-    }
+    },
+    "art": "hesap-koruma"
   },
   {
     "title": "Kampüs kaydı",
     "sender": "Kampüs masası",
     "avatar": "K",
-    "channel": "Kurgusal görüşme",
+    "channel": "Kurgusal sohbet",
     "message": "Atölye listenizi kesinleştirmek için öğrenci numaranızı bu sohbetten iletin.",
     "audience": "youth",
-    "acceptLabel": "Bilgiyi ilet",
-    "holdLabel": "İşlemi beklet",
+    "acceptLabel": "Numaramı iletirim",
+    "holdLabel": "Bilgi vermeden beklerim",
     "tactics": [
       "tanidik"
     ],
     "checks": [
       {
-        "label": "Adı karşılaştır",
-        "note": "Ad bilgisi herkese açık olabilir."
+        "label": "Hesap adını incele",
+        "note": "Kullanıcı adı etkinliğin afişinde yazan birimle aynı. Afişi herkes görebilir."
       },
       {
-        "label": "Aynı kişiye sor",
-        "note": "Aynı kişinin tekrarladığı bilgi yeni bir kanıt sağlamaz."
+        "label": "Yazışmayı kontrol et",
+        "note": "Hesap, katılmak istediğiniz atölyenin adını biliyor. Atölye ilanı da herkese açık."
       },
       {
         "label": "Öğrenci işlerini ara",
@@ -224,29 +222,28 @@ window.TOD_LAB_SCENARIOS = [
     ],
     "variants": [
       {
-        "evidence": "Etkinlik ekibi başvurunuzu ve bu kanalı doğruladı.",
-        "backstage": "Etkinlik ekibi başvurunuzu ve bu kanalı doğruladı. Karşılaştırmak için kurumun kendi hattını kullandınız mı?",
+        "evidence": "Öğrenci işleri başvurunuzu ve bu hesabın etkinlik ekibine ait olduğunu doğruladı.",
+        "backstage": "Etkinliğe kayıt yaptırmış olmak ile size yazan hesabın görevli olduğunu bilmek ayrı konular. Öğrenci işleri ikisini de doğrulayabildi.",
         "accept": {
-          "title": "Talep kurumdan gelmiş",
-          "text": "Bu kez gerçekti. Bir dahaki istekte önce bağımsız doğrulama yapın.",
-          "afterCheck": "Etkinlik ekibi başvurunuzu ve bu kanalı doğruladı. Yalnız gerekli bilgiyi paylaşın."
+          "title": "Hesap yetkiliydi",
+          "text": "Talep bu kez görevliye aitti. Önceden teyit etmek, numarayı kimin alacağını bilmenizi sağlar.",
+          "afterCheck": "Yetkili hesabı teyit ettiniz. Kayıt için yalnızca gereken bilgiyi iletin."
         },
         "hold": {
-          "title": "Kontrol için zaman ayırdınız",
-          "text": "Etkinlik ekibi başvurunuzu ve bu kanalı doğruladı. Kurumun kendi kanalından ilerleyin."
+          "title": "Kaydınızı kontrol edebilirsiniz",
+          "text": "Öğrenci işlerinden kaydın nasıl tamamlanacağını öğrenmek için zaman ayırdınız."
         }
       },
       {
-        "evidence": "Kurum bu hesabın kendisine ait olmadığını bildirdi.",
-        "backstage": "Kurum bu hesabın kendisine ait olmadığını bildirdi. Karşılaştırmak için kurumun kendi hattını kullandınız mı?",
+        "evidence": "Öğrenci işleri bu hesabın etkinlik ekibine ait olmadığını bildirdi.",
+        "backstage": "Gerçek atölyenin adını kullanan bir hesap size ulaştı. Kayıtla ilgili talebin kaynağını öğrenci işleri açıklığa kavuşturdu.",
         "accept": {
-          "title": "İsteği yapan yetkili değildi",
-          "text": "Kurum bu hesabın kendisine ait olmadığını bildirdi. Öğrenci işlerine haber verin ve başka bilgi iletmeyin.",
-          "afterCheck": "Kurum bu hesabın kendisine ait olmadığını bildirdi. Öğrenci işlerine haber verin ve başka bilgi iletmeyin."
+          "title": "Numaranız yabancı birine ulaştı",
+          "text": "Daha fazla bilgi vermeden öğrenci işlerine durumu bildirebilirsiniz."
         },
         "hold": {
-          "title": "Riskli işlemi durdurdunuz",
-          "text": "Kurum bu hesabın kendisine ait olmadığını bildirdi. Kurumun kendi kanalından ilerleyin."
+          "title": "Bilginizi korudunuz",
+          "text": "Numaranızı paylaşmadınız. Kayıt işlemini okulun kendi kanalından takip edebilirsiniz."
         }
       }
     ],
@@ -256,29 +253,30 @@ window.TOD_LAB_SCENARIOS = [
       "wrong": "Onaydan sonra hesabı incelerim",
       "note": "Paylaşımı durdurun. Okulun bildiğiniz hattından destek alın.",
       "lesson": "hesap-koruma"
-    }
+    },
+    "art": "burs-staj"
   },
   {
     "title": "Servis ödemesi",
     "sender": "Servis ofisi",
     "avatar": "S",
-    "channel": "Kurgusal görüşme",
+    "channel": "Kurgusal mesaj",
     "message": "Bu ayki servis ücretini bildirilen yeni hesaba yatırabilirsiniz.",
     "audience": "parents",
-    "acceptLabel": "Ödeme yap",
-    "holdLabel": "İşlemi beklet",
+    "acceptLabel": "Yeni hesaba ödeme yaparım",
+    "holdLabel": "Ödemeyi bekletirim",
     "tactics": [
       "tanidik",
       "para"
     ],
     "checks": [
       {
-        "label": "Adı karşılaştır",
-        "note": "Ad bilgisi herkese açık olabilir."
+        "label": "Gönderen adına bak",
+        "note": "Servis şirketinin ismi görünüyor. Bu isim, yeni hesabın şirkete ait olduğunu göstermez."
       },
       {
-        "label": "Aynı kişiye sor",
-        "note": "Aynı kişinin tekrarladığı bilgi yeni bir kanıt sağlamaz."
+        "label": "Önceki dekonta bak",
+        "note": "Geçen ayki hesap farklı. Bu değişikliğin nedenini şirketten öğrenebilirsiniz."
       },
       {
         "label": "Sözleşmedeki hattı ara",
@@ -287,60 +285,60 @@ window.TOD_LAB_SCENARIOS = [
     ],
     "variants": [
       {
-        "evidence": "Şirket hesap değişikliğini ve yeni alıcıyı doğruladı.",
-        "backstage": "Şirket hesap değişikliğini ve yeni alıcıyı doğruladı. Karşılaştırmak için kurumun kendi hattını kullandınız mı?",
+        "evidence": "Sözleşmedeki numaradan ulaştığınız şirket, yeni hesabı ve alıcı adını doğruladı.",
+        "backstage": "Şirket bu ay hesap değiştirmiş. Ödeme yapılacak hesabı teyit etmenizi sağlayan kaynak daha önce imzaladığınız sözleşmedeki iletişim bilgisiydi.",
         "accept": {
-          "title": "Talep kurumdan gelmiş",
-          "text": "Bu kez gerçekti. Bir dahaki istekte önce bağımsız doğrulama yapın.",
-          "afterCheck": "Şirket hesap değişikliğini ve yeni alıcıyı doğruladı. Yalnız gerekli bilgiyi paylaşın."
+          "title": "Ödeme şirkete ulaştı",
+          "text": "Yeni hesap bu kez şirkete aitti. Teyit etmeden önce alıcının kimliğinden emin olamazdınız.",
+          "afterCheck": "Şirketin bildirdiği alıcıyı ve hesap bilgisini kontrol ettikten sonra ödeme yaptınız."
         },
         "hold": {
-          "title": "Kontrol için zaman ayırdınız",
-          "text": "Şirket hesap değişikliğini ve yeni alıcıyı doğruladı. Kurumun kendi kanalından ilerleyin."
+          "title": "Ödeme için zaman ayırdınız",
+          "text": "Son ödeme tarihini ve yeni hesap bilgisini şirketle görüşebilirsiniz."
         }
       },
       {
-        "evidence": "Şirket hesap değiştirmediğini açıkladı.",
-        "backstage": "Şirket hesap değiştirmediğini açıkladı. Karşılaştırmak için kurumun kendi hattını kullandınız mı?",
+        "evidence": "Sözleşmedeki numaradan ulaştığınız şirket hesap değiştirmediğini söyledi.",
+        "backstage": "Aylık servis bedeli tanıdık olsa bile alıcı değişti. Şirketin resmî hattı bu değişikliği reddetti.",
         "accept": {
-          "title": "İsteği yapan yetkili değildi",
-          "text": "Şirket hesap değiştirmediğini açıkladı. Ödeme yaptıysanız hemen bankanızla görüşüp dekontu saklayın.",
-          "afterCheck": "Şirket hesap değiştirmediğini açıkladı. Ödeme yaptıysanız hemen bankanızla görüşüp dekontu saklayın."
+          "title": "Servis borcu kapanmadı",
+          "text": "Para şirketin hesabına ulaşmadı. Ödeme yaptıysanız bankanıza haber verip dekontu saklayın."
         },
         "hold": {
-          "title": "Riskli işlemi durdurdunuz",
-          "text": "Şirket hesap değiştirmediğini açıkladı. Kurumun kendi kanalından ilerleyin."
+          "title": "Yanlış ödemeyi önlediniz",
+          "text": "Yeni hesaba para göndermediniz. Şirketle ödeme bilgilerini netleştirebilirsiniz."
         }
       }
     ],
     "followUp": {
       "prompt": "Ödeme yaptınız. Servis şirketi tutarın ulaşmadığını söyledi.",
       "good": "Bankaya işlem kaydıyla ulaşırım",
-      "wrong": "Yeni bir ödeme daha yaparım",
+      "wrong": "Önce servisten haber beklerim",
       "note": "Yeni bir ödeme yapmadan önce ilk işlemi bankaya bildirin.",
       "lesson": "kanit-saklama"
-    }
+    },
+    "art": "banka-promosyon"
   },
   {
     "title": "Klinikten arama",
     "sender": "Klinik danışma",
     "avatar": "K",
-    "channel": "Kurgusal görüşme",
+    "channel": "Kurgusal arama",
     "message": "Sizi yarınki kontrol için yeni binaya yönlendiriyoruz. Adresinizi teyit eder misiniz?",
     "audience": "seniors",
-    "acceptLabel": "Adresi doğrula",
-    "holdLabel": "İşlemi beklet",
+    "acceptLabel": "Ev adresimi söylerim",
+    "holdLabel": "Adresimi paylaşmam",
     "tactics": [
       "tanidik"
     ],
     "checks": [
       {
-        "label": "Adı karşılaştır",
-        "note": "Ad bilgisi herkese açık olabilir."
+        "label": "Arayanın adına bak",
+        "note": "Ekrandaki isim kliniğe benziyor. Görünen ad, arayanın yetkisini doğrulamaz."
       },
       {
-        "label": "Aynı kişiye sor",
-        "note": "Aynı kişinin tekrarladığı bilgi yeni bir kanıt sağlamaz."
+        "label": "Randevuya bak",
+        "note": "Yarın gerçekten randevunuz var. Randevunun olması, ev adresinizin neden istendiğini açıklamıyor."
       },
       {
         "label": "Kliniği rehberden ara",
@@ -349,29 +347,27 @@ window.TOD_LAB_SCENARIOS = [
     ],
     "variants": [
       {
-        "evidence": "Klinik taşınmayı ve sizi arayan birimi doğruladı.",
-        "backstage": "Klinik taşınmayı ve sizi arayan birimi doğruladı. Karşılaştırmak için kurumun kendi hattını kullandınız mı?",
+        "evidence": "Kayıtlı hattan aradığınız klinik yeni binayı ve arayan birimi doğruladı.",
+        "backstage": "Arayan görevli olsa bile yeni binanın yerini öğrenmek için ev adresinizi vermeniz gerekmiyor. Bilginin ne amaçla istendiğini sorabilirsiniz.",
         "accept": {
-          "title": "Talep kurumdan gelmiş",
-          "text": "Bu kez gerçekti. Bir dahaki istekte önce bağımsız doğrulama yapın.",
-          "afterCheck": "Klinik taşınmayı ve sizi arayan birimi doğruladı. Yalnız gerekli bilgiyi paylaşın."
+          "title": "Adresinizi paylaşmış oldunuz",
+          "text": "Arama gerçekten klinikten geldi. Yine de ev adresinize neden ihtiyaç duyulduğu açıklanmadı."
         },
         "hold": {
-          "title": "Kontrol için zaman ayırdınız",
-          "text": "Klinik taşınmayı ve sizi arayan birimi doğruladı. Kurumun kendi kanalından ilerleyin."
+          "title": "Randevunuz geçerli",
+          "text": "Ev adresinizi söylemeden kliniğin yeni adresini öğrenebilirsiniz."
         }
       },
       {
-        "evidence": "Klinik aramanın kendisinden gelmediğini söyledi.",
-        "backstage": "Klinik aramanın kendisinden gelmediğini söyledi. Karşılaştırmak için kurumun kendi hattını kullandınız mı?",
+        "evidence": "Klinik, aramayı kendi ekibinin yapmadığını ve binanın değişmediğini söyledi.",
+        "backstage": "Arayan kişi gerçek bir randevudan söz etti. Klinikle ayrı bir görüşme yaptığınızda taşınma iddiasının doğru olmadığı ortaya çıktı.",
         "accept": {
-          "title": "İsteği yapan yetkili değildi",
-          "text": "Klinik aramanın kendisinden gelmediğini söyledi. Adres verdiyseniz kliniğe bildirin ve yeni bilgi taleplerini karşılamayın.",
-          "afterCheck": "Klinik aramanın kendisinden gelmediğini söyledi. Adres verdiyseniz kliniğe bildirin ve yeni bilgi taleplerini karşılamayın."
+          "title": "Adresiniz yabancı birine ulaştı",
+          "text": "Başka bilgi vermeden görüşmeyi bitirip kliniğe durumu bildirebilirsiniz."
         },
         "hold": {
-          "title": "Riskli işlemi durdurdunuz",
-          "text": "Klinik aramanın kendisinden gelmediğini söyledi. Kurumun kendi kanalından ilerleyin."
+          "title": "Adresiniz sizde kaldı",
+          "text": "Arayanla bilgi paylaşmadınız. Randevu yerini klinikten doğrudan öğrenebilirsiniz."
         }
       }
     ],
@@ -380,7 +376,8 @@ window.TOD_LAB_SCENARIOS = [
       "good": "Kapatıp kliniğe kendim ulaşırım",
       "wrong": "Fotoğrafı kısmen gizleyip yollarım",
       "note": "Önceden bilgi vermiş olmanız daha fazlasını iletmenizi gerektirmez.",
-      "lesson": "teknik-destek"
-    }
+      "lesson": "gorevli-taklidi"
+    },
+    "art": "aile-sesi"
   }
 ];

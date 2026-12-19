@@ -152,8 +152,7 @@
   function syncLocation() {
     const id = window.location.hash.slice(1);
     const isVideoLink = id.startsWith('video-');
-    const videoTarget = isVideoLink ? document.getElementById(id) : null;
-    if ('scrollRestoration' in window.history) window.history.scrollRestoration = videoTarget ? 'manual' : 'auto';
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = isVideoLink ? 'manual' : 'auto';
     if (window.TOD_ONBOARDING && ['baslangic', 'oneriler'].includes(id)) {
       const screen = id === 'baslangic' ? 'onboarding' : 'recommendations';
       if (screen === 'onboarding') window.TOD_ONBOARDING.begin();
@@ -167,10 +166,8 @@
       return;
     }
     if (isVideoLink) {
-      document.querySelector('[data-video-filter="all"]')?.click();
-      if (videoTarget) videoTarget.tabIndex = -1;
-      showScreen('videos', videoTarget || undefined, !videoTarget);
-      videoTarget?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      // kanal.js resolves both saved video links and the live channel selection.
+      showScreen('videos');
       return;
     }
     const moduleRoutes = { 'mesaj-incele': 'message', 'rehber-asistani': 'chat', 'tekrar-turu': 'review', 'saha-raporu': 'reports', 'ses-atolyesi': 'listen', 'hangisi-yapay-zeka': 'photos', 'medya-laboratuvari': 'media', 'ogrenme-yolu': 'path', 'kisa-dersler': 'lessons', 'karar-simulatoru': 'decision', 'dijital-oyun-secimi': 'gameguide', 'egitim-videolari': 'videos', olcme: 'assessment' };

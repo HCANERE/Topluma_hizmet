@@ -2,24 +2,12 @@
   'use strict';
 
   const byId = (id) => document.getElementById(id);
-  const evidence = byId('lab-evidence');
-  const hint = byId('lab-hint');
-  const outcome = byId('lab-outcome');
-  const decisions = byId('lab-decisions');
-
   const scenarios = window.TOD_LAB_SCENARIOS;
   const levels = window.TOD_LEVEL;
-  let labLevel;
-  function labHelp() {
-    labLevel = levels?.get() || 2;
-    const area = byId('lab-level-hint');
-    area.replaceChildren();
-    const check = currentScenario.checks.find(c=>c.verifies);
-    if (check) levels?.hint(area,'Bağımsız bir kontrol için şunu deneyin · '+check.label,labLevel);
-  }
+  const outcome = byId('lab-outcome');
+  const evidence = byId('lab-evidence');
   const picker = byId('lab-scenarios');
-  const checkList = byId('lab-checks');
-  const tacticList = byId('lab-tactics');
+  const menuToggle = byId('lab-toggle');
   const scenarioLabels = {
     tanidik: 'Tanıdık hesap veya kurum',
     acele: 'Acele baskısı',
@@ -27,11 +15,11 @@
     kod: 'Doğrulama kodu',
     baglanti: 'Mesajdaki bağlantı'
   };
-  const accept = byId('lab-accept');
-  const hold = byId('lab-hold');
+  const completed = new Set();
   const inspected = new Set();
   let currentScenario;
-  let variantIndex = 0;
+  let variantIndex;
+  let labLevel;
   let checkButtons = [];
 
   function addEntry(list, title, text) {
@@ -44,93 +32,145 @@
     list.append(item);
   }
 
-  function resetLab(focusCheck = false) {
+  function labHelp() {
+    labLevel = levels?.get() || 2;
+    const area = byId('lab-level-hint');
+    area.replaceChildren();
+    const check = currentScenario.checks.find(c => c.verifies);
+    if (check && !inspected.has(check)) {
+      levels?.hint(area, 'Mesajdan bağımsız bir kaynağa ulaşmak için “' + check.label + '” seçeneğini deneyin.', labLevel);
+    }
+  }
+
+  function showStart(element) {
+    element.focus({ preventScroll: true });
+    element.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+
+  function refreshMenu() {
+    const index = scenarios.indexOf(currentScenario);
+    byId('lab-current').textContent = currentScenario.title;
+    byId('lab-position').textContent = (index + 1) + ' / ' + scenarios.length;
+    menuToggle.setAttribute('aria-label', 'Senaryo seçin. ' + currentScenario.title + ', ' + (index + 1) + ' / ' + scenarios.length);
+    const count = byId('lab-count');
+    count.textContent = completed.size + ' / ' + scenarios.length;
+    count.setAttribute('aria-label', completed.size + ' senaryo tamamlandı, toplam ' + scenarios.length);
+    scenarioButtons.forEach((button, i) => {
+      const done = completed.has(scenarios[i]);
+      button.setAttribute('aria-pressed', String(i === index));
+      button.setAttribute('data-done', String(done));
+      button.setAttribute('aria-label', scenarios[i].title + (done ? ', tamamlandı' : ''));
+    });
+    byId('lab-next').textContent = completed.size === scenarios.length ? 'Yeni tur başlat' : 'Sıradaki senaryo';
+  }
+
+  function resetLab(moveFocus = false, changed = false) {
     inspected.clear();
     evidence.replaceChildren();
-    labHelp();
-    hint.hidden = false;
+    byId('lab-recovery').replaceChildren();
+    byId('lab-rating').replaceChildren();
+    byId('lab-channel').textContent = currentScenario.channel;
+    byId('lab-change').hidden = !changed;
     outcome.hidden = true;
-    decisions.hidden = false;
+    byId('lab-play').hidden = false;
+    labHelp();
     for (const button of checkButtons) {
       button.disabled = false;
       button.setAttribute('aria-pressed', 'false');
+      button.removeAttribute('aria-disabled');
     }
-    if (focusCheck) checkButtons[0].focus();
+    if (moveFocus) showStart(byId('lab-sender'));
   }
 
   function selectScenario(scenario, moveFocus = false) {
-    if (currentScenario === scenario) return;
-
+    menuToggle.setAttribute('aria-expanded', 'false');
+    if (scenario === currentScenario) {
+      if (moveFocus) showStart(byId('lab-sender'));
+      return;
+    }
     currentScenario = scenario;
     variantIndex = Math.floor(Math.random() * scenario.variants.length);
-    const sender = byId('lab-sender');
-    sender.textContent = scenario.sender;
+    byId('lab-sender').textContent = scenario.sender;
     byId('lab-avatar').textContent = scenario.avatar;
-    byId('lab-channel').textContent = scenario.channel;
+    byId('lab-artwork').setAttribute('href', 'media/lesson-art.svg#' + scenario.art);
+    byId('laboratuvar').dataset.audience = scenario.audience;
     byId('lab-message').textContent = scenario.message;
-    accept.textContent = scenario.acceptLabel;
-    hold.textContent = scenario.holdLabel;
+    byId('lab-accept').textContent = scenario.acceptLabel;
+    byId('lab-hold').textContent = scenario.holdLabel;
 
     checkButtons = scenario.checks.map((check) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = check.label;
       button.addEventListener('click', () => {
-        if (inspected.has(check)) return;
+        if (!outcome.hidden || inspected.has(check)) return;
         inspected.add(check);
         button.setAttribute('aria-pressed', 'true');
-        hint.hidden = true;
+        button.setAttribute('aria-disabled', 'true');
         const note = check.verifies ? scenario.variants[variantIndex].evidence : check.note;
         addEntry(evidence, check.label, note);
+        if (check.verifies) byId('lab-level-hint').replaceChildren();
       });
       return button;
     });
-    checkList.replaceChildren(...checkButtons);
-    for (const [index, button] of scenarioButtons.entries()) {
-      button.setAttribute('aria-pressed', String(scenarios[index] === scenario));
-    }
-    resetLab();
-    if (moveFocus) sender.focus();
+    byId('lab-checks').replaceChildren(...checkButtons);
+    refreshMenu();
+    resetLab(moveFocus);
   }
 
-  function finishLab(decision) {
-    const variant = currentScenario.variants[variantIndex];
-    const feedback = variant[decision];
-    const verified = [...inspected].some((check) => check.verifies);
-    byId('lab-outcome-title').textContent = feedback.title;
-    byId('lab-outcome-text').textContent = (verified && feedback.afterCheck ? feedback.afterCheck : feedback.text) + (feedback.recovery ? ' ' + feedback.recovery : '');
-    byId('lab-backstage').textContent = variant.backstage;
+  function showRecovery(decision) {
     const recovery = byId('lab-recovery');
     recovery.replaceChildren();
     recovery.hidden = decision !== 'accept' || !currentScenario.followUp;
-    if (!recovery.hidden) {
-      const {prompt, good, wrong, note, lesson} = currentScenario.followUp;
-      const question = document.createElement('p');
-      question.textContent = prompt + ' İlk adımınız ne olur?';
-      const result = document.createElement('p');
-      result.setAttribute('role', 'status');
-      const link = document.createElement('a');
-      link.href = '#ders-' + lesson;
-      link.textContent = 'İlgili dersi aç →';
-      link.hidden = true;
-      const controls = (Math.random() < 0.5 ? [good, wrong] : [wrong, good]).map(text => {
-        const answer = document.createElement('button');
-        answer.type = 'button';
-        answer.className = 'study-option';
-        answer.textContent = text;
-        answer.addEventListener('click', () => {
-          if (answer.disabled) return;
-          controls.forEach(button => { button.disabled = true; });
-          result.textContent = (text === good ? '✓ Doğru adım. ' : '↺ Tekrar düşünün. ' + good + '. ') + note;
-          link.hidden = false;
-          result.tabIndex = -1;
-          result.focus();
+    if (recovery.hidden) return;
+    const { prompt, good, wrong, note, lesson } = currentScenario.followUp;
+    const question = document.createElement('p');
+    question.textContent = 'Yeni bir durum düşünün. ' + prompt + ' İlk adımınız ne olur?';
+    const result = document.createElement('p');
+    result.setAttribute('role', 'status');
+    const link = document.createElement('a');
+    link.href = '#ders-' + lesson;
+    link.textContent = 'İlgili dersi aç';
+    link.hidden = true;
+    const controls = (Math.random() < 0.5 ? [good, wrong] : [wrong, good]).map(text => {
+      const answer = document.createElement('button');
+      answer.type = 'button';
+      answer.textContent = text;
+      answer.addEventListener('click', () => {
+        if (answer.disabled) return;
+        controls.forEach(button => {
+          button.disabled = true;
+          button.setAttribute('data-correct', String(button.textContent === good));
         });
-        return answer;
+        result.textContent = (text === good ? '✓ Doğru adım. ' : 'Öncelikli adım “' + good + '” olmalı. ') + note;
+        link.hidden = false;
+        result.tabIndex = -1;
+        result.focus();
       });
-      recovery.append(question, ...controls, result, link);
-    }
-    tacticList.replaceChildren(...currentScenario.tactics.map((key) => {
+      return answer;
+    });
+    recovery.append(question, ...controls, result, link);
+  }
+
+  function finishLab(decision) {
+    if (!outcome.hidden) return;
+    // İki karar da aynı olayı ve karar anındaki aynı bilgileri kullanır.
+    const variant = currentScenario.variants[variantIndex];
+    const verified = [...inspected].some(check => check.verifies);
+    const alternative = decision === 'accept' ? 'hold' : 'accept';
+    const explain = item => verified && item.afterCheck ? item.afterCheck : item.text;
+    const keyCheck = currentScenario.checks.find(check => check.verifies);
+    byId('lab-source').textContent = (verified ? 'Yaptığınız kontrol' : 'Deneyebileceğiniz kontrol') + ' · ' + keyCheck.label;
+    byId('lab-finding').textContent = variant.evidence;
+    byId('lab-chosen').textContent = currentScenario[decision + 'Label'];
+    byId('lab-outcome-title').textContent = variant[decision].title;
+    byId('lab-outcome-text').textContent = explain(variant[decision]);
+    byId('lab-alternative').textContent = currentScenario[alternative + 'Label'];
+    byId('lab-alt-title').textContent = variant[alternative].title;
+    byId('lab-alt-text').textContent = explain(variant[alternative]);
+    byId('lab-backstage').textContent = variant.backstage;
+    showRecovery(decision);
+    byId('lab-tactics').replaceChildren(...currentScenario.tactics.map(key => {
       const item = document.createElement('li');
       const link = document.createElement('a');
       link.setAttribute('href', '#taktik-' + key);
@@ -139,32 +179,52 @@
       return item;
     }));
     outcome.querySelector('details').open = true;
-    decisions.hidden = true;
-    outcome.hidden = false;
-    byId('lab-level-hint').replaceChildren();
-    levels?.rate(byId('lab-rating'),'lab-'+scenarios.indexOf(currentScenario),labLevel,'örnek');
-    hint.hidden = true;
     for (const button of checkButtons) button.disabled = true;
-    outcome.focus();
+    byId('lab-play').hidden = true;
+    outcome.hidden = false;
+    completed.add(currentScenario);
+    refreshMenu();
+    byId('lab-result-heading').textContent = completed.size === scenarios.length
+      ? 'Tüm senaryolar tamamlandı' : 'İki kararın sonucu';
+    levels?.rate(byId('lab-rating'), 'lab-' + scenarios.indexOf(currentScenario), labLevel, 'örnek');
+    showStart(outcome);
   }
 
-  const scenarioButtons = scenarios.map((scenario) => {
+  const scenarioButtons = scenarios.map(scenario => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'outline-button';
     button.textContent = scenario.title;
     button.addEventListener('click', () => selectScenario(scenario, true));
     return button;
   });
   picker.replaceChildren(...scenarioButtons);
   selectScenario(scenarios[0]);
-
-  accept.addEventListener('click', () => finishLab('accept'));
-  hold.addEventListener('click', () => finishLab('hold'));
+  menuToggle.addEventListener('click', () => {
+    menuToggle.setAttribute('aria-expanded', String(menuToggle.getAttribute('aria-expanded') !== 'true'));
+  });
+  byId('lab-menu').addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.focus();
+    }
+  });
+  byId('lab-accept').addEventListener('click', () => finishLab('accept'));
+  byId('lab-hold').addEventListener('click', () => finishLab('hold'));
   byId('lab-rewind').addEventListener('click', () => resetLab(true));
   byId('lab-variant').addEventListener('click', () => {
     variantIndex = (variantIndex + 1) % currentScenario.variants.length;
-    resetLab(true);
+    resetLab(true, true);
+  });
+  byId('lab-next').addEventListener('click', () => {
+    if (completed.size === scenarios.length) {
+      completed.clear();
+      currentScenario = null;
+      selectScenario(scenarios[0], true);
+      return;
+    }
+    const start = scenarios.indexOf(currentScenario) + 1;
+    const order = scenarios.slice(start).concat(scenarios.slice(0, start));
+    selectScenario(order.find(item => !completed.has(item)), true);
   });
 
   const report = {
@@ -282,7 +342,7 @@
   }
 
   if (levels) document.addEventListener('tod:level',()=>{
-    if (!inspected.size && outcome.hidden) labHelp();
+    if (outcome.hidden) labHelp();
     if (currentIncident && !log.children.length) {
       startIncident(currentIncident,false);
     }

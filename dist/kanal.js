@@ -1,201 +1,456 @@
-// Kanal akışı kullanılamadığında ve statik önizlemede gösterilecek seçki.
+// Kanal yayınları ve altyazılı site arşivi için ortak video oynatıcı.
 (() => {
   'use strict';
   const channel = document.querySelector('#videos-screen .channel');
   if (!channel) return;
-  const fallback = [
-    ['rXSOrJGp-Wk', 'IBAN kiralama tuzağı nasıl işler? İki öğrenci, tek havale'],
-    ['JIJHVg7aUHI', 'Bu ekstreyi açar mıydınız? Sahte banka e-postası'],
-    ['rQZWrO8-iFE', 'Şifre yazmadan giriş nasıl çalışır? | Geçiş anahtarı'],
-    ['zEPt3jC-Vfs', 'WhatsApp hesabınızı nasıl korursunuz? | 2. Bölüm'],
-    ['AA2bPymSd7U', 'WhatsApp hesabı nasıl ele geçirildi? | 1. Bölüm'],
-    ['J80JbHj3wsE', 'Polis olduğunu söyleyen ararsa'],
-    ['14ArxVK3SV4', 'Okul ödemesi gerçek mi?'],
-    ['_8SJLURv9VA', 'Arkadaşınız mı gönderdi?'],
-    ['9FUD9I0aakk', 'Resmî mağazadan indirdim. Güvenli mi?'],
-    ['hA3_0N9jPok', 'Tanıdık sesle para isteğini nasıl doğrularız?', 'ileri-yas-ludo'],
-    ['zN1km9-Y7xU', 'Okul adına acil ödeme mesajı geldiyse', 'ebeveynler-ludo'],
-    ['IQLLkXuFb3c', 'Arkadaşın kod isterse ne yapmalısın?', 'gencler-ludo'],
-    ['I4lf7nsBsdE', 'Tanıdık sesle gelen sahte aramaya dikkat', 'tanidik-ses'],
-    ['ImBLmEm7HTQ', 'Yapay zekâyla üretilen sahte videolara dikkat', 'sahte-video'],
-    ['BkNOpjfytkg', 'Güvenli Dijital Toplum nedir?', 'tanitim']
-  ].map(([id, title, local]) => ({id, title, local, short: !['BkNOpjfytkg','rXSOrJGp-Wk'].includes(id)}));
-  const get = id => document.getElementById('channel-' + id);
-  const list = get('list');
-  const stage = get('stage');
-  const heading = get('title');
-  const archive = get('local');
-  const watch = get('watch');
-  const source = 'api/kanal.php';
-  const localVideos = document.querySelectorAll('#videos-screen video');
-  const isLibrary = () => location.hash === '#egitim-videolari';
-  let selected, activeFrame, lastCheck = 0, requested = false, picked = false;
-  let feedIds = new Set();
-
+  const {fallback, topics, workshops} = window.TOD_VIDEO_DATA;
+  const lessons = new Map(window.TOD_LESSONS.map(lesson => [lesson.id,lesson]));
+  const questions = new Map(Object.values(window.TOD_DATA).flatMap(group => group.questions).map(q=>[q.id,q]));
+  const get = key => document.getElementById('channel-' + key);
+  const stage = get('stage'), view = get('view'), list = get('list');
+  const grid = document.querySelector('#videos-screen .video-grid');
+  const cards = [...grid.querySelectorAll('.video-card')];
+  const filters = [...document.querySelectorAll('[data-video-filter]')];
+  const source = get('source'), search = get('search');
+  const archive = get('archive');
+  const api = 'api/kanal.php';
+  let audience = 'all', catalog = [], selected = null, frame = null;
+  let lastCheck = 0, pending = false, rowMap = new Map(), loadingTimer;
+  const isLibrary = () => location.hash === '#egitim-videolari' || location.hash.startsWith('#video-');
+  const normalize = text => text.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const time = seconds => Math.floor(seconds/60) + ':' + String(Math.floor(seconds%60)).padStart(2,'0');
   function element(tag, css, label) {
     const node = document.createElement(tag);
     node.className = css;
     if (label) node.textContent = label;
     return node;
   }
-  // Yalnızca kaydırma alanında görünen küçük kapakları iste.
-  const covers = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
-    for (const {target, isIntersecting} of entries) {
-      if (isIntersecting) {
-        target.src = target.dataset.source;
-        covers.unobserve(target);
-      }
-    }
-  }, { root:list, rootMargin:'40px' }) : null;
-  function cover(id, container) {
-    if (!feedIds.has(id)) return;
-    const image = element('img', 'channel-image');
-    image.alt = '';
-    image.loading = 'lazy';
-    image.decoding = 'async';
-    image.addEventListener('load', () => image.classList.add('loaded'));
-    image.addEventListener('error', () => image.remove());
-    image.dataset.source = source + '?kapak=' + id;
-    container.append(image);
-    if (covers && container.classList.contains('channel-thumb')) covers.observe(image);
-    else image.src = image.dataset.source;
+  function artwork(topic) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    const use = document.createElementNS(svg.namespaceURI,'use');
+    svg.setAttribute('viewBox','77 0 246 158');
+    svg.setAttribute('aria-hidden','true');
+    svg.setAttribute('class','workshop-image');
+    svg.dataset.topic = topic;
+    use.setAttribute('href','media/lesson-art.svg#'+topic);
+    use.setAttribute('width','400');
+    use.setAttribute('height','158');
+    svg.append(use);
+    return svg;
   }
-  function preview() {
-    activeFrame = null;
-    stage.classList.remove('playing');
-    const button = element('button', 'channel-preview');
-    button.type = 'button';
-    button.setAttribute('aria-label', 'YouTube ile oynat · ' + selected.title);
-    const fallbackTitle = element('span', 'channel-preview-title', selected.title.split(' | ')[0]);
-    button.append(fallbackTitle);
-    cover(selected.id, button);
-    const play = element('span', 'channel-play', 'YouTube ile oynat');
-    button.append(play);
-    button.addEventListener('click', () => playSelection(true));
-    stage.replaceChildren(button);
+  function describe(entry, card) {
+    const key = card ? card.id.slice(6) : entry.id;
+    const {topic, label, question, seconds, group} = topics[key] || {
+      topic:'library', label:'Siber gündem', group:'genel',
+      question:'Bu örnekte dikkat etmeniz gereken ilk işaret hangisi?'
+    };
+    const title = card ? card.querySelector('.video-copy h2').textContent : entry.title;
+    const video = card?.querySelector('video');
+    const route = card ? '#'+card.id : '#video-yt-'+entry.id;
+    const groups = (card?.dataset.videoGroup || group).split(' ');
+    const text = [...(card?.querySelectorAll('.video-copy p') || [])].map(p=>p.lastElementChild?.textContent || p.textContent).join(' ');
+    const headline = normalize([title, label, entry?.title].join(' '));
+    const keywords = headline + ' ' + normalize(text);
+    return {key, route, topic, label, title, question, seconds, headline, group:groups, card, video, keywords, id:entry?.id, short:entry?.short};
   }
-  function choose(item) {
-    selected = item;
-    heading.textContent = item.title;
-    const topic = {'tanidik-ses':'yapay-ses','sahte-video':'yapay-ses','ebeveynler-ludo':'oltalama'}[item.local] || 'video';
-    window.TOD_LEVEL?.reflect(get('activity'),topic,item.id,item.title);
-    watch.href = 'https://www.youtube.com/watch?v=' + item.id;
-    archive.hidden = !item.local;
-    if (item.local) archive.href = '#video-' + item.local;
-    else archive.removeAttribute('href');
-    for (const button of list.querySelectorAll('button')) {
-      button.setAttribute('aria-current', String(button.dataset.clip === item.id));
+  function library(feed) {
+    const entries = [];
+    const used = new Set();
+    for (const item of feed) {
+      const card = item.local && cards.find(c => c.id === 'video-'+item.local);
+      entries.push(describe(item,card));
+      if (card) used.add(card.id);
     }
+    for (const card of cards) {
+      if (used.has(card.id)) continue;
+      entries.push(describe(fallback.find(f=>'video-'+f.local === card.id),card));
+    }
+    return entries;
+  }
+
+  // Keep the original video nodes (including their tracks and transcript) for deep links.
+  const links = view.querySelector('.channel-links');
+  links.after(grid);
+  const notice = element('p','cinema-failure');
+  notice.setAttribute('role','status');
+  stage.after(notice);
+  const policy = get('policy');
+  const localNote = element('span','cinema-caption','6 dilde altyazı · Türkçe metin');
+  policy.after(localNote);
+  function stop() {
+    clearTimeout(loadingTimer);
+    if (frame) frame.remove();
+    frame = null;
+    selected?.video?.pause();
+    view.removeAttribute('data-playing');
+    stage.replaceChildren();
+    stage.hidden = false;
+    notice.replaceChildren();
+    get('stop').hidden = true;
+    get('review').open = false;
+  }
+  function sourceLinks(youtube) {
+    get('watch').hidden = !selected.id;
+    if (selected.id) get('watch').href = 'https://www.youtube.com/watch?v='+selected.id;
+    else get('watch').removeAttribute('href');
+    policy.hidden = !youtube;
+    localNote.hidden = youtube;
+    get('alt').hidden = !selected.id || !selected.card;
+    get('alt').textContent = youtube ? 'Sitede oynat' : 'YouTube ile oynat';
+    get('stop').hidden = !youtube || !frame;
+  }
+  function failLocal(item) {
+    if (selected?.route !== item.route || view.dataset.playing !== 'local') return;
     preview();
+    const link = element('a','','Dosyayı aç ↗');
+    link.href = item.video.querySelector('source').src;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    notice.append('Video açılamadı. Aşağıdan Türkçe metni okuyabilir veya tekrar deneyebilirsiniz. ',link);
   }
-  function playSelection(focus) {
-    picked = true;
-    for (const video of localVideos) if (!video.paused) video.pause();
-    const frame = document.createElement('iframe');
-    frame.title = 'YouTube · ' + selected.title;
+  function startLocal(at) {
+    if (!selected?.video) return;
+    const item = selected;
+    const video = item.video;
+    const retry = notice.hasChildNodes();
+    if (frame) frame.remove();
+    frame = null;
+    notice.replaceChildren();
+    stage.replaceChildren();
+    stage.hidden = true;
+    view.dataset.playing = 'local';
+    sourceLinks(false);
+    // A <source> that fails can leave play() pending forever in Chromium.
+    // Set the same URL directly after the visitor asks to play, preserving the tracks.
+    if (!video.hasAttribute('src')) video.src = video.querySelector('source').src;
+    else if (retry || video.error) video.load();
+    if (at !== undefined) video.currentTime = at;
+    clearTimeout(loadingTimer);
+    loadingTimer = setTimeout(()=>{
+      if (view.dataset.playing !== 'local' || selected !== item || video.readyState >= 2) return;
+      notice.textContent = 'Video hâlâ yükleniyor. Beklerken Türkçe metni okuyabilirsiniz.';
+    },9000);
+    video.play().catch(err=>{ if (err.name !== 'AbortError') failLocal(item); });
+    video.focus({preventScroll:true});
+    showPlayer(false);
+  }
+  function startYouTube() {
+    if (!selected?.id) return;
+    selected.video?.pause();
+    notice.replaceChildren();
+    frame = document.createElement('iframe');
+    frame.title = 'YouTube · '+selected.title;
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.src = 'https://www.youtube-nocookie.com/embed/' + selected.id + '?autoplay=1&playsinline=1&rel=0&hl=tr';
-    stage.classList.toggle('portrait', selected.short);
-    stage.classList.add('playing');
-    activeFrame = frame;
+    frame.src = 'https://www.youtube-nocookie.com/embed/'+selected.id+'?autoplay=1&playsinline=1&rel=0&hl=tr';
+    stage.hidden = false;
+    stage.classList.toggle('portrait',!!selected.short);
     stage.replaceChildren(frame);
-    if (focus) frame.focus({preventScroll:true});
-    if (stage.getBoundingClientRect().top < 75) stage.scrollIntoView({block:'start'});
+    view.dataset.playing = 'youtube';
+    sourceLinks(true);
+    frame.focus({preventScroll:true});
+    showPlayer(false);
   }
-  function populate(items) {
-    covers?.disconnect();
-    const rows = document.createDocumentFragment();
-    items.forEach((item, i) => {
-      const row = document.createElement('li');
-      const button = element('button', 'channel-row');
-      button.type = 'button';
-      button.dataset.clip = item.id;
-      button.setAttribute('aria-label', 'YouTube ile oynat · ' + item.title);
-      const thumb = element('span', 'channel-thumb', String(i + 1).padStart(2,'0'));
-      thumb.setAttribute('aria-hidden','true');
-      cover(item.id, thumb);
-      button.append(thumb, element('span', 'channel-name', item.title));
-      button.addEventListener('click', () => {
-        choose(item);
-        playSelection(false);
+  function preview() {
+    if (frame || view.dataset.playing) stop();
+    const item = selected;
+    if (!item) return;
+    const useYouTube = !item.video || (source.value === 'youtube' && !!item.id);
+    sourceLinks(useYouTube);
+    stage.classList.remove('portrait');
+    const button = element('button','channel-preview');
+    button.type = 'button';
+    const action = useYouTube ? 'YouTube ile oynat' : 'Videoyu oynat';
+    button.setAttribute('aria-label',action+' · '+item.title);
+    const copy = element('span','film-copy');
+    const title = element('span','film-title',item.title);
+    const play = element('span','channel-play',action);
+    copy.append(element('span','film-topic',item.label),title,play);
+    const illustration = element('span','film-art');
+    illustration.append(artwork(item.topic));
+    button.append(copy,illustration);
+    button.addEventListener('click',()=>useYouTube ? startYouTube() : startLocal());
+    stage.replaceChildren(button);
+  }
+  get('alt').addEventListener('click',()=>policy.hidden ? startYouTube() : startLocal());
+  get('stop').addEventListener('click',()=>{preview();stage.querySelector('button').focus();});
+
+  function showPlayer(focus) {
+    if (focus) view.focus({preventScroll:true});
+    if (focus || view.getBoundingClientRect().top < 0 || view.getBoundingClientRect().top > innerHeight*.35) {
+      view.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  }
+  function practiceCase(item) {
+    const host = get('activity');
+    const question = questions.get(topics[item.key]?.caseId);
+    const levels = window.TOD_LEVEL;
+    if (!question) {
+      // A newly published film may not have an exercise assigned yet.
+      levels.reflect(host,'video',item.id || item.key,item.title);
+      return;
+    }
+    const caseBox = element('div','film-case');
+    const status = element('div','film-answer');
+    status.setAttribute('role','status');
+    const group = element('div','film-options');
+    group.setAttribute('role','group');
+    group.setAttribute('aria-label','Bu durumda ne yaparsınız?');
+    const hint = element('div','');
+    const rating = element('div','');
+    const reset = element('button','film-again','Tekrar deneyin');
+    reset.type = 'button';
+    function draw() {
+      status.replaceChildren();
+      rating.replaceChildren();
+      group.replaceChildren();
+      reset.hidden = true;
+      hint.replaceChildren();
+      levels.hint(hint,question.clues[0]);
+      const level = levels.get();
+      question.choices.forEach((choice,i)=>{
+        const button = element('button','',choice);
+        button.type = 'button';
+        button.addEventListener('click',()=>{
+          if (!reset.hidden) return;
+          const correct = question.correct === i;
+          reset.hidden = false;
+          for (const option of group.children) option.setAttribute('aria-disabled','true');
+          button.setAttribute('aria-pressed','true');
+          status.append(element('strong','',correct ? '✓ Güvenli seçim' : 'Daha güvenli bir seçenek var'));
+          if (!correct) status.append(element('p','',question.feedback[i]),
+            element('p','safe-choice','Güvenli adım · '+question.choices[question.correct]));
+          status.append(element('p','',question.explanation));
+          rating.append(levels.feedback('read-'+(item.id || item.card.id),level,'video'));
+          status.scrollIntoView({block:'nearest'});
+        });
+        group.append(button);
       });
-      row.append(button);
-      rows.append(row);
-    });
-    list.replaceChildren(rows);
-    get('count').textContent = items.length + ' video';
-    choose(items[0]);
+    }
+    reset.addEventListener('click',()=>{draw();group.firstChild.focus();});
+    caseBox.append(element('strong','',question.topic+' · Kurgusal örnek'),element('p','',question.message));
+    const picker = levels.picker('decision',draw);
+    host.replaceChildren(picker,caseBox,element('h3','','Bu durumda ne yaparsınız?'),hint,group,status,reset,rating);
+    draw();
   }
+
+  function select(item) {
+    stop();
+    selected = item;
+    for (const card of cards) card.hidden = card !== item?.card;
+    if (!item) return;
+    // Keep the playing film, controls, error and transcript inside the original anchor.
+    (item.card || view).prepend(stage,notice,get('title'),links);
+    get('title').textContent = item.title;
+    get('question').textContent = item.question;
+    const [href,label] = workshops[item.key] || (lessons.has(item.topic)
+      ? ['#ders-'+item.topic,'İlgili ders'] : ['#kisa-dersler','Derslere göz at']);
+    const practice = get('practice');
+    practice.href = href;
+    practice.textContent = label+' →';
+    practice.setAttribute('aria-label',label+(href.startsWith('#ders-') ? ' · '+lessons.get(item.topic).title : ''));
+    practiceCase(item);
+    for (const [route,row] of rowMap) row.setAttribute('aria-current',String(route===item.route));
+    preview();
+  }
+
+  // A transcript can be read without playing or contacting a media service.
+  for (const card of cards) {
+    const video = card.querySelector('video');
+    const transcript = card.querySelector('.video-transcript');
+    card.hidden = true;
+    video.tabIndex = 0;
+    const onError = () => { if (selected?.video === video) failLocal(selected); };
+    video.addEventListener('error',onError);
+    video.addEventListener('playing',()=>{
+      if (selected?.video !== video || view.dataset.playing !== 'local') { video.pause(); return; }
+      clearTimeout(loadingTimer);
+      notice.replaceChildren();
+    });
+    const cues = [...transcript.querySelectorAll('p[data-start]')];
+    for (const cue of cues) {
+      const seconds = Number(cue.dataset.start);
+      const button = element('button','cue-time',time(seconds));
+      button.type = 'button';
+      button.setAttribute('aria-label',time(seconds)+' konumundan oynat');
+      button.addEventListener('click',()=>startLocal(seconds));
+      cue.replaceChildren(button,element('span','',cue.textContent));
+    }
+    let last;
+    video.addEventListener('timeupdate',()=>{
+      const active = cues.findLast(cue=>Number(cue.dataset.start)<=video.currentTime);
+      if (last !== active) {
+        last?.removeAttribute('aria-current');
+        active?.setAttribute('aria-current','true');
+        last = active;
+      }
+    });
+    video.addEventListener('ended',()=>{
+      if (selected?.video === video && view.dataset.playing === 'local') get('review').open = true;
+    });
+  }
+
+  function matches(item, words) {
+    return (audience === 'all' || item.group.includes(audience)) &&
+      (source.value === 'all' || (source.value === 'local' ? item.video : item.id)) &&
+      words.every(word => item.keywords.includes(word));
+  }
+  function clear() {
+    audience = 'all';
+    source.value = 'all';
+    search.value = '';
+  }
+  function jumpToList() {
+    get('list-title').focus({preventScroll:true});
+    get('list-title').scrollIntoView({block:'start',behavior:'instant'});
+  }
+  function render(target, force = false) {
+    const words = normalize(search.value).split(/\s+/).filter(Boolean);
+    const shown = catalog.filter(item => matches(item,words));
+    const score = item=>words.reduce((n,word)=>n+Number(item.headline.includes(word)),0);
+    if (words.length) shown.sort((a,b)=>score(b)-score(a));
+    const items = document.createDocumentFragment();
+    rowMap = new Map();
+    for (const item of shown) {
+      const row = element('li','');
+      const link = element('a','channel-row');
+      link.href = item.route;
+      const thumb = element('span','channel-thumb');
+      thumb.append(artwork(item.topic));
+      // Use the site's proxy for a new film until it has a topic illustration.
+      if (!topics[item.key] && item.id) {
+        const image = element('img','');
+        image.alt = '';
+        image.loading = 'lazy';
+        image.addEventListener('error',()=>image.remove());
+        image.src = api+'?kapak='+item.id;
+        thumb.append(image);
+      }
+      const text = element('span','channel-text');
+      const meta = item.video && source.value !== 'youtube' ? time(item.seconds)+' · Altyazı ve metin' : item.short ? 'YouTube · Shorts' : 'YouTube';
+      text.append(element('span','channel-name',item.title),element('small','',meta));
+      link.append(thumb,text);
+      link.addEventListener('click', e=>{
+        if (e.ctrlKey || e.shiftKey || e.metaKey || e.altKey) return;
+        if (location.hash === item.route) {
+          e.preventDefault();
+          if (selected?.route !== item.route) select(item);
+          showPlayer(true);
+        }
+      });
+      rowMap.set(item.route,link);
+      row.append(link);
+      items.append(row);
+    }
+    list.replaceChildren(items);
+    get('count').textContent = shown.length+' video';
+    get('jump').textContent = shown.length+' video · Listeye git ↓';
+    get('jump').hidden = !shown.length;
+    get('clear').hidden = !words.length && audience === 'all' && source.value === 'all';
+    filters.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.videoFilter === audience)));
+    archive.textContent = source.value === 'local' ? 'Tüm videoları göster →' : 'Altyazılı ve metinli videolar →';
+    archive.href = source.value === 'local' ? '#egitim-videolari' : '#video-arsiv';
+    channel.hidden = !shown.length;
+    get('empty').hidden = !!shown.length;
+    const item = target === 'first' ? shown[0] : shown.find(i=>i.route===(target || selected?.route)) || shown[0];
+    if (force || item?.route !== selected?.route) select(item);
+    else if (item) rowMap.get(item.route).setAttribute('aria-current','true');
+    revealRow();
+  }
+  function revealRow() {
+    const row = rowMap.get(selected?.route);
+    if (!row || list.clientHeight >= list.scrollHeight) return;
+    const y = row.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    if (y<0 || y+row.offsetHeight>list.clientHeight) list.scrollTop += y;
+  }
+  function applyFilters(event) {
+    get('error').hidden = true;
+    if (location.hash.startsWith('#video-')) history.replaceState(history.state,'',source.value==='local'?'#video-arsiv':'#egitim-videolari');
+    const sourceChanged = event?.target === source;
+    render(search.value.trim() || sourceChanged ? 'first' : undefined,sourceChanged);
+  }
+  filters.forEach(btn=>btn.addEventListener('click',()=>{audience=btn.dataset.videoFilter;applyFilters();}));
+  search.addEventListener('input',applyFilters);
+  source.addEventListener('change',applyFilters);
+  for (const id of ['reset','clear']) get(id).addEventListener('click',()=>{clear();applyFilters();search.focus();});
+  get('jump').addEventListener('click',jumpToList);
+  archive.addEventListener('click',event=>{
+    if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey || archive.hash !== location.hash) return;
+    event.preventDefault();
+    route();
+    document.getElementById('videos-title').focus({preventScroll:true});
+  });
+
   function clean(data) {
     if (!Array.isArray(data)) return [];
     const out = new Map();
     for (const entry of data.slice(0,15)) {
       if (typeof entry?.id !== 'string' || !/^[\w-]{11}$/.test(entry.id) || typeof entry.title !== 'string') continue;
       const title = entry.title.replace(/\s*(?:#shorts|\| Siber Gündem, Günlük Hayat)\s*$/i,'').trim().slice(0,180);
-      if (title) out.set(entry.id, {id:entry.id, title, short:entry.short === true, local:fallback.find(f=>f.id === entry.id)?.local});
+      if (title) out.set(entry.id,{id:entry.id,title,short:entry.short===true,local:fallback.find(f=>f.id===entry.id)?.local});
     }
     return [...out.values()];
   }
   async function refresh() {
-    if (!isLibrary() || requested || Date.now() - lastCheck < 900000 || location.protocol === 'file:') return;
-    requested = true;
+    if (!isLibrary() || pending || Date.now()-lastCheck < 900000 || location.protocol==='file:') return;
+    pending = true;
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 9500);
+    const timer = setTimeout(()=>controller.abort(),9500);
     try {
-      const response = await fetch(source, {cache:'no-store', credentials:'omit', signal:controller.signal});
+      const response = await fetch(api,{cache:'no-store',credentials:'omit',signal:controller.signal});
       if (!response.ok) return;
       const fresh = clean(await response.json());
-      if (!fresh.length || !isLibrary() || picked || channel.contains(document.activeElement)) return;
-      feedIds = new Set(fresh.map(item => item.id));
-      populate(fresh);
+      if (!fresh.length || !isLibrary()) return;
+      const newItems = library(fresh);
+      const requested = newItems.find(i=>i.route===location.hash);
+      // Do not replace a playing video or a keyboard user's current choice with a late response.
+      if (view.dataset.playing || (channel.contains(document.activeElement) && document.activeElement !== view)) return;
+      if (selected?.route === location.hash && !requested) newItems.unshift(selected);
+      catalog = newItems;
+      if (requested) get('error').hidden = true;
+      const initial = location.hash==='#egitim-videolari' && get('clear').hidden;
+      render(requested?.route || (initial ? catalog[0].route : undefined));
+      if (requested && document.activeElement === document.getElementById('videos-title')) showPlayer(true);
       lastCheck = Date.now();
     } catch {
-      // Kayıtlı seçki ve yerel arşiv ağ hatalarında da kullanılabilir.
+      // The bundled selection and captioned local players remain available without PHP.
     } finally {
-      clearTimeout(timeout);
-      requested = false;
+      clearTimeout(timer);
+      pending = false;
     }
   }
   function route() {
     if (!isLibrary()) {
-      if (activeFrame) preview();
-      picked = false;
+      if (selected) stop();
+      selected = null;
       return;
+    }
+    const hash = location.hash;
+    get('error').hidden = true;
+    if (hash === '#egitim-videolari' || hash === '#video-arsiv') {
+      clear();
+      if (hash === '#video-arsiv') source.value = 'local';
+      render(catalog.find(i=>source.value==='all'||i.card)?.route,true);
+      window.scrollTo(0,0);
+    } else {
+      const target = catalog.find(i=>i.route===hash);
+      if (!target || !rowMap.has(hash)) clear();
+      if (!target) {
+        get('error').textContent = 'Bu video listede bulunamadı. Aşağıdan başka bir video seçebilirsiniz.';
+        get('error').hidden = false;
+      }
+      if (target && rowMap.has(hash)) {
+        if (selected?.route !== target.route) select(target);
+        revealRow();
+      } else render(hash,true);
+      if (target) showPlayer(true);
     }
     refresh();
   }
-  // Korunan eski bağlantılar ve yerel dil seçenekleri de aynı oynatıcıya ulaşır.
-  for (const item of fallback.filter(entry => entry.local)) {
-    const card = document.getElementById('video-' + item.local);
-    const copy = card?.querySelector('.video-copy');
-    if (!copy) continue;
-    const button = element('button', 'channel-alternate', 'YouTube ile burada oynat');
-    button.type = 'button';
-    button.addEventListener('click', () => {
-      choose(item);
-      playSelection(true);
-      stage.scrollIntoView({block:'start'});
-    });
-    const oldLink = copy.querySelector('a[href^="https://youtube.com/shorts/"]');
-    if (oldLink) oldLink.replaceWith(button);
-    else copy.querySelector('.video-transcript')?.before(button);
-  }
-  for (const video of localVideos) {
-    const card = video.closest('.video-card');
-    video.addEventListener('play', () => { if (activeFrame) preview(); });
-    video.addEventListener('ended', () => {
-      if (!card || !window.TOD_LEVEL) return;
-      const activity = card.querySelector('.archive-activity') || element('div','archive-activity');
-      card.querySelector('.video-copy').append(activity);
-      const item = fallback.find(entry=>'video-'+entry.local === card.id);
-      window.TOD_LEVEL.reflect(activity,'video',item?.id || card.id,card.querySelector('h2,h3')?.textContent || 'Video');
-    });
-  }
-  window.addEventListener('hashchange', route);
-  window.addEventListener('online', refresh);
-  window.addEventListener('pagehide', () => { if (activeFrame) preview(); });
-  populate(fallback);
+  catalog = library(fallback);
+  window.addEventListener('hashchange',route);
+  window.addEventListener('online',refresh);
+  window.addEventListener('pagehide',()=>{if (selected) preview();});
   route();
 })();
