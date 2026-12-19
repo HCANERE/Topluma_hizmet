@@ -10,8 +10,11 @@ const context=env('?olcum=v43&oturum=test');
 for(const f of ['data','extra-scenarios','decision-data','egitim-oyunlari','saha-oturumu']) run(f,context);
 const {TOD_DATA:bank,TOD_DECISIONS:dec,TOD_TRAINING_GAMES:games,TOD_FIELDWORK:site}=context.window;
 const formSource = fieldworkSource('v43');
-const api=vm.runInNewContext(formSource+'\n({analyze43,summarize43,read43,order43,bank43,AGREEMENT,FEEDBACK,ROLES43,UNSURE})');
-const legacy=env();
+const api=vm.runInNewContext(formSource+'\n({analyze43,summarize43,read43,order43,bank43,display43,AGREEMENT,FEEDBACK,ROLES43,UNSURE})');
+const legacy=env('?olcum=v42');
+const defaultView=env();
+run('saha-oturumu',defaultView);
+assert.equal(defaultView.window.TOD_FIELDWORK.version,'v43');
 run('saha-oturumu',legacy);
 const oldSite=legacy.window.TOD_FIELDWORK;
 assert.equal(oldSite.version,'v42');
@@ -26,8 +29,14 @@ for(const char of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'){
   assert.equal(new URL(site.formUrl(template,code)).searchParams.get('entry.208'),'v43');
   assert.equal(new URL(oldSite.formUrl(template,code)).searchParams.get('entry.208'),'v42');
 }
+const published=JSON.parse(src('saha-v43.json'));
+assert.deepEqual(Object.keys(published).sort(),['feedback','itemsPerTest','postA','postB','preA','preB','version']);
+assert.equal(published.itemsPerTest,10);
+assert.equal(published.version,site.version);
+const publishedPaths=Array.from(api.ROLES43,role=>new URL(site.formUrl(published[role],'TEST-AAAAAAAAAAAA')).pathname);
+assert.equal(new Set(publishedPaths).size,5);
 const tests=['A','B'].flatMap(x=>Array.from(api.bank43(x)));
-assert.equal(new Set(tests.map(q=>q.title)).size,16);
+assert.equal(new Set(tests.map(q=>q.title)).size,20);
 for(const q of tests){
   const other=tests.find(t=>q.id!==t.id && q.pair===t.pair);
   assert.ok(other && q.level===other.level && q.skill===other.skill);
@@ -36,12 +45,32 @@ for(const q of tests){
   assert.ok(q.review && q.source.startsWith('https:') && q.reason);
 }
 function row(code,role,time,score=3){
-  const values=role==='feedback'?api.FEEDBACK.map(f=>f[1][0]):api.bank43(role.slice(-1)).map((q,i)=>i<score?q.choices['abc'.indexOf(q.answerId)]:i===7?api.UNSURE:q.choices[('abc'.indexOf(q.answerId)+1)%3]);
+  const values=role==='feedback'?api.FEEDBACK.map(f=>f[1][0]):api.bank43(role.slice(-1)).map((q,i)=>i<score?q.choices['abc'.indexOf(q.answerId)]:i===9?api.UNSURE:q.choices[('abc'.indexOf(q.answerId)+1)%3]);
   return {code,role,time,version:'v43',consent:api.AGREEMENT,values};
 }
 const ab='TEST-AAAAAAAAAAAA',ba='TEST-BAAAAAAAAAAA';
+for (const [code,letter] of [[ab,'A'],[ba,'B']]) {
+  const questions=Array.from(api.bank43(letter));
+  assert.equal(questions.length,10);
+  const displayed=Array.from(api.display43(letter));
+  assert.deepEqual(displayed.map(q=>q.id).sort(),questions.map(q=>q.id).sort());
+  assert.equal(new Set(displayed.slice(0,5).map(q=>q.skill)).size,5);
+  assert.equal(new Set(questions.map(q=>q.skill)).size,5);
+  assert.ok(questions.every(q=>questions.filter(x=>x.skill===q.skill).length===2));
+  if (!questions[0].title.startsWith('[Prova]')) {
+    const counts=[...'abc'].map(k=>questions.filter(q=>q.answerId===k).length);
+    assert.deepEqual(counts.sort(),[3,3,4]);
+  }
+  for (let n=0;n<=10;n++) {
+    const result=api.analyze43([row(code,'pre'+letter,1,n)]).TEST;
+    assert.equal(result.sessions.get(code).pre.score,n*10);
+  }
+  const old=row(code,'pre'+letter,1,5);
+  old.values.length=8;
+  assert.equal(api.analyze43([old]).TEST.reject.incomplete,1);
+}
 const first=row(ab,'preA',100),last=row(ab,'postB',200,5);
-assert.equal(api.summarize43(api.analyze43([last,first]).TEST).change,25);
+assert.equal(api.summarize43(api.analyze43([last,first]).TEST).change,20);
 const bad=[{...first,version:'v42'},row(ab,'postA',220),row(ab,'postB',50),row(ab,'preA',120,8),row(ab,'postB',230,7),{...first,consent:''},{...last,values:[]},row('ERROR','preA',50)];
 const rows=[...bad,last,row(ba,'postA',250,5),first,row(ba,'preB',90),row(ba,'feedback',280),row(ab,'feedback',300),row('PILOT-AAAAAAAAAAAA','preA',120),row('AAAAAAAAAAAA','preA',90)];
 const result=api.analyze43(rows);
@@ -50,8 +79,8 @@ assert.equal(result.PILOT.sessions.size,1);
 assert.equal(result.SAHA.sessions.size,1);
 assert.deepEqual({...result.TEST.reject},{version:1,route:1,early:1,duplicate:2,incomplete:2});
 const report=api.summarize43(result.TEST);
-assert.deepEqual([report.preCount,report.matched,report.pre,report.post,report.change,report.positive],[2,2,37.5,62.5,25,2]);
-assert.equal(result.TEST.sessions.get(ab).post.answers[7],3);
+assert.deepEqual([report.preCount,report.matched,report.pre,report.post,report.change,report.positive],[2,2,30,50,20,2]);
+assert.equal(result.TEST.sessions.get(ab).post.answers[9],3);
 assert.equal(api.summarize43(result.PILOT).change,'—');
 assert.ok(!JSON.stringify(report.output).includes(ab));
 assert.ok(report.output.every(line=>line.length<=6));
@@ -61,7 +90,7 @@ const fakeForm={getId:()=>123,getResponses:()=>[{getTimestamp:()=>new Date(100),
 const config={forms:{preA:{id:123,ready:true,fields:Object.fromEntries(fields.map((k,i)=>[800+i,k]))}}};
 assert.equal(JSON.stringify(api.read43(fakeForm,config)[0].values),JSON.stringify(first.values));
 assert.throws(()=>api.read43(fakeForm,{forms:{}}));
-console.log('v43 synthetic A→B and B→A sessions: 37.5 → 62.5, +25 pp. Invalid code, order, duplicate, version, role, consent and missing items excluded.');
+console.log('v43 synthetic A→B and B→A sessions: 30 → 50, +20 pp. Invalid code, order, duplicate, version, role, consent and missing items excluded.');
 
 let seed=13;
 const random=()=>((seed=seed*16807%2147483647)-1)/2147483646;
@@ -127,7 +156,7 @@ check('A/B',tests.map(q=>({choices:q.choices.slice(0,3),correct:'abc'.indexOf(q.
 const cache=vm.runInNewContext(src('service-worker.js')+'\n({CORE,CACHE})',{self:{addEventListener(){}}});
 for(const asset of cache.CORE) if(asset!=='./')assert.ok(src(asset.split('?')[0]).length,asset);
 for(const mode of Object.keys(games.modes))assert.ok(cache.CORE.includes('oyun-'+mode+'.json?v=46'));
-assert.equal(cache.CACHE,'tod-training-v55');
+assert.equal(cache.CACHE,'tod-training-v58');
 for (const asset of ['onboarding-data.js','onboarding.js','onboarding.css','portal.js','site-theme.css']) {
   const path = asset + '?v=53';
   assert.ok(cache.CORE.includes(path) && src('index.html').includes('"' + path + '"'), path);
@@ -136,7 +165,11 @@ for (const name of ['lessons.js','lessons.css']) {
   const path = name + '?v=55';
   assert.ok(cache.CORE.includes(path) && src('index.html').includes('"' + path + '"'), path);
 }
-for (const asset of ['app.js','decision.js','saha-oturumu.js','learning-path.js','learning-path.css']) {
+for (const file of ['app.js','learning-path.js','guest-progress.js','saha-oturumu.js','saha-oturumu.css']) {
+  const path=file+'?v=58';
+  assert.ok(cache.CORE.includes(path) && src('index.html').includes('"'+path+'"'),path);
+}
+for (const asset of ['decision.js','learning-path.css']) {
   const path = asset + '?v=54';
   assert.ok(cache.CORE.includes(path) && src('index.html').includes('"' + path + '"'), path);
 }
@@ -150,7 +183,7 @@ const chain=(methods={})=>new Proxy(methods,{get:(self,key)=>self[key] ?? functi
 function sheet(name) {
   const data=[];
   const object=chain({
-    name,data,getCharts:()=>[],newChart:()=>chain(),getRange:(...coords)=>chain({
+    name,data,setFrozenRows(n){assert.equal(n,2);},getCharts:()=>[],newChart:()=>chain(),getRange:(...coords)=>chain({
       setValues(rows){assert.ok(rows.every(r=>r.length===coords[3]));data.push(rows);return this;}
     })
   });
@@ -169,6 +202,8 @@ function draft(title,publish) {
   const form=chain({
     getId:()=>id,isPublished:()=>false,getItems:()=>items,getResponses:()=>[],
     addTextItem:add,addMultipleChoiceItem:add,
+    addPageBreakItem(){const item=add();item.pageBreak=true;return item;},
+    setProgressBar(enabled){this.progress=enabled;return this;},
     setCollectEmail(v){assert.equal(v,false);return this;},
     setDestination(type,bookId){assert.equal(bookId,471);return this;},
     createResponse:()=>{
@@ -189,14 +224,22 @@ const dependencies={
   console:{log(){}}
 };
 vm.runInNewContext(formSource+'\nsetup43();setup43();',dependencies);
+assert.throws(()=>vm.runInNewContext(formSource+'\nsettings43()',{
+  PropertiesService:{getScriptProperties:()=>({getProperty:()=>'{"forms":{},"itemsPerTest":8}'})}
+}), /Önceki form yapısı/);
 assert.equal(workbooks,1);
 assert.equal(forms.size,5);
 assert.equal(triggers.length,5);
 assert.equal(sheets.size,4);
+assert.equal(JSON.parse(properties).itemsPerTest,10);
 for(const [role,spec] of Object.entries(JSON.parse(properties).forms)){
+  const form=forms.get(spec.id);
+  assert.equal(form.progress,role!=='feedback');
+  const cuts=form.getItems().map((item,i)=>item.pageBreak===true?i:-1).filter(i=>i>=0);
+  assert.deepEqual(cuts,role==='feedback'?[]:[role.startsWith('pre')?10:8]);
   assert.ok(site.formUrl(spec.url,ab));
-  assert.equal(Object.keys(spec.fields).length,role==='feedback'?7:role.startsWith('pre')?13:11);
-  assert.equal(forms.get(spec.id).getItems().filter(item=>item.required).length,role==='feedback'?7:11);
+  assert.equal(Object.keys(spec.fields).length,role==='feedback'?7:role.startsWith('pre')?15:13);
+  assert.equal(forms.get(spec.id).getItems().filter(item=>item.required===true).length,role==='feedback'?7:13);
 }
 console.log('Offline Google adapter test: one isolated workbook, five draft forms, five triggers after two setup passes.');
 

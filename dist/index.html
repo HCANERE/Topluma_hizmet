@@ -34,19 +34,20 @@
   <script src="lessons.js?v=55" defer></script>
   <script src="onboarding-data.js?v=53" defer></script>
   <script src="onboarding.js?v=53" defer></script>
-  <script src="app.js?v=54" defer></script>
+  <script src="app.js?v=58" defer></script>
   <script src="lab-scenarios.js?v=46" defer></script>
   <script src="practice.js?v=51" defer></script>
   <script src="url-inspector.js?v=4" defer></script>
   <script src="decision-data.js?v=46" defer></script>
   <script src="decision.js?v=54" defer></script>
-  <script src="saha-oturumu.js?v=54" defer></script>
+  <link rel="stylesheet" href="saha-oturumu.css?v=58">
+  <script src="saha-oturumu.js?v=58" defer></script>
   <script src="report-merge.js?v=3" defer></script>
   <script src="message-analyzer.js?v=2" defer></script>
   <script src="image-ocr.js" defer></script>
   <link rel="stylesheet" href="learning-path.css?v=54">
-  <script src="learning-path.js?v=54" defer></script>
-  <script src="guest-progress.js?v=54" defer></script>
+  <script src="learning-path.js?v=58" defer></script>
+  <script src="guest-progress.js?v=58" defer></script>
   <script src="chatbot-data.js" defer></script>
   <script src="chatbot.js" defer></script>
   <script src="media-lab.js?v=51" defer></script>
@@ -776,9 +777,16 @@
               </li>
               <li>
                 <div class="journey-row">
-                  <h3><a href="#olcme" data-step="post">Son test ve geri bildirim</a></h3>
-                  <p>Aynı oturum koduyla “3. Son test”i gönderin. Ardından “4. Geri bildirim” bölümünde görüşünüzü paylaşabilirsiniz.</p>
+                  <h3><a href="#olcme" data-step="post">Son test</a></h3>
+                  <p>Dört ortak dersten sonra aynı oturum koduyla son testi gönderin.</p>
                   <label><input type="checkbox" data-path-step="post"> Son test onayını gördüm</label>
+                </div>
+              </li>
+              <li>
+                <div class="journey-row">
+                  <h3><a href="#olcme" data-step="feedback">Geri bildirim</a></h3>
+                  <p>İsterseniz eğitimle ilgili görüşlerinizi aynı kodla paylaşın.</p>
+                  <label><input type="checkbox" data-path-step="feedback"> Görüşümü ilettim veya bu adımı atladım</label>
                 </div>
               </li>
             </ol>
@@ -980,53 +988,76 @@
       <div class="wrap module-wrap">
         <div class="module-heading">
           <h1 id="assessment-title" tabindex="-1">Çevrimiçi değerlendirme</h1>
-          <p>Ön testi gönderin, eğitimleri tamamlayın, ardından son testi ve geri bildirim formunu gönderin.</p>
+          <p>Eğitimden önce ve sonra vereceğiniz kararları karşılaştırın.</p>
         </div>
-        <p class="lvl-fixed">Seviye sabit · Ön test ve son test aynı ölçütlerle değerlendirilir. Alıştırmalardaki zorluk seçiminiz bu testleri değiştirmez.</p>
+        <nav id="fieldwork-progress" aria-label="Değerlendirme adımları">
+          <div class="fw-caption" aria-live="polite" aria-atomic="true">
+            <strong id="fw-position">Adım 1 / 4 · Ön test</strong>
+            <span id="fw-detail">10 soru</span>
+          </div>
+          <ol class="fw-steps">
+            <li><button type="button" data-fieldwork-step="pre" aria-controls="fieldwork-pre" aria-current="step" disabled><span aria-hidden="true">1</span>Ön test</button></li>
+            <li><button type="button" data-fieldwork-step="course" aria-controls="lesson-work" disabled><span aria-hidden="true">2</span>Ortak eğitim</button></li>
+            <li><button type="button" data-fieldwork-step="post" aria-controls="fieldwork-post" disabled><span aria-hidden="true">3</span>Son test</button></li>
+            <li><button type="button" data-fieldwork-step="feedback" aria-controls="fieldwork-feedback" disabled><span aria-hidden="true">4</span>Geri bildirim</button></li>
+          </ol>
+        </nav>
         <section class="assessment-card" id="fieldwork" aria-labelledby="fieldwork-title">
-          <h2 id="fieldwork-title">Saha değerlendirmesi</h2>
-          <p>Katılım gönüllüdür. Formu açtığınızda oturum kodunuz ve ölçüm sürümü Google Forms’a iletilir. Formu gönderdiğinizde yanıtlar ve gönderim zamanı eğitimi değerlendirmek üzere sınırlı erişimli Google Sheets tablosuna kaydedilir. Formlarda ad, e-posta ve telefon istenmez.</p>
-          <p><a href="gizlilik.html#olcum">Saha değerlendirmesinde veri kullanımı</a> sayfasında pilot gözlemlerini ve haklarınızı okuyabilirsiniz. Eğitime formları doldurmadan devam edebilir, çekilmek isterseniz <a href="hakkinda.html#olcum-iletisim">saha sorumlusuna özel olarak ulaşabilirsiniz</a>.</p>
+          <h2 id="fieldwork-title">Başlamadan önce</h2>
           <p id="fieldwork-cohort" hidden></p>
-          <div id="fieldwork-start" class="public-actions">
+          <a id="fw-legacy" href="?olcum=v42#olcme" hidden>Önceki 5 soruluk oturumuma dön</a>
+          <div id="fieldwork-start">
+            <p id="fw-instructions">İki bölümde toplam 10 soru var. Her durumda size en uygun yanıtı seçin. Kararsızsanız “Emin değilim” seçeneğini kullanabilirsiniz.</p>
+            <p class="lvl-fixed">Ön test ve son test aynı becerileri ölçer. Alıştırmalardaki zorluk seçiminiz bu testleri değiştirmez.</p>
+          </div>
+          <details id="fw-privacy" open>
+            <summary>Katılım ve veri kullanımı</summary>
+            <p>Katılım gönüllüdür. Formu açtığınızda oturum kodunuz ve ölçüm sürümü Google Forms’a iletilir. Formu gönderdiğinizde yanıtlar ve gönderim zamanı sınırlı erişimli Google Sheets tablosuna kaydedilir. Ad, e-posta ve telefon istenmez.</p>
+            <p><a href="gizlilik.html#olcum">Veri kullanımı ve haklarınız</a> · <a href="hakkinda.html#olcum-iletisim">Saha sorumlusuna ulaşın</a></p>
+          </details>
+          <div id="fw-actions" class="public-actions">
             <button class="start-button" id="fieldwork-begin" type="button" disabled>Ön testi başlat</button>
+            <a href="#ders-ortak-oltalama">Testlere katılmadan eğitime geç</a>
           </div>
           <div id="fieldwork-session" hidden>
-            <h3>Oturum kodunuz <strong id="fieldwork-code"></strong></h3>
-            <p>Başka cihazdan devam etmek için kodunuzu saklayın.</p>
-            <div class="public-actions">
-              <button class="outline-button" id="fieldwork-copy" type="button">Kodu kopyala</button>
-              <button class="outline-button" id="fieldwork-share" type="button" hidden>Kodumu kendime gönder</button>
-            </div>
+            <details id="fw-code-panel">
+              <summary>Oturum kodunuz <strong id="fieldwork-code"></strong></summary>
+              <p>Başka cihazdan devam etmek için kodunuzu saklayın.</p>
+              <div class="public-actions">
+                <button class="outline-button" id="fieldwork-copy" type="button">Kodu kopyala</button>
+                <button class="outline-button" id="fieldwork-share" type="button" hidden>Kodumu kendime gönder</button>
+              </div>
+            </details>
             <div id="fieldwork-forms" hidden>
-              <nav class="public-actions" aria-label="Değerlendirme adımları">
-                <button class="outline-button" type="button" data-fieldwork-step="pre" aria-pressed="false" aria-controls="fieldwork-pre">1. Ön test</button>
-                <a class="outline-button" href="#ders-ortak-oltalama">2. Ortak eğitim</a>
-                <button class="outline-button" type="button" data-fieldwork-step="post" aria-pressed="false" aria-controls="fieldwork-post">3. Son test</button>
-                <button class="outline-button" type="button" data-fieldwork-step="feedback" aria-pressed="false" aria-controls="fieldwork-feedback">4. Geri bildirim</button>
-              </nav>
+              <div id="fw-resume" hidden>
+                <p id="fw-resume-info" tabindex="-1"></p>
+                <div class="public-actions">
+                  <button class="start-button" type="button" id="fw-open">Ön testi aç</button>
+                  <a href="#ders-ortak-oltalama" id="fw-guide-course" hidden>Ortak eğitime git</a>
+                </div>
+              </div>
               <section id="fieldwork-pre" class="fieldwork-stage" aria-labelledby="fieldwork-pre-title" hidden>
-                <h3 id="fieldwork-pre-title" tabindex="-1">Eğitimden önce</h3>
-                <p><span id="count-pre">Beş</span> soruyu yanıtlayın. Formun altındaki <strong>Gönder</strong> düğmesine basıp Google Forms’un onay ekranını bekleyin.</p>
+                <h3 id="fieldwork-pre-title" tabindex="-1">Ön test</h3>
+                <p><span id="count-pre">On</span> soruyu yanıtlayın. Formun altındaki <strong>Gönder</strong> düğmesine basıp Google Forms’un onay ekranını bekleyin.</p>
                 <p><a data-fieldwork-external target="_blank" rel="noopener noreferrer">Ön testi ayrı sekmede aç</a></p>
                 <div data-fieldwork-frame></div>
                 <div data-rate-test="pre"></div>
                 <div class="public-actions">
-                  <a class="outline-button" href="#ders-ortak-oltalama">Ön testi gönderdim, derslere geç</a>
+                  <a class="start-button" id="fw-next-course" href="#ders-ortak-oltalama">Ön testi gönderdim, ortak eğitime geç</a>
                   <a class="outline-button" href="#egitim-videolari">Eğitim videolarına git</a>
                 </div>
               </section>
               <section id="fieldwork-post" class="fieldwork-stage" aria-labelledby="fieldwork-post-title" hidden>
-                <h3 id="fieldwork-post-title" tabindex="-1">Eğitimden sonra</h3>
-                <p>Eğitimi tamamladıktan sonra <span id="count-post">beş</span> soruyu yanıtlayın. <strong>Gönder</strong> düğmesine basıp Google Forms’un onay ekranını bekleyin.</p>
+                <h3 id="fieldwork-post-title" tabindex="-1">Son test</h3>
+                <p>Eğitimi tamamladıktan sonra <span id="count-post">on</span> soruyu yanıtlayın. <strong>Gönder</strong> düğmesine basıp Google Forms’un onay ekranını bekleyin.</p>
                 <p><a data-fieldwork-external target="_blank" rel="noopener noreferrer">Son testi ayrı sekmede aç</a></p>
                 <div data-fieldwork-frame></div>
                 <div data-rate-test="post"></div>
-                <div class="public-actions"><button class="outline-button" type="button" data-fieldwork-step="feedback">Son testi gönderdim, geri bildirime geç</button></div>
+                <div class="public-actions"><button class="start-button" type="button" data-fieldwork-step="feedback">Son testi gönderdim, geri bildirime geç</button></div>
               </section>
               <section id="fieldwork-feedback" class="fieldwork-stage" aria-labelledby="fieldwork-feedback-title" hidden>
                 <h3 id="fieldwork-feedback-title" tabindex="-1">Geri bildirim</h3>
-                <p><span id="count-feedback">Üç</span> kısa soruyu yanıtlayın ve <strong>Gönder</strong> düğmesine basın. Google Forms’un onay ekranı göründüğünde geri bildiriminiz kaydedilmiştir.</p>
+                <p><span id="count-feedback">Dört</span> kısa soruyu yanıtlayın ve <strong>Gönder</strong> düğmesine basın. Google Forms’un onay ekranı göründüğünde geri bildiriminiz kaydedilmiştir.</p>
                 <p><a data-fieldwork-external target="_blank" rel="noopener noreferrer">Geri bildirim formunu ayrı sekmede aç</a></p>
                 <div data-fieldwork-frame></div>
               </section>
@@ -1201,7 +1232,7 @@
     <footer class="site-footer">
       <div class="wrap footer-grid">
         <div class="footer-project"><h2>Bu site kimin, ne için?</h2><p>Tıklamadan Önce Düşün, Topluma Hizmet Uygulamaları dersi proje ekibinin hazırladığı ücretsiz bir eğitim çalışmasıdır. Gençlerin, ebeveynlerin ve yetişkinlerin sahte mesajları ve dolandırıcılık girişimlerini tanımasına yardımcı olur.</p><p><a href="hakkinda.html">Proje hakkında</a></p><p><a href="https://www.youtube.com/@guvenlidijitaltoplum" target="_blank" rel="noopener noreferrer" aria-label="YouTube · Güvenli Dijital Toplum (yeni sekmede açılır)">YouTube · Güvenli Dijital Toplum</a></p><p><a href="https://www.instagram.com/sibertoplum.1/" target="_blank" rel="noopener noreferrer" aria-label="Instagram · @sibertoplum.1 (yeni sekmede açılır)">Instagram · @sibertoplum.1</a></p></div>
-        <div><h2>Proje bilgileri</h2><a href="hakkinda.html#iletisim">İletişim / Hata bildir</a><p>Son güncelleme: <time data-release-date datetime="2026-12-14">14 Aralık 2026</time></p><a href="gizlilik.html">Gizlilik ve veri kullanımı</a></div>
+        <div><h2>Proje bilgileri</h2><a href="hakkinda.html#iletisim">İletişim / Hata bildir</a><p>Son güncelleme: <time data-release-date datetime="2026-12-19">19 Aralık 2026</time></p><a href="gizlilik.html">Gizlilik ve veri kullanımı</a></div>
         <div class="footer-sources"><h2>Bilgi kaynakları</h2><ul><li><a href="https://www.turkiye.gov.tr/siberguvenlik-internet-ihbar-basvurusu">Siber Güvenlik Başkanlığı · Zararlı bağlantı bildirimi</a></li><li><a href="https://www.usom.gov.tr/zararli-baglantilar/x.html">USOM · Zararlı bağlantı bildirimi hakkında duyuru</a></li><li><a href="https://www.turkiye.gov.tr/">e-Devlet Kapısı</a></li><li><a href="https://www.turkiye.gov.tr/emniyet-genel-mudurlugu">Emniyet Genel Müdürlüğü · e-Devlet hizmetleri</a></li><li><a href="https://www.isbank.com.tr/blog/telefon-dolandiriciligi-nasil-anlasilir">İş Bankası · Telefon dolandırıcılığı</a></li><li><a href="https://www.garantibbva.com.tr/dijital-bankacilik/guvenlik">Garanti BBVA · Dijital bankacılık güvenliği</a></li><li><a href="https://www.guvenliweb.org.tr/">BTK · Güvenli Web</a></li><li><a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" hreflang="en">CISA · Sahte mesajları tanıma (İngilizce)</a></li><li><a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams" hreflang="en">FTC · Sahte mesajları tanıma ve bildirme (İngilizce)</a></li><li><a href="https://www.w3.org/WAI/older-users/">W3C · Yaşa bağlı erişilebilirlik ihtiyaçları</a></li></ul><a href="hakkinda.html#kaynaklar">Tüm kaynakları görün</a></div>
       </div>
     </footer>

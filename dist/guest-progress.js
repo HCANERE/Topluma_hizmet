@@ -5,7 +5,7 @@
   const keys = { scores: 'tod-progress-v1', review: 'tod-review-v1', steps: 'tod-learning-path-v1', largeText: 'tod-large-text' };
   const categories = new Set(['youth', 'parents', 'seniors']);
   const questionIds = new Set(Object.values(window.TOD_DATA).flatMap((group) => group.questions.map((question) => question.id)));
-  const stepIds = new Set(['pre', 'message', 'video', 'decision', 'post']);
+  const stepIds = new Set(['pre', 'message', 'video', 'decision', 'post', 'feedback']);
   const status = document.getElementById('guest-status');
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch (_) { return fallback; } };
   function validate(input) {

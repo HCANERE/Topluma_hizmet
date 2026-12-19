@@ -1,5 +1,7 @@
 # Saha pilotu ve erişilebilirlik kontrolü
 
+> **19 Aralık 2026** · Güncel on soruluk ölçüm için [v43 kılavuzunu](v43-saha-prova.md) ve [moderatör akışını](saha-moderator-kilavuzu.md) kullanın. Önceki üç formlu kurulum ve puanlama aşağıda eski oturumlar için tutuluyor. Yeni sonuçlar Özet PILOT, Özet TEST ve Özet SAHA sekmelerindedir.
+
 Bu kılavuz, saha çalışmasının hazırlığını ve kontrol adımlarını tarif eder. Uygulamadan önce danışman onayını ve kurumun izin sürecini doğrulayın. Pilotun genç grubuna 18 yaş ve üzeri gönüllüler alın. Daha küçük katılımcıları dahil edecekseniz bunu önceden danışmanla ve kurumla görüşün. Uygulanacak veli izni ve katılımcı onayı süreci tamamlandıktan sonra davet edin.
 
 Katılımcıyla çalışırken [moderatör kılavuzundaki](saha-moderator-kilavuzu.md) giriş metnini, süre planını ve gözlem ölçütlerini kullanın.

@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   const requested = new URLSearchParams(window.location?.search || '').get('olcum');
-  const version = requested === 'v43' ? 'v43' : 'v42';
+  const version = requested === 'v42' ? 'v42' : 'v43';
   function route(phase, code) {
     if (version !== 'v43' || phase === 'feedback') return phase;
     const ab = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'.indexOf(code.slice(-12)[0]) % 2 === 0;
@@ -68,9 +68,15 @@
   const key = (version === 'v43' ? 'tod-fieldwork-code-v43' : 'tod-fieldwork-code-v1') + (prefix ? '-' + currentCohort : '');
   const phases = Object.keys(formLabels);
   const roles = version === 'v43' ? ['preA','preB','postA','postB','feedback'] : phases;
-  if (version === 'v43') {
-    get('fieldwork-title').textContent = 'Saha değerlendirmesi · v43';
-    for (const phase of phases) get('count-' + phase).textContent = {pre:'Sekiz', post:'sekiz', feedback:'Dört'}[phase];
+  if (version === 'v42') {
+    get('fw-instructions').textContent = 'Önceki oturumunuza beş soruluk testlerle devam edin.';
+    for (const phase of phases) get('count-' + phase).textContent = {pre:'Beş', post:'beş', feedback:'Üç'}[phase];
+  } else {
+    // Older codes stay on the previous forms so a pair cannot cross versions.
+    const legacy = get('fw-legacy');
+    const previous = 'tod-fieldwork-code-v1' + (prefix ? '-' + currentCohort : '');
+    try { legacy.hidden = cohort(localStorage.getItem(previous)) !== currentCohort; } catch (_) {}
+    legacy.href = '?olcum=v42' + (prefix ? '&oturum=' + currentCohort : '') + '#olcme';
   }
   const controls = [...document.querySelectorAll('[data-fieldwork-step]')];
   const sessionControls = ['fieldwork-begin', 'fieldwork-new', 'fieldwork-use-code'].map(get);
@@ -90,13 +96,133 @@
   }
   share.hidden = typeof navigator.share !== 'function';
 
+  // This is a location indicator. Only the form's confirmation screen proves submission.
+  const bar = get('fieldwork-progress');
+  const stops = [...bar.querySelectorAll('button')];
+  const titles = {pre:'Ön test', course:'Ortak eğitim', post:'Son test', feedback:'Geri bildirim'};
+  const stopIds = stops.map(button => button.dataset.fieldworkStep);
+  const resume = get('fw-resume');
+  const lesson = () => window.TOD_LESSON_NAV?.coreProgress();
+  const courseLink = () => '#ders-ortak-' + (lesson()?.remaining[0] || 'oltalama');
+  const inCourse = () => location.hash.startsWith('#ders-ortak-');
+  const positionKey = key + '-position';
+  let selected = 'pre';
+  let openPanel = '';
+  let pending = '';
+  try {
+    const [owner,phase] = (sessionStorage.getItem(positionKey) || '').split(':');
+    if (code && owner === code && stopIds.includes(phase)) selected = phase;
+  } catch (_) {}
+
+  const header = document.querySelector('.tn-header');
+  function measure() {
+    const offset = (header?.offsetHeight || 0) + 6;
+    bar.style.setProperty('--fw-top', offset + 'px');
+    document.documentElement.style.setProperty('--fw-clear', (offset + bar.offsetHeight + 12) + 'px');
+  }
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(measure);
+    if (header) observer.observe(header);
+    observer.observe(bar);
+  }
+  function mark(step) {
+    selected = step;
+    const index = stopIds.indexOf(step);
+    const progress = lesson();
+    const count = step === 'feedback' ? (version === 'v43' ? 4 : 3) : (version === 'v43' ? 10 : 5);
+    const detail = step === 'course' ? (progress?.total || 4) + ' ders' : count + ' soru';
+    get('fw-position').textContent = 'Adım ' + (index + 1) + ' / ' + stops.length + ' · ' + titles[step];
+    get('fw-detail').textContent = detail;
+    stops.forEach((button,i) => {
+      if (i === index) button.setAttribute('aria-current','step');
+      else button.removeAttribute('aria-current');
+      button.parentElement.classList.toggle('fw-before', i < index);
+      button.disabled = !config || !code;
+    });
+    get('fw-next-course').href = courseLink();
+    if (code) {
+      try { sessionStorage.setItem(positionKey,code + ':' + step); } catch (_) {}
+    }
+    measure();
+  }
+  function guide(step) {
+    openPanel = '';
+    for (const item of phases) get('fieldwork-' + item).hidden = true;
+    resume.hidden = false;
+    const prompts = {
+      pre: 'Henüz ön testi göndermediyseniz buradan başlayın. Gönderdiyseniz yukarıdan ortak eğitimi seçin.',
+      course: 'Kaldığınız dersten devam edin. Dersleri bitirdiyseniz yukarıdan son testi seçin.',
+      post: 'Ön testin gönderildiğine dair onayı gördünüz mü? Dört ortak dersi de tamamladıysanız son teste geçin.',
+      feedback: 'Son testin onay ekranını gördükten sonra aynı oturum koduyla görüşlerinizi paylaşabilirsiniz. Bu adım isteğe bağlıdır.'
+    };
+    get('fw-resume-info').textContent = prompts[step];
+    get('fw-guide-course').hidden = step !== 'post' || !lesson()?.remaining.length;
+    get('fw-guide-course').href = courseLink();
+    get('fw-open').textContent = {pre:'Ön testi aç', course:'Eğitime devam et', post:'Son testi aç', feedback:'Geri bildirim formunu aç'}[step];
+    mark(step);
+  }
+  function focusGuide() {
+    get('fw-resume-info').focus({preventScroll:true});
+    get('fw-resume-info').scrollIntoView({block:'center'});
+  }
+  function syncBar() {
+    if (code && inCourse()) {
+      get('lesson-work').before(bar);
+      mark('course');
+      return;
+    }
+    const returning = bar.nextElementSibling !== get('fieldwork');
+    if (returning) get('fieldwork').before(bar);
+    if (pending && location.hash === '#olcme') {
+      const target = pending;
+      pending = '';
+      selectPhase(target);
+    } else if (selected === 'course' && !lesson()?.remaining.length) {
+      guide('post');
+    } else if (selected !== openPanel) {
+      guide(selected);
+    } else {
+      mark(selected);
+    }
+    if (returning && location.hash === '#olcme' && !resume.hidden) focusGuide();
+  }
+  function go(step, fromBar = false) {
+    if (!code || !config) return;
+    // A first visit to a later form from the bar should explain the order before loading it.
+    if (fromBar && ['post','feedback'].includes(step) && !get('fieldwork-' + step).querySelector('iframe')) {
+      guide(step);
+      if (inCourse()) {
+        location.hash = '#olcme';
+      } else {
+        focusGuide();
+      }
+      return;
+    }
+    if (step === 'course') {
+      location.hash = courseLink();
+    } else if (inCourse()) {
+      pending = step;
+      location.hash = '#olcme';
+    } else selectPhase(step);
+  }
+  window.addEventListener('hashchange', syncBar);
+  get('fw-open').addEventListener('click', () => go(selected));
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[data-step][href="#olcme"]');
+    if (link && code && phases.includes(link.dataset.step) && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) guide(link.dataset.step);
+  });
+
   function show() {
     const active = cohort(code) === currentCohort;
     get('fieldwork-session').hidden = !active;
     get('fieldwork-start').hidden = active;
+    get('fw-actions').hidden = active;
+    get('fieldwork-title').textContent = active ? 'Değerlendirme oturumu' : 'Başlamadan önce';
+    get('fw-privacy').open = !active || !openPanel;
     get('fieldwork-code').textContent = active ? code : '';
     get('fieldwork-forms').hidden = !active || !config;
     for (const button of sessionControls) button.disabled = !config;
+    syncBar();
   }
 
   function selectPhase(phase) {
@@ -104,11 +230,11 @@
     const panel = get('fieldwork-' + phase);
     const frameSlot = panel.querySelector('[data-fieldwork-frame]');
     for (const item of phases) get('fieldwork-' + item).hidden = item !== phase;
-    for (const button of controls) {
-      if (button.hasAttribute('aria-pressed')) {
-        button.setAttribute('aria-pressed', String(button.dataset.fieldworkStep === phase));
-      }
-    }
+    openPanel = phase;
+    resume.hidden = true;
+    get('fw-privacy').open = false;
+    get('fw-code-panel').open = false;
+    mark(phase);
     if (!frameSlot.firstChild) {
       panel.querySelector('[data-fieldwork-external]').href = formUrl(config[route(phase,code)], code);
       const frame = document.createElement('iframe');
@@ -118,7 +244,9 @@
       frame.src = formUrl(config[route(phase,code)], code, true);
       frameSlot.append(frame);
     }
-    get('fieldwork-' + phase + '-title').focus();
+    const title = get('fieldwork-' + phase + '-title');
+    title.focus({preventScroll:true});
+    title.scrollIntoView({block:'start'});
   }
 
   function remember(value, openPreTest = false) {
@@ -132,9 +260,8 @@
         panel.querySelector('[data-fieldwork-frame]').replaceChildren();
         panel.hidden = true;
       }
-      for (const button of controls) {
-        if (button.hasAttribute('aria-pressed')) button.setAttribute('aria-pressed', 'false');
-      }
+      openPanel = '';
+      selected = 'pre';
     }
     code = value;
     status.textContent = 'Oturum hazır.';
@@ -154,7 +281,7 @@
       const response = await fetch(version === 'v43' ? 'saha-v43.json' : 'saha-formlari.json?v=1', { cache: 'no-store' });
       if (!response.ok) throw new Error('Form configuration unavailable');
       const value = await response.json();
-      if (version === 'v43' && value?.version !== 'v43') throw Error('Sürüm uyuşmuyor');
+      if (version === 'v43' && (value?.version !== 'v43' || value.itemsPerTest !== 10)) throw Error('Sürüm uyuşmuyor');
       const addresses = roles.map((phase) => formUrl(value?.[phase], prefix + 'AAAAAAAAAAAA'));
       if (addresses.some((address) => !address) || new Set(addresses.map((address) => new URL(address).pathname)).size !== roles.length) {
         if (prefix) {
@@ -175,7 +302,7 @@
   get('fieldwork-begin').addEventListener('click', () => remember(prefix + newCode(), true));
   get('fieldwork-new').addEventListener('click', () => remember(prefix + newCode(), true));
   retry.addEventListener('click', loadForms);
-  for (const button of controls) button.addEventListener('click', () => selectPhase(button.dataset.fieldworkStep));
+  for (const button of controls) button.addEventListener('click', () => go(button.dataset.fieldworkStep,bar.contains(button)));
   get('fieldwork-restore').addEventListener('submit', (event) => {
     event.preventDefault();
     const input = get('fieldwork-input');

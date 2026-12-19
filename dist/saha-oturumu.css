@@ -1,0 +1,121 @@
+/* The same navigation follows the participant into the shared lessons. */
+#assessment-screen .module-wrap { max-width: 990px; padding-top: clamp(18px, 3vw, 38px); }
+#assessment-screen .module-heading { margin-bottom: 22px; }
+#assessment-title { font-size: clamp(1.75rem, 3.5vw, 2.55rem); letter-spacing: -.038em; }
+#assessment-screen .module-heading p { margin: 8px 0 0; font-size: 1.05rem; }
+#fieldwork-progress {
+  --fw-accent: #05685e;
+  --fw-track: #d0dfdf;
+  position: sticky;
+  top: var(--fw-top, 78px);
+  z-index: 12;
+  margin: 0 auto 18px;
+  padding: 0 18px 14px;
+  color: #102d3e;
+  border: 1px solid #c8dbda;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 4px 14px #09263a0a;
+}
+.fw-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6em;
+  margin: 0 -18px 12px;
+  padding: .75em 1.3em;
+  border-radius: 17px 17px 0 0;
+  background: #0d2637;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+#fw-detail { font-size: .94em; font-weight: 700; color: #ffcf7c; white-space: nowrap; }
+.fw-steps {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fw-steps li { position: relative; }
+.fw-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  width: calc(100% - 48px);
+  left: calc(50% + 24px);
+  top: 18px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--fw-track);
+  pointer-events: none;
+}
+.fw-steps li.fw-before::after { background: var(--fw-accent); }
+.fw-steps button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  padding: 0 3px;
+  font: inherit;
+  font-weight: 650;
+  font-size: 1rem;
+  line-height: 1.3;
+  text-align: center;
+  color: #41586a;
+  overflow-wrap: anywhere;
+  opacity: 1;
+}
+.fw-steps button:disabled { cursor: default; -webkit-text-fill-color: currentColor; }
+.fw-steps button:enabled { cursor: pointer; }
+.fw-steps button:enabled:hover { text-decoration: underline; text-underline-offset: .18em; }
+.fw-steps button:focus-visible { outline: 3px solid #1468ac; outline-offset: 3px; }
+.fw-steps button span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--fw-track);
+  background: #f7fafb;
+  font-weight: 800;
+}
+.fw-before button span { color: var(--fw-accent); border-color: var(--fw-accent); background: #effaf6; }
+.fw-steps button[aria-current] { color: var(--fw-accent); font-weight: 800; }
+.fw-steps button[aria-current] span { color: white; background: var(--fw-accent); border-color: var(--fw-accent); box-shadow: 0 0 0 4px #def2ed; }
+#fieldwork { border: 1px solid #d5e1e5; border-radius: 18px; padding: clamp(18px, 3vw, 32px); min-width: 0; }
+#fieldwork h2, #fieldwork h3 { margin: 0; color: #102d3e; font-size: 1.45rem; line-height: 1.3; letter-spacing: -.025em; }
+#site-shell #fieldwork :is(h3,summary,button,a,input,iframe,#fw-resume-info), #fieldwork-progress + #lesson-work :is(h1,h2,h3,[tabindex],button,a) { scroll-margin-top: var(--fw-clear, 94px); }
+#fieldwork p { margin: .6em 0; line-height: 1.58; }
+#fieldwork #fieldwork-cohort { color: #624308; background: #fff6df; padding: 8px 14px; border-radius: 8px; font-size: .95rem; }
+#fieldwork .lvl-fixed { background: none; padding: 0; color: #41586a; font-size: .96rem; }
+#fieldwork details { border-top: 1px solid #dbe6e8; padding-top: 12px; margin: 14px 0 0; }
+#fieldwork summary { font-weight: 700; color: #0c5956; padding: 4px 0; cursor: pointer; }
+#fieldwork-code { display: inline-block; font-family: monospace; font-size: 1.08em; color: #123044; overflow-wrap: anywhere; }
+#fieldwork .public-actions { gap: 16px; margin: 16px 0 0; }
+#fieldwork .start-button { background: #066559; color: #fff; text-decoration: none; }
+#fieldwork .start-button:enabled:hover, #fieldwork a.start-button:hover { background: #0d403e; }
+#fieldwork [data-fieldwork-external] { font-size: .96rem; }
+#fieldwork .fieldwork-frame { max-height: calc(100dvh - var(--fw-clear, 170px) - 76px); min-height: 320px; }
+#fw-resume { margin-top: 16px; }
+#fieldwork .fieldwork-stage { padding-top: 14px; border-top: 1px solid #dbe6e8; margin-top: 14px; }
+@media (max-width: 610px) {
+  #fieldwork-progress { padding: 0 5px 10px; border-radius: 13px; margin-bottom: 12px; }
+  .fw-caption { margin: 0 -5px 10px; padding: .65em .85em; border-radius: 12px 12px 0 0; font-size: .9rem; }
+  .fw-steps button { font-size: .85rem; gap: 5px; }
+  .fw-steps button span { width: 30px; height: 30px; }
+  .fw-steps li:not(:last-child)::after { width: calc(100% - 40px); left: calc(50% + 20px); height: 3px; top: 14px; }
+  #fieldwork { padding: 16px 14px; }
+  #fieldwork .public-actions { text-align: center; }
+  #fieldwork [data-fieldwork-frame] { margin-inline: -10px; }
+}
+@media (max-height: 580px), print {
+  #fieldwork-progress { position: relative; top: auto; }
+  #site-shell #fieldwork :is(h3,summary,button,a,input,iframe), #fieldwork-progress + #lesson-work :is(h1,h2,h3,[tabindex],button,a) { scroll-margin-top: 80px; }
+  #fieldwork .fieldwork-frame { max-height: none; }
+}

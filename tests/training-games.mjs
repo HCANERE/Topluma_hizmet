@@ -7,7 +7,7 @@ import worker, { cleanAddress } from '../deployment/virustotal/worker.mjs';
 import { lessonPages } from '../content/lesson-pages.mjs';
 
 const dist = new URL('../dist/', import.meta.url);
-const context = vm.createContext({ window: {}, document: { getElementById: () => null }, URL, URLSearchParams });
+const context = vm.createContext({ window: {location:{search:"?olcum=v42"}}, document: { getElementById: () => null }, URL, URLSearchParams });
 for (const file of ['egitim-oyunlari.js', 'url-inspector.js', 'saha-oturumu.js']) {
   vm.runInContext(await readFile(new URL(file, dist), 'utf8'), context);
 }
@@ -130,10 +130,15 @@ try {
     assert.ok(assessment.includes('data-fieldwork-step="' + phase + '"'));
     assert.ok(assessment.includes('id="fieldwork-' + phase + '"'));
   }
+  const tracker = assessment.match(/<nav id="fieldwork-progress"[\s\S]*?<\/nav>/)?.[0];
+  assert.ok(tracker && assessment.indexOf(tracker) < assessment.indexOf('id="fieldwork-start"'));
+  assert.deepEqual([...tracker.matchAll(/data-fieldwork-step="([^"]+)"/g)].map(m=>m[1]), ['pre','course','post','feedback']);
+  assert.equal((tracker.match(/aria-current="step"/g) || []).length, 1);
+  assert.ok(!assessment.includes('<iframe'), 'Forms must be loaded only on explicit navigation');
   assert.equal((assessment.match(/data-fieldwork-frame/g) || []).length, 3);
   assert.ok(!assessment.includes('id="assessment-start"'));
   assert.ok(!home.includes('<script src="assessment.js"'));
-  assert.ok(home.includes('<script src="saha-oturumu.js?v=54" defer></script>'));
+  assert.ok(home.includes('<script src="saha-oturumu.js?v=58" defer></script>'));
   assert.ok(assessment.includes('id="legacy-report-link" hidden'));
   assert.ok(assessment.includes('id="fieldwork-share" type="button" hidden'));
   assert.ok(assessment.includes('href="hakkinda.html#olcum-iletisim"'));

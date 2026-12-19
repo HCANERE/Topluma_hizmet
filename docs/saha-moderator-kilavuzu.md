@@ -1,12 +1,12 @@
 # Saha pilotu moderatör kılavuzu
 
-Oturum başına 15–20 dakika ayırın. Katılımcının kendi telefonunu kullanmasına izin verin. Ön ve son test arasındaki ölçümü etkileyebileceğinden, test sorularının cevabını oturum bitene kadar açıklamayın.
+Oturum başına yaklaşık 25 dakika ayırın. Katılımcının kendi telefonunu kullanmasına izin verin. Ön ve son test arasındaki ölçümü etkileyebileceğinden, test sorularının cevabını oturum bitene kadar açıklamayın.
 
 ## Katılımcılar gelmeden önce
 
 - Kampüsten dört genç yetişkin, dört ebeveyn ve 60 yaş ve üzeri dört gönüllü planlayın. Gençler için önce 18 yaş ve üzeri gönüllülerle çalışın. 18 yaş altı katılımı için danışmanla ve kurumla önceden görüşün, gerekli veli izni ve katılımcı onayı olmadan davet göndermeyin.
 - [Pilot oturumunu](https://sibertoplum.omeratici.com/index.html?oturum=pilot#olcme) açık ve oturum kapalı bir tarayıcıda kontrol edin. Oluşan kod `PILOT-` ile başlamalı. Teknik denemeler için [TEST girişini](https://sibertoplum.omeratici.com/index.html?oturum=test#olcme) kullanın.
-- Yalnızca proje ekibinin erişebildiği yanıt tablosunu açın. `pilot-ozet` sekmesindeki tamamlanan çift sayısını ve geri bildirim sayısını başlangıç için kaydedin. Katılımcılara bir sorun veya çekilme isteği olduğunda size özel olarak nasıl ulaşacaklarını söyleyin.
+- Yalnızca proje ekibinin erişebildiği yanıt tablosunu açın. `Özet PILOT` sekmesindeki tamamlanan çift sayısını ve geri bildirim sayısını başlangıç için kaydedin. Katılımcılara bir sorun veya çekilme isteği olduğunda size özel olarak nasıl ulaşacaklarını söyleyin.
 
 ## Katılımcıya söyleyin
 
@@ -16,10 +16,10 @@ Oturum başına 15–20 dakika ayırın. Katılımcının kendi telefonunu kulla
 
 | Süre | Katılımcıya vereceğiniz görev | Kaydedeceğiniz gözlem |
 | --- | --- | --- |
-| 0–4 dk | **Ön testi başlat** düğmesini açıp gönüllü katılımı okuyun. Ön testi tamamlayıp **Gönder** düğmesine basın. | Onay ekranı görüldü mü? Oturum kodu formda geldi mi? |
-| 4–11 dk | [Sahte mesaj dersini](https://sibertoplum.omeratici.com/ogrenme/sahte-mesaj.html) açın. Gelen Kutusu Simülatörü’nde bir tur deneyin. | Kod ve oylama örneklerinde kişi neye bakıyor? Bir yönlendirmeyi bulmakta zorlandı mı? |
-| 11–14 dk | [Bağlantı Dedektifi’nde](https://sibertoplum.omeratici.com/egitim-oyunlari.html#link) bir örnek cevaplayın. Sekmeyi kapatıp aynı tarayıcıdan **Tura devam et** yolunu bulun. | Aynı örnek ve ilerleme geri geldi mi? |
-| 14–20 dk | Aynı kodla son testi, ardından geri bildirimi gönderin. | İki onay ekranı görüldü mü? Gönderimler ekip tablosunda doğru sekmede ve `pilot-ozet` içinde mi? |
+| 0–6 dk | Ön testi başlatın. Beşer soruluk iki bölümü tamamlayıp **Gönder** düğmesine basın. | Formdaki kod aynı mı? Onay ekranı görüldü mü? |
+| 6–14 dk | **Ortak eğitim** adımını seçin. Dört ortak dersi sırayla tamamlayın. | Derslerden sonra çubukta son test önerildi mi? |
+| 14–20 dk | Aynı kodla son testi gönderin. Ardından isterseniz dört soruluk geri bildirimi tamamlayın. | Özet PILOT sekmesinde eşleşen çift sayısı ve varsa geri bildirim arttı mı? |
+| 20–25 dk | Gelen Kutusu Simülatörü ve Bağlantı Dedektifi’nde birer örnek inceleyin. Yarım kalan turu aynı tarayıcıdan sürdürün. | Katılımcı kararını açıklayabiliyor mu? Aynı örnek ve ilerleme geri geldi mi? |
 
 Katılımcı takılırsa “Bu ekranda ne yapmak istersiniz?” diye sorun. Yardım gerekiyorsa düğmenin yerini gösterin ve bunu gözleme ekleyin. Sorunun cevabını veya doğru seçeneği söylemeyin.
 

@@ -111,6 +111,7 @@
     try {
       for (const key of [storageKey, reviewKey, 'tod-difficulty-v1', 'tod-large-text', 'tod-learning-path-v1', 'tod-content-preferences-v1', 'tod-assessment-aggregate-v1', 'tod-training-rounds-v1', 'tod-fieldwork-code-v1', 'tod-fieldwork-code-v1-test', 'tod-fieldwork-code-v1-pilot', 'tod-fieldwork-code-v43', 'tod-fieldwork-code-v43-pilot', 'tod-fieldwork-code-v43-test']) {
         localStorage.removeItem(key);
+        if (key.startsWith('tod-fieldwork-code-')) sessionStorage.removeItem(key + '-position');
       }
       sessionStorage.removeItem('tod-lesson-session-v47');
       sessionStorage.removeItem('tod-path-view');

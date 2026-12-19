@@ -157,12 +157,12 @@ const journey = html.slice(html.indexOf('<main id="path-screen"')).split('</main
 const pathLinks = [...journey.matchAll(/<a href="([^"]+)" data-step="([^"]+)"/g)].map(([, href, step]) => [step, href]);
 assert.deepEqual(pathLinks, [
   ['message', '#mesaj-incele'], ['video', '#video-kargo-mesaji'], ['decision', '#karar-simulatoru'],
-  ['pre', '#olcme'], ['course', '#ders-ortak-oltalama'], ['post', '#olcme']
+  ['pre', '#olcme'], ['course', '#ders-ortak-oltalama'], ['post', '#olcme'], ['feedback', '#olcme']
 ]);
 assert.ok(html.includes('id="video-kargo-mesaji"') && html.includes('data-message-example="kargo"'));
 assert.deepEqual([...journey.matchAll(/data-path-mode="([^"]+)"/g)].map(m => m[1]), ['personal','field']);
 assert.deepEqual([...journey.matchAll(/data-path-step="([^"]+)"/g)].map(m => m[1]).sort(),
-  ['decision', 'message', 'post', 'pre', 'video'], 'Manual marks stay compatible with guest backups and exclude automatic course progress');
+  ['decision', 'feedback', 'message', 'post', 'pre', 'video'], 'Manual marks stay compatible with guest backups and exclude automatic course progress');
 assert.ok(journey.includes('id="path-cancel"') && journey.includes('id="path-confirm-reset"'));
 const journeyCss = html.match(/href="(learning-path\.css[^"]*)"/)[1];
 assert.ok(worker.includes("'" + journeyCss + "'"));
