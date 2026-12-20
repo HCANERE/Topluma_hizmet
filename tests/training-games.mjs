@@ -132,7 +132,7 @@ try {
   assert.equal((tracker.match(/aria-current="step"/g) || []).length, 1);
   assert.doesNotMatch(assessment, /<iframe|docs\.google|data-fieldwork-frame/);
   assert.ok(assessment.includes('id="nt-accept"') && assessment.includes('id="fieldwork-begin" disabled'));
-  assert.ok(home.includes('<script src="olcum.js?v=62" defer></script>'));
+  assert.ok(home.includes('<script src="olcum.js?v=63" defer></script>'));
   assert.ok(assessment.includes('id="legacy-report-link" hidden'));
   assert.ok(assessment.includes('href="hakkinda.html#olcum-iletisim"'));
   assert.ok(assessment.indexOf('href="gizlilik.html#olcum"') < assessment.indexOf('id="fieldwork-begin"'));

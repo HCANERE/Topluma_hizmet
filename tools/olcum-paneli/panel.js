@@ -281,11 +281,11 @@ function sessionTable(list) {
   if (!list.length)
     return blank('Gösterilecek oturum yok.', 'Seçtiğiniz grubu ve filtreleri kontrol edin.');
   return table(
-    ['Oturum', 'Başlangıç', ...(MODE==='native'?['Dersler']:[]), 'Ön test', 'Son test', 'Fark', 'Durum', ''],
+    ['Oturum', 'Başlangıç', ...(MODE==='native'?['Dersler','Ders süresi']:[]), 'Ön test', 'Son test', 'Fark', 'Durum', ''],
     list
       .map(
         (r) =>
-          `<tr><td>${btn('detail:' + r.id, esc(r.id), 'link')}</td><td>${date(r.pre.at)}</td>${MODE==='native'?'<td>'+num(r.progress)+' / 4</td>':''}<td>${r.pre.score}</td><td>${num(r.post?.score)}</td><td class="${scoreDelta(r) > 0 ? 'positive' : ''}">${change(scoreDelta(r))}</td><td>${tag(statuses[statusOf(r)], r.feedback ? 'green' : 'gold')}</td><td>${btn('detail:' + r.id, icon('next'), 'tiny', `aria-label="${esc(r.id)} ayrıntısı"`)}</td></tr>`,
+          `<tr><td>${btn('detail:' + r.id, esc(r.id), 'link')}</td><td>${date(r.pre.at)}</td>${MODE==='native'?'<td>'+num(r.progress)+' / 4</td><td>'+studyDuration(courseTotal(r))+'</td>':''}<td>${r.pre.score}</td><td>${num(r.post?.score)}</td><td class="${scoreDelta(r) > 0 ? 'positive' : ''}">${change(scoreDelta(r))}</td><td>${tag(statuses[statusOf(r)], r.feedback ? 'green' : 'gold')}</td><td>${btn('detail:' + r.id, icon('next'), 'tiny', `aria-label="${esc(r.id)} ayrıntısı"`)}</td></tr>`,
       )
       .join(''),
     'sessionRows',
@@ -511,6 +511,7 @@ function detail(r) {
           `<div><dt>${t}</dt><dd>${r[p] ? date(r[p].at) + (p === 'feedback' ? '' : ' · ' + r[p].score + ' puan') : 'Bekliyor'}</dd></div>`,
       )
       .join('')}</dl>` +
+    (MODE==='native'?courseTimeDetail(r):'') +
     ['pre', 'post']
       .filter((p) => r[p])
       .map(
@@ -627,7 +628,7 @@ function csv() {
     'Sürüm',
     'Tür',
     MODE==='native'?'Oturum':'Oturum (maskeli)',
-    ...(MODE==='native'?['Sınıf kodu','Sınıf','Tamamlanan ders','Ders katılımı',...book.items.map(q=>q.id+' sn')]:[]),
+    ...(MODE==='native'?['Sınıf kodu','Sınıf','Tamamlanan ders','Ders katılımı','Toplam ders sn',...timedLessons.map(([,title])=>title+' sn'),...book.items.map(q=>q.id+' sn')]:[]),
     'Yaş',
     'Cihaz',
     'Sıra',
@@ -645,7 +646,7 @@ function csv() {
     book.version,
     cohorts[group],
     r.id,
-    ...(MODE==='native'?[r.room,classNameFor(r.room),r.progress,courseLabels[courseGroup(r)]||'',...book.items.map(q=>r.timings[q.id])]:[]),
+    ...(MODE==='native'?[r.room,classNameFor(r.room),r.progress,courseLabels[courseGroup(r)]||'',courseTotal(r),...timedLessons.map(([id])=>lessonSeconds(r,id)),...book.items.map(q=>r.timings[q.id])]:[]),
     r.age,
     r.device,
     r.order,

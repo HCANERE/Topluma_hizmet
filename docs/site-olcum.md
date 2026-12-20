@@ -4,9 +4,13 @@
 
 ## Yerel deneme
 
-**Ders katılımı** ekranı, ön ve son testi aynı oturumda tamamlayanları 4, 0 ve 1–3 ders olarak ayırır. “Doğrudan” grubu son testten önce tamamlanmış ortak dersi olmayanları ifade eder. Bir dersi açmak veya başka bir eğitim izlemek ölçülmez. Yarım testler ve ders sayısı bilinmeyen oturumlar karşılaştırma dışındadır. Geri bildirim şartı yoktur.
+**Ders katılımı** ekranı, ön ve son testi aynı oturumda tamamlayanları 4, 0 ve 1–3 ders olarak ayırır. “Doğrudan” grubu son testten önce tamamlanmış ortak dersi olmayanları ifade eder. Yarım bırakılan dersler süreye dahildir. Tamamlanan ders sayısını artırmaz. Yarım testler ve ders sayısı bilinmeyen oturumlar karşılaştırma dışındadır. Geri bildirim şartı yoktur.
 
 Sınıfı, ölçüm sürümünü, çalışma grubunu ve tarih aralığını seçebilirsiniz. Değişim farkı, dört ders grubunun ortalama puan değişiminden sıfır ders grubunun ortalama puan değişimi çıkarılarak hesaplanır. Bir grup boşsa fark gösterilmez. **Oturumları incele** ilgili kayıtları açar. **Raporu indir** ile oturum kodu içermeyen grup özeti alınabilir.
+
+**Ders süresi** yeni katılım onayıyla açılan oturumlarda ön testten sonra ölçülür. Ortak ders sonucuna ulaşınca veya son teste geçilince ölçüm biter. Sekme odak dışındayken ve 90 saniyelik hareketsizlikten sonra sayaç durur. Tarayıcı ders başına birikimli saniyeyi yaklaşık 15 saniyede bir ve dersten ayrılırken gönderir. Sunucu en yüksek değeri saklar. Kapanma veya çevrimdışı kullanımda son saniyeler eksik kalabilir. Kişisel dersler izlenmez.
+
+Grup süreleri eşleşmiş oturumları, ders kırılımı ise ön testi bitirenlerin o dersteki kayıtlarını kapsar. Süresiz eski kayıtlar (—) ortalamaya girmez. Yeni oturumda ders açılmadan geçilmişse toplam 0 sn olur. Süre, puan veya katılım koşulu değildir.
 
 Node.js 18+ ile PHP 8+, PDO ve pdo_sqlite kurulu olmalı. `npm start` web kökü olarak yalnızca `dist` dizinini kullanır. İlk çalıştırmada özel soru dosyasından, o yoksa örnek sorulardan bir başlangıç bankası oluşturur. Mevcut veritabanının üzerine yazmaz.
 

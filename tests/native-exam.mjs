@@ -6,6 +6,7 @@ import {once} from 'node:events';
 import {join} from 'node:path';
 import {createHash,randomBytes} from 'node:crypto';
 import assert from 'node:assert/strict';
+import {testLessonClock} from './lesson-clock.mjs';
 
 const dir=mkdtempSync(join(tmpdir(),'tod-exam-'));
 const env={...process.env,TOD_PRIVATE_DIR:dir,TOD_DSN:process.env.TOD_TEST_DSN||''};
@@ -60,6 +61,7 @@ try{
   assert.equal((await send({action:'state'})).rev,1);
   for(let n=1;n<10;n++)await answer('pre',n);
   assert.equal((await send({action:'state'})).phase,'course');
+  await send({action:'lessonTime',id:'oltalama',seconds:15},409);
   for(const id of ['oltalama','oltalama','baglanti-qr','hesap-koruma','iban-kiralama'])await send({action:'lesson',id});
   for(let n=0;n<10;n++)await answer('post',n,2);
   for(let n=0;n<4;n++)await answer('feedback',n);
@@ -78,15 +80,27 @@ try{
   assert.equal(Object.keys(row.timings).length,24);
   assert.equal(Object.keys(row.responses).length,24);
   assert.equal(row.progress,4);
+  assert.equal(row.courseSeconds,undefined);
   for(const scenario of ['skip','partial','direct']){
     const testToken=randomBytes(32).toString('hex');
     const run=payload=>send({...payload,token:testToken});
-    await run(start);
+    const timing={action:'lessonTime',id:'oltalama',seconds:15,token:testToken};
+    await run({...start,courseTiming:true});
+    await send(timing,409);
     const respond=(phase,n)=>run({action:'answer',phase,n,value:3,seconds:4});
     for(let n=0;n<10;n++)await respond('pre',n);
     const before=await run({action:'state'});
     assert.equal(before.pre.score,0);
-    if(scenario==='partial')await run({action:'lesson',id:'oltalama'});
+    assert.deepEqual(before.courseSeconds,{});
+    await send({...timing,id:'yapay-ses'},422);
+    for(const seconds of [-1,0.5,'60',86401])await send({...timing,seconds},422);
+    if(scenario==='partial'){
+      for(const seconds of [15,45,45,15])await run({...timing,seconds});
+      const v=await run({action:'lesson',id:'oltalama'});
+      assert.equal(v.courseSeconds.oltalama,45);
+      await send({...timing,seconds:56},409);
+    }
+    if(scenario!=='skip')await run({...timing,id:'baglanti-qr',seconds:11});
     if(scenario!=='direct'){
       await run({action:'beginPost'});
       await run({action:'beginPost'});
@@ -100,10 +114,14 @@ try{
     assert.equal(result.post.score,0);
     const panel=(await admin({action:'read',rev:1})).books[0].data.TEST;
     const session=panel.sessions.find(s=>s.id===result.code);
+    await send({...timing,id:'iban-kiralama'},409);
+    assert.deepEqual(session.completedLessons,scenario==='partial'?['oltalama']:[]);
+    assert.deepEqual(session.courseSeconds,scenario==='skip'?{}:scenario==='partial'?{oltalama:45,'baglanti-qr':11}:{'baglanti-qr':11});
     assert.equal(session.progress,scenario==='partial'?1:0);
     assert.equal(Object.keys(session.responses).length,20);
   }
-  console.log('İsteğe bağlı eğitim · 0 puan, ders atlama, kısmi katılım, devam ve panel doğrulandı.');
+  await testLessonClock({start,send,admin,origin,token:randomBytes(32).toString('hex')});
+  console.log('Ders süreleri · eski oturum, tekrar, yarım ders, atlama, kısmi katılım ve son test sınırı doğrulandı.');
   console.log('Site ölçümü · izin, rol, yalıtım, tekrar, sıra, sürüm, süre, puanlama ve panel eşleşmesi geçti.');
 }finally{
   if(php?.pid&&php.exitCode===null){php.kill();await once(php,'exit')}

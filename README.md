@@ -73,7 +73,7 @@ Bağımsız veritabanı ve API denemesi için `npm run test:olcum`, site ve pane
 
 ## Veri ve çevrimdışı kullanım
 
-Ad, e-posta ve telefon istenmez. Yaş ve cihaz isteğe bağlıdır. Her yanıt, süre ve ders tamamlama bilgisi onaylı katılımdan sonra site veritabanına yazılır. Bekleyen yanıt tarayıcıda tutulur. Sunucu kaydı doğrulanmadan sonraki soruya geçilmez.
+Ad, e-posta ve telefon istenmez. Yaş ve cihaz isteğe bağlıdır. Her yanıt, soru süresi, ortak derslerdeki yaklaşık etkin süre ve ders tamamlama bilgisi onaylı katılımdan sonra site veritabanına yazılır. Bekleyen yanıt tarayıcıda tutulur. Sunucu kaydı doğrulanmadan sonraki soruya geçilmez.
 
 İlk çevrimiçi açılıştan sonra temel sayfalar ve oyunlar servis çalışanı ile çevrimdışı kullanılabilir. Çevrimiçi değerlendirme formları internet bağlantısı gerektirir. OCR motoru ve Türkçe dil dosyası ilk kullanımdan sonra önbelleğe alınır. Çevrimdışı gösterim için MP4 videolar önceden indirilebilir. Tarayıcıda servis çalışanı için HTTPS veya localhost gerekir.
 

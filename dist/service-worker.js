@@ -1,6 +1,6 @@
-const CACHE = 'tod-training-v62';
+const CACHE = 'tod-training-v63';
 const CORE = [
-  'cihaz.js?v=60', 'profil.js?v=61', 'profil.css?v=60', 'media/profil-rota.svg',
+  'cihaz.js?v=60', 'profil.js?v=63', 'profil.css?v=60', 'media/profil-rota.svg',
   './', 'index.html', 'style.css', 'practice.css', 'laboratuvar.css?v=57', 'portal.css?v=16', 'portal.css?v=17', 'stitch-theme.css?v=1', 'lessons.css?v=55', 'onboarding.css?v=53', 'favicon.svg', 'manifest.webmanifest',
   'mesaj-inceleme.html', 'baglanti-inceleme.html', 'acil-yardim.html', 'hakkinda.html', 'gizlilik.html', 'egitim-oyunlari.html', 'saha-oturumu.html',
   'ogrenme/sahte-mesaj.html', 'ogrenme/baglanti-kontrolu.html', 'ogrenme/sahte-arama.html', 'ogrenme/dogrulama.html', 'ogrenme/hata-sonrasi.html',
@@ -16,7 +16,7 @@ const CORE = [
   'media/duy-p3.mp3', 'media/duy-s8.mp3', 'media/duy-f6.mp3', 'media/duy-r1.mp3',
   'vendor/jsQR.js', 'vendor/public_suffix_list.dat',
   'media/poster-wide.svg', 'media/poster-portrait.svg', 'media/stitch-shield.svg', 'media/lesson-art.svg',
-  'egitim-oyunlari.css?v=2', 'egitim-oyunlari.js?v=60', 'saha-oturumu.js?v=61', 'olcum.js?v=62', 'olcum.css?v=61', 'saha-ozeti.json?v=1', 'itibar-sorgu.json?v=1',
+  'egitim-oyunlari.css?v=2', 'egitim-oyunlari.js?v=60', 'saha-oturumu.js?v=61', 'olcum.js?v=63', 'olcum.css?v=61', 'saha-ozeti.json?v=1', 'itibar-sorgu.json?v=1',
   'oyun-inbox.json?v=46', 'oyun-link.json?v=46', 'oyun-audio.json?v=46', 'oyun-news.json?v=46',
   'oyun-profile.json?v=46', 'oyun-order.json?v=46', 'oyun-fast.json?v=46'
 ];

@@ -36,6 +36,21 @@
 .course-report td b {color:#40566f;font-weight:700}
 .course-report .link {white-space:normal;text-align:left}
 .course-report .tablebox header p {max-width:85ch}
+.study-avg,.study-note {font-size:13px;color:#40566f;line-height:1.55}
+.study-avg strong {color:var(--tone)}
+.study-note {margin:12px 22px 18px}
+.study-bar {display:flex;gap:12px;align-items:center;justify-content:space-between;white-space:nowrap}
+.study-bar span {width:clamp(55px,10vw,175px);background:#edf1f6;border-radius:6px;overflow:hidden}
+.study-bar i {display:block;height:9px;background:#007768;print-color-adjust:exact}
+@media screen and (max-width:760px){
+  .sessionRows td:nth-child(3)::before {content:'Dersler'}
+  .sessionRows td:nth-child(4)::before {content:'Ders süresi'}
+  .sessionRows td:nth-child(5)::before {content:'Ön test'}
+  .sessionRows td:nth-child(6)::before {content:'Son test'}
+  .sessionRows td:nth-child(7)::before {content:'Fark'}
+  .sessionRows td:nth-child(6) {grid-column:auto}
+  .sessionRows td:nth-child(8) {white-space:normal}
+}
 @media(max-width:760px){
   .course-cards {grid-template-columns:minmax(0,1fr)}
   .course-report,.course-cards {gap:12px}

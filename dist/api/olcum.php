@@ -24,6 +24,7 @@ function query($sql,$args=[]){
     $q=$db->prepare($sql);$q->execute($args);return $q;
 }
 function stamp(){return date('Y-m-d\TH:i:s');}
+const COURSE_IDS=['oltalama','baglanti-qr','hesap-koruma','iban-kiralama'];
 function dbOpen($dir){
     global $db,$lock,$local;
     $dsn=getenv('TOD_DSN');
@@ -99,6 +100,7 @@ function nextQuestion($s,$b){
 function publicView($s,$b){
     $view=array_intersect_key($s,array_flip(['code','rev','order','group','room','course','updated']));
     $view['phase']=phaseOf($s);
+    if(isset($s['courseSeconds']))$view['courseSeconds']=(object)$s['courseSeconds'];
     $view['question']=nextQuestion($s,$b);
     $view['skills']=$b['skills'];
     foreach(['pre','post'] as $p){
@@ -163,6 +165,10 @@ function admin($in){
         $v=array_intersect_key($s,array_flip(['age','device','order','room','updated','started']));
         $v['id']=$s['code'];$v['phase']=phaseOf($s);
         $v['progress']=count($s['course']);
+        if(isset($s['courseSeconds']) && isset($s['pre']['at'])){
+            $v['courseSeconds']=(object)$s['courseSeconds'];
+            $v['completedLessons']=$s['course'];
+        }
         foreach(['pre','post','feedback'] as $p){
             $v[$p]=result($s,$b,$p);
             if($v[$p])$b['data'][$group]['raw'][$p]++;
@@ -196,7 +202,7 @@ try{
         check($verifier&&preg_match('/^[a-f0-9]{64}$/D',$proof)&&hash_equals($verifier,hash('sha256',hex2bin($proof),true)),'Panel erişimi gerekli.',403);
         dbOpen($dir);admin($in);
     }
-    check(in_array($action,['start','state','answer','lesson','beginPost'],true));
+    check(in_array($action,['start','state','answer','lesson','lessonTime','beginPost'],true));
     $token=$in['token']??null;
     check(is_string($token)&&preg_match('/^[a-f0-9]{64}$/D',$token),'Oturum gerekli.',403);
     $hash=hash('sha256',$token);
@@ -214,6 +220,11 @@ try{
         $s=['code'=>strtoupper(bin2hex(random_bytes(6))),'order'=>random_int(0,1)?'AB':'BA','room'=>$room,'rev'=>$rev,
             'group'=>$group,'age'=>$age?:'Belirtilmedi','device'=>$device?:'Belirtilmedi','consent'=>'site-1',
             'course'=>[],'started'=>stamp(),'updated'=>stamp()];
+        // Older sessions retain their original notice and have no timing data.
+        if(($in['courseTiming']??false)===true){
+            $s['consent']='site-2';
+            $s['courseSeconds']=[];
+        }
         query('INSERT INTO tod_runs VALUES (?,?,?,?)',[$hash,$s['code'],$rev,encode($s)]);
     }else $s=decode($raw);
     $b=bank($s['rev']);
@@ -237,13 +248,21 @@ try{
         $s[$p]['answers'][$ix]=$v;$s[$p]['seconds'][$ix]=$t;
         if(count($s[$p]['answers'])===count(orderFor($s,$p)))$s[$p]['at']=stamp();
     }
+    if($action==='lessonTime'){
+        $id=$in['id']??'';$seconds=$in['seconds']??null;
+        check(in_array($id,COURSE_IDS,true)&&is_int($seconds)&&$seconds>=0&&$seconds<=86400);
+        check(isset($s['courseSeconds'])&&$phase==='course'&&!in_array($id,$s['course'],true),'Süre kaydı kapalı.',409);
+        // Cumulative checkpoints are safe to replay after an interrupted response.
+        if(($s['courseSeconds'][$id]??-1)>=$seconds)reply(publicView($s,$b));
+        $s['courseSeconds'][$id]=$seconds;
+    }
     if($action==='lesson'){
         $id=$in['id']??'';
-        check(in_array($id,['oltalama','baglanti-qr','hesap-koruma','iban-kiralama'],true));
+        check(in_array($id,COURSE_IDS,true));
         check($phase==='course'||in_array($id,$s['course'],true),'Önce ön testi tamamlayın.',409);
         if(!in_array($id,$s['course'],true))$s['course'][]=$id;
     }
-    if(in_array($action,['answer','lesson','beginPost'],true)){
+    if(in_array($action,['answer','lessonTime','lesson','beginPost'],true)){
         $s['updated']=stamp();
         query('UPDATE tod_runs SET doc=? WHERE token=?',[encode($s),$hash]);
     }

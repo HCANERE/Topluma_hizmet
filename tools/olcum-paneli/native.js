@@ -57,7 +57,7 @@ function livePage(){
     ${kpi('up','Eğitim veya son test',counts[1]+counts[2],counts[1]+' derste · '+counts[2]+' son testte','purple')}
     ${kpi('check','İki testi de bitiren',counts[3]+counts[4],counts[4]+' geri bildirim','green')}</div>`+
     section('Katılım akışı','Son kayıt · '+date(book.at)+' · 15 saniyede bir yenilenir. Dersler isteğe bağlıdır. Sayı, son test öncesinde tamamlanan dersleri gösterir. Sekmelerdeki sayaçlar başlayan herkesi içerir. Analizlere yalnızca tamamlanan testler girer.',
-    list.length?table(['Oturum','Sınıf','Aşama','Kaydedilen','Dersler','Ön','Son','Son kayıt',''],list.map(s=>tr([s.id,classNameFor(s.room),stepNames[s.phase],s.phase==='course'?'Ön test bitti':s.phase==='done'?'✓':s.waiting+' / '+(s.phase==='feedback'?4:10),s.progress+' / 4',s.pre?.score??'—',s.post?.score??'—',date(s.updated)]).replace('</tr>', '<td><button data-run="'+esc(s.id)+'">Yanıtlar</button></td></tr>')).join('')):blank('Bu grupta henüz katılım yok.','Sınıf oluşturabilir veya değerlendirme sayfasını paylaşabilirsiniz.'),share,'tablebox')+
+    list.length?table(['Oturum','Sınıf','Aşama','Kaydedilen','Dersler','Ders süresi','Ön','Son','Son kayıt',''],list.map(s=>tr([s.id,classNameFor(s.room),stepNames[s.phase],s.phase==='course'?'Ön test bitti':s.phase==='done'?'✓':s.waiting+' / '+(s.phase==='feedback'?4:10),s.progress+' / 4',studyDuration(courseTotal(s)),s.pre?.score??'—',s.post?.score??'—',date(s.updated)]).replace('</tr>', '<td><button data-run="'+esc(s.id)+'">Yanıtlar</button></td></tr>')).join('')):blank('Bu grupta henüz katılım yok.','Sınıf oluşturabilir veya değerlendirme sayfasını paylaşabilirsiniz.'),share,'tablebox')+
     section('Sınıf bağlantıları','QR kodu seçili gruba ve bu soru sürümüne bağlıdır.',
       `<div class="room-list">${book.rooms.map(r=>`<button data-class="${r.code}">${esc(r.label)} · ${r.code} ↗</button>`).join('')||'Henüz sınıf oluşturulmadı.'}</div>`);
 }
@@ -131,7 +131,7 @@ document.addEventListener('click',e=>{
       const verdict=q?(q.correct===n?'Doğru':n===3?'Emin değil':'Yanlış'):'Geri bildirim';
       return `<article class="bank-line"><div><small>${stepNames[p]} · ${id} · ${run.timings[id]} sn · ${verdict}</small><p>${esc(title)}</p><b>${esc(answer)}</b></div></article>`;
     }).join('');
-    show('Oturum '+run.id,details||'Henüz kaydedilmiş bir yanıt yok.');
+    show('Oturum '+run.id,courseTimeDetail(run)+(details||'Henüz kaydedilmiş bir yanıt yok.'));
   }
   if(b.id==='reload-native')getNative({action:'read',rev:book?currentRev():undefined});
   if(b.id==='new-room'){

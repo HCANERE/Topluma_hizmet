@@ -58,6 +58,52 @@ function clock(){
   stopClock();
   if(active()&&!document.hidden&&stage.querySelector('#nt-question'))shown=performance.now();
 }
+// Measure only the voluntary common course. Never store input events or their contents.
+let study=null;
+const idleLimit=90000;
+function tickStudy(interaction=false){
+  if(!study)return;
+  const now=performance.now();
+  study.ms+=Math.max(0,Math.min(now,study.until)-study.from);
+  study.from=now;
+  if(interaction)study.until=now+idleLimit;
+}
+function saveStudy(stop=false){
+  if(!study)return;
+  tickStudy();
+  const {id,ms,token}=study;
+  if(stop){clearInterval(study.timer);study=null;}
+  if(token!==state?.token||last()?.phase!=='course'||last().course.includes(id))return;
+  const seconds=Math.min(86400,Math.round(ms/1000));
+  const pending=state.queue.filter(c=>c.action==='lessonTime'&&c.id===id);
+  if(seconds<=Math.max(last().courseSeconds?.[id]??-1,...pending.map(c=>c.seconds)))return;
+  // Only replace unsent checkpoints. Do not change a request already in flight.
+  const tail=pending.at(-1);
+  if(tail&&(!busy||tail!==state.queue[0])){
+    tail.seconds=seconds;
+    persist();
+  }else enqueue({action:'lessonTime',id,seconds});
+}
+function watchStudy(){
+  const v=last(),id=location.hash.slice('#ders-ortak-'.length);
+  const eligible=v?.courseSeconds&&v.phase==='course'&&location.hash.startsWith('#ders-ortak-')&&
+    lessons.includes(id)&&!v.course.includes(id)&&!document.hidden&&document.hasFocus()&&
+    !get('lessons-screen').hidden&&!get('lesson-work').hidden&&
+    !state.queue.some(c=>c.action==='beginPost'||(c.action==='lesson'&&c.id===id));
+  if(study&&(!eligible||study.id!==id||study.token!==state?.token))saveStudy(true);
+  if(!eligible||study)return;
+  const pending=state.queue.filter(c=>c.action==='lessonTime'&&c.id===id);
+  const ms=1000*Math.max(v.courseSeconds[id]??0,...pending.map(c=>c.seconds));
+  const now=performance.now();
+  study={id,token:state.token,ms,from:now,until:now+idleLimit,timer:setInterval(saveStudy,15000)};
+}
+for(const name of ['pointerdown','keydown','scroll','touchstart']){
+  document.addEventListener(name,()=>tickStudy(true),{capture:true,passive:true});
+}
+for(const name of ['blur','pagehide'])addEventListener(name,()=>saveStudy(true));
+for(const name of ['focus','pageshow','hashchange'])addEventListener(name,watchStudy);
+document.addEventListener('visibilitychange',watchStudy);
+document.addEventListener('DOMContentLoaded',watchStudy);
 function illustration(q){
   if(!q.media||!/^[a-z0-9-]+\.(jpg|mp4|mp3)$/.test(q.media))return '';
   const path='media/'+q.media;
@@ -83,6 +129,7 @@ function course(v){
     <div class="nt-actions"><button type="button" id="nt-post">Son teste geç →</button></div>
     <h3>Önerilen dersler · İsteğe bağlı</h3>
     <p>En çok zorlandığınız konuları önce gösteriyoruz. Derslerdeki yanıtlarınız test puanınızı etkilemez.</p>
+    ${v.courseSeconds?'<p>Ortak derslerdeki yaklaşık etkin süre kaydedilir. Süre sınırı yoktur ve süre puanınızı etkilemez.</p>':''}
     ${priority.map(i=>`<a class="nt-topic" href="#ders-ortak-${lessons[i]}"><span>${titles[i]}</span><b>${v.course.includes(lessons[i])?'✓ Tamamlandı':'Derse git →'}</b></a>`).join('')}
     ${v.pre.topics[4]<2?'<p>Ek öneri · <a href="#ders-yapay-ses">Ses taklidini nasıl doğrularsınız?</a></p>':''}`;
 }
@@ -143,7 +190,7 @@ async function sync(){
       const timeout=setTimeout(()=>controller.abort(),12000);
       let res,view;
       try{
-        res=await fetch('api/olcum.php',{method:'POST',cache:'no-store',redirect:'error',
+        res=await fetch('api/olcum.php',{method:'POST',cache:'no-store',redirect:'error',keepalive:command.action==='lessonTime',
           headers:{'Content-Type':'application/json','X-TOD':'site'},signal:controller.signal,
           body:JSON.stringify({...command,token:run.token})});
         view=await res.json();
@@ -189,7 +236,7 @@ start.onclick=()=>{
   state={token,queue:[]};
   if(!persist()){state=null;status.textContent='Devam edebilmek için tarayıcıda site verilerini saklamaya izin verin.';return}
   draw();
-  enqueue({action:'start',group,room,consent:true,age:get('nt-age').value,device:get('nt-device').value});
+  enqueue({action:'start',group,room,consent:true,courseTiming:true,age:get('nt-age').value,device:get('nt-device').value});
 };
 retry.onclick=sync;
 get('nt-new').onclick=()=>{
@@ -201,6 +248,7 @@ get('nt-new').onclick=()=>{
 };
 function beginPost(){
   if(last()?.phase!=='course'||state.queue.some(c=>c.action==='beginPost'))return;
+  saveStudy(true);
   enqueue({action:'beginPost'});
 }
 get('fieldwork-progress').onclick=e=>{
@@ -210,9 +258,10 @@ get('fieldwork-progress').onclick=e=>{
   if(last()?.phase==='feedback')showFeedback=true;
   if(state?.queue.length)sync();else draw(true);
 };
-window.TOD_EXAM={summary,done,beginPost,clear:()=>{clearTimeout(timer);state=null;localStorage.removeItem(storeKey)},
+window.TOD_EXAM={summary,done,beginPost,clear:()=>{clearTimeout(timer);state=null;saveStudy(true);localStorage.removeItem(storeKey)},
   complete(id){
-    if(last()?.phase==='course'&&!last().course.includes(id)&&!state.queue.some(c=>c.id===id))enqueue({action:'lesson',id});
+    if(study?.id===id)saveStudy(true);
+    if(last()?.phase==='course'&&!last().course.includes(id)&&!state.queue.some(c=>c.action==='lesson'&&c.id===id))enqueue({action:'lesson',id});
   }};
 addEventListener('storage',e=>{
   if(e.key===storeKey&&!busy){state=read()[scope]||null;draw();document.dispatchEvent(new Event('tod:exam'))}

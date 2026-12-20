@@ -210,7 +210,7 @@ function settings(p){
     ${card('Profil simgem',`<p>Ad veya iletişim bilgisi vermeden bir simge seçebilirsiniz.</p><div class="pf-avatars">${avatars.map((i,n)=>`<button data-pf="avatar:${n}" type="button" aria-pressed="${p.avatar===n}">${icon(i)}${api.choices[n]}</button>`).join('')}</div><div id="pf-level"></div>`)}
     ${card('Zorluk değerlendirmelerim',chart.length?feedback+`<p>Her etkinlik ve seviye için son değerlendirmeniz gösterilir.</p>`:empty('Bir etkinliğin sonunda zorlukla ilgili görüşünüzü seçtiğinizde dağılımı burada görebilirsiniz.'))}
     ${card('Cihaz ve gizlilik',`<p>Bu profil, kullandığınız cihazdaki bu tarayıcıya aittir. Aynı tarayıcı profilini kullananlar da ilerlemenizi görebilir. Başka bir cihazda veya tarayıcıda ayrı bir profil oluşur. Tarayıcı verileri silinirse profil kaybolur.</p>
-    <p>Kişisel profiliniz proje tablosuna gönderilmez. Gönüllü değerlendirmede yanıtlarınız, süreler ve ortak ders tamamlama bilgileri ayrıca sunucuda saklanır. Profilinizi temizlemek daha önce gönderdiğiniz yanıtları silmez.</p>
+    <p>Kişisel profiliniz proje tablosuna gönderilmez. Gönüllü değerlendirmede yanıtlarınız, soru süreleri, ortak derslerdeki yaklaşık etkin süreler ve tamamlama bilgileri ayrıca sunucuda saklanır. Profilinizi temizlemek daha önce gönderdiğiniz yanıtları silmez.</p>
     <div class="pf-controls">${action('backup','İlerleme yedeğini yönet')}${link('gizlilik.html','Veri kullanımı')}
     <button type="button" data-pf="delete" class="pf-delete">Bu tarayıcıdaki kayıtlarımı sil</button></div>
     <p>İlerleme yedeği en iyi oyun puanlarını, tekrar planını, öğrenme işaretlerini ve metin tercihini taşır. Etkinlik listesini ayrıca Geçmişim bölümünden indirebilirsiniz.</p>`,'','pf-wide')}
