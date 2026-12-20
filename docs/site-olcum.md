@@ -4,6 +4,8 @@
 
 ## Yerel deneme
 
+Ön testten sonra önerilen dört ders, o konudaki doğru sayısı azdan çoğa sıralanır. Yarım kalan ortak derse devam önerisi önceliklidir. “Eğitimi atla ve son teste geç” seçeneği puan ve ders koşulu olmadan kullanılabilir. Ders yanıtları test puanını değiştirmez. Saha grubunda panel, her iki ana grupta da ilk 15 eşleşmiş oturuma ilerlemeyi gösterir. Bu hedef istatistiksel yeterlilik ölçütü değildir.
+
 **Ders katılımı** ekranı, ön ve son testi aynı oturumda tamamlayanları 4, 0 ve 1–3 ders olarak ayırır. “Doğrudan” grubu son testten önce tamamlanmış ortak dersi olmayanları ifade eder. Yarım bırakılan dersler süreye dahildir. Tamamlanan ders sayısını artırmaz. Yarım testler ve ders sayısı bilinmeyen oturumlar karşılaştırma dışındadır. Geri bildirim şartı yoktur.
 
 Sınıfı, ölçüm sürümünü, çalışma grubunu ve tarih aralığını seçebilirsiniz. Değişim farkı, dört ders grubunun ortalama puan değişiminden sıfır ders grubunun ortalama puan değişimi çıkarılarak hesaplanır. Bir grup boşsa fark gösterilmez. **Oturumları incele** ilgili kayıtları açar. **Raporu indir** ile oturum kodu içermeyen grup özeti alınabilir.

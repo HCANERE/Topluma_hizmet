@@ -35,7 +35,40 @@
 a.nt-topic {display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:14px 0;border-top:1px solid #d8e2e7;text-decoration:none;color:#0d6459;font-weight:700}
 .nt-topic span {flex:1;min-width:145px}
 .nt-topic:hover {text-decoration:underline}
+#lesson-work .shared-progress {display:block;width:100%;height:12px;margin:8px 0 18px;accent-color:#076458}
+.nt-plan {overflow-wrap:anywhere}
+.nt-plan-head,.nt-choice,.nt-lesson {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
+.nt-plan-head {color:#15594f;font-size:.98rem}
+#native-test .nt-plan progress {height:10px;margin:10px 0 20px}
+.nt-feature {display:grid;grid-template-columns:minmax(0,1fr) 34%;align-items:center;gap:16px;padding:clamp(18px,4vw,30px);background:#102e42;border-radius:16px;color:white}
+#native-test .nt-feature h2 {color:white;margin:6px 0 8px;text-wrap:balance}
+#native-test .nt-feature p {color:#edf6f8;margin:0 0 18px}
+.nt-feature svg {width:100%;background:#e1f3f0;border-radius:14px}
+.nt-feature .nt-type {font-weight:700}
+#native-test a.nt-start {display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:50px;padding:12px 22px;border-radius:10px;background:#ffca68;color:#102e42;text-decoration:none;font-weight:800;font-size:1.09rem}
+#native-test a.nt-start:hover {background:#ffdc97}
+#native-test a.nt-start:focus-visible {outline-color:white}
+.nt-choice {margin:12px 0 22px;font-size:.93rem;color:#405b69}
+.nt-choice>span {flex:1 1 235px}
+#native-test #nt-post {background:transparent;color:#254f66;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:8px 0;font-size:.95rem;text-align:left}
+#native-test #nt-post:hover {color:#075f55}
+#native-test .nt-plan h3 {font-size:1.24rem;margin:0}
+.nt-outline {border:1px solid #c8dadc;border-radius:13px}
+#native-test .nt-lesson {padding:14px 16px;text-decoration:none}
+.nt-lesson+.nt-lesson {border-top:1px solid #dbe6e8}
+.nt-lesson:first-child {border-radius:12px 12px 0 0}
+.nt-lesson:last-child {border-radius:0 0 12px 12px}
+.nt-lesson small {display:block;font-size:.9rem;color:#425d6d;font-weight:500}
+.nt-lesson b {font-size:.92rem}
+.nt-priority {background:#e8f6f0}
+.nt-lesson:hover {background:#eff5fa}
+#native-test .nt-plan .nt-recording {color:#49616d;font-size:.92rem}
 @media(max-width:650px){
+ .nt-feature {grid-template-columns:minmax(0,1fr)}
+ .nt-feature svg {display:none}
+ #native-test a.nt-start {width:100%;box-sizing:border-box}
+ .nt-choice {display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+ .nt-lesson {gap:4px 12px}
  #native-test #fieldwork-progress ol {grid-template-columns:1fr 1fr}
  #native-test #fieldwork-progress button {font-size:.9rem;padding:9px 4px}
  #nt-question legend {font-size:1.12rem;padding:15px}

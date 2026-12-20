@@ -71,12 +71,20 @@ function courseReport(list) {
   };
 }
 
+function courseGoal(g) {
+  if(group!=='SAHA')return '';
+  const goal=15;
+  const status=g.n>=goal?'İlk hedefe ulaşıldı':(goal-g.n)+' oturum kaldı';
+  return `<div class="course-goal"><label>İlk hedef · ${g.n} / ${goal} eşleşmiş oturum
+    <progress value="${Math.min(goal,g.n)}" max="${goal}"></progress></label><span>${status}</span></div>`;
+}
 function courseCard(g) {
   const bar = (title,score) => `<div class="course-score"><span>${title}</span>
     <span aria-hidden="true"><i style="width:${score}%"></i></span><strong>${num(score)}</strong></div>`;
   return `<article class="box course-card ${g.key}">
     <div class="course-caption"><span>${g.key==='full'?'4 / 4 ders':'0 / 4 ders'}</span> ${g.n} oturum</div>
     <h2>${g.label}</h2>
+    ${courseGoal(g)}
     ${g.n ? `<div class="course-delta"><strong>${change(g.mean)}</strong> puan değişimi</div>
       ${bar('Ön test',g.pre)}${bar('Son test',g.post)}
       <p class="study-avg">Ortalama toplam süre <strong>${studyDuration(g.time.avg)}</strong> · ${g.time.n} oturum</p>
@@ -95,7 +103,7 @@ function coursePage() {
     `Dört dersi tamamlayanların ortalama puan değişimi, doğrudan geçenlere göre <strong>${num(Math.abs(gap))} puan ${gap>0?'daha yüksek':'daha düşük'}.</strong>`;
   const cards = `<div class="course-cards">${courseCard(full)}${courseCard(direct)}</div>`;
   const scope = `<div class="box course-gap"><h2>Ortalama değişim farkı</h2><p>${message}</p>
-    <small>Değişim, son test puanından ön test puanı çıkarılarak hesaplanır. Gruplar kendi seçimleriyle oluştuğu için fark tek başına eğitimin etkisini göstermez.</small></div>`;
+    <small>Değişim, son test puanından ön test puanı çıkarılarak hesaplanır. Gruplar kendi seçimleriyle oluştuğu için fark tek başına eğitimin etkisini göstermez. ${group==='SAHA'?'Hedefler seçili filtrelere göre hesaplanır ve yalnızca katılımı izlemek içindir.':''}</small></div>`;
   const groupTable = table(['Ders katılımı','Oturum','Ön test','Son test','Değişim','Ortanca değişim','Puanı yükselen','Ort. toplam süre','Ortanca süre','Süre kaydı'],
     groups.map(g=>`<tr><td>${g.n?btn('courseList:'+g.key,g.label,'link'):g.label}</td><td>${g.n}</td>
       <td>${num(g.pre)}</td><td>${num(g.post)}</td><td>${change(g.mean)}</td><td>${change(g.median)}</td>

@@ -18,6 +18,9 @@
 .course-card.direct {--tone:#3358bb;--tint:#eaf0ff}
 .course-caption,.course-trend {display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:#4e657a}
 .course-caption {justify-content:space-between;margin-bottom:13px}
+.course-goal {margin:12px 0;color:#40566f;font-size:13px}
+.course-goal label {display:block;font-weight:700}
+.course-goal progress {display:block;width:100%;height:10px;accent-color:var(--tone);margin:6px 0}
 .course-caption span {font-weight:800;color:var(--tone);background:var(--tint);padding:4px 10px;border-radius:7px}
 .course-delta {color:var(--hint);margin:10px 0 14px;font-size:13px}
 .course-delta strong {font-size:31px;letter-spacing:-1px;color:var(--ink);margin-right:5px}

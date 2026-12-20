@@ -106,8 +106,9 @@
     return lessons.filter((l, i) => (activeFilter === 'all' || l.group === activeFilter) &&
       terms.every(term => topics[i].includes(term)));
   }
+  const coreOrder = () => window.TOD_EXAM?.courseOrder?.() || common;
   function coreProgress() {
-    const remaining = common.filter(id => attempts.get('ortak-' + id)?.phase !== 'result');
+    const remaining = coreOrder().filter(id => attempts.get('ortak-' + id)?.phase !== 'result');
     const started = common.some(id => attempts.has('ortak-' + id));
     return { remaining, started, finished:common.length - remaining.length, total:common.length };
   }
@@ -158,14 +159,15 @@
     const {remaining, started, finished, total} = coreProgress();
     const a = byId('course-start');
     byId('course-status').textContent = finished + ' / ' + total + ' ders tamamlandı';
-    a.href = remaining.length ? '#ders-ortak-' + remaining[0] : '#olcme';
+    const suggested = window.TOD_EXAM?.recommendation?.()?.id || remaining[0];
+    a.href = remaining.length ? '#ders-ortak-' + suggested : '#olcme';
     a.textContent = !remaining.length ? 'Değerlendirmeye geç →' : started ? 'Eğitime devam et →' : 'Ortak eğitime başla →';
     const outline = byId('course-outline');
     outline.replaceChildren();
-    common.forEach((id,i)=>{
+    coreOrder().forEach((id,i)=>{
       const item = el('li');
       const done = !remaining.includes(id);
-      const current = id === remaining[0];
+      const current = id === suggested;
       const title = lessons.find(l=>l.id===id).title;
       const label = done ? 'Tamamlandı' : current ? 'Sırada' : '';
       const row = link('#ders-ortak-' + id,undefined,'course-row');
@@ -253,7 +255,7 @@
     title.id = 'active-lesson-title';
     title.tabIndex = -1;
     const top = el('div','study-top');
-    top.append(link('#kisa-dersler','← Derslere dön'),el('span','',core ? 'Ortak eğitim · Ders ' + (common.indexOf(id)+1) + ' / 4' : groups[lesson.group]));
+    top.append(link('#kisa-dersler','← Derslere dön'),el('span','',core ? 'Ortak eğitim · Ders ' + (coreOrder().indexOf(id)+1) + ' / 4' : groups[lesson.group]));
     if (core && window.TOD_EXAM?.done('pre') && !window.TOD_EXAM.done('post')) {
       const post = link('#olcme','Son teste geç →');
       post.addEventListener('click',e=>{
@@ -437,9 +439,15 @@
       const restart = button('Baştan dene',()=>{attempts.delete(key);open(hash).focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});},'study-alt');
       actions.append(restart,link('#kisa-dersler','Tüm dersler'));
       if (core) {
-        const next = common.find(other=>attempts.get('ortak-'+other)?.phase!=='result');
+        const {remaining,finished,total}=coreProgress();
+        const next = window.TOD_EXAM?.recommendation?.()?.id || remaining[0];
+        const progressBar=el('progress','shared-progress');
+        progressBar.max=total;
+        progressBar.value=finished;
+        progressBar.setAttribute('aria-label','Bu tarayıcıda tamamlanan ortak dersler');
+        content.append(el('p','study-context',finished+' / '+total+' ders tamamlandı'),progressBar);
         if (!next) content.append(el('p','study-context','Dört ortak dersi tamamladınız. Değerlendirme bölümünde testlerinize dönebilirsiniz.'));
-        actions.append(link(next?'#ders-ortak-'+next:'#olcme',next?'Sıradaki ortak ders →':'Değerlendirmeye dön →','study-next'));
+        actions.append(link(next?'#ders-ortak-'+next:'#olcme',next?'Sıradaki ders · '+lessons.find(l=>l.id===next).title+' →':'Değerlendirmeye dön →','study-next'));
       } else {
         const visible = matching();
         const pos = visible.indexOf(lesson);

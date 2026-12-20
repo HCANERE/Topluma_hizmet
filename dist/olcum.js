@@ -12,6 +12,12 @@ const storeKey='tod-exam-v1';
 const lessons=['oltalama','baglanti-qr','hesap-koruma','iban-kiralama'];
 const guides=['oltalama','baglanti-qr','hesap-koruma','iban-kiralama','yapay-ses'];
 const titles=['Mesajı değerlendirin','Bağımsız doğrulayın','Hesabınızı koruyun','Para taleplerini inceleyin'];
+const practiceGoals=[
+  'Mesajdaki belge talebinin gerçekten kurumdan gelip gelmediğini kontrol edin.',
+  'QR kodla açılan bir ödeme adresini başka bir kanaldan nasıl doğrulayacağınızı deneyin.',
+  'Bir doğrulama kodunu paylaşmadan önce hangi işlemi onayladığını bulun.',
+  'Hesabınıza gelen parayı aktarmanızı isteyen bir iş teklifini değerlendirin.'
+];
 const steps={pre:'Ön test',course:'Eğitim (isteğe bağlı)',post:'Son test',feedback:'Geri bildirim'};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const status=get('nt-status'),stage=get('nt-stage'),retry=get('nt-retry'),start=get('fieldwork-begin');
@@ -122,16 +128,55 @@ function question(v){
     ${q.choices.map((c,i)=>`<label><input type="radio" name="choice" value="${i}" required><span>${esc(c)}</span></label>`).join('')}</fieldset>
     <div class="nt-actions"><button disabled type="submit">${n+1===count?'Kaydet ve bitir':'Kaydet ve devam et →'}</button><small>Kaydedilen yanıt değiştirilemez.</small></div></form>`;
 }
+// Keep the same ordering in the assessment, course catalogue and lesson navigation.
+function courseOrder(v=last()){
+  if(!v?.pre)return lessons.slice();
+  return lessons.map((id,i)=>({id,score:v.pre.topics[i]}))
+    .sort((a,b)=>a.score-b.score).map(row=>row.id);
+}
+function recommendation(v=last()){
+  if(v?.phase!=='course'||state?.queue.some(c=>c.action==='beginPost'))return null;
+  const order=courseOrder(v);
+  const remaining=order.filter(id=>!v.course.includes(id)&&!state?.queue.some(c=>c.action==='lesson'&&c.id===id));
+  const recent=(window.TOD_LESSON_NAV?.progress?.()||[]).reverse()
+    .find(s=>s.key.startsWith('ortak-')&&s.phase!=='result'&&remaining.includes(s.key.slice(6)));
+  const id=recent?.key.slice(6)||remaining[0];
+  if(!id)return null;
+  const i=lessons.indexOf(id);
+  const label=recent||v.course.length?'Eğitime devam et':'Eğitime başla';
+  return {id,i,order,label,resume:!!recent,title:window.TOD_LESSONS?.find(l=>l.id===id)?.title||titles[i]};
+}
 function course(v){
-  const priority=[0,1,2,3].sort((a,b)=>v.pre.topics[a]-v.pre.topics[b]);
-  return `<h2>Ön testiniz kaydedildi</h2>
-    <p>İsterseniz hemen son teste geçin. Dersleri daha sonra da inceleyebilirsiniz.</p>
-    <div class="nt-actions"><button type="button" id="nt-post">Son teste geç →</button></div>
-    <h3>Önerilen dersler · İsteğe bağlı</h3>
-    <p>En çok zorlandığınız konuları önce gösteriyoruz. Derslerdeki yanıtlarınız test puanınızı etkilemez.</p>
-    ${v.courseSeconds?'<p>Ortak derslerdeki yaklaşık etkin süre kaydedilir. Süre sınırı yoktur ve süre puanınızı etkilemez.</p>':''}
-    ${priority.map(i=>`<a class="nt-topic" href="#ders-ortak-${lessons[i]}"><span>${titles[i]}</span><b>${v.course.includes(lessons[i])?'✓ Tamamlandı':'Derse git →'}</b></a>`).join('')}
-    ${v.pre.topics[4]<2?'<p>Ek öneri · <a href="#ders-yapay-ses">Ses taklidini nasıl doğrularsınız?</a></p>':''}`;
+  const pick=recommendation(v);
+  if(!pick)return '<p>Dersleriniz kaydediliyor…</p>';
+  const {id,i,order,label,resume,title}=pick;
+  const n=v.course.length;
+  const why=resume?'Kaldığınız yerden devam edin':v.pre.topics[i]===2?'Pekiştirme önerisi':'Ön testinize göre önerilen ders';
+  const row=key=>{
+    const k=lessons.indexOf(key),finished=v.course.includes(key);
+    const hint=finished?'✓ Tamamlandı':key===id?(resume?'Devam et':'Önerilen'):'Dersi aç';
+    return `<a class="nt-lesson${key===id?' nt-priority':''}" href="#ders-ortak-${key}">
+      <span>${titles[k]}<small>Ön test · ${v.pre.topics[k]} / 2 doğru</small></span>
+      <b>${hint} <span aria-hidden="true">→</span></b></a>`;
+  };
+  return `<div class="nt-plan">
+    <div class="nt-plan-head"><strong>✓ Ön test kaydedildi</strong><span>${n} / 4 ders tamamlandı</span></div>
+    <progress aria-label="Tamamlanan ortak dersler" value="${n}" max="4"></progress>
+    <div class="nt-feature">
+      <div><span class="nt-type">${why} · 3–5 dk</span>
+        <h2>${esc(title)}</h2><p>${practiceGoals[i]}</p>
+        <a class="nt-start" href="#ders-ortak-${id}">${label} <span aria-hidden="true">→</span></a>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 158"><use href="media/lesson-art.svg#${id}"></use></svg>
+    </div>
+    <div class="nt-choice"><span>Dersler isteğe bağlıdır. Yanıtlarınız ve süreniz test puanınızı etkilemez.</span>
+      <button type="button" id="nt-post">${n?'Kalan dersleri atla':'Eğitimi atla'} ve son teste geç</button></div>
+    <h3>Size önerilen ders sırası</h3>
+    <p>Ön testte daha az doğru yanıt verdiğiniz konular önce gelir. İstediğiniz dersten başlayabilirsiniz.</p>
+    <div class="nt-outline">${order.map(row).join('')}</div>
+    ${v.pre.topics[4]<2?'<p>Ek çalışma · <a href="#ders-yapay-ses">Ses taklidini nasıl doğrularsınız?</a> Bu çalışma dört derse dahil değildir.</p>':''}
+    ${v.courseSeconds?'<p class="nt-recording">Ortak derslerde yaklaşık etkin süre kaydedilir. Süre sınırı yoktur.</p>':''}
+  </div>`;
 }
 function draw(focus=false){
   const v=last();
@@ -258,7 +303,7 @@ get('fieldwork-progress').onclick=e=>{
   if(last()?.phase==='feedback')showFeedback=true;
   if(state?.queue.length)sync();else draw(true);
 };
-window.TOD_EXAM={summary,done,beginPost,clear:()=>{clearTimeout(timer);state=null;saveStudy(true);localStorage.removeItem(storeKey)},
+window.TOD_EXAM={summary,done,beginPost,courseOrder,recommendation,clear:()=>{clearTimeout(timer);state=null;saveStudy(true);localStorage.removeItem(storeKey)},
   complete(id){
     if(study?.id===id)saveStudy(true);
     if(last()?.phase==='course'&&!last().course.includes(id)&&!state.queue.some(c=>c.action==='lesson'&&c.id===id))enqueue({action:'lesson',id});

@@ -19,7 +19,7 @@ export async function testLessonClock({start,send,admin,origin,token}){
   const node=id=>nodes[id]??={querySelectorAll:()=>[],querySelector:()=>null,replaceChildren(){}};
   const document=Object.assign(events,{hidden:false,hasFocus:()=>focused,
     getElementById:id=>['nt-question','nt-post'].includes(id)?null:node(id)});
-  const window={};
+  const window={TOD_LESSON_NAV:{progress:()=>[]}};
   const localStorage={getItem:()=>cache,setItem:(key,val)=>{cache=val}};
   const fetch=async(path,opts)=>{
     if(offline)throw Error('offline');
@@ -37,6 +37,18 @@ export async function testLessonClock({start,send,admin,origin,token}){
     setTimeout:()=>0,clearTimeout(){},setInterval:fn=>(tick=fn,1),clearInterval(){tick=null}
   });
   fire('DOMContentLoaded');
+  const exam=window.TOD_EXAM;
+  const sample={phase:'course',course:[],pre:{topics:[2,0,1,1,0]}};
+  assert.deepEqual([...exam.courseOrder(sample)],['baglanti-qr','hesap-koruma','iban-kiralama','oltalama']);
+  assert.equal(exam.recommendation(sample).id,'baglanti-qr');
+  assert.equal(exam.recommendation(sample).label,'Eğitime başla');
+  window.TOD_LESSON_NAV.progress=()=>[{key:'ortak-iban-kiralama',phase:'review'}];
+  assert.equal(exam.recommendation(sample).id,'iban-kiralama');
+  window.TOD_LESSON_NAV.progress=()=>[];
+  assert.equal(exam.recommendation({...sample,course:['baglanti-qr']}).id,'hesap-koruma');
+  assert.equal(exam.recommendation({...sample,phase:'post'}),null);
+  assert.equal(exam.recommendation({...sample,course:exam.courseOrder(sample)}),null);
+  assert.equal(exam.recommendation({...sample,pre:{topics:[2,2,2,2,2]}}).id,'oltalama');
   advance(15);tick();
   assert.equal((await flushed()).courseSeconds.oltalama,15);
   advance(2);document.hidden=true;fire('visibilitychange');
@@ -48,6 +60,10 @@ export async function testLessonClock({start,send,admin,origin,token}){
   const completed=await flushed();
   assert.equal(completed.courseSeconds.oltalama,15+2+4+90+5);
   assert.deepEqual(completed.course,['oltalama']);
+  assert.match(node('nt-stage').innerHTML,/1 \/ 4 ders tamamlandı/);
+  assert.match(node('nt-stage').innerHTML,/Eğitime devam et/);
+  assert.match(node('nt-stage').innerHTML,/Kalan dersleri atla ve son teste geç/);
+  assert.notEqual(exam.recommendation().id,'oltalama');
   fire('focus');assert.equal(tick,null);
   location.hash='#ders-hesap-koruma';fire('hashchange');assert.equal(tick,null);
   location.hash='#ders-ortak-baglanti-qr';fire('hashchange');

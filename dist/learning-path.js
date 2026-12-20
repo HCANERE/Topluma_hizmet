@@ -25,7 +25,7 @@
     video: ['okul-kargo', '“Kargo mesajına dikkat” anlatımında mesajdaki bağlantıyı kullanmadan gönderiyi nasıl kontrol edeceğinizi bulun.', 'Videoya git'],
     decision: ['baglanti-qr', 'Ödemeyi yapmadan önce neyi doğrularsınız? Üç seçim yapın ve en sonda kararlarınızın sonuçlarını inceleyin.', 'Provayı aç'],
     pre: ['library', 'Katılmak isterseniz “Ön testi başlat”ı seçin. Yarım kalan testiniz bu tarayıcıda açılır.', 'Değerlendirmeye git'],
-    post: ['kanit-saklama', 'Son teste hemen başlayabilir veya önce istediğiniz dersleri inceleyebilirsiniz.', 'Son teste geç'],
+    post: ['kanit-saklama', 'Son testte yeni örneklerle kararlarınızı karşılaştırın.', 'Son teste geç'],
     feedback: ['library', 'Son testi gönderdikten sonra isterseniz eğitimi değerlendirin. Bu adımı atlayabilirsiniz.', 'Geri bildirime geç']
   };
 
@@ -65,7 +65,8 @@
     const active = steps.filter(a => a.closest('ol').dataset.pathList === mode);
     const done = id => ['pre','post','feedback'].includes(id) ? !!window.TOD_EXAM?.done(id) : id === 'course' ? course.remaining.length === 0 : marked.has(id);
     const required = field ? active.filter(a => ['pre','post'].includes(a.dataset.step)) : active;
-    const next = required.find(a => !done(a.dataset.step));
+    const pick = field && window.TOD_EXAM?.recommendation?.();
+    const next = pick ? active.find(a=>a.dataset.step==='course') : required.find(a => !done(a.dataset.step));
     const n = required.filter(a => done(a.dataset.step)).length;
 
     for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.pathMode === mode));
@@ -76,10 +77,10 @@
       row.classList.toggle('done', done(link.dataset.step));
       if (link === next) row.setAttribute('aria-current','step');
       else row.removeAttribute('aria-current');
-      if (link.dataset.step === 'course') link.href = '#ders-ortak-' + (course.remaining[0] || 'oltalama');
+      if (link.dataset.step === 'course') link.href = '#ders-ortak-' + (pick?.id || course.remaining[0] || 'oltalama');
     }
     get('path-intro').textContent = field
-      ? 'Ön testten sonra doğrudan son teste geçebilirsiniz. Dersler ve geri bildirim isteğe bağlıdır.'
+      ? 'Ön testten sonra size önerilen derslerle pratik yapın. Dilerseniz dersleri atlayıp son teste geçebilirsiniz.'
       : 'Kurgusal bir kargo SMS’ini üç adımda değerlendirin.';
     get('path-count').textContent = n + ' / ' + required.length + (field ? ' test' : ' adım');
     get('path-progress').max = required.length;
@@ -93,12 +94,12 @@
       : 'Tarayıcı kayıtlarına erişilemiyor. İşaretleriniz sayfa yenilenince kaybolabilir.';
     reset.disabled = !manualSteps(mode).some(box => box.checked);
     const id = next?.dataset.step;
-    const [art, goal, label] = next ? guide[id] : field
+    const [art, goal, label] = pick ? [pick.id, 'Ön testinize göre sıralanan dört dersten istediğinizi seçebilirsiniz.',pick.label] : next ? guide[id] : field
       ? ['library', 'İki testi de tamamladınız. Sonuçlarınızı inceleyebilir veya isterseniz geri bildirim verebilirsiniz.', 'Değerlendirmeye dön']
       : ['library', 'Şimdi yeni bir mesajı yardım almadan değerlendirmeyi deneyin. Gelen Kutusu Simülatörü’nde farklı örnekler sizi bekliyor.', 'Gelen kutusunu dene'];
     get('path-art').setAttribute('href', 'media/lesson-art.svg#' + art);
-    get('path-position').textContent = next ? (field ? 'Sıradaki test · ' : 'Sıradaki adım · ') + (required.indexOf(next) + 1) : field ? 'İki test de tamam' : 'Üç adım da tamam';
-    get('path-next').textContent = next?.textContent || (field ? 'Listeniz tamamlandı' : 'Kargo çalışmasını bitirdiniz');
+    get('path-position').textContent = pick ? 'Önerilen ders · İsteğe bağlı' : next ? (field ? 'Sıradaki test · ' : 'Sıradaki adım · ') + (required.indexOf(next) + 1) : field ? 'İki test de tamam' : 'Üç adım da tamam';
+    get('path-next').textContent = pick?.title || next?.textContent || (field ? 'Listeniz tamamlandı' : 'Kargo çalışmasını bitirdiniz');
     get('path-goal').textContent = goal;
     action.firstElementChild.textContent = label;
     action.href = next?.hash || (field ? '#olcme' : 'egitim-oyunlari.html#inbox');
