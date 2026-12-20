@@ -170,7 +170,7 @@ function render() {
       users: people,
       chat: opinions,
       db: control,
-      live:()=>livePage(),bank:()=>bankPage(),
+      activity:()=>activityPage(),live:()=>livePage(),bank:()=>bankPage(),
     }[page]() +
     `<footer>${icon('clock')} ${book.count} soru · ${cohorts[group]} · ${MODE==='native'?'Son okuma':MODE === 'sheets' ? 'Son okuma' : 'Veri kopyası'} ${date(book.at || dataset.at)} ${btn('sources', MODE==='native'?'Yenile':'Kaynakları aç', 'link')}</footer>`;
   if (MODE === 'local' && location.hash !== (page === 'analytics' ? '#analiz' : ''))
@@ -837,6 +837,12 @@ document.addEventListener('click', (e) => {
       offset = 0;
       break;
     case 'export':
+      if(page==='activity'){
+        const tables=[...document.querySelectorAll('#main table')];
+        if(!tables.length)return window.print();
+        const data=tables.flatMap((table,i)=>[...(i?[[]]:[]),...[...table.rows].map(row=>[...row.cells].map(c=>c.innerText))]);
+        return saveCSV(['Etkinlik analizi',book.version,group],data,'Etkinlik');
+      }
       if(page==='courses')return show('Ders katılımı raporu',
         `<p>Seçili filtrelere göre üç grubun özetini oturum kodları olmadan indirebilirsiniz.</p><div class="actions">
           ${btn('courseCSV',icon('download')+' Karşılaştırma CSV','primary',courseReport(rows).count?'':'disabled')}

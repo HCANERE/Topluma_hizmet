@@ -439,6 +439,7 @@
     state.finished = false;
     state.picks = draft ? [...draft.picks] : [];
     state.category = category;
+    window.TOD_ACTIVITY?.start('round',category);
     state.originals = null; state.layouts = [];
     state.level = draft?.level || difficulty?.get() || 2;
     state.questions = draft ? draft.ids.map(id => questionsById.get(id)) : selectRound(category);

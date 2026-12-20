@@ -77,7 +77,29 @@
   const policy = get('policy');
   const localNote = element('span','cinema-caption','6 dilde altyazı · Türkçe metin');
   policy.after(localNote);
+  // Only the current embedded player may report playback. No API code runs in the parent site.
+  let playerListener;
+  function watch(frameNode,ref) {
+    if(!window.TOD_ACTIVITY?.enabled())return;
+    const origin='https://www.youtube-nocookie.com';
+    playerListener=e=>{
+      if(e.source!==frameNode.contentWindow||frameNode!==frame||e.origin!==origin)return;
+      let message;
+      try{message=JSON.parse(e.data)}catch{return}
+      const state=message?.event==='onStateChange'?message.info:message?.info?.playerState;
+      if(state===1)window.TOD_ACTIVITY.start('video',ref);
+      if([0,2,3,5].includes(state))window.TOD_ACTIVITY.stop('video');
+      if(state===0)window.TOD_ACTIVITY.finish('video',ref);
+    };
+    window.addEventListener('message',playerListener);
+    frameNode.addEventListener('load',()=>{
+      frameNode.contentWindow?.postMessage(JSON.stringify({event:'listening',id:ref}),origin);
+      frameNode.contentWindow?.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onStateChange']}),origin);
+    });
+  }
   function stop() {
+    if(playerListener)window.removeEventListener('message',playerListener);
+    window.TOD_ACTIVITY?.stop('video');
     clearTimeout(loadingTimer);
     if (frame) frame.remove();
     frame = null;
@@ -147,7 +169,8 @@
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.src = 'https://www.youtube-nocookie.com/embed/'+selected.id+'?autoplay=1&playsinline=1&rel=0&hl=tr';
+    frame.src = 'https://www.youtube-nocookie.com/embed/'+selected.id+'?autoplay=1&playsinline=1&rel=0&hl=tr'+(window.TOD_ACTIVITY?.enabled()?'&enablejsapi=1&origin='+encodeURIComponent(location.origin):'');
+    watch(frame,selected.route.slice(1));
     stage.hidden = false;
     stage.classList.toggle('portrait',!!selected.short);
     stage.replaceChildren(frame);
@@ -267,8 +290,10 @@
     video.tabIndex = 0;
     const onError = () => { if (selected?.video === video) failLocal(selected); };
     video.addEventListener('error',onError);
+    for(const event of ['pause','waiting','ended'])video.addEventListener(event,()=>{if(selected?.video===video)window.TOD_ACTIVITY?.stop('video')});
     video.addEventListener('playing',()=>{
       if (selected?.video !== video || view.dataset.playing !== 'local') { video.pause(); return; }
+      window.TOD_ACTIVITY?.start('video',selected.route.slice(1));
       clearTimeout(loadingTimer);
       notice.replaceChildren();
     });

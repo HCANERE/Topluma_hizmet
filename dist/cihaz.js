@@ -4,7 +4,7 @@
   const key = 'tod-device-v1';
   const roundKey = 'tod-device-rounds-v1';
   const choices = ['Pusula','Yıldız','Kalkan','Zirve'];
-  const kinds = ['lesson','course','round','training','review','decision','lab','photo','sound','video','recovery'];
+  const kinds = ['workshop','lesson','course','round','training','review','decision','lab','photo','sound','video','recovery'];
   const categories = ['youth','parents','seniors'];
   let persistent = true;
   const memory = new Map();
@@ -47,6 +47,7 @@
     }
     const p=profile();
     p.events.push(e);
+    window.TOD_ACTIVITY?.finish(kind,e.ref);
     p.events=p.events.slice(-500);
     write(key,p);
   }
@@ -110,7 +111,7 @@
     write(videoKey,entries);
   }
   function wipe(){
-    const names=[key,roundKey,personal,videoKey,course];
+    const names=[key,roundKey,personal,videoKey,course,'tod-workshop-v1','tod-goal-v1','tod-extra-v1'];
     for(let i=0;i<localStorage.length;i++){
       const n=localStorage.key(i);
       if(n?.startsWith('tod-device-course-site-'))names.push(n);

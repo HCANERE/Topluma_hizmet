@@ -176,6 +176,7 @@
   }
   function start(seconds = 0) {
     const { mode, cases, audience } = current;
+    window.TOD_ACTIVITY?.start('training',mode);
     const pool = stored.history[mode];
     const seen = Array.isArray(pool) ? pool : [];
     const level = levels.get();
@@ -202,7 +203,7 @@
     }
     if (validSnapshot(mode, cases, saved)) {
       intro.textContent += ' Yarım kalan turunuz ' + levels.label(saved.level || 2) + ' seviyesinde devam eder.';
-      buttons.append(button('Tura devam et', () => { current.entry = saved; current.audience = saved.audience; renderQuestion(); }, 'start-button'));
+      buttons.append(button('Tura devam et', () => { window.TOD_ACTIVITY?.start('training',mode);current.entry = saved; current.audience = saved.audience; renderQuestion(); }, 'start-button'));
     }
     if (mode === 'fast') {
       const label = node('label', 'Soru başına süre ');

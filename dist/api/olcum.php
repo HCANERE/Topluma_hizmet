@@ -97,6 +97,7 @@ function nextQuestion($s,$b){
     $ix=orderFor($s,$p)[$i];$q=sectionRows($s,$b,$p)[$ix];
     return ['n'=>$i,'title'=>$q['title'],'choices'=>$q['choices'],'kind'=>$q['skill']??null,'media'=>$q['media']??'','description'=>$q['description']??''];
 }
+const TRACKABLE=["lesson:oltalama","lesson:baglanti-qr","lesson:hesap-koruma","lesson:burs-staj","lesson:oyun-hesabi","lesson:arkadas-kodu","lesson:sahte-alisveris","lesson:okul-kargo","lesson:cocuk-gizliligi","lesson:gorevli-taklidi","lesson:aile-sesi","lesson:banka-promosyon","lesson:iban-kiralama","lesson:beklenmeyen-havale","lesson:bagli-cihazlar","lesson:teknik-destek","lesson:yapay-ses","lesson:kanit-saklama","workshop:oltalama","workshop:baglanti-qr","workshop:hesap-koruma","workshop:burs-staj","workshop:oyun-hesabi","workshop:arkadas-kodu","workshop:sahte-alisveris","workshop:okul-kargo","workshop:cocuk-gizliligi","workshop:gorevli-taklidi","workshop:aile-sesi","workshop:banka-promosyon","workshop:iban-kiralama","workshop:beklenmeyen-havale","workshop:bagli-cihazlar","workshop:teknik-destek","workshop:yapay-ses","workshop:kanit-saklama","course:oltalama","course:baglanti-qr","course:hesap-koruma","course:iban-kiralama","video:video-tanitim","video:video-oltalama","video:video-teknik-destek","video:video-sahte-video","video:video-tanidik-ses","video:video-dogrulama-kodu","video:video-kargo-mesaji","video:video-gencler-ludo","video:video-ebeveynler-ludo","video:video-ileri-yas-ludo","video:video-park-qr","video:video-oyun-parasi","video:video-sahte-magaza","video:video-banka-arama","video:video-cocuk-bilgisi","training:inbox","training:link","training:audio","training:fast","training:profile","training:order","training:news","round:youth","round:parents","round:seniors","photo:photo","sound:sound","lab:lab","review:review","decision:decision","recovery:recovery"];
 function publicView($s,$b){
     $view=array_intersect_key($s,array_flip(['code','rev','order','group','room','course','updated']));
     $view['phase']=phaseOf($s);
@@ -106,6 +107,15 @@ function publicView($s,$b){
     foreach(['pre','post'] as $p){
         $r=result($s,$b,$p);
         if($r)$view[$p]=array_intersect_key($r,array_flip(['score','topics','at']));
+    }
+    if(isset($s['activities']))$view['activityOptIn']=true;
+    // Completed post-test only. Never include the bank, answer indices or item keys.
+    if(isset($s['post']['at'])){
+        $view['review']=[];
+        foreach(sectionRows($s,$b,'post') as $i=>$q){
+            $choice=$s['post']['answers'][$i];
+            if($choice!==$q['correct'])$view['review'][]=['title'=>$q['title'],'skill'=>$q['skill'],'pick'=>$q['choices'][$choice],'note'=>$q['reason']];
+        }
     }
     return $view;
 }
@@ -165,6 +175,7 @@ function admin($in){
         $v=array_intersect_key($s,array_flip(['age','device','order','room','updated','started']));
         $v['id']=$s['code'];$v['phase']=phaseOf($s);
         $v['progress']=count($s['course']);
+        if(isset($s['activities']))$v['activities']=(object)$s['activities'];
         if(isset($s['courseSeconds']) && isset($s['pre']['at'])){
             $v['courseSeconds']=(object)$s['courseSeconds'];
             $v['completedLessons']=$s['course'];
@@ -202,7 +213,7 @@ try{
         check($verifier&&preg_match('/^[a-f0-9]{64}$/D',$proof)&&hash_equals($verifier,hash('sha256',hex2bin($proof),true)),'Panel erişimi gerekli.',403);
         dbOpen($dir);admin($in);
     }
-    check(in_array($action,['start','state','answer','lesson','lessonTime','beginPost'],true));
+    check(in_array($action,['start','state','answer','lesson','lessonTime','beginPost','activity'],true));
     $token=$in['token']??null;
     check(is_string($token)&&preg_match('/^[a-f0-9]{64}$/D',$token),'Oturum gerekli.',403);
     $hash=hash('sha256',$token);
@@ -225,11 +236,26 @@ try{
             $s['consent']='site-2';
             $s['courseSeconds']=[];
         }
+        if(($in['activityOptIn']??false)===true){
+            $s['activities']=[];$s['consent']='site-3';
+        }
         query('INSERT INTO tod_runs VALUES (?,?,?,?)',[$hash,$s['code'],$rev,encode($s)]);
     }else $s=decode($raw);
     $b=bank($s['rev']);
     $phase=phaseOf($s);
     // Record the transition separately. A skipped lesson never counts as completed.
+    if($action==='activity'){
+        check(isset($s['activities'])&&$phase==='course','Etkinlik kaydı kapalı.',409);
+        $key=$in['key']??'';$sec=$in['seconds']??null;$done=$in['finished']??null;
+        check(is_string($key)&&(in_array($key,TRACKABLE,true)||preg_match('/^video:video-yt-[a-zA-Z0-9_-]{11}$/D',$key)));
+        check(is_int($sec)&&$sec>=0&&$sec<=86400&&is_bool($done));
+        check(isset($s['activities'][$key])||count($s['activities'])<150);
+        $old=$s['activities'][$key]??['seconds'=>0,'finished'=>false,'first'=>stamp()];
+        $s['activities'][$key]=['seconds'=>max($sec,$old['seconds']),'finished'=>$old['finished']||$done,'first'=>$old['first']];
+        $s['updated']=stamp();
+        query('UPDATE tod_runs SET doc=? WHERE token=?',[encode($s),$hash]);
+        reply(['saved'=>true]);
+    }
     if($action==='beginPost'){
         check(isset($s['pre']['at']),'Önce ön testi tamamlayın.',409);
         if($phase!=='course')reply(publicView($s,$b));

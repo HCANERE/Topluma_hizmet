@@ -27,23 +27,26 @@
   <link rel="stylesheet" href="public-pages.css?v=5">
   <link rel="stylesheet" href="site-theme.css?v=53">
   <link rel="stylesheet" href="zorluk.css?v=51">
-  <script src="cihaz.js?v=60" defer></script>
+  <script src="cihaz.js?v=65" defer></script>
+  <script src="etkinlik.js?v=65" defer></script>
   <script src="zorluk.js?v=51" defer></script>
   <script src="data.js?v=47" defer></script>
   <script src="extra-scenarios.js?v=46" defer></script>
   <script src="lessons-data.js?v=50" defer></script>
-  <script src="lessons.js?v=64" defer></script>
+  <script src="atolye.js?v=65" defer></script>
+  <script src="gelisim.js?v=65" defer></script>
+  <script src="lessons.js?v=65" defer></script>
   <script src="onboarding-data.js?v=53" defer></script>
   <script src="onboarding.js?v=53" defer></script>
   <script src="lab-scenarios.js?v=57" defer></script>
   <script src="decision-data.js?v=46" defer></script>
-  <script src="profil.js?v=63" defer></script>
-  <script src="app.js?v=61" defer></script>
+  <script src="profil.js?v=65" defer></script>
+  <script src="app.js?v=65" defer></script>
   <script src="practice.js?v=60" defer></script>
-  <script src="url-inspector.js?v=4" defer></script>
+  <script src="url-inspector.js?v=65" defer></script>
   <script src="decision.js?v=60" defer></script>
   <link rel="stylesheet" href="olcum.css?v=64">
-  <script src="olcum.js?v=64" defer></script>
+  <script src="olcum.js?v=65" defer></script>
   <script src="report-merge.js?v=3" defer></script>
   <script src="message-analyzer.js?v=2" defer></script>
   <script src="image-ocr.js" defer></script>
@@ -51,7 +54,7 @@
   <script src="learning-path.js?v=64" defer></script>
   <script src="guest-progress.js?v=60" defer></script>
   <script src="chatbot-data.js" defer></script>
-  <script src="chatbot.js" defer></script>
+  <script src="chatbot.js?v=65" defer></script>
   <script src="media-lab.js?v=51" defer></script>
   <link rel="stylesheet" href="fotograf-atolyesi.css?v=49">
   <script src="fotograf-verileri.js?v=49" defer></script>
@@ -67,8 +70,9 @@
   <script src="portal.js?v=60" defer></script>
   <script src="navigation.js?v=52" defer></script>
   <script src="video-data.js?v=56" defer></script>
-  <script src="kanal.js?v=60" defer></script>
+  <script src="kanal.js?v=65" defer></script>
   <script src="public-actions.js?v=2" defer></script>
+  <link rel="stylesheet" href="gelisim.css?v=65">
 </head>
 <body>
   <a id="skip-link" class="skip-link" href="#main">İçeriğe geç</a>
@@ -242,6 +246,7 @@
               <div class="public-actions">
                 <a class="start-button" id="home-personalize" href="#baslangic"><span>Bana eğitim öner</span><span aria-hidden="true">→</span></a>
                 <a class="outline-button" href="#inceleme-araclari">Şüpheli bir şeyle karşılaştım</a>
+                <a class="outline-button gd-test" href="#olcme">Kendimi test et <span aria-hidden="true">→</span></a>
               </div>
               <p class="home-shortcut"><span id="home-steps">4 kısa soru</span><span aria-hidden="true">·</span><a href="#kategoriler">Doğrudan 5 dakikalık tura geç <span aria-hidden="true">→</span></a></p>
               <p class="home-access-note"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5ZM8.5 12l2.5 2.5 5-5"/></svg>Üyelik gerekmez. Ad, e-posta veya telefon istenmez.</p>
@@ -437,7 +442,7 @@
         <section id="yerel-kayitlar" class="wrap home-privacy" aria-labelledby="home-privacy-title">
           <div class="home-privacy-panel">
             <h2 id="home-privacy-title" tabindex="-1">Gizlilik ve veri kullanımı</h2>
-            <p>Profiliniz, ders ve oyun ilerlemeniz, etkinlik geçmişiniz, tekrar planınız ve zorluk tercihleriniz bu tarayıcıda kalır. Aynı tarayıcı profilini kullananlar da bu kayıtları görebilir. Gönüllü değerlendirmeye katılırsanız yanıtlarınız, soru süreleri, ortak derslerdeki yaklaşık etkin süreler ve tamamlama bilgileri oturum koduyla proje sunucusuna kaydedilir. Seçtiğiniz görseller ve sohbet kaydedilmez. Canlı bağlantı sorgusu yalnızca siz onay verdiğinizde adresi gönderir.</p>
+            <p>Profiliniz, ders ve oyun ilerlemeniz, etkinlik geçmişiniz, tekrar planınız ve zorluk tercihleriniz bu tarayıcıda kalır. Aynı tarayıcı profilini kullananlar da bu kayıtları görebilir. Gönüllü değerlendirmeye katılırsanız yanıtlarınız, soru süreleri, ortak derslerdeki yaklaşık etkin süreler ve tamamlama bilgileri oturum koduyla proje sunucusuna kaydedilir. Ayrıca izin verirseniz iki test arasındaki etkinlikleriniz de ölçülür. Seçtiğiniz görseller ve sohbet kaydedilmez. Canlı bağlantı sorgusu yalnızca siz onay verdiğinizde adresi gönderir.</p>
             <div class="public-actions">
               <a class="outline-button" href="#profilim">Profilim ve geçmişim</a>
               <button type="button" class="outline-button" id="clear-local-data">Bu cihazdaki kayıtlarımı sil</button>
@@ -622,7 +627,8 @@
             <div class="inspector-controls"><input id="inspector-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="2048" placeholder="https://ornek.example.com" aria-describedby="inspector-help"><button type="submit" class="start-button">Adresi İncele</button></div>
             <p id="inspector-help">Kişisel bilgi veya giriş kodu içeren adresleri girmeyin. Yerel incelemede adres cihazınızda kalır; canlı sorgu ancak aşağıda ayrıca onaylanırsa yapılır.</p>
           </form>
-          <div class="inspector-upload"><label for="inspector-qr">QR kod görseli seçin (isteğe bağlı)</label><input id="inspector-qr" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="inspector-qr-help"><p id="inspector-qr-help">Görsel yalnızca cihazınızda okunur. Okunamazsa QR kodun gösterdiği adresi yukarıya elle yazabilirsiniz.</p><p id="inspector-qr-status" role="status" aria-live="polite"></p></div>
+          <div class="inspector-upload"><label for="inspector-camera">QR kodun fotoğrafını çekin</label><input id="inspector-camera" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"><small>Desteklenen telefonlarda arka kamerayı açar. Görüntü cihazda işlenir.</small></div>
+            <div class="inspector-upload"><label for="inspector-qr">QR kod görseli seçin (isteğe bağlı)</label><input id="inspector-qr" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="inspector-qr-help"><p id="inspector-qr-help">Görsel yalnızca cihazınızda okunur. Okunamazsa QR kodun gösterdiği adresi yukarıya elle yazabilirsiniz.</p><p id="inspector-qr-status" role="status" aria-live="polite"></p></div>
           <section id="inspector-result" class="inspector-result" aria-labelledby="inspector-result-title" hidden><h3 id="inspector-result-title" tabindex="-1">Adres incelemesi</h3><p id="inspector-summary"></p><p class="inspector-host-label">Bağlantının gittiği tam adres adı</p><p id="inspector-host" class="inspector-host"></p><p id="inspector-registered" class="inspector-registered"></p><div id="inspector-domain-parts" class="inspector-domain-parts" aria-label="Adresin parçaları"></div><ul id="inspector-findings"></ul><p class="inspector-next"><strong>Güvenli adım:</strong> Kuruma ulaşmak için mesajdaki adresi veya numarayı kullanmadan, bildiğin resmî siteyi ya da uygulamayı kendin aç ve işlemi oradan doğrula.</p></section>
           <section class="inspector-guidance" aria-labelledby="inspector-guidance-title"><p class="home-kicker">ADIM ADIM DOĞRULAMA</p><h2 id="inspector-guidance-title">Tıklamadan önce dört kontrol</h2><div class="inspector-guidance-grid"><article><span>01</span><h3>Adresi bütünüyle okuyun</h3><p>Bağlantı metni ile açılacak gerçek adres farklı olabilir. Şüpheli içeriği açmadan adresin tamamını inceleyin.</p></article><article><span>02</span><h3>Alan adını ayırın</h3><p>Kuruma benzer kelimeler, gerçek kurumun alan adı olduğu anlamına gelmez. Alt alan adı ve uzantıyı birlikte oku.</p></article><article><span>03</span><h3>Acele ettiren isteği durdurun</h3><p>Ödeme, şifre veya giriş kodu isteyen beklenmedik bir mesajda hemen işlem yapma.</p></article><article><span>04</span><h3>Bağımsız kanaldan doğrulayın</h3><p>Mesajdaki numara veya bağlantı yerine, kendin açtığın resmî uygulama ya da siteyi kullan.</p></article></div></section>
           <section class="inspector-live" aria-labelledby="live-title">
@@ -1102,6 +1108,7 @@
                 <label>Yaş grubu <select id="nt-age"><option value="">Belirtmek istemiyorum</option><option>15–25</option><option>26–59</option><option>60 ve üzeri</option></select></label>
                 <label>Cihaz <select id="nt-device"><option value="">Belirtmek istemiyorum</option><option>Telefon</option><option>Tablet</option><option>Bilgisayar</option></select></label>
               </div>
+              <label class="nt-consent gd-opt"><input type="checkbox" id="nt-extra"> İsteğe bağlı · İki test arasında açtığım derslerin, alıştırmaların, oyunların ve videoların etkinlik kodu, yaklaşık süre ve tamamlama bilgilerinin bu oturumla değerlendirilmesini istiyorum. Seçmeden de katılabilirim.</label>
               <label class="nt-consent"><input id="nt-accept" type="checkbox"> Aydınlatma metnini okudum. Çalışmaya gönüllü olarak katılıyorum.</label>
               <div class="nt-actions"><button type="button" id="fieldwork-begin" disabled>Ön testi başlat →</button><a href="#ders-ortak-oltalama">Katılmadan eğitime geç</a></div>
             </div>

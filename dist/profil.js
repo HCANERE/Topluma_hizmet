@@ -30,8 +30,8 @@ const skills={
   para:['Para talepleri','iban-kiralama'],kurtarma:['Olay sonrası adımlar','kanit-saklama']
 };
 const names={youth:'Gençler',parents:'Ebeveynler',seniors:'60 yaş ve üzeri'};
-const routes={lesson:'kisa-dersler',course:'kisa-dersler',round:'kategoriler',review:'tekrar-turu',lab:'laboratuvar',recovery:'zarar-kontrolu',decision:'karar-simulatoru',photo:'hangisi-yapay-zeka',sound:'ses-atolyesi',video:'egitim-videolari'};
-const kinds={lesson:'Bireysel ders',course:'Ortak ders',round:'Başlangıç turu',review:'Tekrar turu',training:'Eğitim oyunu',lab:'Karar karşılaştırması',recovery:'Olay sonrası alıştırması',decision:'Karar provası',photo:'Fotoğraf atölyesi',sound:'Ses atölyesi',video:'Video sonuna ulaşıldı'};
+const routes={workshop:'kisa-dersler',lesson:'kisa-dersler',course:'kisa-dersler',round:'kategoriler',review:'tekrar-turu',lab:'laboratuvar',recovery:'zarar-kontrolu',decision:'karar-simulatoru',photo:'hangisi-yapay-zeka',sound:'ses-atolyesi',video:'egitim-videolari'};
+const kinds={workshop:'Konu alıştırması',lesson:'Bireysel ders',course:'Ortak ders',round:'Başlangıç turu',review:'Tekrar turu',training:'Eğitim oyunu',lab:'Karar karşılaştırması',recovery:'Olay sonrası alıştırması',decision:'Karar provası',photo:'Fotoğraf atölyesi',sound:'Ses atölyesi',video:'Video sonuna ulaşıldı'};
 const tabs={summary:'Genel bakış',lessons:'Derslerim',history:'Geçmişim',settings:'Ayarlar'};
 const date=(at,clock=false)=>new Date(at).toLocaleString('tr-TR',{day:'numeric',month:'short',year:'numeric',...(clock?{hour:'2-digit',minute:'2-digit'}:{})});
 const ymd=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');
@@ -48,13 +48,13 @@ let tab='summary', scope='all', lessonFilter='all', range=0, limit=12;
 function activity(e){
   const {kind:k,ref}=e;
   const details={
-    lesson:lessonTitle(ref),course:lessonTitle(ref),round:names[ref],training:games[ref],
+    workshop:lessonTitle(ref),lesson:lessonTitle(ref),course:lessonTitle(ref),round:names[ref],training:games[ref],
     decision:window.TOD_DECISIONS?.find(s=>s.id===ref)?.title,
     lab:window.TOD_LAB_SCENARIOS?.[Number(ref)]?.title,
     video:document.getElementById(ref)?.querySelector('.video-copy h2')?.textContent,
   };
   let href='#'+routes[k];
-  if((k==='lesson'||k==='course') && details[k])href='#ders-'+(k==='course'?'ortak-':'')+ref;
+  if((k==='workshop'||k==='lesson'||k==='course') && details[k])href='#ders-'+(k==='course'?'ortak-':'')+ref;
   if(k==='training')href='egitim-oyunlari.html'+(Object.hasOwn(games,ref)?'#'+ref:'');
   if(k==='video'&&ref.startsWith('video-'))href='#'+ref;
   const title=details[k]||kinds[k];
@@ -155,6 +155,7 @@ function summary(p,states){
     <div class="pf-grid">
       ${card(pending.length?'Kaldığım yer':'Sıradaki adımım',ongoing,pending.length?`<span class="pf-badge">${pending.length} etkinlik</span>`:'','pf-resume')}
       ${recentChart(p.events)}
+      ${window.TOD_GROWTH?.profile(p,states)||''}
       ${topicCard(rounds)}
       ${measureCard()}
       ${card('En iyi başlangıç puanlarım',scoresList,link('#kategoriler','Tur seç'))}
@@ -276,6 +277,7 @@ window.addEventListener('storage',e=>{
   if (e.key==='tod-device-videos-v1' && tab!=='summary')return;
   render();
 });
+document.addEventListener('tod:practice-end',()=>{if(!root.hidden&&tab==='summary')render()});
 document.addEventListener('tod:exam',()=>{if(!root.hidden&&tab==='summary')render()});
 window.TOD_PROFILE={open(){
   tab='summary';scope='all';range=0;lessonFilter='all';limit=12;

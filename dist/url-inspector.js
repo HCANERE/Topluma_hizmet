@@ -422,8 +422,8 @@
     }
   }
 
-  qrInput.addEventListener('change', async () => {
-    const file = qrInput.files?.[0];
+  for(const picker of [qrInput,document.getElementById('inspector-camera')].filter(Boolean))picker.addEventListener('change', async () => {
+    const file = picker.files?.[0];
     if (!file) return;
     if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
       qrStatus.textContent = 'PNG, JPG veya WebP biçiminde, 5 MB altı bir görsel seçin.';

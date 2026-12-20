@@ -41,6 +41,7 @@ function report(v){
   const delta=v.post.score-v.pre.score;
   return `<div class="nt-scores"><div>Ön test<strong>${v.pre.score} / 100</strong></div><div>Son test<strong>${v.post.score} / 100</strong></div><div>Değişim<strong>${delta>0?'+':''}${delta} puan</strong></div></div>
     <p>Her konuda iki soru var. Aşağıda önceki ve son doğru sayılarınızı görebilirsiniz. Bu karşılaştırma yalnızca bu iki test içindir.</p>
+    ${window.TOD_GROWTH?.review(v)||''}
     ${v.skills.map((name,i)=>`<a class="nt-topic" href="#ders-${guides[i]}"><span>${esc(name)}</span><b>${v.pre.topics[i]} → ${v.post.topics[i]} / 2</b><small>${v.post.topics[i]<2?'Tekrar et':'Derse git'} →</small></a>`).join('')}`;
 }
 function summary(){
@@ -169,6 +170,7 @@ function course(v){
       </div>
       <svg aria-hidden="true" viewBox="0 0 400 158"><use href="media/lesson-art.svg#${id}"></use></svg>
     </div>
+    ${window.TOD_GROWTH?.plan(v)||''}
     <div class="nt-choice"><span>Dersler isteğe bağlıdır. Yanıtlarınız ve süreniz test puanınızı etkilemez.</span>
       <button type="button" id="nt-post">${n?'Kalan dersleri atla':'Eğitimi atla'} ve son teste geç</button></div>
     <h3>Size önerilen ders sırası</h3>
@@ -231,6 +233,10 @@ async function sync(){
   try{
     do{
       const command=run.queue[0]||{action:'state'};
+      if(command.action==='beginPost'&&window.TOD_ACTIVITY?.drain){
+        await window.TOD_ACTIVITY.drain(run);
+        if(state!==run)return;
+      }
       const controller=new AbortController();
       const timeout=setTimeout(()=>controller.abort(),12000);
       let res,view;
@@ -281,19 +287,20 @@ start.onclick=()=>{
   state={token,queue:[]};
   if(!persist()){state=null;status.textContent='Devam edebilmek için tarayıcıda site verilerini saklamaya izin verin.';return}
   draw();
-  enqueue({action:'start',group,room,consent:true,courseTiming:true,age:get('nt-age').value,device:get('nt-device').value});
+  enqueue({action:'start',group,room,consent:true,courseTiming:true,activityOptIn:!!get('nt-extra')?.checked,age:get('nt-age').value,device:get('nt-device').value});
 };
 retry.onclick=sync;
 get('nt-new').onclick=()=>{
   if(busy||!confirm('Bu tarayıcıdaki mevcut test oturumuna erişim ve gönderilmemiş yanıtlar silinecek. Sunucu kayıtları kalır. Yeni katılımcıya geçilsin mi?'))return;
   clearTimeout(timer);state=null;persist();showFeedback=false;retry.hidden=true;
-  get('nt-age').value=get('nt-device').value='';get('nt-accept').checked=false;
+  get('nt-age').value=get('nt-device').value='';get('nt-accept').checked=false;if(get('nt-extra'))get('nt-extra').checked=false;
   window.TOD_LESSON_NAV.resetCore();window.TOD_LEARNING_PATH?.clearFieldMarks();
   status.textContent='';draw();document.dispatchEvent(new Event('tod:exam'));
 };
 function beginPost(){
   if(last()?.phase!=='course'||state.queue.some(c=>c.action==='beginPost'))return;
   saveStudy(true);
+  window.TOD_ACTIVITY?.stop();
   enqueue({action:'beginPost'});
 }
 get('fieldwork-progress').onclick=e=>{
@@ -303,7 +310,7 @@ get('fieldwork-progress').onclick=e=>{
   if(last()?.phase==='feedback')showFeedback=true;
   if(state?.queue.length)sync();else draw(true);
 };
-window.TOD_EXAM={summary,done,beginPost,courseOrder,recommendation,clear:()=>{clearTimeout(timer);state=null;saveStudy(true);localStorage.removeItem(storeKey)},
+window.TOD_EXAM={view:last,summary,done,beginPost,courseOrder,recommendation,clear:()=>{clearTimeout(timer);state=null;saveStudy(true);localStorage.removeItem(storeKey)},
   complete(id){
     if(study?.id===id)saveStudy(true);
     if(last()?.phase==='course'&&!last().course.includes(id)&&!state.queue.some(c=>c.action==='lesson'&&c.id===id))enqueue({action:'lesson',id});

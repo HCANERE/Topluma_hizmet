@@ -238,6 +238,7 @@
     // Keep the independent first response for the four shared fieldwork lessons.
     const saved = attempts.get(key);
     const level = core ? 0 : (saved?.answers.length ? saved.level : levels?.get() || 2);
+    window.TOD_ACTIVITY?.start(core?'course':'lesson',id);
     const decideFirst = core || level === 3;
     const order = decideFirst ? ['first','review','read','transfer','result'] : ['read','first','review','transfer','result'];
     const labels = {read:'İncele',first:'Karar ver',review:'Çözüm',transfer:'Yeni durum',result:'Sonuç'};
@@ -279,8 +280,8 @@
     function move(phase) {
       if (phase==='result' && state.phase==='reason') {
         const correct = [first.correct,transfer.correct,0].filter((v,i)=>v===state.answers[i]).length;
-        if(core) window.TOD_EXAM?.complete(id);
         window.TOD_DEVICE?.record(core?'course':'lesson',id,level,correct,3);
+        if(core) window.TOD_EXAM?.complete(id);
       }
       state.updated=Date.now();
       state.phase = phase;
@@ -354,6 +355,7 @@
       const proceed = revisit ? button('Çalışmaya dön →',()=>move(state.phase))
         : button(decideFirst?'Yeni duruma geç →':'İlk kararı ver →',()=>move(decideFirst?'transfer':'first'));
       controls.append(link(lesson.sourceUrl,lesson.source+' ↗'),proceed);
+      if(window.TOD_WORKSHOP)content.insertAdjacentHTML('beforeend',window.TOD_WORKSHOP.launch(id));
       content.append(controls);
     }
     function question(q, heading, next) {
@@ -430,6 +432,7 @@
       recovery.append(el('strong','','Olay yaşandıysa'),el('p','',guide.help),link('acil-yardim.html','Acil yardım rehberi →'));
       content.append(recovery);
       if (levels) content.append(levels.feedback('lesson-'+key,level,'ders'));
+      if(window.TOD_WORKSHOP)content.insertAdjacentHTML('beforeend',window.TOD_WORKSHOP.launch(id));
       const resources = el('div','lesson-links');
       resources.append(link(lesson.sourceUrl,lesson.source+' ↗'));
       if (lesson.video) resources.append(link(lesson.video,'İki öğrenci, tek havale · YouTube ↗'));

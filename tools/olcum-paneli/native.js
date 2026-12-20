@@ -1,6 +1,6 @@
 // Runs inside the existing, sandboxed and encrypted report. No key enters this frame.
 let classCode='',request=null,baseUrl='',loadedAt=0;
-pages.live='Canlı takip';pages.bank='Soru bankası';pages.db='Soru kalitesi';
+pages.live='Canlı takip';pages.activity='Etkinlik analizi';icons.activity=icons.clock;pages.bank='Soru bankası';pages.db='Soru kalitesi';
 icons.live=icons.clock;icons.bank=icons.list;
 icons.courses='M3 5h11v4H3zM3 14h18v4H3z';
 page='live';
@@ -31,6 +31,7 @@ window.addEventListener('message',e=>{
   if(focus)document.getElementById(focus)?.focus({preventScroll:true});
 });
 function nativeToolbar(){
+  if(page==='activity')$('.subtitle').textContent='Ön test ile son test arasındaki gönüllü etkinlik paylaşımı';
   if(page==='courses')$('.subtitle').textContent='Son test öncesinde tamamlanan derslere göre puan karşılaştırması';
   $('#version').innerHTML=options(book.versions.map(n=>[n,'Site · Sürüm '+n]),currentRev());
   $('.toolbar').insertAdjacentHTML('beforeend',`<label class="select"><select id="nt-room" aria-label="Sınıf">${options([['','Tüm sınıflar'],['none','Sınıfsız'],...book.rooms.map(r=>[r.code,r.label+' · '+r.code])],classCode)}</select></label>`);
@@ -74,10 +75,13 @@ function nativeQuality(){
     const n=samples.length,h=Math.floor(n/3),hits=arr=>sum(arr.map(s=>s.ok));
     const diff=n>=15&&samples[h-1].rest<samples[n-h].rest?(hits(samples.slice(-h))-hits(samples.slice(0,h)))/h:null;
     const easy=hits(samples)/n;
-    return tr([q.id,n,pct(hits(samples),n),times.length?num(sum(times)/times.length)+' sn':'—',stalled+' / '+reached+' · '+pct(stalled,reached),num(diff),n<15?'Az veri':easy>=.9?'Çok kolay':easy<=.2?'Çok zor':diff===null?'Dağılım dar':diff<.2?'Ayırt edicilik düşük':'—']);
+    const wrong=[0,1,2,3].map(k=>[k,list.filter(r=>r.pre&&r.order[0]===q.id[0]&&r.pre.answers[Number(q.id.slice(1))-1]===k).length])
+      .filter(([k])=>k!==q.correct).sort((a,b)=>b[1]-a[1]);
+    const top=wrong[0][1]?wrong.filter(x=>x[1]===wrong[0][1]).map(x=>['A','B','C','Emin değilim'][x[0]]).join(' / ')+' · '+wrong[0][1]:'—';
+    return tr([q.id,n,pct(hits(samples),n),times.length?num(sum(times)/times.length)+' sn':'—',stalled+' / '+reached+' · '+pct(stalled,reached),num(diff),top,n<15?'Az veri':easy>=.9?'Çok kolay':easy<=.2?'Çok zor':diff===null?'Dağılım dar':diff<.2?'Ayırt edicilik düşük':'—']);
   });
   return section('Soru bazında değerlendirme','Doğru oranı ön testten hesaplanır. Süre ve bekleme her iki testi kapsar. En az 30 dakikadır bu soruda kalanlar bekliyor sayılır. Kesin terk bilgisi yoktur.',
-    table(['Soru','Ön test n','Doğru','Ort. süre','Bekleyen / ulaşan','Ayırt edicilik','İnceleme'],data.join(''))+
+    table(['Soru','Ön test n','Doğru','Ort. süre','Bekleyen / ulaşan','Ayırt edicilik','Sık seçilen yanlış · adet','İnceleme'],data.join(''))+
     '<p>En az 15 ön testte diğer dokuz soruya göre üst ve alt üçte birlik grupların doğru oranı farkı gösterilir. 0,20 altı fark, %90 ve üzeri ya da %20 ve altı başarı birer inceleme işaretidir.</p>','','tablebox');
 }
 function bankPage(){
@@ -149,3 +153,36 @@ getNative({action:'read'});
 setInterval(()=>{
   if(!document.hidden&&!dialog.open&&book&&page!=='bank'&&!document.querySelector('input:focus,select:focus'))getNative({action:'read',rev:currentRev()});
 },15000);
+
+function activityPage(){
+ const shared=rows.filter(r=>r.activities),matched=shared.filter(r=>r.post);
+ const names={...{"oltalama":"Oltalama nedir?","baglanti-qr":"QR kod nereye götürüyor?","hesap-koruma":"Giriş kodu neyi onaylıyor?","burs-staj":"Burs veya iş için ücret istenirse","oyun-hesabi":"Ücretsiz oyun parası mı?","arkadas-kodu":"Arkadaşınız kod isterse","sahte-alisveris":"İndirim gerçek mi?","okul-kargo":"Okul veya kargo ödeme isterse","cocuk-gizliligi":"Bir fotoğraf neler anlatır?","gorevli-taklidi":"Arayan gerçekten görevli mi?","aile-sesi":"Tanıdık ses para istiyor","banka-promosyon":"Promosyon mesajı geldiğinde","iban-kiralama":"Hesabıma gelen para kimin?","beklenmeyen-havale":"Yanlış havale mi geldi?","bagli-cihazlar":"Hangi cihazlar bağlı?","teknik-destek":"Arayan teknik servis mi?","yapay-ses":"Sesli not gerçekten çocuğunuzdan mı?","kanit-saklama":"Olaydan sonra neyi saklamalıyım?","video-yt-rXSOrJGp-Wk":"IBAN kiralama tuzağı nasıl işler? İki öğrenci, tek havale","video-yt-JIJHVg7aUHI":"Bu ekstreyi açar mıydınız? Sahte banka e-postası","video-yt-rQZWrO8-iFE":"Şifre yazmadan giriş nasıl çalışır? | Geçiş anahtarı","video-yt-zEPt3jC-Vfs":"WhatsApp hesabınızı nasıl korursunuz? | 2. Bölüm","video-yt-AA2bPymSd7U":"WhatsApp hesabı nasıl ele geçirildi? | 1. Bölüm","video-yt-J80JbHj3wsE":"Polis olduğunu söyleyen ararsa","video-yt-14ArxVK3SV4":"Okul ödemesi gerçek mi?","video-yt-_8SJLURv9VA":"Arkadaşınız mı gönderdi?","video-yt-9FUD9I0aakk":"Resmî mağazadan indirdim. Güvenli mi?","video-yt-hA3_0N9jPok":"Tanıdık sesle para isteğini nasıl doğrularız?","video-yt-zN1km9-Y7xU":"Okul adına acil ödeme mesajı geldiyse","video-yt-IQLLkXuFb3c":"Arkadaşın kod isterse ne yapmalısın?","video-yt-I4lf7nsBsdE":"Tanıdık sesle gelen sahte aramaya dikkat","video-yt-ImBLmEm7HTQ":"Yapay zekâyla üretilen sahte videolara dikkat","video-yt-BkNOpjfytkg":"Güvenli Dijital Toplum nedir?"},youth:'Gençler',parents:'Ebeveynler',seniors:'60+',inbox:'Gelen kutusu',link:'Bağlantı dedektifi',audio:'Ses mi, sahte mi?',news:'Haber dedektifi',profile:'Profil analisti',order:'Adımları sırala',fast:'Hızlı karar'};
+ const labels={lesson:'Ders',course:'Ortak ders',training:'Eğitim oyunu',round:'Başlangıç',video:'Video',workshop:'Alıştırma',review:'Tekrar',decision:'Karar',recovery:'İlk adımlar',lab:'Laboratuvar',photo:'Fotoğraf',sound:'Ses'};
+ const entries=new Map();
+ for(const r of shared)for(const [key,v] of Object.entries(r.activities)){
+   if(!entries.has(key))entries.set(key,[]);
+   entries.get(key).push({r,v});
+ }
+ const change=rs=>rs.length?num(sum(rs.map(r=>r.post.score-r.pre.score))/rs.length):'—';
+ const data=[...entries].sort((a,b)=>b[1].length-a[1].length).map(([key,visits])=>{
+   const [kind,id]=key.split(':');
+   const title=Object.hasOwn(names,id)?names[id]:id.replace(/^video-/,'').replaceAll('-',' ');
+   const pairs=visits.filter(x=>x.r.post).map(x=>x.r);
+   const total=sum(visits.map(x=>x.v.seconds));
+   return tr([labels[kind]||kind,title,visits.length,visits.filter(x=>x.v.finished).length,total+' sn',num(total/visits.length)+' sn',pairs.length,change(pairs)]);
+ });
+ const groups=[['Ortak ders', ['course']],['Bireysel ders',['lesson']],['Oyun ve prova',['round','training','review','lab','decision','recovery']],['Video',['video']],['Atölye',['workshop','photo','sound']]];
+ const breakdown=groups.map(([title,kinds])=>{
+  const active=matched.filter(r=>Object.keys(r.activities).some(k=>kinds.includes(k.split(':')[0])));
+  const other=matched.filter(r=>!active.includes(r));
+  return tr([title,active.length,change(active),other.length,change(other)]);
+ }).join('');
+ return '<div class="kpis">'+kpi('users','Paylaşım açık',shared.length,rows.length+' ön testi bitiren','blue')+
+ kpi('check','İki testi bitiren',matched.length,'Paylaşımı açık','green')+
+ kpi('clock','Etkinlik görülen',shared.filter(r=>Object.keys(r.activities).length).length,'En az bir kayıt','gold')+
+ kpi('users','Veri yok',rows.length-shared.length,'İzinsiz veya eski oturum','purple')+'</div>'+
+ section('İçerik bazında katılım','Aynı içerik oturum başına bir kez sayılır. Video süresi yalnızca oynatıcının bildirdiği oynatımı kapsar. Sıfır süre, açılıştan sonra süre alınamadığını da gösterebilir.',
+ data.length?table(['Tür','İçerik','Oturum','Biten','Toplam','Ort. süre','Eşleşen','Ort. fark'],data.join('')):'<p>Filtrelere uyan izinli etkinlik henüz yok.</p>','','tablebox')+
+ section('İki test arasındaki puan değişimi','Fark, son test puanından ön test puanının çıkarılmasıyla hesaplanır. Yalnızca ek izni olan eşleşmeler dahil. Etkinlikler çakışabilir ve kayıtlar eksik olabilir. Bu karşılaştırma nedensel etki göstermez.',
+ table(['Tür','Kayıt var','Ort. fark','Kayıt yok','Ort. fark'],breakdown),'','tablebox');
+}

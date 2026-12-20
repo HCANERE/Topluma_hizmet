@@ -74,6 +74,15 @@
       link.href = source.href;
       link.textContent = `İlgili site içeriği: ${source.sourceTitle}`;
       bubble.append(link);
+      const match={phishing:'oltalama',url:'baglanti-qr',qr:'baglanti-qr','code-request':'hesap-koruma',package:'okul-kargo','payment-request':'beklenmeyen-havale','fake-video':'yapay-ses','fake-voice':'aile-sesi',scholarship:'burs-staj',shopping:'sahte-alisveris',school:'cocuk-gizliligi',authority:'gorevli-taklidi',account:'bagli-cihazlar',verify:'oltalama','remote-support':'teknik-destek'}[source.id];
+      const lesson=window.TOD_LESSONS?.find(l=>l.id===match);
+      if(lesson&&window.TOD_WORKSHOP){
+        const ref=document.createElement('a');
+        ref.href=lesson.sourceUrl;ref.target='_blank';ref.rel='noopener noreferrer';
+        ref.textContent='Dersin kaynağı · '+lesson.source;
+        bubble.append(ref);
+        bubble.insertAdjacentHTML('beforeend',window.TOD_WORKSHOP.launch(match));
+      }
     }
     log.append(bubble);
     log.scrollTop = log.scrollHeight;

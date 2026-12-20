@@ -120,6 +120,20 @@ try{
     assert.equal(session.progress,scenario==='partial'?1:0);
     assert.equal(Object.keys(session.responses).length,20);
   }
+  for(const opted of [false,true]){
+    const k=randomBytes(32).toString('hex'),fire=(pl,status=200)=>send({...pl,token:k},status);
+    const act={action:'activity',key:'workshop:oltalama',seconds:12,finished:true};
+    await fire({...start,activityOptIn:opted,courseTiming:true});await fire(act,409);
+    let v;for(let n=0;n<10;n++)v=await fire({action:'answer',phase:'pre',n,value:3,seconds:5});
+    assert.equal(v.review,undefined);await fire(act,opted?200:409);
+    if(opted){await fire({...act,key:'message:raw'},422);await fire({...act,seconds:1,finished:false});}
+    await fire({action:'beginPost'});await fire(act,409);
+    for(let n=0;n<10;n++)v=await fire({action:'answer',phase:'post',n,value:3,seconds:5});
+    assert.equal(v.review.length,10);
+    const row=(await admin({action:'read',rev:v.rev})).books[0].data.TEST.sessions.find(r=>r.id===v.code);
+    assert.equal(row.activities?.[act.key]?.seconds,opted?12:undefined);
+    assert.equal(row.activities?.[act.key]?.finished,opted?true:undefined);
+  }
   await testLessonClock({start,send,admin,origin,token:randomBytes(32).toString('hex')});
   console.log('Ders süreleri · eski oturum, tekrar, yarım ders, atlama, kısmi katılım ve son test sınırı doğrulandı.');
   console.log('Site ölçümü · izin, rol, yalıtım, tekrar, sıra, sürüm, süre, puanlama ve panel eşleşmesi geçti.');

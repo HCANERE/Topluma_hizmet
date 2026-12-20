@@ -88,7 +88,7 @@ assert.equal(tmp.profile().events.length,1);
 
 const html=file('index.html');
 const sw=file('service-worker.js');
-for(const asset of ['cihaz.js?v=60','profil.js?v=63','profil.css?v=60','navigation.css?v=60']){
+for(const asset of ['cihaz.js?v=65','profil.js?v=65','profil.css?v=60','navigation.css?v=60']){
   assert.ok(html.includes('"'+asset+'"') && sw.includes("'"+asset+"'"),asset);
 }
 assert.ok(sw.includes('media/profil-rota.svg'));
