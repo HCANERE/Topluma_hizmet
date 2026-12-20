@@ -34,6 +34,7 @@ const icon = (k) => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icon
 const pages = {
   home: 'Genel bakış',
   analytics: 'Detaylı analiz',
+  ...(MODE==='native'?{courses:'Ders katılımı'}:{}),
   list: 'Oturumlar',
   graph: 'Soru analizi',
   users: 'Katılımcılar',
@@ -163,6 +164,7 @@ function render() {
     {
       home: overview,
       analytics,
+      courses:()=>coursePage(),
       list: sessions,
       graph: questions,
       users: people,
@@ -279,11 +281,11 @@ function sessionTable(list) {
   if (!list.length)
     return blank('Gösterilecek oturum yok.', 'Seçtiğiniz grubu ve filtreleri kontrol edin.');
   return table(
-    ['Oturum', 'Başlangıç', 'Ön test', 'Son test', 'Fark', 'Durum', ''],
+    ['Oturum', 'Başlangıç', ...(MODE==='native'?['Dersler']:[]), 'Ön test', 'Son test', 'Fark', 'Durum', ''],
     list
       .map(
         (r) =>
-          `<tr><td>${btn('detail:' + r.id, esc(r.id), 'link')}</td><td>${date(r.pre.at)}</td><td>${r.pre.score}</td><td>${num(r.post?.score)}</td><td class="${scoreDelta(r) > 0 ? 'positive' : ''}">${change(scoreDelta(r))}</td><td>${tag(statuses[statusOf(r)], r.feedback ? 'green' : 'gold')}</td><td>${btn('detail:' + r.id, icon('next'), 'tiny', `aria-label="${esc(r.id)} ayrıntısı"`)}</td></tr>`,
+          `<tr><td>${btn('detail:' + r.id, esc(r.id), 'link')}</td><td>${date(r.pre.at)}</td>${MODE==='native'?'<td>'+num(r.progress)+' / 4</td>':''}<td>${r.pre.score}</td><td>${num(r.post?.score)}</td><td class="${scoreDelta(r) > 0 ? 'positive' : ''}">${change(scoreDelta(r))}</td><td>${tag(statuses[statusOf(r)], r.feedback ? 'green' : 'gold')}</td><td>${btn('detail:' + r.id, icon('next'), 'tiny', `aria-label="${esc(r.id)} ayrıntısı"`)}</td></tr>`,
       )
       .join(''),
     'sessionRows',
@@ -291,7 +293,8 @@ function sessionTable(list) {
 }
 function narrowed() {
   return rows.filter(
-    (r) => (!stage || statusOf(r) === stage) && r.id.includes(search.trim().toUpperCase()),
+    (r) => (MODE!=='native'||!courseFilter||courseGroup(r)===courseFilter) &&
+      (!stage || statusOf(r) === stage) && r.id.includes(search.trim().toUpperCase()),
   );
 }
 function sliceTable() {
@@ -302,10 +305,11 @@ function sliceTable() {
   );
 }
 function sessions() {
+  const participation = MODE==='native'? `<select id="participation" aria-label="Ders katılımı">${options([['','Tüm oturumlar'],...Object.entries(courseLabels)],courseFilter)}</select>` : '';
   return section(
     'Oturum kayıtları',
-    MODE==='native'?'Ön testi tamamlayanlar gösterilir. Yarım testler için Canlı takip ekranını açın.':'Sıra numarası ve kodun yalnızca son dört karakteri gösterilir.',
-    `<div class="queries"><input type="search" id="search" placeholder="Oturum ara" aria-label="Oturum ara" value="${esc(search)}"><select id="stage" aria-label="Aşama">${options([['', 'Tüm aşamalar'], ...Object.entries(statuses)], stage)}</select></div><div id="records">${sliceTable()}</div>`,
+    MODE==='native'?'Ön testi bitiren oturumlar listelenir. Ders katılımına göre filtrelediğinizde yalnızca iki testi de tamamlayanları görürsünüz.':'Sıra numarası ve kodun yalnızca son dört karakteri gösterilir.',
+    `<div class="queries"><input type="search" id="search" placeholder="Oturum ara" aria-label="Oturum ara" value="${esc(search)}">${participation}<select id="stage" aria-label="Aşama">${options([['', 'Tüm aşamalar'], ...Object.entries(statuses)], stage)}</select></div><div id="records">${sliceTable()}</div>`,
     '',
     'tablebox',
   );
@@ -623,7 +627,7 @@ function csv() {
     'Sürüm',
     'Tür',
     MODE==='native'?'Oturum':'Oturum (maskeli)',
-    ...(MODE==='native'?['Sınıf kodu','Sınıf',...book.items.map(q=>q.id+' sn')]:[]),
+    ...(MODE==='native'?['Sınıf kodu','Sınıf','Tamamlanan ders','Ders katılımı',...book.items.map(q=>q.id+' sn')]:[]),
     'Yaş',
     'Cihaz',
     'Sıra',
@@ -641,7 +645,7 @@ function csv() {
     book.version,
     cohorts[group],
     r.id,
-    ...(MODE==='native'?[r.room,classNameFor(r.room),...book.items.map(q=>r.timings[q.id])]:[]),
+    ...(MODE==='native'?[r.room,classNameFor(r.room),r.progress,courseLabels[courseGroup(r)]||'',...book.items.map(q=>r.timings[q.id])]:[]),
     r.age,
     r.device,
     r.order,
@@ -708,6 +712,12 @@ document.addEventListener('change', (e) => {
     render();
     $('#version').focus();
   }
+  if (MODE==='native' && e.target.id === 'participation') {
+    courseFilter=e.target.value;
+    stage=$('#stage').value='';
+    offset=0;
+    $('#records').innerHTML=sliceTable();
+  }
   if (e.target.id === 'stage') {
     stage = e.target.value;
     offset = 0;
@@ -719,7 +729,20 @@ document.addEventListener('click', (e) => {
   if (!b) return;
   const [action, x, y] = b.dataset.act.split(':');
   switch (action) {
+    case 'courseList':
+      if(MODE!=='native'||!Object.hasOwn(courseLabels,x))return;
+      courseFilter=x;
+      page='list';
+      offset=0;
+      search=stage='';
+      render();
+      window.scrollTo(0,0);
+      return $('#participation').focus({preventScroll:true});
+    case 'courseCSV':
+      dialog.close();
+      return courseExport();
     case 'page':
+      if(MODE==='native')courseFilter='';
       page = x;
       offset = 0;
       search = stage = '';
@@ -813,6 +836,10 @@ document.addEventListener('click', (e) => {
       offset = 0;
       break;
     case 'export':
+      if(page==='courses')return show('Ders katılımı raporu',
+        `<p>Seçili filtrelere göre üç grubun özetini oturum kodları olmadan indirebilirsiniz.</p><div class="actions">
+          ${btn('courseCSV',icon('download')+' Karşılaştırma CSV','primary',courseReport(rows).count?'':'disabled')}
+          ${btn('print',icon('print')+' Yazdır / PDF')}</div>`);
       if (page === 'analytics' && rows.length)
         return show(
           'Analiz raporu',

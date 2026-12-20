@@ -4,6 +4,10 @@
 
 ## Yerel deneme
 
+**Ders katılımı** ekranı, ön ve son testi aynı oturumda tamamlayanları 4, 0 ve 1–3 ders olarak ayırır. “Doğrudan” grubu son testten önce tamamlanmış ortak dersi olmayanları ifade eder. Bir dersi açmak veya başka bir eğitim izlemek ölçülmez. Yarım testler ve ders sayısı bilinmeyen oturumlar karşılaştırma dışındadır. Geri bildirim şartı yoktur.
+
+Sınıfı, ölçüm sürümünü, çalışma grubunu ve tarih aralığını seçebilirsiniz. Değişim farkı, dört ders grubunun ortalama puan değişiminden sıfır ders grubunun ortalama puan değişimi çıkarılarak hesaplanır. Bir grup boşsa fark gösterilmez. **Oturumları incele** ilgili kayıtları açar. **Raporu indir** ile oturum kodu içermeyen grup özeti alınabilir.
+
 Node.js 18+ ile PHP 8+, PDO ve pdo_sqlite kurulu olmalı. `npm start` web kökü olarak yalnızca `dist` dizinini kullanır. İlk çalıştırmada özel soru dosyasından, o yoksa örnek sorulardan bir başlangıç bankası oluşturur. Mevcut veritabanının üzerine yazmaz.
 
 - [Deneme oturumunu açın](http://127.0.0.1:8811/index.html?oturum=test#olcme). Saha bağlantısında `oturum=test` parametresini kaldırın. Pilot için `oturum=pilot` kullanın.

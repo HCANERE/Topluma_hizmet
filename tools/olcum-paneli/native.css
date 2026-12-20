@@ -11,3 +11,41 @@
 .native-qr a{max-width:100%;word-break:break-all}
 
 #media-preview>*{max-width:100%;max-height:250px;display:block;margin:auto}
+
+.course-report,.course-cards {display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.course-cards {grid-template-columns:repeat(2,minmax(0,1fr))}
+.course-card {--tone:#007768;--tint:#e1f6f0;border-top:4px solid var(--tone)}
+.course-card.direct {--tone:#3358bb;--tint:#eaf0ff}
+.course-caption,.course-trend {display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:#4e657a}
+.course-caption {justify-content:space-between;margin-bottom:13px}
+.course-caption span {font-weight:800;color:var(--tone);background:var(--tint);padding:4px 10px;border-radius:7px}
+.course-delta {color:var(--hint);margin:10px 0 14px;font-size:13px}
+.course-delta strong {font-size:31px;letter-spacing:-1px;color:var(--ink);margin-right:5px}
+.course-score {display:grid;align-items:center;grid-template-columns:65px 1fr 46px;gap:10px;font-size:13px;margin:8px 0}
+.course-score strong {text-align:right}
+.course-score [aria-hidden] {border-radius:5px;background:#edf1f6;height:10px;overflow:hidden}
+.course-score i {display:block;height:100%;background:var(--tone);border-radius:inherit}
+.course-delta + .course-score i {opacity:.54}
+.course-trend {margin:17px 0 7px;padding-top:13px;border-top:1px solid var(--line)}
+.course-trend b {color:var(--ink)}
+.course-gap {background:#edf4fe;border-color:#cddff6}
+.course-gap p {font-size:15px;color:var(--ink);margin:6px 0}
+.course-gap small {font-size:13px;color:#40566f}
+.course-report td,.course-report th {padding:13px 14px}
+.course-report td:first-child,.course-report th:first-child {padding-left:22px}
+.course-report td b {color:#40566f;font-weight:700}
+.course-report .link {white-space:normal;text-align:left}
+.course-report .tablebox header p {max-width:85ch}
+@media(max-width:760px){
+  .course-cards {grid-template-columns:minmax(0,1fr)}
+  .course-report,.course-cards {gap:12px}
+  .course-report td,.course-report th {padding:10px}
+  .course-report td:first-child,.course-report th:first-child {padding-left:13px}
+}
+@media print {
+  .course-cards {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .course-report .box {break-inside:avoid}
+  .course-report .course-card button {display:none}
+  .course-report tr :is(td,th) {padding:5px;font-size:10px;white-space:normal}
+  .course-score [aria-hidden] {print-color-adjust:exact}
+}

@@ -141,3 +141,45 @@ assert.equal(panel.scoreBins(out.data.PILOT.sessions, false).flatMap((b) => b.pr
 console.log(
   'Analiz · gruplar, dönem sınırları, ortanca fark, puan aralıkları, yanıt geçişleri, konu haritası ve soru sıralaması geçti.',
 );
+
+// Use the actual native bundle and synthetic records, without loading any private data.
+const native = vm.createContext({
+  document: stub, window: stub, location: {hash:''}, parent: {postMessage(){}}, setInterval(){},
+});
+const run = source => vm.runInContext(source,native);
+run(html('native').split('<script>')[1].split('</script>')[0]);
+const fixture = (progress,pre,post) => ({
+  ...row,progress,feedback:null,pre:{...row.pre,score:pre},
+  post:post===null?null:{...row.post,score:post},
+});
+const examples=[
+  fixture(4,10,70),fixture(4,70,90),fixture(0,60,50),fixture(0,30,60),
+  fixture(1,40,70),fixture(2,30,30),fixture(3,40,20),
+  fixture(0,100,null),fixture(4,0,null),fixture(null,50,60),fixture(undefined,40,50)
+].map((r,i)=>({...r,id:'TEST'+i}));
+const report=native.courseReport(examples);
+assert.deepEqual(Array.from(report.groups,g=>g.n),[2,2,3]);
+assert.equal(report.pending,2);
+assert.equal(report.unknown,2);
+assert.equal(report.count,7);
+assert.equal(report.groups[0].pre,40);
+assert.equal(report.groups[0].post,80);
+assert.equal(report.groups[1].mean,10);
+assert.equal(report.gap,30);
+assert.equal(native.courseReport([examples[0]]).gap,null);
+assert.equal(native.courseReport([]).gap,null);
+assert.equal(native.courseReport([fixture(4,20,20),fixture(0,0,0)]).gap,0);
+assert.equal(native.courseReport([fixture(4,20,10),fixture(0,0,20)]).gap,-30);
+native.listData=examples;
+native.testBook=out;
+run("book=testBook; rows=listData; group='SAHA'; courseFilter='direct'");
+assert.deepEqual(Array.from(native.narrowed(),r=>r.id),['TEST2','TEST3']);
+assert.match(native.coursePage(),/30 puan daha yüksek/);
+assert.match(native.coursePage(),/Konu bazında/);
+run('saveCSV=(fields,data)=>{globalThis.exported={fields,data}};courseExport()');
+assert.equal(native.exported.data.length,3);
+assert.equal(native.exported.data[0].at(-1),30);
+assert(!JSON.stringify(native.exported).includes('TEST0'));
+run('rows=[]');
+assert.doesNotMatch(native.coursePage(),/NaN|Infinity|undefined/);
+console.log('Ders katılımı · 0, 1–3, 4 ders, eksik test, bilinmeyen katılım, fark, liste ve CSV geçti.');

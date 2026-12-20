@@ -2,6 +2,7 @@
 let classCode='',request=null,baseUrl='',loadedAt=0;
 pages.live='Canlı takip';pages.bank='Soru bankası';pages.db='Soru kalitesi';
 icons.live=icons.clock;icons.bank=icons.list;
+icons.courses='M3 5h11v4H3zM3 14h18v4H3z';
 page='live';
 const currentRev=()=>Number(book.version.slice(5));
 const stepNames={pre:'Ön test',course:'Eğitim',post:'Son test',feedback:'Geri bildirim',done:'Tamamlandı'};
@@ -23,18 +24,19 @@ window.addEventListener('message',e=>{
   }
   if(cmd.action!=='read')dialog.close();
   baseUrl=base;
-  if(cmd.action==='edit'||(book&&book.version!==value.books[0].version)){classCode='';period={};offset=0;}
+  if(cmd.action==='edit'||(book&&book.version!==value.books[0].version)){classCode='';period={};offset=0;courseFilter='';}
   loadedAt=Date.parse(value.at+'+03:00');
   const focus=document.activeElement?.id;
   init(value,!!book);
   if(focus)document.getElementById(focus)?.focus({preventScroll:true});
 });
 function nativeToolbar(){
+  if(page==='courses')$('.subtitle').textContent='Son test öncesinde tamamlanan derslere göre puan karşılaştırması';
   $('#version').innerHTML=options(book.versions.map(n=>[n,'Site · Sürüm '+n]),currentRev());
   $('.toolbar').insertAdjacentHTML('beforeend',`<label class="select"><select id="nt-room" aria-label="Sınıf">${options([['','Tüm sınıflar'],['none','Sınıfsız'],...book.rooms.map(r=>[r.code,r.label+' · '+r.code])],classCode)}</select></label>`);
   $('#nt-room').onchange=e=>{classCode=e.target.value;period={};offset=0;render()};
   if(page==='live'||page==='bank'||page==='db'){
-    $('.actions').innerHTML='<button id="reload-native">Şimdi yenile</button>'+(page==='live'?'<button id="new-room" class="primary">Sınıf oluştur</button>':'');
+    $('.actions').innerHTML='<button id="reload-native">Şimdi yenile</button>'+(page==='live'?btn('page:courses','Dersleri karşılaştır')+'<button id="new-room" class="primary">Sınıf oluştur</button>':'');
     $('.chips')?.remove();
     $('.scope span').textContent=cohorts[group]+' · Seçilen sınıf ve sürümdeki tüm tarihler';
   }
